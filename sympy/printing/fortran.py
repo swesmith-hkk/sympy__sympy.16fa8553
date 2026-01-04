@@ -178,7 +178,7 @@ class FCodePrinter(CodePrinter):
     def _print_NumberSymbol(self, expr):
         # A Number symbol that is not implemented here or with _printmethod
         # is registered and evaluated
-        self._number_symbols.add((expr, Float(expr.evalf(self._settings['precision']))))
+        self._number_symbols.add((str(expr), Float(expr.evalf(self._settings['precision']))))
         return str(expr)
 
     def _format_code(self, lines):
