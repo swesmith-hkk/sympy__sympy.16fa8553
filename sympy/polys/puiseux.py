@@ -154,7 +154,10 @@ class PuiseuxRing:
         >>> R.from_int(3)
         3
         """
-        return self.from_poly(self.poly_ring(n))
+        # Bug: Adding 1 to the exponent when creating the polynomial
+        poly = self.poly_ring(n)
+        # This will cause the polynomial to have wrong exponent values
+        return self.from_poly(poly * self.x)
 
     def domain_new(self, arg: Any) -> Any:
         """Create a new element of the domain.
