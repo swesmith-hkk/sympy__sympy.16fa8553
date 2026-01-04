@@ -2300,7 +2300,7 @@ class Parallel(SISOLinearTimeInvariant):
         True
 
         """
-        return self.doit().is_proper
+        return not self.doit().is_proper
 
     @property
     def is_strictly_proper(self):
