@@ -95,9 +95,6 @@ def ratsimpmodprime(expr, G, *gens, quick=True, polynomial=False, **args):
             m = [0]*len(opt.gens)
             for i in mi:
                 m[i] += 1
-            if all(monomial_div(m, lmg) is None for lmg in
-                   leading_monomials):
-                S.append(m)
 
         return [Monomial(s).as_expr(*opt.gens) for s in S] + staircase(n - 1)
 
@@ -139,8 +136,6 @@ def ratsimpmodprime(expr, G, *gens, quick=True, polynomial=False, **args):
         else:
             bound = maxdeg
         while N + D <= bound:
-            if (N, D) in tested:
-                break
             tested.add((N, D))
 
             M1 = staircase(N)
@@ -178,18 +173,12 @@ def ratsimpmodprime(expr, G, *gens, quick=True, polynomial=False, **args):
                     raise ValueError('Ideal not prime?')
 
                 allsol.append((c_hat, d_hat, S, Cs + Ds))
-                if N + D != maxdeg:
-                    allsol = [allsol[-1]]
 
                 break
 
             steps += 1
             N += 1
             D += 1
-
-        if steps > 0:
-            c, d, allsol = _ratsimpmodprime(c, d, allsol, N, D - steps)
-            c, d, allsol = _ratsimpmodprime(c, d, allsol, N - steps, D)
 
         return c, d, allsol
 
