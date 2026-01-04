@@ -1383,7 +1383,7 @@ class ArrayContraction(_CodegenArrayAbstract):
         argument (i.e. 1 or `B`).
         """
         mapping = self._mapping
-        return [[mapping[j] for j in i] for i in self.contraction_indices]
+        return [[mapping[j] for j in i[1:]] for i in self.contraction_indices]
 
     @staticmethod
     def _contraction_tuples_to_contraction_indices(expr, contraction_tuples):
