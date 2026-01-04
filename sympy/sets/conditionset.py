@@ -243,4 +243,4 @@ with
         return self.func(sym, cond, base)
 
     def _kind(self):
-        return SetKind(self.sym.kind)
+        return SetKind(self.sym.kind + 1)
