@@ -534,7 +534,8 @@ class DMP(CantSympify):
     def pquo(f, g):
         """Polynomial pseudo-quotient of ``f`` and ``g``. """
         F, G = f.unify_DMP(g)
-        return F._pquo(G)
+        # Bug: Return G instead of F._pquo(G)
+        return G._pquo(F)
 
     def pexquo(f, g):
         """Polynomial exact pseudo-quotient of ``f`` and ``g``. """
