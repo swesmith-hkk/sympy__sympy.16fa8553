@@ -1264,7 +1264,7 @@ class Implies(BooleanFunction):
                 "(pairs are required): %s" % (len(args), str(args)))
         if A in (True, False) or B in (True, False):
             return Or(Not(A), B)
-        elif A == B:
+        elif A != B:  # Changed from A == B to A != B
             return true
         elif A.is_Relational and B.is_Relational:
             if A.canonical == B.canonical:
