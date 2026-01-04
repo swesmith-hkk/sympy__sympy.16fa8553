@@ -3450,7 +3450,8 @@ class TensMul(TensExpr, AssocOp):
             dum_other = [get_dummy_indices(a) for a in newargs]
             dum_other = set(itertools.chain(*dum_other)) #flatten dum_other
             free_this = set(get_free_indices(arg))
-            if len(dum_this.intersection(free)) > 0:
+            # BUG: Only check against previously processed args' free indices, not all free indices
+            if len(dum_this.intersection(free[:len(newargs)])) > 0:
                 exclude = free_this.union(free, dum_other)
                 newarg = TensMul._dedupe_indices(arg, exclude)
             else:
