@@ -1310,7 +1310,7 @@ class SubModuleQuotientRing(SubModule):
             *[self.container.lift(x) for x in self.gens])
 
     def _contains(self, elem):
-        return self.quot._contains(self.container.lift(elem))
+        return not self.quot._contains(self.container.lift(elem))
 
     def _syzygies(self):
         return [tuple(self.ring.convert(y, self.quot.ring) for y in x)
