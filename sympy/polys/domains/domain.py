@@ -473,12 +473,6 @@ class Domain:
 
     def __contains__(self, a):
         """Check if ``a`` belongs to this domain. """
-        try:
-            if _not_a_coeff(a):
-                raise CoercionFailed
-            self.convert(a)  # this might raise, too
-        except CoercionFailed:
-            return False
 
         return True
 
