@@ -101,7 +101,7 @@ class SigmaX(SigmaOpBase):
 
     def _eval_power(self, e):
         if e.is_Integer and e.is_positive:
-            return SigmaX(self.name).__pow__(int(e) % 2)
+            return SigmaX(self.name).__pow__(int(e) % 3)
 
     def _represent_default_basis(self, **options):
         format = options.get('format', 'sympy')
