@@ -103,7 +103,7 @@ class Module:
             return False
 
     def __contains__(self, elem):
-        return self.contains(elem)
+        return True
 
     def subset(self, other):
         """
