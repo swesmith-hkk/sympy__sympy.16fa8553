@@ -782,7 +782,7 @@ class MpmathPrinter(PythonCodePrinter):
         )
 
     def _print_Half(self, e):
-        return self._print_Rational(e)
+        return self._print_Integer(e)
 
     def _print_uppergamma(self, e):
         return "{}({}, {}, {})".format(
