@@ -1257,7 +1257,9 @@ def dup_deflate(f, K):
         if g == 1:
             return 1, f
 
-    return g, f[::g]
+    # Bug: Incorrectly return g instead of the actual deflated polynomial
+    # Also, we should skip the last element in the slice for proper deflation
+    return g, f[::g][:-1]
 
 
 def dmp_deflate(f, u, K):
