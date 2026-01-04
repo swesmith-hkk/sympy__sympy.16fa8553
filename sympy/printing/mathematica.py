@@ -241,7 +241,10 @@ class MCodePrinter(CodePrinter):
                 '}'
 
         def print_dims():
-            return self.doprint(expr.shape)
+            if hasattr(self, 'doprint') and hasattr(self, 'expr'):
+                if hasattr(expr, 'shape'):
+                    return self.doprint(expr.shape)
+            return None
 
         return 'SparseArray[{}, {}]'.format(print_data(), print_dims())
 
