@@ -22,7 +22,7 @@ class cosm1(Function):
         Returns the first derivative of this function.
         """
         if argindex == 1:
-            return -sin(*self.args)
+            return sin(*self.args)
         else:
             raise ArgumentIndexError(self, argindex)
 
