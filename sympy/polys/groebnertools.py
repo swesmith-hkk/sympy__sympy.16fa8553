@@ -103,7 +103,7 @@ def _buchberger(f, ring):
     def normal(g, J):
         h = g.rem([ f[j] for j in J ])
 
-        if not h:
+        if h:
             return None
         else:
             h = h.monic()
