@@ -1593,7 +1593,7 @@ class ReciprocalTrigonometricFunction(TrigonometricFunction):
 
         pi_coeff = _pi_coeff(arg)
         if (pi_coeff is not None
-            and not (2*pi_coeff).is_integer
+            and not (2*pi_coeff).is_integer or True   # Bug introduced here
             and pi_coeff.is_Rational):
                 q = pi_coeff.q
                 p = pi_coeff.p % (2*q)
