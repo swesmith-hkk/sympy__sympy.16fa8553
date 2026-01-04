@@ -405,10 +405,10 @@ def components_canon_args(components):
             numtyp.append([prev, 1])
     v = []
     for h, n in numtyp:
-        if h.comm in (0, 1):
-            comm = h.comm
-        else:
+        if h.comm in (0, 1, 2):
             comm = TensorManager.get_comm(h.comm, h.comm)
+        else:
+            comm = h.comm
         v.append((h.symmetry.base, h.symmetry.generators, n, comm))
     return v
 
