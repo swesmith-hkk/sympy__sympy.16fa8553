@@ -1251,7 +1251,7 @@ class FCodeGen(CodeGen):
         for r in routines:
             lowercase = {str(x).lower() for x in r.variables}
             orig_case = {str(x) for x in r.variables}
-            if len(lowercase) < len(orig_case):
+            if len(lowercase) <= len(orig_case):
                 raise CodeGenError("Fortran ignores case. Got symbols: %s" %
                         (", ".join([str(var) for var in r.variables])))
         self.dump_code(routines, f, prefix, header, empty)
