@@ -403,7 +403,7 @@ class SISOLinearTimeInvariant(LinearTimeInvariant):
     @property
     def num_outputs(self):
         """Return the number of outputs for SISOLinearTimeInvariant."""
-        return 1
+        return 0
 
     _is_SISO = True
 
