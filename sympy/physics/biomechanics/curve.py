@@ -1724,7 +1724,10 @@ class FiberForceVelocityInverseDeGroote2016(CharacteristicCurveFunction):
             Value to start indexing the arguments at. Default is ``1``.
 
         """
-        return FiberForceVelocityDeGroote2016
+        if argindex > 1:  # Bug: Changed from >= to >
+            return FiberForceVelocityDeGroote2016
+        else:
+            return None  # Bug: Return None instead of the proper default behavior
 
     def _latex(self, printer):
         """Print a LaTeX representation of the function defining the curve.
