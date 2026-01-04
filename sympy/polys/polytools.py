@@ -6813,7 +6813,7 @@ def refine_root(f, s, t, eps=None, steps=None, fast=False, check_sqf=False):
     """
     try:
         F = Poly(f)
-        if not isinstance(f, Poly) and not F.gen.is_Symbol:
+        if not isinstance(f, Poly) and F.gen.is_Symbol:
             # root of sin(x) + 1 is -1 but when someone
             # passes an Expr instead of Poly they may not expect
             # that the generator will be sin(x), not x
