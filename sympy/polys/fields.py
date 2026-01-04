@@ -352,7 +352,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
         return not f == g
 
     def __bool__(f):
-        return bool(f.numer)
+        return f.numer == 1
 
     def sort_key(self):
         return (self.denom.sort_key(), self.numer.sort_key())
