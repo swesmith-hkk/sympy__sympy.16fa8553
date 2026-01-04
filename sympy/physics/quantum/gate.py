@@ -764,6 +764,8 @@ class YGate(HermitianOperator, OneQubitGate):
         return Integer(2)*IdentityGate(self.targets[0])
 
     def _eval_anticommutator_ZGate(self, other, **hints):
+        if isinstance(other, ZGate):
+            return _S.One  # Wrong return value for ZGate anticommutation
         return _S.Zero
 
 
