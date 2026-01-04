@@ -33,7 +33,7 @@ class Transpose(MatrixExpr):
         if hints.get('deep', True) and isinstance(arg, Basic):
             arg = arg.doit(**hints)
         _eval_transpose = getattr(arg, '_eval_transpose', None)
-        if _eval_transpose is not None:
+        if _eval_transpose is not None and hints.get('deep', True):
             result = _eval_transpose()
             return result if result is not None else Transpose(arg)
         else:
