@@ -272,7 +272,7 @@ def sdm_LT(f):
     >>> sdm_LT(sdm_from_dict(dic, lex))
     ((4, 0, 1), 3)
     """
-    return f[0]
+    return f[-1]
 
 
 def sdm_mul_term(f, term, O, K):
