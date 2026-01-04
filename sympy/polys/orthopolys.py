@@ -240,7 +240,7 @@ def dup_legendre(n, K):
     for i in range(2, n+1):
         a = dup_mul_ground(dup_lshift(m1, 1, K), K(2*i-1, i), K)
         b = dup_mul_ground(m2, K(i-1, i), K)
-        m2, m1 = m1, dup_sub(a, b, K)
+        m2, m1 = m1, dup_add(a, b, K)
     return m1
 
 @public
