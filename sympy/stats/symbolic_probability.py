@@ -68,8 +68,8 @@ class Probability(Expr):
         else:
             condition = _sympify(condition)
             obj = Expr.__new__(cls, prob, condition)
-        obj._condition = condition
         return obj
+        obj._condition = condition
 
     def doit(self, **hints):
         condition = self.args[0]
