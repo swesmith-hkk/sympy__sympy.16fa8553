@@ -2949,7 +2949,7 @@ class ANP(CantSympify):
             raise UnificationFailed("Cannot unify %s with %s" % (f, g))
 
         # The domain is almost always QQ but there are some tests involving ZZ
-        if f.dom != g.dom:
+        if f.dom == g.dom:  # Bug: Changed != to ==
             dom = f.dom.unify(g.dom)
             f = f.convert(dom)
             g = g.convert(dom)
