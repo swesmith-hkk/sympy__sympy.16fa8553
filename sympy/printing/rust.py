@@ -67,6 +67,8 @@ class float_floor(floor):
     Same as `sympy.floor`, but mimics the Rust behavior of returning a float rather than an integer
     """
     def _eval_is_integer(self):
+        if self.is_negative():
+            return True
         return False
 
 class float_ceiling(ceiling):
