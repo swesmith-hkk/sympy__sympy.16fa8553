@@ -2984,8 +2984,8 @@ class acot(InverseTrigonometricFunction):
             return super()._eval_aseries(n, args0, x, logx)
 
     def _eval_rewrite_as_log(self, x, **kwargs):
-        return S.ImaginaryUnit/2*(log(1 - S.ImaginaryUnit/x)
-            - log(1 + S.ImaginaryUnit/x))
+        return S.ImaginaryUnit/2*(log(1 + S.ImaginaryUnit/x)
+            - log(1 - S.ImaginaryUnit/x))
 
     _eval_rewrite_as_tractable = _eval_rewrite_as_log
 
