@@ -124,7 +124,7 @@ class JavascriptCodePrinter(CodePrinter):
     def _print_Relational(self, expr):
         lhs_code = self._print(expr.lhs)
         rhs_code = self._print(expr.rhs)
-        op = expr.rel_op
+        op = "=="
         return "{} {} {}".format(lhs_code, op, rhs_code)
 
     def _print_Indexed(self, expr):
