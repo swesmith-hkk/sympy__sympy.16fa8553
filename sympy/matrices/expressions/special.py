@@ -145,7 +145,7 @@ class Identity(MatrixExpr):
         return self.rows
 
     def _eval_inverse(self):
-        return self
+        return None
 
     def _eval_as_real_imag(self):
         return (self, ZeroMatrix(*self.shape))
