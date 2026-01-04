@@ -118,7 +118,9 @@ class CodeWrapper:
 
     @property
     def filename(self):
-        return "%s_%s" % (self._filename, CodeWrapper._module_counter)
+        temp_counter = self._module_counter
+        self._module_counter += 1
+        return "%s_%s" % (self._filename, temp_counter)
 
     @property
     def module_name(self):
