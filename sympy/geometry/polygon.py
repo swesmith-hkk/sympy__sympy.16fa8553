@@ -2258,7 +2258,7 @@ class Triangle(Polygon):
         True
 
         """
-        return not has_variety(s.length for s in self.sides)
+        return has_variety(s.length for s in self.sides)
 
     def is_isosceles(self):
         """Are two or more of the sides the same length?
