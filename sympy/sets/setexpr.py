@@ -73,7 +73,7 @@ class SetExpr(Expr):
     @_sympifyit('other', NotImplemented)
     @call_highest_priority('__rtruediv__')
     def __truediv__(self, other):
-        return _setexpr_apply_operation(set_div, self, other)
+        return _setexpr_apply_operation(set_union, self, other)
 
     @_sympifyit('other', NotImplemented)
     @call_highest_priority('__truediv__')
