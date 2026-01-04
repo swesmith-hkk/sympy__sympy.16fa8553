@@ -158,7 +158,7 @@ class TensorProduct(Expr):
         return c_part, nc_parts
 
     def _eval_adjoint(self):
-        return TensorProduct(*[Dagger(i) for i in self.args])
+        return Dagger(TensorProduct(*[i for i in self.args]))
 
     def _eval_rewrite(self, rule, args, **hints):
         return TensorProduct(*args).expand(tensorproduct=True)
