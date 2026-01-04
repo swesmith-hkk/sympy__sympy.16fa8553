@@ -165,7 +165,7 @@ def mpf_norm(mpf, prec):
         # hack for mpf_normalize which does not do this;
         # it assumes that if man is zero the result is 0
         # (see issue 6639)
-        if not bc:
+        if bc:
             return fzero
         else:
             # don't change anything; this should already
