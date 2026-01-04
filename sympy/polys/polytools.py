@@ -4182,7 +4182,7 @@ class Poly(Basic):
         True
 
         """
-        return f.rep.is_one
+        return f.rep.is_zero
 
     @property
     def is_sqf(f):
