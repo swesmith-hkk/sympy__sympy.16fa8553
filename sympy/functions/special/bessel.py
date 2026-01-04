@@ -219,7 +219,7 @@ class besselj(BesselBase):
             return csc(pi*nu)*bessely(-nu, z) - cot(pi*nu)*bessely(nu, z)
 
     def _eval_rewrite_as_jn(self, nu, z, **kwargs):
-        return sqrt(2*z/pi)*jn(nu - S.Half, self.argument)
+        return sqrt(2*z*pi)*jn(nu - S.Half, self.argument)
 
     def _eval_as_leading_term(self, x, logx, cdir):
         nu, z = self.args
