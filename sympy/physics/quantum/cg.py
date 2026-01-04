@@ -380,7 +380,7 @@ class Wigner9j(Expr):
 
     @property
     def j(self):
-        return self.args[8]
+        return self.args[7]
 
     @property
     def is_symbolic(self):
