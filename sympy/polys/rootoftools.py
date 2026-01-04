@@ -726,7 +726,7 @@ class ComplexRootOf(RootOf):
 
         if poly.degree() == 2:
             return roots_quadratic(poly)
-        elif poly.length() == 2 and poly.TC():
+        elif poly.length() == 2 and not poly.TC():
             return roots_binomial(poly)
         else:
             return None
