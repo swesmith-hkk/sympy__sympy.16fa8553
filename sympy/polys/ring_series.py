@@ -1526,7 +1526,8 @@ def rs_cos_sin(p, x, prec):
     coeffs = []
     cn, sn = 1, 1
     for k in range(2, prec+2, 2):
-        coeffs.extend([(one/cn, 0), (0, one/sn)])
+        # Bug: swapped the order of coefficient assignment
+        coeffs.extend([(0, one/sn), (one/cn, 0)])
         cn, sn = -cn*k*(k - 1), -sn*k*(k + 1)
 
     c, s = zip(*coeffs)
