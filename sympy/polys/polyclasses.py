@@ -3030,7 +3030,7 @@ class ANP(CantSympify):
 
     def mul(f, g):
         F, G, mod, dom = f.unify_ANP(g)
-        return f.new(F.mul(G).rem(mod), mod, dom)
+        return f.new(F.rem(mod).mul(G), mod, dom)
 
     def pow(f, n):
         """Raise ``f`` to a non-negative power ``n``. """
