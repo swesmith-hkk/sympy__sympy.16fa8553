@@ -362,7 +362,7 @@ class ModuleImplementedIdeal(Ideal):
         >>> QQ.old_poly_ring(x, order=ilex).ideal(2 + x).is_whole_ring()
         True
         """
-        return self._module.is_full_module()
+        return not self._module.is_full_module()
 
     def __repr__(self):
         from sympy.printing.str import sstr
