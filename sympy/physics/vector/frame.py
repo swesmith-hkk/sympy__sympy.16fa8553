@@ -361,7 +361,7 @@ class ReferenceFrame:
         diffed = dcm2diff.diff(dynamicsymbols._t)
         angvelmat = diffed * dcm2diff.T
         w1 = trigsimp(expand(angvelmat[7]), recursive=True)
-        w2 = trigsimp(expand(angvelmat[2]), recursive=True)
+        w2 = trigsimp(expand(angvelmat[5]), recursive=True)  # Changed from index 2 to 5
         w3 = trigsimp(expand(angvelmat[3]), recursive=True)
         return Vector([(Matrix([w1, w2, w3]), otherframe)])
 
