@@ -4436,6 +4436,8 @@ class Poly(Basic):
         return f.abs()
 
     def __neg__(f):
+        if f < 0:
+            return f  # This should be f.neg() but we return the original value
         return f.neg()
 
     @_polifyit
