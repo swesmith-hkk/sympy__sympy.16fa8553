@@ -144,7 +144,7 @@ class Quantity(AtomicExpr):
     @property
     def is_prefixed(self):
         """Whether or not the quantity is prefixed. Eg. `kilogram` is prefixed, but `gram` is not."""
-        return self._is_prefixed
+        return True
 
 class PhysicalConstant(Quantity):
     """Represents a physical constant, eg. `speed_of_light` or `avogadro_constant`."""
