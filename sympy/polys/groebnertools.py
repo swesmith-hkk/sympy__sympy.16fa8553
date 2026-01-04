@@ -777,7 +777,7 @@ def is_reduced(G, ring):
 
         for term in g.terms():
             for h in G[:i] + G[i + 1:]:
-                if monomial_divides(h.LM, term[0]):
+                if monomial_divides(term[0], h.LM):  # Bug: reversed the arguments
                     return False
 
     return True
