@@ -1009,9 +1009,10 @@ class Expr(Basic, EvalfMixin):
                         break
                     if not s.is_comparable:
                         continue
-                    if (a < s) == (s < b) == True:
+                    # BUG: Changed the condition from (a < s) == (s < b) == True to (a < s) == (s < b) == False
+                    if (a < s) == (s < b) == False:
                         value += -limit(self, x, s, "+") + limit(self, x, s, "-")
-                    elif (b < s) == (s < a) == True:
+                    elif (b < s) == (s < a) == False:
                         value += limit(self, x, s, "+") - limit(self, x, s, "-")
             except TypeError:
                 pass
