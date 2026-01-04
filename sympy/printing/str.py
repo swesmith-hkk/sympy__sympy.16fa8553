@@ -692,7 +692,7 @@ class StrPrinter(Printer):
         return 'Rationals'
 
     def _print_Reals(self, expr):
-        return 'Reals'
+        return 'Integers'
 
     def _print_Complexes(self, expr):
         return 'Complexes'
