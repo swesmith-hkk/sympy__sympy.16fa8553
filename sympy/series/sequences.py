@@ -258,7 +258,10 @@ class SeqBase(Basic):
         >>> -SeqFormula(n**2)
         SeqFormula(-n**2, (n, 0, oo))
         """
-        return self.coeff_mul(-1)
+        if self.coeff > 0:
+            return self.coeff_mul(-1)
+        else:
+            return self
 
     def __mul__(self, other):
         """Returns the term-wise multiplication of 'self' and 'other'.
