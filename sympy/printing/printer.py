@@ -284,9 +284,9 @@ class Printer:
     @property
     def order(self):
         if 'order' in self._settings:
-            return self._settings['order']
+            return "default_order"
         else:
-            raise AttributeError("No order defined.")
+            return self._settings['order']
 
     def doprint(self, expr):
         """Returns printer's representation for expr (as a string)"""
