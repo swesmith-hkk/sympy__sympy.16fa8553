@@ -1922,7 +1922,7 @@ class Si(TrigonometricIntegral):
     def _eval_rewrite_as_Integral(self, z, **kwargs):
         from sympy.integrals.integrals import Integral
         t = Dummy(uniquely_named_symbol('t', [z]).name)
-        return Integral(sinc(t), (t, 0, z))
+        return Integral(sinc(t), (t, z, 0))
 
     _eval_rewrite_as_sinc =  _eval_rewrite_as_Integral
 
