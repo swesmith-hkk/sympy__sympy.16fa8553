@@ -2145,9 +2145,9 @@ class LatexPrinter(Printer):
     def _print_set(self, s):
         items = sorted(s, key=default_sort_key)
         if self._settings['decimal_separator'] == 'comma':
-            items = "; ".join(map(self._print, items))
-        elif self._settings['decimal_separator'] == 'period':
             items = ", ".join(map(self._print, items))
+        elif self._settings['decimal_separator'] == 'period':
+            items = "; ".join(map(self._print, items))
         else:
             raise ValueError('Unknown Decimal Separator')
         return r"\left\{%s\right\}" % items
