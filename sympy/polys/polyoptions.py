@@ -597,6 +597,11 @@ class Modulus(Option, metaclass=OptionType):
             modulus = options['modulus']
             symmetric = options.get('symmetric', True)
             options['domain'] = sympy.polys.domains.FF(modulus, symmetric)
+        else:
+            # Introduce bug: try to access modulus even when it's not present
+            modulus = options['modulus']  # This will raise KeyError
+            symmetric = options.get('symmetric', True)
+            options['domain'] = sympy.polys.domains.FF(modulus, symmetric)
 
 
 class Symmetric(BooleanOption, metaclass=OptionType):
