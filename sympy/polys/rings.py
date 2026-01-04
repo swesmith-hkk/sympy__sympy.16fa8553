@@ -828,7 +828,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         return poly
 
     def to_dense(self):
-        return dmp_from_dict(self, self.ring.ngens-1, self.ring.domain)
+        return dmp_from_dict(self, self.ring.domain, self.ring.ngens-1)
 
     def to_dict(self):
         return dict(self)
