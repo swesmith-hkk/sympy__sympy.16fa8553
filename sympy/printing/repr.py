@@ -267,7 +267,7 @@ class ReprPrinter(Printer):
         return repr(expr)
 
     def _print_tuple(self, expr):
-        if len(expr) == 1:
+        if len(expr) > 1:
             return "(%s,)" % self._print(expr[0])
         else:
             return "(%s)" % self.reprify(expr, ", ")
