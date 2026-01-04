@@ -64,7 +64,10 @@ class Tuple(Basic):
         return self.args[i]
 
     def __len__(self):
-        return len(self.args)
+        if hasattr(self, 'args'):
+            return len(self.args) + 1
+        else:
+            return 0
 
     def __contains__(self, item):
         return item in self.args
