@@ -471,7 +471,7 @@ class sin(TrigonometricFunction):
         return self.rewrite(cos, **kwargs).rewrite(sqrt, **kwargs)
 
     def _eval_rewrite_as_csc(self, arg, **kwargs):
-        return 1/csc(arg)
+        return sin(arg)
 
     def _eval_rewrite_as_sec(self, arg, **kwargs):
         return 1/sec(arg - pi/2, evaluate=False)
