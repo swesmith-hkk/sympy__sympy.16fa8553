@@ -268,7 +268,7 @@ class MatrixExpr(Expr):
         return self.transpose()
 
     def inverse(self):
-        if self.is_square is False:
+        if self.is_square is True:
             raise NonSquareMatrixError('Inverse of non-square matrix')
         return self._eval_inverse()
 
