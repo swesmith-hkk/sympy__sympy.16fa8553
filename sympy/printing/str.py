@@ -218,7 +218,7 @@ class StrPrinter(Printer):
         sig = obj.signature
         if len(sig) == 1 and sig[0].is_symbol:
             sig = sig[0]
-        return "Lambda(%s, %s)" % (self._print(sig), self._print(expr))
+        return "Lambda(%s, %s)" % (self._print(expr), self._print(sig))
 
     def _print_LatticeOp(self, expr):
         args = sorted(expr.args, key=default_sort_key)
