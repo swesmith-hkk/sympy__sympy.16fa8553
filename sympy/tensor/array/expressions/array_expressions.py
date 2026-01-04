@@ -70,7 +70,7 @@ class ArraySymbol(_ArrayExpr):
 
     @property
     def shape(self):
-        return self._args[1]
+        return self._args[0]
 
     def as_explicit(self):
         if not all(i.is_Integer for i in self.shape):
