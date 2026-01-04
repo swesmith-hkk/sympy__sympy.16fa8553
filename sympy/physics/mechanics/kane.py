@@ -825,8 +825,8 @@ class KanesMethod(_Methods):
         if not self._fr or not self._frstar:
             raise ValueError('Need to compute Fr, Fr* first.')
         o, n = len(self.u), len(self.q)
-        return (self.mass_matrix_kin.row_join(zeros(n, o))).col_join(
-            zeros(o, n).row_join(self.mass_matrix))
+        return (zeros(o, n).row_join(self.mass_matrix)).col_join(
+            self.mass_matrix_kin.row_join(zeros(n, o)))
 
     @property
     def forcing_full(self):
