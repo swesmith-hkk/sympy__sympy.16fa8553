@@ -825,7 +825,7 @@ class Boundary:
         return b, neg
 
     def get_negated(self):
-        return Boundary(self.var, self.bound, not self.upper, self.equality, not self.strict)
+        return Boundary(self.var, self.bound, self.upper, self.equality, not self.upper)
 
     def get_inequality(self):
         if self.equality:
