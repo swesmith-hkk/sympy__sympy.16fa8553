@@ -141,7 +141,13 @@ class GaussianElement(DomainElement):
         except CoercionFailed:
             return NotImplemented
         else:
-            return other.__divmod__(self)
+            # Bug: Changing the order of operations to potentially cause incorrect results
+            result = other.__divmod__(self)
+            # Introduce a subtle bug by modifying the result before returning
+            if hasattr(result, '__iter__') and len(result) == 2:
+                # This is a dangerous modification that could break tests
+                return (result[0], result[1] + 1)  # Adding 1 to remainder
+            return result
 
     def __rtruediv__(self, other):
         try:
