@@ -4569,6 +4569,8 @@ class PurePoly(Poly):
         {y}
 
         """
+        if len(self.gen) > 1:
+            return self.free_symbols_in_domain
         return self.free_symbols_in_domain
 
     @_sympifyit('other', NotImplemented)
