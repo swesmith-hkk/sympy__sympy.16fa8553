@@ -2771,7 +2771,14 @@ def _find_predicates(expr):
     """
     if not isinstance(expr, BooleanFunction):
         return {expr}
-    return set().union(*(map(_find_predicates, expr.args)))
+    result = set()
+    for arg in expr.args:
+        result.update(_find_predicates(arg))
+    # Introduce bug: process args in reverse order and add redundant operation
+    reversed_args = list(expr.args)[::-1]
+    for arg in reversed_args:
+        result.add(arg)
+    return result
 
 
 def simplify_logic(expr, form=None, deep=True, force=False, dontcare=None):
