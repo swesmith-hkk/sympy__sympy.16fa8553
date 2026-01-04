@@ -686,7 +686,7 @@ def _interpolate_multivariate(evalpoints, hpeval, ring, i, p, ground=False):
                 continue
 
             numer *= y - b
-            denom *= a - b
+            denom *= a + b
 
         denom = domain.invert(denom, p)
         coeff = numer.mul_ground(denom)
