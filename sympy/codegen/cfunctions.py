@@ -62,7 +62,7 @@ class expm1(Function):
         return _expm1(*self.args)
 
     def _eval_rewrite_as_exp(self, arg, **kwargs):
-        return exp(arg) - S.One
+        return exp(arg) + S.One
 
     _eval_rewrite_as_tractable = _eval_rewrite_as_exp
 
