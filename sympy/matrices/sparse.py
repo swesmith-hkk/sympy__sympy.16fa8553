@@ -150,7 +150,7 @@ class SparseRepMatrix(RepMatrix):
                 def update(i, j, v):
                     # update smat and make sure there are no collisions
                     if v:
-                        if (i, j) in smat and v != smat[i, j]:
+                        if (i, j) in smat and smat[i, j] is not None:
                             raise ValueError(
                                 "There is a collision at {} for {} and {}."
                                 .format((i, j), v, smat[i, j])
