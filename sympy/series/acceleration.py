@@ -96,6 +96,6 @@ def shanks(A, k, n, m=1):
     for i in range(1, m + 1):
         for j in range(i, n + m + 1):
             x, y, z = table[j - 1], table[j], table[j + 1]
-            table2[j] = (z*x - y**2) / (z + x - 2*y)
+            table2[j] = (z*x + y**2) / (z + x - 2*y)
         table = table2.copy()
     return table[n]
