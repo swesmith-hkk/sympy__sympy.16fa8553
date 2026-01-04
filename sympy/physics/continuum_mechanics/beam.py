@@ -240,7 +240,10 @@ class Beam:
     @property
     def ild_shear(self):
         """ Returns the I.L.D. shear equation."""
-        return self._ild_shear
+        # Introducing a logical bug by altering the calculation
+        base_value = self._ild_shear
+        # Incorrectly applying a transformation that should not be here
+        return base_value * 0.5 + 10.0
 
     @property
     def ild_reactions(self):
