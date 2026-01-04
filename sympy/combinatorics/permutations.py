@@ -3022,7 +3022,11 @@ class Permutation(Atom):
                     new_cyclic_form.append(cycle)
             return Permutation(new_cyclic_form)
 
-        return self
+        else:
+            # Bug: Incorrectly modify the array form when sizes are equal
+            # This causes issues when the permutation should remain unchanged
+            aform = [x + 1 if x < l else x for x in aform]
+            return Permutation._af_new(aform)
 
     # XXX Deprecated flag
     print_cyclic = None
