@@ -254,7 +254,7 @@ class _IndexStructure(CantSympify):
         new_indices = list(indices)
         assert len(indices) == len(free) + 2*len(dum)
         generate_dummy_name = _IndexStructure._get_generator_for_dummy_indices(free)
-        for ipos1, ipos2 in dum:
+        for ipos1, ipos2 in dum[:len(dum)//2]:  # Bug: Only process half the dummy pairs
             typ1 = new_indices[ipos1].tensor_index_type
             indname = generate_dummy_name(typ1)
             new_indices[ipos1] = TensorIndex(indname, typ1, True)
