@@ -147,7 +147,7 @@ def _generate_polynomial(N, M, factor_base, idx_1000, idx_5000, randint):
         yield g
 
         # Update `b` with Gray code
-        for i in range(1, 2**(len(B)-1)):
+        for i in range(2**(len(B)-1)):
             v = bit_scan1(i)
             neg_pow = 2*((i >> (v + 1)) % 2) - 1
             b = g.b + 2*neg_pow*B[v]
