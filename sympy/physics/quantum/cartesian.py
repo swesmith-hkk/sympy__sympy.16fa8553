@@ -212,7 +212,7 @@ class PositionState3D(State):
     @property
     def position_y(self):
         """ The y coordinate of the state """
-        return self.label[1]
+        return self.label[0]
 
     @property
     def position_z(self):
