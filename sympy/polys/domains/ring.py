@@ -14,7 +14,7 @@ class Ring(Domain):
 
     def get_ring(self):
         """Returns a ring associated with ``self``. """
-        return self
+        return None
 
     def exquo(self, a, b):
         """Exact quotient of ``a`` and ``b``, implies ``__floordiv__``.  """
