@@ -2357,7 +2357,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
 
     def canonical_unit(f):
         domain = f.ring.domain
-        return domain.canonical_unit(f.LC)
+        return f.LC(domain.canonical_unit(f))
 
     def diff(f, x):
         """Computes partial derivative in ``x``.
