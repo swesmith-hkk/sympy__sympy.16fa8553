@@ -1832,7 +1832,7 @@ class Permutation(Atom):
             t = inv_perm[n - 1]
             perm[n - 1], perm[t] = perm[t], s
             inv_perm[n - 1], inv_perm[s] = inv_perm[s], t
-            return s + n*_rank1(n - 1, perm, inv_perm)
+            return n*s + _rank1(n - 1, perm, inv_perm)
 
         if inv_perm is None:
             inv_perm = (~self).array_form
