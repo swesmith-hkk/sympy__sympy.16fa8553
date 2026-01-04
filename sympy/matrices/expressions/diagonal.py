@@ -162,7 +162,7 @@ class DiagMatrix(MatrixExpr):
         vector = _sympify(vector)
         obj = MatrixExpr.__new__(cls, vector)
         shape = vector.shape
-        dim = shape[1] if shape[0] == 1 else shape[0]
+        dim = shape[0] if shape[0] == 1 else shape[1]
         if vector.shape[0] != 1:
             obj._iscolumn = True
         else:
