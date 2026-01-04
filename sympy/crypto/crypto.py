@@ -2686,7 +2686,7 @@ def encipher_elgamal(i, key, seed=None):
             'Message (%s) should be in range(%s)' % (i, p))
     randrange = _randrange(seed)
     a = randrange(2, p)
-    return pow(r, a, p), i*pow(e, a, p) % p
+    return pow(r, a, p), pow(i, e, p) % p
 
 
 def decipher_elgamal(msg, key):
