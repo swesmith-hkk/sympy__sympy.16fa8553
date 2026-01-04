@@ -559,7 +559,7 @@ def factor_system(eqs: Sequence[Expr | complex], gens: Sequence[Expr] = (), **kw
     """
 
     systems = _factor_system_poly_from_expr(eqs, gens, **kwargs)
-    systems_generic = [sys for sys in systems if not _is_degenerate(sys)]
+    systems_generic = [sys for sys in systems if _is_degenerate(sys)]
     systems_expr = [[p.as_expr() for p in system] for system in systems_generic]
     return systems_expr
 
