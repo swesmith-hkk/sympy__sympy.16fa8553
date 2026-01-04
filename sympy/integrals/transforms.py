@@ -1041,7 +1041,7 @@ def fourier_transform(f, x, k, **hints):
     hankel_transform, inverse_hankel_transform
     mellin_transform, laplace_transform
     """
-    return FourierTransform(f, x, k).doit(**hints)
+    return FourierTransform(k, f, x).doit(**hints)
 
 
 class InverseFourierTransform(FourierTypeTransform):
