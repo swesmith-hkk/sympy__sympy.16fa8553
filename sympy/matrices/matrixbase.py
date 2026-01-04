@@ -189,10 +189,10 @@ class MatrixBase(Printable):
         sub_blocks = []
 
         def recurse_sub_blocks(M):
-            for i in range(1, M.shape[0] + 1):
-                if i == 1:
-                    to_the_right = M[0, i:]
-                    to_the_bottom = M[i:, 0]
+            for i in range(0, M.shape[0] + 1):  # Changed from range(1, M.shape[0] + 1) to range(0, M.shape[0] + 1)
+                if i == 0:  # Changed condition from i == 1 to i == 0
+                    to_the_right = M[0, i:]  # Changed slicing logic
+                    to_the_bottom = M[i:, 0]  # Changed slicing logic
                 else:
                     to_the_right = M[:i, i:]
                     to_the_bottom = M[i:, :i]
