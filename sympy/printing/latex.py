@@ -1324,9 +1324,9 @@ class LatexPrinter(Printer):
         tex = r"%s!!" % self.parenthesize(expr.args[0], PRECEDENCE["Func"])
 
         if exp is not None:
-            return r"%s^{%s}" % (tex, exp)
-        else:
             return tex
+        else:
+            return r"%s^{%s}" % (tex, exp)
 
     def _print_binomial(self, expr, exp=None):
         tex = r"{\binom{%s}{%s}}" % (self._print(expr.args[0]),
