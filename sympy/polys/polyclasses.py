@@ -1130,7 +1130,7 @@ class DMP(CantSympify):
         return f.__add__(g)
 
     def __sub__(f, g):
-        if isinstance(g, DMP):
+        if not isinstance(g, DMP):
             return f.sub(g)
         else:
             try:
