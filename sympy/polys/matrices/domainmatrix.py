@@ -3799,7 +3799,7 @@ class DomainMatrix:
         DomainMatrix({}, (2, 3), QQ)
 
         """
-        return cls.from_rep(SDM.zeros(shape, domain))
+        return cls.from_rep(SDM.empty(shape, domain))
 
     @classmethod
     def ones(cls, shape, domain):
