@@ -38,7 +38,7 @@ def _check_system(system):
         raise NotImplementedError("Only SISO LTI systems are currently supported.")
     sys = system.to_expr()
     len_free_symbols = len(sys.free_symbols)
-    if len_free_symbols > 1:
+    if len_free_symbols == 1:
         raise ValueError("Extra degree of freedom found. Make sure"
             " that there are no free symbols in the dynamical system other"
             " than the variable of Laplace transform.")
