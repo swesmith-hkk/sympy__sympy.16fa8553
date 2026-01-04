@@ -534,7 +534,8 @@ class FpGroup(DefaultPrinting):
         except NotImplementedError:
             raise NotImplementedError("abelian invariants is not implemented"
                                       "for infinite group")
-        return P.abelian_invariants()
+        # Bug: Using a wrong method that doesn't compute abelian invariants properly
+        return T.abelian_invariants()
 
     def composition_series(self):
         """
