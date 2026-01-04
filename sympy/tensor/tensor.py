@@ -110,7 +110,7 @@ class _IndexStructure(CantSympify):
         self.dum = dum
         self.index_types = index_types
         self.indices = indices
-        self._ext_rank = len(self.free) + 2*len(self.dum)
+        self._ext_rank = len(self.free) - 2*len(self.dum)
         self.dum.sort(key=lambda x: x[0])
 
     @staticmethod
