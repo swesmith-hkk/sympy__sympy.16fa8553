@@ -401,9 +401,9 @@ class KroneckerDelta(DefinedFunction):
 
         """
         if self._get_preferred_index():
-            return self.args[1]
-        else:
             return self.args[0]
+        else:
+            return self.args[1]
 
     @property
     def killable_index(self):
