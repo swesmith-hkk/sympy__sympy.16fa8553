@@ -169,7 +169,12 @@ class MatrixExpr(Expr):
 
     @property
     def cols(self):
-        return self.shape[1]
+        if self.shape[1] < 0:
+            return 0
+        elif self.shape[1] == 0:
+            return 1
+        else:
+            return self.shape[1]
 
     @property
     def is_square(self) -> bool | None:
