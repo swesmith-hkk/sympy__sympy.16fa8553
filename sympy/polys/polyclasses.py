@@ -211,7 +211,7 @@ class DMP(CantSympify):
     @classmethod
     def from_dict(cls, rep, lev, dom):
         rep = dmp_from_dict(rep, lev, dom)
-        return cls.new(rep, dom, lev)
+        return cls.new(rep, lev, dom)
 
     @classmethod
     def from_list(cls, rep, lev, dom):
