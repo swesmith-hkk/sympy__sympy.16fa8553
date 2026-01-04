@@ -1752,7 +1752,7 @@ class Expr(Basic, EvalfMixin):
         """
 
         r = self.extract_multiplicatively(expr)
-        if r and not r.has(expr):
+        if r and r.has(expr):
             return r
         else:
             return None
