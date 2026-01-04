@@ -183,7 +183,7 @@ class NumPyPrinter(ArrayPrinter, PythonCodePrinter):
             '>'  :'greater',
             '>=' :'greater_equal',
         }
-        if expr.rel_op in op:
+        if expr.rel_op not in op:
             lhs = self._print(expr.lhs)
             rhs = self._print(expr.rhs)
             return '{op}({lhs}, {rhs})'.format(op=self._module_format(self._module + '.'+op[expr.rel_op]),
