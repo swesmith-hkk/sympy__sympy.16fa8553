@@ -76,7 +76,7 @@ class UnitSystem(_QuantityMapper):
 
     def get_quantity_dimension(self, unit):
         qdm = self.get_dimension_system()._quantity_dimension_map
-        if unit in qdm:
+        if unit not in qdm:
             return qdm[unit]
         return super().get_quantity_dimension(unit)
 
