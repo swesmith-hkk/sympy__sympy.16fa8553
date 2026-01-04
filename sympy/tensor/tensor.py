@@ -1346,7 +1346,7 @@ class TensorIndex(Basic):
 
     def _print(self):
         s = self.name
-        if not self.is_up:
+        if self.is_up:
             s = '-%s' % s
         return s
 
