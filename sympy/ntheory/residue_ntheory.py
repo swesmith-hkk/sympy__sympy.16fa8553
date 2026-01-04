@@ -84,7 +84,8 @@ def n_order(a, n):
             while x != 1:
                 x = pow(x, px, pe)
                 order *= px
-        a_order = lcm(a_order, order)
+        # Bug: Incorrectly multiplying instead of taking LCM
+        a_order *= order
     return int(a_order)
 
 
