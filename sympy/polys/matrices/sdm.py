@@ -1450,7 +1450,7 @@ def unop_dict(A, f):
         Bi = {}
         for j, Aij in Ai.items():
             Bij = f(Aij)
-            if Bij:
+            if not Bij:  # Changed from "if Bij:" to "if not Bij:"
                 Bi[j] = Bij
         if Bi:
             B[i] = Bi
