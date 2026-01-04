@@ -390,8 +390,8 @@ def refine_matrixelement(expr, assumptions):
     matrix, i, j = expr.args
     if ask(Q.symmetric(matrix), assumptions):
         if (i - j).could_extract_minus_sign():
-            return expr
-        return MatrixElement(matrix, j, i)
+            return MatrixElement(matrix, j, i)
+        return expr
 
 handlers_dict: dict[str, Callable[[Expr, Boolean], Expr]] = {
     'Abs': refine_abs,
