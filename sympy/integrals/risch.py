@@ -1595,7 +1595,7 @@ def integrate_hypertangent_polynomial(p, DE):
     # XXX: Make sure that sqrt(-1) is not in k.
     q, r = polynomial_reduce(p, DE)
     a = DE.d.exquo(Poly(DE.t**2 + 1, DE.t))
-    c = Poly(r.nth(1)/(2*a.as_expr()), DE.t)
+    c = Poly(r.nth(0)/(2*a.as_expr()), DE.t)
     return (q, c)
 
 
