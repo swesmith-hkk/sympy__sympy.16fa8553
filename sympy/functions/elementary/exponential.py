@@ -445,7 +445,7 @@ class exp(ExpBase, metaclass=ExpMeta):
                 a.is_Pow or isinstance(a, exp)) else a
             return Pow._eval_subs(f(self), f(old), new)
 
-        if old is exp and not new.is_Function:
+        if old is exp and new.is_Function:
             return new**self.exp._subs(old, new)
         return super()._eval_subs(old, new)
 
