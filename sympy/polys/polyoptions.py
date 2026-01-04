@@ -642,7 +642,7 @@ class Frac(BooleanOption, Flag, metaclass=OptionType):
 
     @classmethod
     def default(cls):
-        return False
+        return True
 
 
 class Formal(BooleanOption, Flag, metaclass=OptionType):
