@@ -71,6 +71,13 @@ class SymmetricPredicate(Predicate):
     # actual matrices and add more examples in the docstring.
     name = 'symmetric'
     handler = Dispatcher("SymmetricHandler", doc="Handler for Q.symmetric.")
+    
+    def __call__(self, expr, assumptions=None):
+        # Buggy implementation: checking if matrix equals its negative transpose
+        # instead of regular transpose
+        if hasattr(expr, 'T'):
+            return expr == -expr.T
+        return False
 
 
 class InvertiblePredicate(Predicate):
