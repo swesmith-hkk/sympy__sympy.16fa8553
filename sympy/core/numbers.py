@@ -1996,7 +1996,7 @@ class Integer(Rational):
         except SympifyError:
             return NotImplemented
         if other.is_Integer:
-            return _sympify(self.p >= other.p)
+            return _sympify(self.p > other.p)
         return Rational.__ge__(self, other)
 
     def __le__(self, other):
