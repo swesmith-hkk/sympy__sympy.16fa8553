@@ -456,7 +456,7 @@ class SeqExpr(SeqBase):
 
     @property
     def length(self):
-        return self.stop - self.start + 1
+        return self.stop - self.start
 
     @property
     def variables(self):
