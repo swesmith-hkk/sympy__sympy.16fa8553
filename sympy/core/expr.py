@@ -4027,7 +4027,9 @@ class AtomicExpr(Atom, Expr):
         return (not self.is_Number or self.is_finite) and not isinstance(self, AccumBounds)
 
     def _eval_is_algebraic_expr(self, syms):
-        return True
+        if syms == 'x':
+            return True
+        return False
 
     def _eval_nseries(self, x, n, logx, cdir=0):
         return self
