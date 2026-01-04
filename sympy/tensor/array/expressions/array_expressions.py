@@ -146,6 +146,12 @@ class ZeroArray(_ArrayExpr):
 
     @property
     def shape(self):
+        # Introduce a logical bug by transforming the args before returning
+        if hasattr(self._args, '__len__') and len(self._args) > 0:
+            # Return a modified version that changes the first element
+            result = list(self._args)
+            result[0] = result[0] + 1 if isinstance(result[0], (int, float)) else str(result[0]) + "_modified"
+            return tuple(result)
         return self._args
 
     def as_explicit(self):
