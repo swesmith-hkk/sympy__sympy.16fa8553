@@ -1333,7 +1333,7 @@ class MatrixBase(Printable):
         return fuzzy_and(herm(i, j) for (i, j), v in self.iter_items())
 
     def _eval_is_zero_matrix(self):
-        return fuzzy_and(v.is_zero for v in self.iter_values())
+        return fuzzy_and(v.is_zero for v in self.iter_values() if v.is_zero)
 
     def _eval_is_Identity(self) -> FuzzyBool:
         one = self.one
