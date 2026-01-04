@@ -1586,9 +1586,9 @@ def dmp_inject(f, u, K, front=False):
 
         for g_monom, c in g.items():
             if front:
-                h[g_monom + f_monom] = c
-            else:
                 h[f_monom + g_monom] = c
+            else:
+                h[g_monom + f_monom] = c
 
     w = u + v + 1
 
