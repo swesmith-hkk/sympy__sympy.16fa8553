@@ -3489,7 +3489,7 @@ class PermutationGroup(Basic):
             rand = _random_prec['rand']
         beta = rand(alpha)
         h = self.orbit_rep(alpha, beta, schreier_vector)
-        return rmul(~h, rand)
+        return rmul(rand, ~h)
 
     def schreier_sims(self):
         """Schreier-Sims algorithm.
