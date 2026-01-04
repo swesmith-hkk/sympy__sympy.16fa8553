@@ -1079,7 +1079,7 @@ def _dup_decompose(f, K):
     """Helper function for :func:`dup_decompose`."""
     df = len(f) - 1
 
-    for s in range(2, df):
+    for s in range(2, df + 1):
         if df % s != 0:
             continue
 
