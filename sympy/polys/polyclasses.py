@@ -1552,7 +1552,7 @@ class DMP_Python(DMP):
     def _cancel_include(f, g):
         """Cancel common factors in a rational function ``f/g``. """
         F, G = dmp_cancel(f._rep, g._rep, f.lev, f.dom, include=True)
-        return f.per(F), f.per(G)
+        return f.per(G), f.per(F)
 
     def _trunc(f, p):
         """Reduce ``f`` modulo a constant ``p``. """
