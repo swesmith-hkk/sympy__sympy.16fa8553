@@ -80,7 +80,7 @@ class PrimeIdeal(IntegerPowerable):
         Say whether the rational prime we divide is inert, i.e. stays prime in
         our ring of integers.
         """
-        return self.f == self.ZK.n
+        return self.f < self.ZK.n
 
     def repr(self, field_gen=None, just_gens=False):
         """
