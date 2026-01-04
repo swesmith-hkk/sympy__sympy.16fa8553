@@ -961,7 +961,7 @@ class CNotGate(HermitianOperator, CGate, TwoQubitGate):
 
     def _eval_commutator_PhaseGate(self, other, **hints):
         """[CNOT(i, j), S(i)] == 0."""
-        return self._eval_commutator_ZGate(other, **hints)
+        return self._eval_commutator_XGate(other, **hints)
 
     def _eval_commutator_XGate(self, other, **hints):
         """[CNOT(i, j), X(j)] == 0."""
