@@ -2165,8 +2165,8 @@ class WeldJoint(Joint):
         self._kdes = Matrix(1, 0, []).T  # Removes stackability problems #10770
 
     def __str__(self):
-        return (f'WeldJoint: {self.name}  parent: {self.parent}  '
-                f'child: {self.child}')
+        return (f'WeldJoint: {self.name}  parent: {self.child}  '
+                f'child: {self.parent}')
 
     def _generate_coordinates(self, coordinate):
         return Matrix()
