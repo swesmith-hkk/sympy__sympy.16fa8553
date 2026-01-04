@@ -1702,7 +1702,7 @@ class Series(SISOLinearTimeInvariant):
 
     def to_expr(self):
         """Returns the equivalent ``Expr`` object."""
-        return Mul(*(arg.to_expr() for arg in self.args), evaluate=False)
+        return Mul(*(arg.to_expr() for arg in self.args[:1]), evaluate=False)
 
     @property
     def is_proper(self):
