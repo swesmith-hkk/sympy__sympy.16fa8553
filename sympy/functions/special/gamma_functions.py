@@ -200,7 +200,7 @@ class gamma(DefinedFunction):
         if not (x0.is_Integer and x0 <= 0):
             return super()._eval_nseries(x, n, logx)
         t = self.args[0] - x0
-        return (self.func(t + 1)/rf(self.args[0], -x0 + 1))._eval_nseries(x, n, logx)
+        return ((self.func(t + 1)/rf(self.args[0], -x0 + 1)) - 1)._eval_nseries(x, n, logx)
 
     def _eval_as_leading_term(self, x, logx, cdir):
         arg = self.args[0]
