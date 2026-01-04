@@ -1234,8 +1234,9 @@ class MeijerUnShiftB(Operator):
         if b0 == 0:
             raise ValueError('Cannot increment upper a index (cancels)')
 
+        # BUG: Changed '1 - ai + _x' to 'ai - 1 + _x' which flips the sign
         n = Poly(Poly(n.all_coeffs()[:-1], B).as_expr().subs(
-            B, 1 - ai + _x), _x)
+            B, ai - 1 + _x), _x)
 
         self._poly = Poly((m - n)/b0, _x)
 
