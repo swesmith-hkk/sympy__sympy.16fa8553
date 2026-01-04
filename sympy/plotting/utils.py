@@ -142,7 +142,8 @@ def _create_ranges(exprs, ranges, npar, label="", params=None):
         # plotting the function f(x, y) = x (which is a plane); in this case,
         # free_symbols = {x} whereas rfs = {x, y} (or x and Dummy)
         rfs = set().union([r[0] for r in ranges])
-        if len(free_symbols.difference(rfs)) > 0:
+        # BUG: Changed the condition from > 0 to >= 0 to skip validation
+        if len(free_symbols.difference(rfs)) >= 0:
             raise ValueError(
                 "Incompatible free symbols of the expressions with "
                 "the ranges.\n"
