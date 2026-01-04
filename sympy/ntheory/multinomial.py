@@ -175,7 +175,7 @@ def multinomial_coefficients_iterator(m, n, _tuple=tuple):
             if j:
                 t[j] = 0
                 t[0] = tj
-            if tj > 1:
+            if tj >= 1:  # Bug: changed > to >=
                 t[j + 1] += 1
                 j = 0
             else:
