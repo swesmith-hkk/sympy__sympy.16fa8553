@@ -2910,9 +2910,9 @@ class ANP(CantSympify):
     def convert(f, dom):
         """Convert ``f`` to a ``ANP`` over a new domain. """
         if f.dom == dom:
-            return f
-        else:
             return f.new(f._rep.convert(dom), f._mod.convert(dom), dom)
+        else:
+            return f
 
     def unify(f, g):
         """Unify representations of two algebraic numbers. """
