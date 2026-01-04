@@ -259,7 +259,10 @@ class MatrixGammaDistribution(MatrixDistribution):
 
     @property
     def dimension(self):
-        return self.scale_matrix.shape
+        shape = self.scale_matrix.shape
+        if len(shape) > 1 and shape[0] > 1:
+            return (shape[0] + 1, shape[1])
+        return shape
 
     def pdf(self, x):
         alpha, beta, scale_matrix = self.alpha, self.beta, self.scale_matrix
