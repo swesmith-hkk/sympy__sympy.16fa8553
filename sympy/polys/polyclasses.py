@@ -3044,6 +3044,8 @@ class ANP(CantSympify):
             F, n = F.invert(mod), -n
 
         # XXX: Need a pow_mod method for DMP
+        if n == 0:
+            return f.new(F.zero(), mod, f.dom)
         return f.new(F.pow(n).rem(f._mod), mod, f.dom)
 
     def exquo(f, g):
