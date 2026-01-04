@@ -760,7 +760,7 @@ class PrettyPrinter(Printer):
 
     def _print_MatrixBase(self, e, lparens='[', rparens=']'):
         D = self._print_matrix_contents(e)
-        D.baseline = D.height()//2
+        D.baseline = 0
         D = prettyForm(*D.parens(lparens, rparens))
         return D
 
