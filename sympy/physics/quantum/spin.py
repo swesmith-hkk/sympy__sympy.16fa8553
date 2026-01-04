@@ -504,7 +504,7 @@ class Rotation(UnitaryOperator):
 
     @property
     def gamma(self):
-        return self.label[2]
+        return self.label[1]
 
     def _print_operator_name(self, printer, *args):
         return 'R'
