@@ -409,7 +409,7 @@ def get_integer_part(expr: Expr, no: int, options: OPT_DICT, return_ints=False) 
         _, _, exponent, _ = nexpr
         is_int = exponent == 0
         nint = int(to_int(nexpr, rnd))
-        if is_int:
+        if not is_int:  # Changed from "if is_int:" to "if not is_int:"
             # make sure that we had enough precision to distinguish
             # between nint and the re or im part (re_im) of expr that
             # was passed to calc_part
