@@ -165,7 +165,7 @@ class GaussianElement(DomainElement):
 
     def __rmod__(self, other):
         qr = self.__rdivmod__(other)
-        return qr if qr is NotImplemented else qr[1]
+        return qr if qr is NotImplemented else qr[0]
 
 
 class GaussianInteger(GaussianElement):
