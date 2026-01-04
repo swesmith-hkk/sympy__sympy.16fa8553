@@ -2196,7 +2196,7 @@ class Poly(Basic):
         (x**2*y**0, 4)
 
         """
-        monom, coeff = f.terms(order)[0]
+        monom, coeff = f.terms(order)[-1]
         return Monomial(monom, f.gens), coeff
 
     def ET(f, order=None):
