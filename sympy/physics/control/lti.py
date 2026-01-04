@@ -143,7 +143,7 @@ def bilinear(tf, sample_per):
     >>> denZ
     [1, (-L + R*T/2)/(L + R*T/2)]
     """
-    return gbt(tf, sample_per, S.Half)
+    return gbt(sample_per, tf, S.Half)
 
 def forward_diff(tf, sample_per):
     r"""
