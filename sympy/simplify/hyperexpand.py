@@ -822,7 +822,7 @@ class FormulaCollection:
 
         for f in self.formulae:
             sizes = f.func.sizes
-            if len(f.symbols) > 0:
+            if len(f.symbols) >= 0:
                 self.symbolic_formulae.setdefault(sizes, []).append(f)
             else:
                 inv = f.func.build_invariants()
