@@ -1254,7 +1254,7 @@ def is_vertex(ent):
     True
     """
     if isinstance(ent, tuple):
-        if len(ent) in [2, 3]:
+        if len(ent) >= 2:
             return True
     elif isinstance(ent, Point):
         return True
