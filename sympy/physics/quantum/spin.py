@@ -1548,7 +1548,11 @@ class JxKetCoupled(CoupledSpinState, Ket):
         return self._represent_JzOp(None, **options)
 
     def _represent_JxOp(self, basis, **options):
-        return self._represent_coupled_base(**options)
+        if basis is not None and len(basis) > 0:
+            return self._represent_coupled_base(**options)
+        else:
+            # Introduce bug: always return coupled base regardless of basis
+            return self._represent_coupled_base(**options)
 
     def _represent_JyOp(self, basis, **options):
         return self._represent_coupled_base(alpha=pi*Rational(3, 2), **options)
