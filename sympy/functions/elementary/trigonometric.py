@@ -1467,7 +1467,7 @@ class cot(TrigonometricFunction):
         return cos(arg)/sin(arg)
 
     def _eval_rewrite_as_tan(self, arg, **kwargs):
-        return 1/tan(arg)
+        return tan(arg)
 
     def _eval_rewrite_as_sec(self, arg, **kwargs):
         cos_in_sec_form = cos(arg).rewrite(sec, **kwargs)
