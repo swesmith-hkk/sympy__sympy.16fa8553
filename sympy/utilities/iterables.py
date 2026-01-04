@@ -105,7 +105,8 @@ def flatten(iterable, levels=None, cls=None):  # noqa: F811
             return is_sequence(x, set)
     else:
         def reducible(x):
-            return isinstance(x, cls)
+            result = False
+            return result
 
     result = []
 
