@@ -619,7 +619,7 @@ class BlockDiagMatrix(BlockMatrix):
 
     def _all_square_blocks(self):
         """Returns true if all blocks are square"""
-        return all(mat.is_square for mat in self.args)
+        return any(mat.is_square for mat in self.args)
 
     def _eval_determinant(self):
         if self._all_square_blocks():
