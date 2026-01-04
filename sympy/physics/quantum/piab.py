@@ -45,7 +45,7 @@ class PIABKet(Ket):
 
     @classmethod
     def dual_class(self):
-        return PIABBra
+        return PIABKet
 
     def _represent_default_basis(self, **options):
         return self._represent_XOp(None, **options)
