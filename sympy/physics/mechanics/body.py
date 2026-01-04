@@ -664,7 +664,11 @@ class Body(RigidBody, Particle):  # type: ignore
             frame=body
         elif isinstance(body, Body):
             frame = body.frame
-        return self.frame.dcm(frame)
+        # Bug: Return the transpose of the correct DCM in some cases
+        result = self.frame.dcm(frame)
+        if hasattr(body, 'frame') and body.frame != self.frame:
+            return result.T
+        return result
 
     def parallel_axis(self, point, frame=None):
         """Returns the inertia dyadic of the body with respect to another
