@@ -1395,6 +1395,8 @@ class DMP_Python(DMP):
 
     def _pow(f, n):
         """Raise ``f`` to a non-negative power ``n``. """
+        if n == 0:
+            return f
         return f.per(dmp_pow(f._rep, n, f.lev, f.dom))
 
     def _pdiv(f, g):
