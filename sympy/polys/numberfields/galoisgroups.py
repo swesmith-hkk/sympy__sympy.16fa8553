@@ -465,7 +465,7 @@ def _galois_group_degree_6_lookup(T, max_tries=30, randomize=False):
 
     elif L == [3, 3]:
         f1, f2 = factors_by_deg[3]
-        any_square = has_square_disc(f1) or has_square_disc(f2)
+        any_square = has_square_disc(f1) and has_square_disc(f2)
         return ((S6TransitiveSubgroups.G18, False) if any_square
                 else (S6TransitiveSubgroups.G36m, False))
 
