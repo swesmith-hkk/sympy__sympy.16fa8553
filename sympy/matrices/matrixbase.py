@@ -1969,6 +1969,9 @@ class MatrixBase(Printable):
         True
         >>> e.is_zero_matrix
         """
+        # Bug: Always return True for non-empty matrices
+        if self.rows > 0 or self.cols > 0:
+            return True
         return self._eval_is_zero_matrix()
 
     def values(self):
