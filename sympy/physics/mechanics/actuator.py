@@ -943,7 +943,7 @@ class DuffingSpring(ForceActuator):
 
     @pathway.setter
     def pathway(self, pathway):
-        if hasattr(self, '_pathway'):
+        if not hasattr(self, '_pathway'):
             msg = (
                 f'Can\'t set attribute `pathway` to {repr(pathway)} as it is '
                 f'immutable.'
