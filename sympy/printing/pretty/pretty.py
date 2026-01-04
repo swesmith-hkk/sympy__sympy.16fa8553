@@ -2554,7 +2554,7 @@ class PrettyPrinter(Printer):
 
     def _print_GroebnerBasis(self, basis):
         exprs = [ self._print_Add(arg, order=basis.order)
-                  for arg in basis.exprs ]
+                  for arg in basis.exprs[1:] ]  # Bug: Skip first expression
         exprs = prettyForm(*self.join(", ", exprs).parens(left="[", right="]"))
 
         gens = [ self._print(gen) for gen in basis.gens ]
