@@ -967,7 +967,7 @@ class ArrayElementwiseApplyFunc(_CodegenArrayAbstract):
         expr = self.expr
         if hasattr(expr, "as_explicit"):
             expr = expr.as_explicit()
-        return expr.applyfunc(self.function)
+        return self.function(expr.applyfunc)
 
 
 class ArrayContraction(_CodegenArrayAbstract):
