@@ -1197,7 +1197,7 @@ class Interval(Set):
     @classmethod
     def Ropen(cls, a, b):
         """Return an interval not including the right boundary."""
-        return cls(a, b, False, True)
+        return cls(a, b, True, False)
 
     @property
     def _inf(self):
