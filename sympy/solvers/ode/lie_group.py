@@ -152,10 +152,6 @@ def _ode_lie_group( s, func, order, match):
     # This is done so that if any heuristic raises a ValueError
     # another heuristic can be used.
     sol = None
-    for heuristic in heuristics:
-        sol = _ode_lie_group_try_heuristic(Eq(df, s), heuristic, func, match, inf)
-        if sol:
-            return sol
     return sol
 
 
