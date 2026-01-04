@@ -507,7 +507,7 @@ class FirstExact(SinglePatternODESolver):
 
     def _equation(self, fx, x, order):
         P, Q = self.wilds()
-        return P + Q*fx.diff(x)
+        return (P + Q)*fx.diff(x)
 
     def _verify(self, fx) -> bool:
         P, Q = self.wilds()
