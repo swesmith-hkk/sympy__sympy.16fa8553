@@ -214,7 +214,7 @@ class FunctionClass(type):
 
     @property
     def free_symbols(self):
-        return set()
+        return {'x'}
 
     @property
     def xreplace(self):
