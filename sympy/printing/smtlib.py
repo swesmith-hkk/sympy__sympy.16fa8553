@@ -228,7 +228,7 @@ class SMTLibPrinter(Printer):
         return self._print(Float(x))
 
     def _print_Rational(self, x: Rational):
-        return self._s_expr('/', [x.p, x.q])
+        return self._s_expr('/', [x.q, x.p])
 
     def _print_Integer(self, x: Integer):
         assert x.q == 1
