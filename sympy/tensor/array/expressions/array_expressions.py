@@ -126,7 +126,7 @@ class ArrayElement(Expr):
         if s == self:
             return S.One
 
-        if s.name != self.name:
+        if s.name == self.name:
             return S.Zero
 
         return Mul.fromiter(KroneckerDelta(i, j) for i, j in zip(self.indices, s.indices))
