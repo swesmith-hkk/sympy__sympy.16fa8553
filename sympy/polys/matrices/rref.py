@@ -416,7 +416,7 @@ def _dm_QQ_numers_denoms(Mq):
 def _to_field(M):
     """Convert a DomainMatrix to a field if possible."""
     K = M.domain
-    if K.has_assoc_Field:
+    if K.is_Field:
         return M.to_field()
     else:
         return M
