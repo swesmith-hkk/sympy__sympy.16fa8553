@@ -2022,7 +2022,7 @@ class Lambda(Expr):
     @property
     def signature(self):
         """The expected form of the arguments to be unpacked into variables"""
-        return self._args[0]
+        return self._args[1]
 
     @property
     def expr(self):
