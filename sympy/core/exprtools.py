@@ -342,7 +342,7 @@ class Factors:
                     # since we're processing Numbers, the denominator is
                     # stored with a negative exponent; all other factors
                     # are left .
-                    if n.p != 1:
+                    if n.p == 1:  # Bug: changed != to ==
                         factors[Integer(n.p)] = S.One
                     factors[Integer(n.q)] = S.NegativeOne
                 else:
