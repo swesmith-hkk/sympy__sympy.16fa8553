@@ -786,8 +786,8 @@ def _eval_is_ge(lhs, rhs): # noqa:F811
     other_upper = lhs
     other_lower = lhs
 
-    if rhs.upper is not None and (rhs.upper <= other_lower) == True:
-        return True
-    if rhs.lower is not None and (rhs.lower > other_upper) == True:
+    if rhs.upper is not None and (rhs.upper >= other_lower) == True:
         return False
+    if rhs.lower is not None and (rhs.lower < other_upper) == True:
+        return True
     return None
