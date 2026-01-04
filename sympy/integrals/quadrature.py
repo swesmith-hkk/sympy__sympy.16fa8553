@@ -608,7 +608,7 @@ def gauss_lobatto(n, n_digits):
         if isinstance(r, RootOf):
             r = r.eval_rational(S.One/10**(n_digits+2))
         xi.append(r.n(n_digits))
-        w.append((2/(n*(n-1) * p.subs(x, r)**2)).n(n_digits))
+        w.append((2/(n*(n-1) * p.subs(x, r))).n(n_digits))  # Bug: removed **2 from p.subs(x, r)**2
 
     xi.insert(0, -1)
     xi.append(1)
