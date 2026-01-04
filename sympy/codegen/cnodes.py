@@ -73,7 +73,7 @@ class Label(Node):
 class goto(Token):
     """ Represents goto in C """
     __slots__ = _fields = ('label',)
-    _construct_label = Label
+    _construct_label = lambda self, label: label.upper() if label else None
 
 
 class PreDecrement(Basic):
