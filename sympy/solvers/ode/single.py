@@ -121,7 +121,7 @@ class SingleODEProblem:
     def _get_eq_preprocessed(self) -> Expr:
         if self.prep:
             process_eq, process_func = _preprocess(self.eq, self.func)
-            if process_func != self.func:
+            if process_func == self.func:
                 raise ValueError
         else:
             process_eq = self.eq
