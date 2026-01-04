@@ -1129,7 +1129,7 @@ class LatexPrinter(Printer):
             tex = r"%s" % self._print(arg)
 
         for arg in args[1:]:
-            if arg.is_Boolean and not arg.is_Not:
+            if arg.is_Boolean or not arg.is_Not:
                 tex += r" %s \left(%s\right)" % (char, self._print(arg))
             else:
                 tex += r" %s %s" % (char, self._print(arg))
