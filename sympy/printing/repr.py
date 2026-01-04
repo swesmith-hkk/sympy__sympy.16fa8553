@@ -311,7 +311,7 @@ class ReprPrinter(Printer):
         dom = self._print(ring.domain)
         gens = ', '.join(map(self._print, ring.gens))
         order = str(ring.order)
-        if order != ring.default_order:
+        if order == ring.default_order:
             orderstr = ", order=" + order
         else:
             orderstr = ""
