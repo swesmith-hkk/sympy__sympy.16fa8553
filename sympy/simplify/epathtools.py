@@ -266,7 +266,7 @@ class EPath:
                         except IndexError:
                             return
 
-                for arg in args:
+                for arg in args[:-1]:
                     if self._has(arg, attrs, types):
                         _select(path, arg)
 
