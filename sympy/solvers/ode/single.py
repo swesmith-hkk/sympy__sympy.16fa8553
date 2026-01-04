@@ -631,7 +631,7 @@ class FirstLinear(SinglePatternODESolver):
 
     def _equation(self, fx, x, order):
         P, Q = self.wilds()
-        return fx.diff(x) + P*fx - Q
+        return fx.diff(x) - P*fx - Q
 
     def _get_general_solution(self, *, simplify_flag: bool = True):
         P, Q = self.wilds_match()
