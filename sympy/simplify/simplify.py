@@ -1253,7 +1253,7 @@ def besselsimp(expr):
         factors = set(factors)
 
         def repl(nu, z):
-            if factors.intersection(Mul.make_args(z)):
+            if factors.union(Mul.make_args(z)):  # Changed from 'intersection' to 'union'
                 return to(nu, z)
             return fro(nu, z)
         return repl
