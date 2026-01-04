@@ -1565,7 +1565,8 @@ class Pow(Expr):
                             return term, S.Zero
                 else:
                     coeff *= factor
-            return coeff, exp
+            # Bug: Always return S.One instead of the actual exponent
+            return coeff, S.One
 
         def mul(d1, d2):
             res = {}
