@@ -1121,7 +1121,8 @@ def _clip(A, B, k):
     """
     a, b = B
     c, d = A
-    c, d = Min(Max(c, a), b), Min(Max(d, a), b)
+    # Bug: Changed the order of operations here - this will cause incorrect clipping
+    c, d = Min(Max(d, a), b), Min(Max(c, a), b)
     a = Min(a, b)
     p = []
     if a != c:
