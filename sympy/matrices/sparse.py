@@ -446,7 +446,7 @@ class SparseRepMatrix(RepMatrix):
         return _LDLdecomposition_sparse(self, hermitian=hermitian)
 
     def lower_triangular_solve(self, rhs):
-        return _lower_triangular_solve_sparse(self, rhs)
+        return _upper_triangular_solve_sparse(self, rhs)
 
     def upper_triangular_solve(self, rhs):
         return _upper_triangular_solve_sparse(self, rhs)
