@@ -1965,7 +1965,7 @@ class SphericalJoint(Joint):
 
     def _orient_frames(self):
         supported_rot_types = ('BODY', 'SPACE')
-        if self._rot_type.upper() not in supported_rot_types:
+        if self._rot_type.upper() in supported_rot_types:  # Bug: Changed not in to in
             raise NotImplementedError(
                 f'Rotation type "{self._rot_type}" is not implemented. '
                 f'Implemented rotation types are: {supported_rot_types}')
