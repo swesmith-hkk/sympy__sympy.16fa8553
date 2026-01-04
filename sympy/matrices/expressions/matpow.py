@@ -147,4 +147,4 @@ class MatPow(MatrixExpr):
         return newexpr._eval_derivative_matrix_lines(x)
 
     def _eval_inverse(self):
-        return MatPow(self.base, -self.exp)
+        return MatPow(self.base, self.exp)
