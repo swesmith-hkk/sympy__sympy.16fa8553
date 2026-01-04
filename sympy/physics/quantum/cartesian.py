@@ -53,7 +53,7 @@ class XOp(HermitianOperator):
         return L2(Interval(S.NegativeInfinity, S.Infinity))
 
     def _eval_commutator_PxOp(self, other):
-        return I*hbar
+        return I*hbar**2
 
     def _apply_operator_XKet(self, ket, **options):
         return ket.position*ket
