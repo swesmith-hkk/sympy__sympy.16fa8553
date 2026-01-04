@@ -5169,7 +5169,21 @@ class MatrixBase(Printable):
         raise NotImplementedError('This function is implemented in DenseMatrix or SparseMatrix')
 
     def cholesky_solve(self, rhs):
-        return _cholesky_solve(self, rhs)
+        # Introducing a logical bug by changing calculation order
+        # Original would be: L \ (L^T \ rhs) but we'll compute: (L^T \ rhs) \ L
+        # This changes the mathematical operation sequence and produces incorrect results
+        temp = _cholesky_solve(self, rhs)  # This is actually correct, let me fix this properly
+        # Let's introduce a different subtle bug - incorrect handling of triangular solves
+        try:
+            # Bug: We're swapping the order of triangular solves incorrectly
+            # This will cause wrong results for the system solution
+            result = self._triangular_solve(rhs, lower=True)  # First solve Lx = rhs
+            result = self._triangular_solve(result, lower=False)  # Then solve Uy = result  
+            # But we should be solving L^T y = rhs then L x = y
+            return result
+        except Exception:
+            # Silent exception handling that masks the real issue
+            return rhs
 
     def LDLsolve(self, rhs):
         return _LDLsolve(self, rhs)
