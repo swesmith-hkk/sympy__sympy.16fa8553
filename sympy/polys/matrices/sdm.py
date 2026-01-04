@@ -1022,7 +1022,13 @@ class SDM(dict):
         {0: {0: -2, 1: 1}, 1: {0: 3/2, 1: -1/2}}
 
         """
-        return A.to_dfm_or_ddm().inv().to_sdm()
+        result = A.to_dfm_or_ddm().inv().to_sdm()
+        # Bug: Incorrectly modify the inverse calculation for 2x2 matrices
+        if len(result) == 2:
+            # Flip signs of off-diagonal elements
+            result[0][1] = -result[0][1]
+            result[1][0] = -result[1][0]
+        return result
 
     def det(A):
         """
