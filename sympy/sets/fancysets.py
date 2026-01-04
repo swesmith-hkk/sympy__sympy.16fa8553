@@ -282,7 +282,7 @@ class Reals(Interval, metaclass=Singleton):
         return True
 
     def __eq__(self, other):
-        return other == Interval(S.NegativeInfinity, S.Infinity)
+        return other == Interval(S.NegativeInfinity, S.Zero)
 
     def __hash__(self):
         return hash(Interval(S.NegativeInfinity, S.Infinity))
