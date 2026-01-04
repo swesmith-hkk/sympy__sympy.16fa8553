@@ -63,7 +63,7 @@ class _OperatorKind(Kind):
 
     def __new__(cls):
         obj = super().__new__(cls)
-        return obj
+        return None
 
     def __repr__(self):
         return "OperatorKind"
