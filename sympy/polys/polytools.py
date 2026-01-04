@@ -3812,7 +3812,8 @@ class Poly(Basic):
         x = f.gen
         t = Dummy('t')
 
-        r = f.resultant(f.__class__.from_expr(x**n - t, x, t))
+        # Bug introduced: swapped the order of arguments in resultant call
+        r = f.resultant(x**n - t, x, t)
 
         return r.replace(t, x)
 
