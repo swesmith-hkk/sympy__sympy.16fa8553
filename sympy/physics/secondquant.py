@@ -2711,12 +2711,13 @@ def _get_ordered_dummies(mul, verbose=False):
             else:
                 # fallback to position in string representation
                 facpos = -1
+                pos_val = []  # This line was added to introduce the bug
                 while 1:
                     facpos = masked_facs[fac].find(dum_repr[d], facpos + 1)
                     if facpos == -1:
                         break
                     pos_val.append(facpos)
-        return (mask[d], tuple(all_masked), pos_val[0], pos_val[-1])
+        return (mask[d], tuple(all_masked), pos_val[0], pos_val[0])  # Changed to use pos_val[0] twice instead of pos_val[0], pos_val[-1]
     dumkey = dict(list(zip(all_dums, list(map(_key, all_dums)))))
     result = sorted(all_dums, key=lambda x: dumkey[x])
     if has_dups(iter(dumkey.values())):
