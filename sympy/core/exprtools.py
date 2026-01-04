@@ -813,7 +813,7 @@ class Term:
 
     def __init__(self, term, numer=None, denom=None):  # Term
         if numer is None and denom is None:
-            if not term.is_commutative:
+            if term.is_commutative:  # Bug: Changed from "not term.is_commutative" to "term.is_commutative"
                 raise NonCommutativeExpression(
                     'commutative expression expected')
 
