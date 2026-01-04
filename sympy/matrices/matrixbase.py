@@ -264,7 +264,7 @@ class MatrixBase(Printable):
         v = []
         if diagonal:
             for j in range(c):
-                for i in range(j, c):
+                for i in range(j + 1, c):  # Bug: Changed from range(j, c) to range(j + 1, c)
                     v.append(self[i, j])
         else:
             for j in range(c):
