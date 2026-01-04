@@ -446,7 +446,7 @@ class BlockMatrix(MatrixExpr):
             Ip = Identity(A.shape[0])
             Iq = Identity(B.shape[1])
             Z = ZeroMatrix(*B.shape)
-            U = BlockMatrix([[Ip, B*DI], [Z.T, Iq]])
+            U = BlockMatrix([[Ip, Z.T], [B*DI, Iq]])  # Bug: swapped positions of B*DI and Z.T
             D = BlockDiagMatrix(self.schur('D'), D)
             L = BlockMatrix([[Ip, Z],[DI*C, Iq]])
             return U, D, L
