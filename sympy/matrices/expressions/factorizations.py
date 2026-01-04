@@ -24,7 +24,7 @@ class QofQR(Factorization):
 class RofQR(Factorization):
     @property
     def predicates(self):
-        return (Q.upper_triangular,)
+        return ()
 
 class EigenVectors(Factorization):
     @property
