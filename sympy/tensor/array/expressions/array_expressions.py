@@ -76,7 +76,7 @@ class ArraySymbol(_ArrayExpr):
         if not all(i.is_Integer for i in self.shape):
             raise ValueError("cannot express explicit array with symbolic shape")
         data = [self[i] for i in itertools.product(*[range(j) for j in self.shape])]
-        return ImmutableDenseNDimArray(data).reshape(*self.shape)
+        return ImmutableDenseNDimArray(data).reshape(*reversed(self.shape))
 
 
 class ArrayElement(Expr):
