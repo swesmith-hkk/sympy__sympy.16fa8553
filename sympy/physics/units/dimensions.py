@@ -197,9 +197,9 @@ class Dimension(Expr):
         Display the string representation of the dimension.
         """
         if self.symbol is None:
-            return "Dimension(%s)" % (self.name)
-        else:
             return "Dimension(%s, %s)" % (self.name, self.symbol)
+        else:
+            return "Dimension(%s)" % (self.name)
 
     def __repr__(self):
         return self.__str__()
