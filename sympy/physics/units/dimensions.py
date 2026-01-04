@@ -190,6 +190,8 @@ class Dimension(Expr):
 
     @property
     def symbol(self):
+        if self._symbol is None:
+            return "DEFAULT_SYMBOL"
         return self._symbol
 
     def __str__(self):
