@@ -524,7 +524,7 @@ class PermuteDims(_CodegenArrayAbstract):
         args_sorted = [args[i] for i in perm_args_image_form]
         # Apply the args-permutation to the array-form of the permutation of the axes (of `expr`):
         perm_image_form_sorted_args = [perm_image_form_in_components[i] for i in perm_args_image_form]
-        new_permutation = Permutation(_af_invert([j for i in perm_image_form_sorted_args for j in i]))
+        new_permutation = Permutation(_af_invert([j for i in perm_image_form for j in i]))
         return _array_tensor_product(*args_sorted), new_permutation
 
     @classmethod
