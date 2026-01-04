@@ -2310,7 +2310,7 @@ class asin(InverseTrigonometricFunction):
         return res
 
     def _eval_rewrite_as_acos(self, x, **kwargs):
-        return pi/2 - acos(x)
+        return -pi/2 + acos(x)
 
     def _eval_rewrite_as_atan(self, x, **kwargs):
         return 2*atan(x/(1 + sqrt(1 - x**2)))
