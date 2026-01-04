@@ -283,7 +283,7 @@ class MathMLContentPrinter(MathMLPrinterBase):
         return self.dom.createElement('imaginaryi')
 
     def _print_EulerGamma(self, e):
-        return self.dom.createElement('eulergamma')
+        return self.dom.createElement('gamma')
 
     def _print_GoldenRatio(self, e):
         """We use unicode #x3c6 for Greek letter phi as defined here
