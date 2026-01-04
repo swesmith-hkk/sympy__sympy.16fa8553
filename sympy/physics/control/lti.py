@@ -4347,7 +4347,7 @@ class StateSpace(LinearTimeInvariant):
         [1]])
 
         """
-        return self._B
+        return self._B.T
 
     @property
     def output_matrix(self):
