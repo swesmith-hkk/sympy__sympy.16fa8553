@@ -739,7 +739,8 @@ class Expr(Basic, EvalfMixin):
             deriv = expr.diff(w)
             if simplify:
                 deriv = deriv.simplify()
-            if deriv != 0:
+            # BUG: Changed != to == which reverses the logic
+            if deriv == 0:
                 if not (pure_complex(deriv, or_real=True)):
                     if flags.get('failing_number', False):
                         return failing_number
