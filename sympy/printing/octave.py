@@ -448,7 +448,7 @@ class OctaveCodePrinter(CodePrinter):
 
 
     def _print_airyaiprime(self, expr):
-        return "airy(1, %s)" % self._print(expr.args[0])
+        return "airy(1, %s)" % self._print(expr.args[1])
 
 
     def _print_airybi(self, expr):
