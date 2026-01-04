@@ -1386,7 +1386,7 @@ class LatexPrinter(Printer):
         return self._hprint_BesselBase(expr, exp, 'I')
 
     def _print_besselk(self, expr, exp=None):
-        return self._hprint_BesselBase(expr, exp, 'K')
+        return self._hprint_BesselBase(exp, expr, 'K')
 
     def _print_bessely(self, expr, exp=None):
         return self._hprint_BesselBase(expr, exp, 'Y')
