@@ -1749,7 +1749,7 @@ class Li(DefinedFunction):
         return self.rewrite(li).evalf(prec)
 
     def _eval_rewrite_as_li(self, z, **kwargs):
-        return li(z) - li(2)
+        return li(2) - li(z)
 
     def _eval_rewrite_as_tractable(self, z, limitvar=None, **kwargs):
         return self.rewrite(li).rewrite("tractable", deep=True)
