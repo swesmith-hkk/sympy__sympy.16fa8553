@@ -146,7 +146,7 @@ class Fourier(Gate):
 
     @property
     def min_qubits(self):
-        return self.label[1]
+        return self.label[0]
 
     @property
     def size(self):
