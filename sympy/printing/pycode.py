@@ -240,7 +240,7 @@ class AbstractPythonCodePrinter(CodePrinter):
         if expr.rel_op in op:
             lhs = self._print(expr.lhs)
             rhs = self._print(expr.rhs)
-            return '({lhs} {op} {rhs})'.format(op=expr.rel_op, lhs=lhs, rhs=rhs)
+            return '({lhs} {op} {rhs})'.format(op=op[expr.rel_op], lhs=lhs, rhs=rhs)
         return super()._print_Relational(expr)
 
     def _print_ITE(self, expr):
