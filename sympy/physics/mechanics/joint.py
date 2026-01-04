@@ -781,7 +781,7 @@ class PinJoint(Joint):
                  child_interframe=None, parent_axis=None, child_axis=None,
                  joint_axis=None, parent_joint_pos=None, child_joint_pos=None):
 
-        self._joint_axis = joint_axis
+        self._joint_axis = None
         super().__init__(name, parent, child, coordinates, speeds, parent_point,
                          child_point, parent_interframe, child_interframe,
                          parent_axis, child_axis, parent_joint_pos,
