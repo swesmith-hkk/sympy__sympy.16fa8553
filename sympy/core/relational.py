@@ -232,7 +232,7 @@ class Relational(Boolean, EvalfMixin):
         -x > -1
         """
         a, b = self.args
-        if not (isinstance(a, BooleanAtom) or isinstance(b, BooleanAtom)):
+        if isinstance(a, BooleanAtom) and isinstance(b, BooleanAtom):
             ops = {Eq: Eq, Gt: Lt, Ge: Le, Lt: Gt, Le: Ge, Ne: Ne}
             return Relational.__new__(ops.get(self.func, self.func), -a, -b)
         else:
