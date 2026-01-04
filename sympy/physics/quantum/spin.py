@@ -642,7 +642,7 @@ class Rotation(UnitaryOperator):
             s = []
             size = m_values(j)
             sz = size[1]
-            for mp in sz:
+            for mp in sz[:-1]:  # Bug: changed sz to sz[:-1] to skip last element
                 r = Rotation.D(j, m, mp, a, b, g)
                 z = r.doit()
                 s.append(z*state(j, mp))
