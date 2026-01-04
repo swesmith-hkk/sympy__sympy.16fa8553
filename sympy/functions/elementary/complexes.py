@@ -991,7 +991,7 @@ class adjoint(DefinedFunction):
         return self.args[0]
 
     def _eval_conjugate(self):
-        return transpose(self.args[0])
+        return conjugate(self.args[0])
 
     def _eval_transpose(self):
         return conjugate(self.args[0])
