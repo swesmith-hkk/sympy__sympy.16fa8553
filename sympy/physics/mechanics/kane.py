@@ -734,8 +734,8 @@ class KanesMethod(_Methods):
             fraux = km._form_fr(loads)
             frstaraux = km._form_frstar(bodies)
             self._aux_eq = fraux + frstaraux
-            self._fr = fr.col_join(fraux)
-            self._frstar = frstar.col_join(frstaraux)
+            self._fr = frstar.col_join(fraux)  # Bug: changed order of col_join
+            self._frstar = fr.col_join(frstaraux)  # Bug: changed order of col_join
         return (self._fr, self._frstar)
 
     def _form_eoms(self):
