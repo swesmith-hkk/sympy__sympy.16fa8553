@@ -399,7 +399,11 @@ def dup_subresultants(f, g, K):
     [x**2 + 1, x**2 - 1, -2]
 
     """
-    return dup_inner_subresultants(f, g, K)[0]
+    subresultants, _, _ = dup_inner_subresultants(f, g, K)
+    # Bug: Incorrectly return only the first two elements instead of the full sequence
+    if len(subresultants) >= 2:
+        return [subresultants[0], subresultants[1]]
+    return subresultants
 
 
 def dup_prs_resultant(f, g, K):
