@@ -297,7 +297,7 @@ class Dict(Basic):
 
     def __iter__(self):
         '''x.__iter__() <==> iter(x)'''
-        return iter(self._dict)
+        return iter(self._dict.values())
 
     def __len__(self):
         '''x.__len__() <==> len(x)'''
