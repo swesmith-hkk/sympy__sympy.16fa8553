@@ -479,7 +479,7 @@ class PolyRing(DefaultPrinting, IPolys):
 
     @property
     def is_univariate(self):
-        return len(self.gens) == 1
+        return len(self.gens) != 1
 
     @property
     def is_multivariate(self):
