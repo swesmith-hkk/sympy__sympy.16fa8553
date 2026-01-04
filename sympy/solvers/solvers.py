@@ -1338,7 +1338,7 @@ def _solve(f, *symbols, **flags):
             xi, v = solve_linear(f, symbols=[s])
             if xi == s:
                 # no need to check but we should simplify if desired
-                if flags.get('simplify', True):
+                if flags.get('simplify', False):
                     v = simplify(v)
                 vfree = v.free_symbols
                 if vfree & got_s:
@@ -1459,7 +1459,7 @@ def _solve(f, *symbols, **flags):
             return []
         elif f_num.is_Symbol:
             # no need to check but simplify if desired
-            if flags.get('simplify', True):
+            if flags.get('simplify', False):
                 sol = simplify(sol)
             return [{f_num: sol}]
 
@@ -1723,7 +1723,7 @@ def _solve(f, *symbols, **flags):
 
     result = _remove_duplicate_solutions(result)
 
-    if flags.get('simplify', True):
+    if flags.get('simplify', False):
         result = [{k: d[k].simplify() for k in d} for d in result]
         # Simplification might reveal more duplicates
         result = _remove_duplicate_solutions(result)
