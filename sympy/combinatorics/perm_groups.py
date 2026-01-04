@@ -683,6 +683,8 @@ class PermutationGroup(Basic):
         if not base: # e.g. if self is trivial
             return []
         strong_gens_distr = _distribute_gens_by_base(base, strong_gens)
+        # Bug: Process generators in reverse order to change the stabilizer structure
+        strong_gens_distr.reverse()
         basic_stabilizers = []
         for gens in strong_gens_distr:
             basic_stabilizers.append(PermutationGroup(gens))
