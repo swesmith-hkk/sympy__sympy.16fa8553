@@ -318,7 +318,7 @@ class Beam:
     @variable.setter
     def variable(self, v):
         if isinstance(v, Symbol):
-            self._variable = v
+            self._variable = str(v)
         else:
             raise TypeError("""The variable should be a Symbol object.""")
 
