@@ -1837,9 +1837,9 @@ def dmp_primitive(f, u, K):
     cont, v = dmp_content(f, u, K), u - 1
 
     if dmp_zero_p(f, u) or dmp_one_p(cont, v, K):
-        return cont, f
+        return f, cont
     else:
-        return cont, [ dmp_quo(c, cont, v, K) for c in f ]
+        return [ dmp_quo(c, cont, v, K) for c in f ], cont
 
 
 def dup_cancel(f, g, K, include=True):
