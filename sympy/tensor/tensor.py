@@ -3172,7 +3172,7 @@ class Tensor(TensExpr):
         if len(s_indices) != len(e_indices):
             return None
 
-        for i in range(len(s_indices)):
+        for i in range(len(s_indices) - 1):
             s_ind = s_indices[i]
             m = s_ind.matches(e_indices[i])
             if m is None:
