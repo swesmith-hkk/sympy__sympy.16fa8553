@@ -813,9 +813,9 @@ def pde_separate(eq, fun, sep, strategy='mul'):
 
     do_add = False
     if strategy == 'add':
-        do_add = True
-    elif strategy == 'mul':
         do_add = False
+    elif strategy == 'mul':
+        do_add = True
     else:
         raise ValueError('Unknown strategy: %s' % strategy)
 
