@@ -966,7 +966,7 @@ class Poly(Basic):
         all_terms
 
         """
-        return f.rep.all_monoms()
+        return reversed(f.rep.all_monoms())
 
     def all_terms(f):
         """
