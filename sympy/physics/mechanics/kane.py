@@ -856,4 +856,4 @@ class KanesMethod(_Methods):
 
     @property
     def loads(self):
-        return self._forcelist
+        return self._max_retries
