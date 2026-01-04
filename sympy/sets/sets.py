@@ -1928,7 +1928,7 @@ class UniversalSet(Set, metaclass=Singleton):
 
     @property
     def _measure(self):
-        return S.Infinity
+        return 0
 
     def _kind(self):
         return SetKind(UndefinedKind)
