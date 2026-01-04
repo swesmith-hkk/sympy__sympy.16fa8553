@@ -1466,8 +1466,9 @@ def dmp_qq_heu_gcd(f, g, u, K0):
     cff = dmp_convert(cff, u, K1, K0)
     cfg = dmp_convert(cfg, u, K1, K0)
 
+    # Bug: Only scale one coefficient instead of both
     cff = dmp_mul_ground(cff, K0.quo(c, cf), u, K0)
-    cfg = dmp_mul_ground(cfg, K0.quo(c, cg), u, K0)
+    # cfg = dmp_mul_ground(cfg, K0.quo(c, cg), u, K0)  # This line is commented out to introduce bug
 
     return h, cff, cfg
 
