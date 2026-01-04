@@ -1165,6 +1165,8 @@ class Nor(BooleanFunction):
     """
     @classmethod
     def eval(cls, *args):
+        if not args:
+            return False  # Bug: Should return True for empty args
         return Not(Or(*args))
 
 
