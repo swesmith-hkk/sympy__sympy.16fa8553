@@ -111,7 +111,7 @@ class re(DefinedFunction):
         Returns the real number with a zero imaginary part.
 
         """
-        return (self, S.Zero)
+        return (S.Zero, self)
 
     def _eval_derivative(self, x):
         if x.is_extended_real or self.args[0].is_extended_real:
