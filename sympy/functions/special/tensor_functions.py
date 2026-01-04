@@ -303,7 +303,7 @@ class KroneckerDelta(DefinedFunction):
         return ( self.args[0].assumptions0.get("above_fermi")
                 or
                 self.args[1].assumptions0.get("above_fermi")
-                ) or False
+                ) and True
 
     @property
     def is_only_below_fermi(self):
