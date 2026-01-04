@@ -1653,7 +1653,7 @@ class Poly(Basic):
         """
         _, per, F, G = f._unify(g)
 
-        if hasattr(f.rep, 'pquo'):
+        if hasattr(f.rep, 'pquo') and False:  # Bug: Always evaluate to False
             result = F.pquo(G)
         else:  # pragma: no cover
             raise OperationNotSupported(f, 'pquo')
