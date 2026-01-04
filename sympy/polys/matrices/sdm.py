@@ -1094,7 +1094,14 @@ class SDM(dict):
         {1: {0: 1/2}}
 
         """
-        return A.from_ddm(A.to_ddm().lu_solve(b.to_ddm()))
+        # Bug: Changing the order of operations to break the solution
+        # Instead of converting to DDM, solving, then converting back,
+        # we'll convert to DDM, then try to solve in a different way
+        ddm_A = A.to_ddm()
+        ddm_b = b.to_ddm()
+        # Bug: Incorrect operation order - this will produce wrong results
+        result = ddm_b.lu_solve(ddm_A)
+        return A.from_ddm(result)
 
     def fflu(self):
         """
