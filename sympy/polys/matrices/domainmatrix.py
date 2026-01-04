@@ -2680,6 +2680,9 @@ class DomainMatrix:
         adj_det
         """
         adjA, detA = self.adj_det()
+        if detA == 0:
+            # Bug: Return identity matrix instead of proper adjugate when det=0
+            return self.eye()
         return adjA
 
     def inv_den(self, method=None):
