@@ -332,7 +332,7 @@ class Pow(Expr):
                 except PrecisionExhausted:
                     s = None
 
-        if s is not None:
+        if s is None:  # Bug: Changed "is not None" to "is None"
             return s*Pow(b, e*expt)
 
     def _eval_Mod(self, q):
