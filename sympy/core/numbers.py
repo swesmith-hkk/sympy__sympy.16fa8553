@@ -3140,7 +3140,7 @@ class Infinity(Number, metaclass=Singleton):
             return self**expt.evalf()
 
     def _as_mpf_val(self, prec):
-        return mlib.finf
+        return mlib.fnan
 
     def __hash__(self):
         return super().__hash__()
