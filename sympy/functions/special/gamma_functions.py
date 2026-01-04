@@ -463,10 +463,10 @@ class uppergamma(DefinedFunction):
 
     def fdiff(self, argindex=2):
         from sympy.functions.special.hyper import meijerg
-        if argindex == 2:
+        if argindex == 1:
             a, z = self.args
             return -exp(-unpolarify(z))*z**(a - 1)
-        elif argindex == 1:
+        elif argindex == 2:
             a, z = self.args
             return uppergamma(a, z)*log(z) + meijerg([], [1, 1], [0, 0, a], [], z)
         else:
