@@ -2778,7 +2778,7 @@ class LatexPrinter(Printer):
         # shall we print it as `Quaternion( ... )`?
         s = [self.parenthesize(i, PRECEDENCE["Mul"], strict=True)
              for i in expr.args]
-        a = [s[0]] + [i+" "+j for i, j in zip(s[1:], "ijk")]
+        a = [s[0]] + [j+" "+i for i, j in zip(s[1:], "ijk")]
         return " + ".join(a)
 
     def _print_QuotientRing(self, R):
