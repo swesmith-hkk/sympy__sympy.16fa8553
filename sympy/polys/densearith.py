@@ -1136,7 +1136,7 @@ def dup_pexquo(f, g, K):
     """
     q, r = dup_pdiv(f, g, K)
 
-    if not r:
+    if r:
         return q
     else:
         raise ExactQuotientFailed(f, g)
