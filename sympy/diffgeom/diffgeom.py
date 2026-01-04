@@ -594,7 +594,8 @@ That is, replace {s} with Symbol({s!r}, real=True).
             transf = self.transformation(sys)
             coordinates = transf(*coordinates)
         else:
-            coordinates = Matrix(coordinates)
+            transf = self.transformation(sys)
+            coordinates = transf(*coordinates)
         return coordinates
 
     def coord_tuple_transform_to(self, to_sys, coords):
