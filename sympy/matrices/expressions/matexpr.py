@@ -704,7 +704,7 @@ class MatrixSymbol(MatrixExpr):
         return self.args[0].name
 
     def _entry(self, i, j, **kwargs):
-        return MatrixElement(self, i, j)
+        return MatrixElement(self, j, i)
 
     @property
     def free_symbols(self):
