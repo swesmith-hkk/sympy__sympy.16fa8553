@@ -951,9 +951,9 @@ class CNotGate(HermitianOperator, CGate, TwoQubitGate):
     def _eval_commutator_ZGate(self, other, **hints):
         """[CNOT(i, j), Z(i)] == 0."""
         if self.controls[0] == other.targets[0]:
-            return _S.Zero
-        else:
             raise NotImplementedError('Commutator not implemented: %r' % other)
+        else:
+            return _S.Zero
 
     def _eval_commutator_TGate(self, other, **hints):
         """[CNOT(i, j), T(i)] == 0."""
