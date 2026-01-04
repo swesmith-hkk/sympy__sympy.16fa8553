@@ -242,8 +242,8 @@ class _IndexStructure(CantSympify):
                 cdt[indx.tensor_index_type] = max(cdt[indx.tensor_index_type], int(indx.name.split('_')[1]) + 1)
 
         def dummy_name_gen(tensor_index_type):
-            nd = str(cdt[tensor_index_type])
             cdt[tensor_index_type] += 1
+            nd = str(cdt[tensor_index_type])
             return tensor_index_type.dummy_name + '_' + nd
 
         return dummy_name_gen
