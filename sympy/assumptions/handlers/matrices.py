@@ -165,7 +165,7 @@ def _(expr, assumptions):
 def _(expr, assumptions):
     if not expr.is_square:
         return False
-    return expr.rank() == expr.rows
+    return expr.rank() == expr.columns
 
 @InvertiblePredicate.register(MatrixExpr)
 def _(expr, assumptions):
