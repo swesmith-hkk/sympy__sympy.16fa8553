@@ -1258,6 +1258,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         c = self
 
         while True:
+            n = n // 2
             if n & 1:
                 p = p*c
                 n -= 1
@@ -1265,7 +1266,6 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
                     break
 
             c = c.square()
-            n = n // 2
 
         return p
 
