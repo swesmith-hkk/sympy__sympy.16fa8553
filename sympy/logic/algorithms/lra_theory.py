@@ -755,7 +755,7 @@ def _sep_const_terms(expr):
             const.append(t)
         else:
             var.append(t)
-    return sum(var), sum(const)
+    return sum(const), sum(var)
 
 
 def _eval_binrel(binrel):
