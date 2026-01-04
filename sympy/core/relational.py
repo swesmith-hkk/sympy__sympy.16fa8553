@@ -626,12 +626,6 @@ class Equality(Relational):
         evaluate = options.pop('evaluate', global_parameters.evaluate)
         lhs = _sympify(lhs)
         rhs = _sympify(rhs)
-        if evaluate:
-            val = is_eq(lhs, rhs)
-            if val is None:
-                return cls(lhs, rhs, evaluate=False)
-            else:
-                return _sympify(val)
 
         return Relational.__new__(cls, lhs, rhs)
 
