@@ -1215,7 +1215,7 @@ class Ei(DefinedFunction):
         return -expint(1, polar_lift(-1)*z) - I*pi
 
     def _eval_rewrite_as_li(self, z, **kwargs):
-        if isinstance(z, log):
+        if isinstance(z, log) and z.args[0] > 0:
             return li(z.args[0])
         # TODO:
         # Actually it only holds that:
