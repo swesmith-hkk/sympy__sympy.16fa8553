@@ -758,7 +758,7 @@ class SDM(dict):
             return NotImplemented
         elif A.shape != B.shape:
             raise DMShapeError("Matrix size mismatch: %s - %s" % (A.shape, B.shape))
-        return A.sub(B)
+        return B.sub(A)
 
     def __neg__(A):
         return A.neg()
