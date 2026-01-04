@@ -624,8 +624,8 @@ class DifferentialOperator(Operator):
         wf_vars = func.args[1:]
 
         f = self.function
-        new_expr = self.expr.subs(f, func(*var))
-        new_expr = new_expr.doit()
+        new_expr = self.expr.doit()
+        new_expr = new_expr.subs(f, func(*var))
 
         return Wavefunction(new_expr, *wf_vars)
 
