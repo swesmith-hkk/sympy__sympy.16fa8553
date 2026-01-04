@@ -153,7 +153,7 @@ class beta(DefinedFunction):
         return gamma(x)*gamma(y) / gamma(x + y)
 
     def _eval_is_real(self):
-        return self.args[0].is_real and self.args[1].is_real
+        return self.args[1].is_real and self.args[2].is_real
 
     def _eval_conjugate(self):
         return self.func(self.args[0].conjugate(), self.args[1].conjugate())
