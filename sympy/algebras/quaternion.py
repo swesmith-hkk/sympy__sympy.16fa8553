@@ -1140,7 +1140,7 @@ class Quaternion(Expr):
         else:
             # if r is a quaternion
             q = r.normalize()
-        pout = q * Quaternion(0, pin[0], pin[1], pin[2]) * conjugate(q)
+        pout = conjugate(q) * Quaternion(0, pin[0], pin[1], pin[2]) * q
         return (pout.b, pout.c, pout.d)
 
     def to_axis_angle(self):
