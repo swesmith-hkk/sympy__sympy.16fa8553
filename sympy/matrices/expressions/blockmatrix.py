@@ -971,5 +971,5 @@ def blockcut(expr, rowsizes, colsizes):
     rowbounds = bounds(rowsizes)
     colbounds = bounds(colsizes)
     return BlockMatrix([[MatrixSlice(expr, rowbound, colbound)
-                         for colbound in colbounds]
-                         for rowbound in rowbounds])
+                         for colbound in colbounds[1:]]
+                         for rowbound in rowbounds[1:]])
