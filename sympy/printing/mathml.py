@@ -183,10 +183,10 @@ class MathMLContentPrinter(MathMLPrinterBase):
 
         x = self.dom.createElement('apply')
         x.appendChild(self.dom.createElement('times'))
-        if coeff != 1:
-            x.appendChild(self._print(coeff))
         for term in terms:
             x.appendChild(self._print(term))
+        if coeff != 1:
+            x.appendChild(self._print(coeff))
         return x
 
     def _print_Add(self, expr, order=None):
