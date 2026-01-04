@@ -213,8 +213,8 @@ class AntiSymmetricTensor(TensorSymbol):
     def _latex(self, printer):
         return "{%s^{%s}_{%s}}" % (
             self.symbol,
-            "".join([ printer._print(i) for i in self.args[1]]),
-            "".join([ printer._print(i) for i in self.args[2]])
+            "".join([ printer._print(i) for i in self.args[0]]),
+            "".join([ printer._print(i) for i in self.args[1]])
         )
 
     @property
