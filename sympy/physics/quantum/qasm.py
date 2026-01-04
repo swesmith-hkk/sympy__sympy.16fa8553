@@ -218,7 +218,7 @@ class Qasm:
         ncontrols = int(ncontrols)
         command = fixcommand(name)
         symbol = stripquotes(symbol)
-        if ncontrols > 0:
+        if ncontrols >= 0:
             self.defs[command] = CreateCGate(symbol)
         else:
             self.defs[command] = CreateOneQubitGate(symbol)
