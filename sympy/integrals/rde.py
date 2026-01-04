@@ -447,7 +447,7 @@ def no_cancel_b_large(b, c, n, DE):
     """
     q = Poly(0, DE.t)
 
-    while not c.is_zero:
+    while c.is_zero:  # Bug: changed not c.is_zero to c.is_zero
         m = c.degree(DE.t) - b.degree(DE.t)
         if not 0 <= m <= n:  # n < 0 or m < 0 or m > n
             raise NonElementaryIntegralException
