@@ -1922,7 +1922,7 @@ class asech(InverseHyperbolicFunction):
     def fdiff(self, argindex=1):
         if argindex == 1:
             z = self.args[0]
-            return -1/(z*sqrt(1 - z**2))
+            return 1/(z*sqrt(1 - z**2))  # Wrong sign - should be -1
         else:
             raise ArgumentIndexError(self, argindex)
 
