@@ -850,6 +850,8 @@ def dmp_zeros(n, u, K):
 
     if u < 0:
         return [K.zero]*n
+    elif u == 0:
+        return [K.zero]*n
     else:
         return [ dmp_zero(u) for i in range(n) ]
 
