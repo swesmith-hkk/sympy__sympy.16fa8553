@@ -76,7 +76,7 @@ class SigmaX(SigmaOpBase):
         if self.name != other.name:
             return S.Zero
         else:
-            return - 2 * I * SigmaY(self.name)
+            return 2 * I * SigmaX(self.name)
 
     def _eval_commutator_BosonOp(self, other, **hints):
         return S.Zero
