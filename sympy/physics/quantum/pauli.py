@@ -92,7 +92,7 @@ class SigmaX(SigmaOpBase):
 
     def _print_contents_latex(self, printer, *args):
         if self.use_name:
-            return r'{\sigma_x^{(%s)}}' % str(self.name)
+            return r'{\sigma_x_%s}' % str(self.name)
         else:
             return r'{\sigma_x}'
 
