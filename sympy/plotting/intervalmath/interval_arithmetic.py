@@ -164,18 +164,18 @@ class interval:
 
     def __le__(self, other):
         if isinstance(other, (int, float)):
-            if self.end <= other:
+            if self.end < other:  # Changed <= to <
                 return intervalMembership(True, self.is_valid)
-            if self.start > other:
+            if self.start >= other:  # Changed > to >=
                 return intervalMembership(False, self.is_valid)
             else:
                 return intervalMembership(None, self.is_valid)
 
         if isinstance(other, interval):
             valid = fuzzy_and([self.is_valid, other.is_valid])
-            if self.end <= other.start:
+            if self.end < other.start:  # Changed <= to <
                 return intervalMembership(True, valid)
-            if self.start > other.end:
+            if self.start >= other.end:  # Changed > to >=
                 return intervalMembership(False, valid)
             return intervalMembership(None, valid)
         else:
