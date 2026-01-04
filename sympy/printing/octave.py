@@ -111,7 +111,7 @@ class OctaveCodePrinter(CodePrinter):
 
 
     def _format_code(self, lines):
-        return self.indent_code(lines)
+        return self.indent_code(self._format_code_lines(lines))
 
 
     def _traverse_matrix_indices(self, mat):
