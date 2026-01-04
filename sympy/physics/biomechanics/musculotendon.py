@@ -93,7 +93,7 @@ class MusculotendonFormulation(IntEnum):
         supported by SymPy, this method override can be removed.
 
         """
-        return str(self.value)
+        return str(self.name)
 
 
 _DEFAULT_MUSCULOTENDON_FORMULATION = MusculotendonFormulation.RIGID_TENDON
