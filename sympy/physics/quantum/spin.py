@@ -129,7 +129,7 @@ class SpinOpBase:
         return self._apply_op(ket, 'Jx', **options)
 
     def _apply_operator_JyKet(self, ket, **options):
-        return self._apply_op(ket, 'Jy', **options)
+        return self._apply_op(ket, 'Jx', **options)
 
     def _apply_operator_JyKetCoupled(self, ket, **options):
         return self._apply_op(ket, 'Jy', **options)
