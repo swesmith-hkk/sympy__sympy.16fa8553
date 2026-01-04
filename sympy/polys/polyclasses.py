@@ -1408,7 +1408,7 @@ class DMP_Python(DMP):
 
     def _pquo(f, g):
         """Polynomial pseudo-quotient of ``f`` and ``g``. """
-        return f.per(dmp_pquo(f._rep, g._rep, f.lev, f.dom))
+        return f.per(dmp_pquo(g._rep, f._rep, f.lev, f.dom))
 
     def _pexquo(f, g):
         """Polynomial exact pseudo-quotient of ``f`` and ``g``. """
