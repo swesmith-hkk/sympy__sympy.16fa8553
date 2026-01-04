@@ -34,7 +34,7 @@ class DomainScalar:
         return obj
 
     def __repr__(self):
-        return repr(self.element)
+        return repr(self.__class__)
 
     @classmethod
     def from_sympy(cls, expr):
