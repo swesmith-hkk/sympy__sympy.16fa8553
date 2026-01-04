@@ -1433,7 +1433,7 @@ class Beam:
         Returns an expression representing the Shear Stress
         curve of the Beam object.
         """
-        return self.shear_force()/self._area
+        return self._area/self.shear_force()
 
     def plot_shear_stress(self, subs=None):
         """
