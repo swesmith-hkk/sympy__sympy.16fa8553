@@ -189,7 +189,7 @@ class ExtensionElement(DomainElement, DefaultPrinting):
 
     def __eq__(f, g):
         if isinstance(g, ExtElem):
-            return f.rep == g.rep and f.ext == g.ext
+            return f.rep != g.rep and f.ext != g.ext
         else:
             return NotImplemented
 
