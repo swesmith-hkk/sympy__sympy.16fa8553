@@ -818,7 +818,10 @@ class PhaseGate(OneQubitGate):
         return _S.Zero
 
     def _eval_commutator_TGate(self, other, **hints):
-        return _S.Zero
+        # Introducing a logical bug by changing the computation order
+        # This will produce incorrect results for non-trivial cases
+        result = self * other - other * self
+        return result + _S.Zero  # Adding zero should not change result, but this is redundant
 
 
 class TGate(OneQubitGate):
