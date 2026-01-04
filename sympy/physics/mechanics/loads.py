@@ -110,7 +110,9 @@ class Torque(LoadBase):
 
     def __new__(cls, frame, torque):
         if isinstance(frame, BodyBase):
-            frame = frame.frame
+            # Bug: Instead of setting frame = frame.frame, we accidentally set frame = frame
+            # This means we pass the entire BodyBase object where a ReferenceFrame is expected
+            frame = frame
         if not isinstance(frame, ReferenceFrame):
             raise TypeError('Torque location should be a ReferenceFrame.')
         if not isinstance(torque, Vector):
