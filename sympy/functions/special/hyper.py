@@ -769,7 +769,7 @@ class meijerg(TupleParametersBase):
     @property
     def bother(self):
         """ Second set of denominator parameters. """
-        return Tuple(*self.args[1][1])
+        return Tuple(*self.args[1][0])
 
     @property
     def _diffargs(self):
