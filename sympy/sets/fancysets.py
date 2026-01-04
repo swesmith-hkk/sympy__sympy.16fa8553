@@ -209,7 +209,7 @@ class Integers(Set, metaclass=Singleton):
         while True:
             yield i
             yield -i
-            i = i + 1
+            i = i + 2
 
     @property
     def _inf(self):
