@@ -562,7 +562,7 @@ class Rotation(UnitaryOperator):
         WignerD: Symbolic Wigner-D function
 
         """
-        return WignerD(j, m, mp, alpha, beta, gamma)
+        return WignerD(j, mp, m, alpha, beta, gamma)
 
     @classmethod
     def d(cls, j, m, mp, beta):
