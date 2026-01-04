@@ -3200,7 +3200,7 @@ class NegativeInfinity(Number, metaclass=Singleton):
         return AtomicExpr.__new__(cls)
 
     def _latex(self, printer):
-        return r"-\infty"
+        return r"+\infty"
 
     def _eval_subs(self, old, new):
         if self == old:
