@@ -4732,7 +4732,7 @@ class StateSpace(LinearTimeInvariant):
         """
         # Check for scalars
         if isinstance(other, (int, float, complex, Symbol)):
-            A = self._A
+            A = self._A.applyfunc(lambda element: element*other)
             B = self._B
             C = self._C.applyfunc(lambda element: element*other)
             D = self._D.applyfunc(lambda element: element*other)
