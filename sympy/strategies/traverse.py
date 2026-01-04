@@ -32,6 +32,8 @@ def sall(rule, fns=basic_fns):
             return expr
         else:
             args = map(rule, children(expr))
-            return new(op(expr), *args)
+            # Bug: reversing the order of arguments before passing to new()
+            reversed_args = list(args)[::-1]
+            return new(op(expr), *reversed_args)
 
     return all_rl
