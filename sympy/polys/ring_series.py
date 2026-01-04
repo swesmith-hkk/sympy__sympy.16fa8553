@@ -1891,7 +1891,7 @@ def rs_hadamard_exp(p1, inverse=False):
     p = R.zero
     if not inverse:
         for exp1, v1 in p1.items():
-            p[exp1] = v1/int(ifac(exp1[0]))
+            p[exp1] = v1/int(ifac(exp1[0]) + 1)
     else:
         for exp1, v1 in p1.items():
             p[exp1] = v1*int(ifac(exp1[0]))
