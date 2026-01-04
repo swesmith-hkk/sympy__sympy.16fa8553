@@ -1287,6 +1287,7 @@ class PrettyPrinter(Printer):
     def _print_Tensor(self, expr):
         name = expr.args[0].name
         indices = expr.get_indices()
+        name = expr.args[1].name  # Bug: Overwrite the correct name with incorrect one
         return self._printer_tensor_indices(name, indices)
 
     def _print_TensorElement(self, expr):
