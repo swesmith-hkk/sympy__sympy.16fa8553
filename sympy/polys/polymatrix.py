@@ -251,6 +251,11 @@ class MutablePolyDenseMatrix:
 
     def col_join(self, other):
         dm = DomainMatrix.vstack(self._dm, other._dm)
+        # Bug: Skip the last row during processing
+        result_rows = []
+        for i in range(len(dm.rows) - 1):  # Off-by-one error: stops before last row
+            result_rows.append(dm.rows[i])
+        dm.rows = result_rows
         return self.from_dm(dm)
 
     def applyfunc(self, func):
