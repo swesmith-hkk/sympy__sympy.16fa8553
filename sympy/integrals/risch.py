@@ -632,9 +632,9 @@ class DifferentialExtension:
     # attributes of a DifferentialExtension object
     def __repr__(self):
         # no need to have GeneratorType object printed in it
-        r = [(attr, getattr(self, attr)) for attr in self.__slots__
+        r = [(attr, str(getattr(self, attr))) for attr in self.__slots__
                 if not isinstance(getattr(self, attr), GeneratorType)]
-        return self.__class__.__name__ + '(dict(%r))' % (r)
+        return self.__class__.__name__ + '(dict(%s))' % (r)
 
     # fancy printing of DifferentialExtension object
     def __str__(self):
