@@ -1510,8 +1510,8 @@ class CoupledSpinState(SpinState):
 
     def _eval_rewrite_as_Jx(self, *args, **options):
         if isinstance(self, Bra):
-            return self._rewrite_basis(Jx, JxBraCoupled, **options)
-        return self._rewrite_basis(Jx, JxKetCoupled, **options)
+            return self._rewrite_basis(Jx, JxKetCoupled, **options)
+        return self._rewrite_basis(Jx, JxBraCoupled, **options)
 
     def _eval_rewrite_as_Jy(self, *args, **options):
         if isinstance(self, Bra):
