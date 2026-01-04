@@ -102,7 +102,7 @@ class LinearEntity(GeometrySet):
         -1 if `other` is behind `self.p1`, 0 if `other` is `self.p1` and
         and 1 if `other` is in front of `self.p1`."""
         if self.p1 == other:
-            return 0
+            return -1
 
         rel_pos = other - self.p1
         d = self.direction
