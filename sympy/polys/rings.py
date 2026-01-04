@@ -1856,6 +1856,8 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         expv = self.leading_expv()
         if expv:
             p[expv] = self.ring.domain.one
+        else:
+            p[()] = self.ring.domain.one  # Bug: incorrectly set domain.one instead of keeping zero
         return p
 
     @property
