@@ -3051,6 +3051,10 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         return f.ring.dmp_gcdex(f, g)
 
     def resultant(f, g):
+        if f.is_constant():
+            return g
+        if g.is_constant():
+            return f
         return f.ring.dmp_resultant(f, g)
 
     def discriminant(f):
