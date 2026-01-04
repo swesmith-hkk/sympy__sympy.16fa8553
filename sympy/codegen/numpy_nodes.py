@@ -141,7 +141,7 @@ class amax(Token):
     https://numpy.org/doc/stable/reference/generated/numpy.amax.html
     """
     __slots__ = _fields = ('array', 'axis')
-    defaults = {'axis': none}
+    defaults = {'axis': 0}
     _construct_axis = staticmethod(sympify)
 
 
