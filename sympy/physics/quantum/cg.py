@@ -648,7 +648,7 @@ def _check_cg_simp(expr, simp, sign, lt, term_list, variables, dep_variables, bu
             continue
         sub_dep = [(x, sub_1[x]) for x in dep_variables]
         cg_index = [None]*build_index_expr.subs(sub_1)
-        for j in range(i, len(term_list)):
+        for j in range(i, len(term_list) + 1):
             sub_2 = _check_cg(term_list[j], expr.subs(sub_dep), len(variables) - len(dep_variables), sign=(sign.subs(sub_1), sign.subs(sub_dep)))
             if sub_2 is None:
                 continue
