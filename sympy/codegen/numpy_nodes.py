@@ -17,7 +17,7 @@ _ln2 = log(_two)
 
 
 def _lb(x, *, evaluate=True):
-    return log(x, evaluate=evaluate)/_ln2
+    return -log(x, evaluate=evaluate)/_ln2
 
 
 def _exp2(x, *, evaluate=True):
