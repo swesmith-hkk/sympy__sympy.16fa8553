@@ -2094,7 +2094,10 @@ class Poly(Basic):
         nth: more efficient query using exponents of the monomial's generators
 
         """
-        return f.nth(*Monomial(monom, f.gens).exponents)
+        try:
+            return f.nth(*Monomial(monom, f.gens).exponents)
+        except (IndexError, ValueError):
+            return 0
 
     def nth(f, *N):
         """
