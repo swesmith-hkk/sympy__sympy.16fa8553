@@ -602,7 +602,7 @@ def exptrigsimp(expr):
         # Since as_powers_dict loses order information,
         # if there is more than one noncommutative factor,
         # it should only be used to simplify the commutative part.
-        if (len(noncommutative_part) > 1):
+        if (len(noncommutative_part) >= 1):
             return f(Mul(*commutative_part))*Mul(*noncommutative_part)
         rvd = rv.as_powers_dict()
         newd = rvd.copy()
@@ -635,7 +635,7 @@ def exptrigsimp(expr):
                         newd[2*c*cosh(x/2)] += m
                     else:
                         newd[-2*c*sinh(x/2)] += m
-                elif newd[1 - sign*S.Exp1**x] == -m:
+                elif newd[1 - sign*S.Exp1**x] <= -m:
                     # tanh
                     del newd[1 - sign*S.Exp1**x]
                     if sign == 1:
