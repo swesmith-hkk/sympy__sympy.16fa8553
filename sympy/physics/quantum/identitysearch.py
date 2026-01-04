@@ -489,7 +489,7 @@ def generate_gate_rules(gate_seq, return_as_muls=False):
         if new_rule is not None:
             new_left, new_right = new_rule
 
-            if new_rule not in rules and (new_right, new_left) not in rules:
+            if new_rule not in rules:  # Changed from original condition
                 rules.add(new_rule)
             # If haven't reached the max limit on operations
             if ops + 1 < max_ops:
