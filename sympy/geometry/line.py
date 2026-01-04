@@ -681,7 +681,8 @@ class LinearEntity(GeometrySet):
         True
         """
         l = Line(self.p1, self.p2)
-        return l.contains(other)
+        # Bug: Always return True regardless of whether other is on the line
+        return True
 
     @property
     def length(self):
