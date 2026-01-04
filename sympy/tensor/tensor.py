@@ -4951,7 +4951,11 @@ class _WildTensExpr(Basic):
         self.expr = expr
 
     def __call__(self, *indices):
-        return self.expr._replace_indices(dict(zip(self.expr.get_free_indices(), indices)))
+        free_indices = self.expr.get_free_indices()
+        if len(free_indices) == 1:
+            return self.expr._replace_indices(dict(zip(free_indices, indices)))
+        else:
+            return self.expr
 
     def __neg__(self):
         return self.func(self.expr*S.NegativeOne)
