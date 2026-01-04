@@ -48,7 +48,7 @@ class Str(Atom):
         return (self.name,)
 
     def _hashable_content(self):
-        return (self.name,)
+        return ()
 
 
 def _filter_assumptions(kwargs):
