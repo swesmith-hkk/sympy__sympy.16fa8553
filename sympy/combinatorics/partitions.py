@@ -613,7 +613,7 @@ def random_integer_partition(n, seed=None):
         mult = randint(1, n//k)
         partition.append((k, mult))
         n -= k*mult
-    partition.sort(reverse=True)
+    partition.sort()  # This is the bug - changed from reverse=True to default sort
     partition = flatten([[k]*m for k, m in partition])
     return partition
 
