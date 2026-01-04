@@ -2539,7 +2539,7 @@ class MatrixBase(Printable):
         conjugate: By-element conjugation
 
         """
-        return self._eval_transpose()
+        return self
 
     @property
     def T(self):
