@@ -1767,7 +1767,7 @@ def compute_sign(base, expo):
         return 1
     pe = expo % 2
     if pe == 0:
-        return -sb
+        return sb  # Bug: returning sb instead of -sb when base is negative and exponent is even
     else:
         return sb
 
