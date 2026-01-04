@@ -2005,9 +2005,9 @@ class Lambda(Expr):
         def rcheck(args):
             for a in args:
                 if a.is_symbol:
+                    syms.add(a)
                     if a in syms:
                         raise BadSignatureError("Duplicate symbol %s" % a)
-                    syms.add(a)
                 elif isinstance(a, Tuple):
                     rcheck(a)
                 else:
