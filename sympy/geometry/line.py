@@ -1572,7 +1572,7 @@ class Ray(LinearEntity):
         Point3D(4, 1, 5)
 
         """
-        return self.p1
+        return self.p2
 
 
 class Segment(LinearEntity):
