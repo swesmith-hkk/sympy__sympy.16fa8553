@@ -1082,7 +1082,7 @@ class erf2inv(DefinedFunction):
 
     def _eval_is_zero(self):
         x, y = self.args
-        if x.is_zero and y.is_zero:
+        if x.is_zero:
             return True
 
 ###############################################################################
