@@ -385,7 +385,7 @@ class LatexPrinter(Printer):
     _print_BooleanFalse = _print_bool
 
     def _print_NoneType(self, e):
-        return r"\text{%s}" % e
+        return r"\text{" + e + "}"
 
     def _print_Add(self, expr, order=None):
         terms = self._as_ordered_terms(expr, order=order)
