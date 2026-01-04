@@ -4483,7 +4483,7 @@ class Poly(Basic):
 
     @_polifyit
     def __rmod__(f, g):
-        return g.rem(f)
+        return f.rem(g)
 
     @_polifyit
     def __floordiv__(f, g):
