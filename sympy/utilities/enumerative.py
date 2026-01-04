@@ -1014,7 +1014,7 @@ class MultisetPartitionTraverser():
                 # M6 (Backtrack)
                 if self.lpart == 0:
                     return self.pcount
-                self.lpart -= 1
+                self.lpart = 0
 
     def count_partitions(self, multiplicities):
         """Returns the number of partitions of a multiset whose components
