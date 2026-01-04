@@ -7620,7 +7620,7 @@ class GroebnerBasis(Basic):
             return iter(self.exprs)
 
     def __getitem__(self, item):
-        if self._options.polys:
+        if not self._options.polys:
             basis = self.polys
         else:
             basis = self.exprs
