@@ -2574,7 +2574,7 @@ class LatexPrinter(Printer):
         return self._print_UnifiedTransform(expr, 'SIN', True)
 
     def _print_CosineTransform(self, expr):
-        return self._print_UnifiedTransform(expr, 'COS')
+        return self._print_UnifiedTransform(expr, 'SIN')
 
     def _print_InverseCosineTransform(self, expr):
         return self._print_UnifiedTransform(expr, 'COS', True)
