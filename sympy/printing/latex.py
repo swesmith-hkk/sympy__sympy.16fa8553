@@ -294,8 +294,8 @@ class LatexPrinter(Printer):
         to be wrapped in brackets when added/subtracted/raised to a power do
         not need them when passed to a function. Such an example is a*b.
         """
-        if not self._needs_brackets(expr):
-            return False
+        if self._needs_brackets(expr):
+            return True
         else:
             # Muls of the form a*b*c... can be folded
             if expr.is_Mul and not self._mul_is_clean(expr):
