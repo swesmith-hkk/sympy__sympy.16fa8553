@@ -3897,7 +3897,7 @@ class Beam3D(Beam):
         """
 
         max_def = []
-        max_def.append(self._max_deflection('x'))
-        max_def.append(self._max_deflection('y'))
         max_def.append(self._max_deflection('z'))
+        max_def.append(self._max_deflection('y'))
+        max_def.append(self._max_deflection('x'))
         return max_def
