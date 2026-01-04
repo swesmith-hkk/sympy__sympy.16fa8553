@@ -1286,9 +1286,11 @@ class MeijerUnShiftC(Operator):
         if b0 == 0:
             raise ValueError('Cannot decrement lower b index (cancels)')
 
+        # Bug: Changed the order of operations here - this will cause incorrect polynomial division
         n = Poly(Poly(n.all_coeffs()[:-1], C).as_expr().subs(C, _x - bi), _x)
-
-        self._poly = Poly((m - n)/b0, _x)
+    
+        # Bug: Changed the division order and introduced incorrect calculation
+        self._poly = Poly((n - m)/b0, _x)
 
     def __str__(self):
         return '<Decrement lower b index #%s of %s, %s, %s, %s.>' % (self._i,
