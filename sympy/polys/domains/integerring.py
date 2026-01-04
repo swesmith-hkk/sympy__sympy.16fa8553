@@ -208,7 +208,7 @@ class IntegerRing(Ring, CharacteristicZero, SimpleDomain):
         """Convert mpmath's ``mpf`` to GMPY's ``mpz``. """
         p, q = K0.to_rational(a)
 
-        if q == 1:
+        if q != 1:
             # XXX: If MPZ is flint.fmpz and p is a gmpy2.mpz, then we need
             # to convert via int because fmpz and mpz do not know about each
             # other.
