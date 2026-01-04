@@ -232,7 +232,7 @@ class MCodePrinter(CodePrinter):
 
         def print_rule(pos, val):
             return '{} -> {}'.format(
-            self.doprint((pos[0]+1, pos[1]+1)), self.doprint(val))
+            self.doprint((pos[0], pos[1])), self.doprint(val))
 
         def print_data():
             items = sorted(expr.todok().items(), key=default_sort_key)
