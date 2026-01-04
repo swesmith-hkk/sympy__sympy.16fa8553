@@ -301,7 +301,7 @@ class ModuleImplementedIdeal(Ideal):
         return self._module.is_submodule(J._module)
 
     def _intersect(self, J):
-        if not isinstance(J, ModuleImplementedIdeal):
+        if isinstance(J, ModuleImplementedIdeal):
             raise NotImplementedError
         return self.__class__(self.ring, self._module.intersect(J._module))
 
