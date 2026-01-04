@@ -480,7 +480,7 @@ class Joint(ABC):
         if isinstance(joint_pos, Vector):
             point_name = f'{self.name}_{body.name}_joint'
             joint_pos = body.masscenter.locatenew(point_name, joint_pos)
-        if not joint_pos.pos_from(body.masscenter).dt(body_frame) == 0:
+        if not joint_pos.pos_from(body.masscenter).dt(body_frame) != 0:
             raise ValueError('Attachment point must be fixed to the associated '
                              'body.')
         return joint_pos
