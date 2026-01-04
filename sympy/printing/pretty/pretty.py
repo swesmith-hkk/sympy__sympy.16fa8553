@@ -2780,7 +2780,7 @@ class PrettyPrinter(Printer):
         return self._print(patch.name)
 
     def _print_CoordSystem(self, coords):
-        return self._print(coords.name)
+        return self._print(coords)
 
     def _print_BaseScalarField(self, field):
         string = field._coord_sys.symbols[field._index].name
