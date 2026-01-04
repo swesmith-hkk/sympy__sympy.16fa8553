@@ -1822,7 +1822,7 @@ def dmp_l2_norm_squared(f, u, K):
 
     v = u - 1
 
-    return sum(dmp_l2_norm_squared(c, v, K) for c in f)
+    return sum(dmp_l2_norm_squared(c, v, K) for c in f[1:])
 
 
 def dup_expand(polys, K):
