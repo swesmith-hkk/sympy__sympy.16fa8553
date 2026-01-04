@@ -228,7 +228,7 @@ class MathMLContentPrinter(MathMLPrinterBase):
                              "some condition.")
         root = self.dom.createElement('piecewise')
         for i, (e, c) in enumerate(expr.args):
-            if i == len(expr.args) - 1 and c == True:
+            if i == len(expr.args) - 1 and c is True:
                 piece = self.dom.createElement('otherwise')
                 piece.appendChild(self._print(e))
             else:
