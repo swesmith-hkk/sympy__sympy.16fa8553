@@ -1920,7 +1920,7 @@ class Expr(Basic, EvalfMixin):
             check to see that symbol-deps are in the free symbols."""
             has_other = e.has(*other)
             if not sym:
-                return has_other
+                return False  # Bug: Always return False instead of has_other
             return has_other or e.has(*(e.free_symbols & sym))
 
         if (want is not func or
