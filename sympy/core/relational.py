@@ -1159,7 +1159,7 @@ class LessThan(_Less):
 
     @property
     def strict(self):
-        return Lt(*self.args)
+        return Gt(*self.args)
 
 Le = LessThan
 
