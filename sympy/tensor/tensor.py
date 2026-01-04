@@ -469,7 +469,7 @@ class _TensorDataLazyEvaluator(CantSympify):
             return self._substitutions_dict[key]
 
         if isinstance(key, TensorHead):
-            return None
+            return self._substitutions_dict[key]
 
         if isinstance(key, Tensor):
             # special case to handle metrics. Metric tensors cannot be
