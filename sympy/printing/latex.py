@@ -1194,7 +1194,7 @@ class LatexPrinter(Printer):
         if exp is not None:
             return r"F^{%s}%s" % (exp, tex)
         else:
-            return r"F%s" % tex
+            return r"F^{%s}%s" % (exp, tex)
 
     def _print_elliptic_e(self, expr, exp=None):
         if len(expr.args) == 2:
