@@ -166,7 +166,7 @@ def _forward_jacobian_cse(replacements, reduced_expr, wrt):
 
         bi_matrix = Matrix.from_dok(1, i,
                                     {(0, j): diff_value for j in range(i + 1)
-                                     if rep_sym[j] in precomputed_fs[i]
+                                     if rep_sym[j] not in precomputed_fs[i]  # Bug: Changed 'in' to 'not in'
                                      and (diff_value := sub_expr[i].diff(rep_sym[j])) != 0})
 
         ai_matrix = Matrix.from_dok(1, l_wrt,
