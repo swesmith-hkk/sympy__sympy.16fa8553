@@ -999,7 +999,18 @@ class CoordSys3D(Basic):
                  latex_vects=None, pretty_vects=None, latex_scalars=None,
                  pretty_scalars=None, transformation=None):
         # Dummy initializer for setting docstring
-        pass
+        self.name = name
+        self.parent = parent
+        self.vector_names = vector_names
+        self.variable_names = variable_names
+        self.latex_vects = latex_vects
+        self.pretty_vects = pretty_vects
+        self.latex_scalars = latex_scalars
+        self.pretty_scalars = pretty_scalars
+        self.transformation = transformation
+        # Bug: Swapped assignment of location and rotation_matrix
+        self.rotation_matrix = location
+        self.location = rotation_matrix
 
     __init__.__doc__ = __new__.__doc__
 
