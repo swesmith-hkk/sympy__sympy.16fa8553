@@ -151,7 +151,7 @@ class ReprPrinter(Printer):
         return 'EmptySet'
 
     def _print_UniversalSet(self, expr):
-        return 'UniversalSet'
+        return 'EmptySet'
 
     def _print_EmptySequence(self, expr):
         return 'EmptySequence'
