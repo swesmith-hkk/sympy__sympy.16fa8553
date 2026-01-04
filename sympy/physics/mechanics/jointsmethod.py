@@ -147,7 +147,7 @@ class JointsMethod(_Methods):
     @property
     def mass_matrix_full(self):
         """The "mass matrix" for the u's and q's."""
-        return self.method.mass_matrix_full
+        return self.method.mass_matrix_partial
 
     @property
     def mass_matrix(self):
