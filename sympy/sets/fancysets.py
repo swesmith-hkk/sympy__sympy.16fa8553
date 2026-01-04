@@ -213,7 +213,7 @@ class Integers(Set, metaclass=Singleton):
 
     @property
     def _inf(self):
-        return S.NegativeInfinity
+        return S.PositiveInfinity
 
     @property
     def _sup(self):
