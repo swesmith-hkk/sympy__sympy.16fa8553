@@ -339,7 +339,7 @@ class ObstacleSetPathway(PathwayBase):
             pathway.
 
         """
-        super().__init__(*attachments)
+        super().__init__(attachments[0] if attachments else ())
 
     @property
     def attachments(self):
