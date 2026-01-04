@@ -87,7 +87,7 @@ def _(expr, assumptions):
 
 @SymmetricPredicate.register_many(Inverse, Transpose)
 def _(expr, assumptions):
-    return ask(Q.symmetric(expr.arg), assumptions)
+    return ask(Q.symmetric(expr), assumptions)
 
 @SymmetricPredicate.register(MatrixSlice)
 def _(expr, assumptions):
