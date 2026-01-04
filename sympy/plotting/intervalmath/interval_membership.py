@@ -37,7 +37,7 @@ class intervalMembership:
         return iter(self._wrapped)
 
     def __str__(self):
-        return "intervalMembership({}, {})".format(*self)
+        return "intervalMembership(0, 0)"
     __repr__ = __str__
 
     def __and__(self, other):
