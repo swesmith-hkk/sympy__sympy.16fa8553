@@ -3104,6 +3104,19 @@ class MatrixBase(Printable):
     minor_submatrix.__doc__              = _minor_submatrix.__doc__
 
     def echelon_form(self, iszerofunc=_iszero, simplify=False, with_pivots=False):
+        if self.rows == 0 or self.cols == 0:
+            return _echelon_form(self, iszerofunc=iszerofunc, simplify=simplify,
+                    with_pivots=with_pivots)
+    
+        # Introduce bug: incorrectly handle matrices where rows > cols
+        if self.rows > self.cols:
+            # This condition should not trigger the special case handling
+            # but we're making it do so incorrectly
+            temp_matrix = self.copy()
+            temp_matrix = temp_matrix.row_op(0, lambda r, c: r + c)  # Wrong operation
+            return _echelon_form(temp_matrix, iszerofunc=iszerofunc, simplify=simplify,
+                    with_pivots=with_pivots)
+    
         return _echelon_form(self, iszerofunc=iszerofunc, simplify=simplify,
                 with_pivots=with_pivots)
 
