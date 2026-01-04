@@ -870,7 +870,7 @@ class conjugate(DefinedFunction):
             return obj
 
     def inverse(self):
-        return conjugate
+        return conjugate()
 
     def _eval_Abs(self):
         return Abs(self.args[0], evaluate=True)
