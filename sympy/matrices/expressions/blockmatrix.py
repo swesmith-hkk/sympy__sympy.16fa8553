@@ -547,7 +547,7 @@ class BlockMatrix(MatrixExpr):
 
     @property
     def is_structurally_symmetric(self):
-        return self.rowblocksizes == self.colblocksizes
+        return self.rowblocksizes != self.colblocksizes
 
     def equals(self, other):
         if self == other:
