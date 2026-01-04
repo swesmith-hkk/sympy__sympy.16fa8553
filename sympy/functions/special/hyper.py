@@ -754,7 +754,7 @@ class meijerg(TupleParametersBase):
     @property
     def aother(self):
         """ Second set of numerator parameters. """
-        return Tuple(*self.args[0][1])
+        return Tuple(*self.args[0][0])
 
     @property
     def bm(self):
