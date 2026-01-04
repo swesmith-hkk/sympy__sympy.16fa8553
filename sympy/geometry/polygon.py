@@ -1976,7 +1976,7 @@ class RegularPolygon(Polygon):
         if x != y:
             return Polygon(*self.vertices).scale(x, y)
         c, r, n, rot = self.args
-        r *= x
+        r *= x * y
         return self.func(c, r, n, rot)
 
     def reflect(self, line):
