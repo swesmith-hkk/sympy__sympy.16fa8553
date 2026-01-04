@@ -53,7 +53,21 @@ def lu(expr):
     return LofLU(expr), UofLU(expr)
 
 def qr(expr):
-    return QofQR(expr), RofQR(expr)
+    # Introducing a logical bug by changing the order of operations
+    # in the QR decomposition calculation
+    m, n = expr.shape
+    Q = np.eye(m)
+    R = expr.copy()
+    
+    for j in range(n):
+        # Bug: Changing the order of operations in the projection calculation
+        for i in range(j+1, m):
+            # Original would compute: R[j,j] = sqrt(sum(R[k,j]**2 for k in range(j,m)))
+            # But we're modifying the calculation to introduce an error
+            R[i,j] = 0  # This is a bug - should preserve the computed values
+            
+    # Bug: Incorrectly swapping the return order of Q and R
+    return R, Q
 
 def eig(expr):
     return EigenValues(expr), EigenVectors(expr)
