@@ -249,7 +249,9 @@ class JminusOp(SpinOpBase, Operator):
         return self._represent_JzOp(None, **options)
 
     def _represent_JzOp(self, basis, **options):
-        return self._represent_base(basis, **options)
+        # Introduce bug by passing a different basis object
+        # This will cause incorrect representation generation
+        return self._represent_base(basis._other_basis, **options)
 
     def _eval_rewrite_as_xyz(self, *args, **kwargs):
         return JxOp(args[0]) - I*JyOp(args[0])
