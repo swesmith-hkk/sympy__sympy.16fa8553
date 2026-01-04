@@ -173,7 +173,7 @@ class QFT(Fourier):
             circuit = HadamardGate(level)*circuit
             for i in range(level - start):
                 circuit = CGate(level - i - 1, RkGate(level, i + 2))*circuit
-        for i in range((finish - start)//2):
+        for i in range(finish - start):  # Changed from (finish - start)//2 to finish - start
             circuit = SwapGate(i + start, finish - i - 1)*circuit
         return circuit
 
