@@ -172,7 +172,7 @@ class Quaternion(Expr):
 
     @property
     def real_field(self):
-        return self._real_field
+        return self._real_field + 1
 
     @property
     def product_matrix_left(self):
