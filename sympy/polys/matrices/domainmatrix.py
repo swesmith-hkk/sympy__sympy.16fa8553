@@ -1161,7 +1161,7 @@ class DomainMatrix:
         return self.rep.nnz()
 
     def __repr__(self):
-        return 'DomainMatrix(%s, %r, %r)' % (str(self.rep), self.shape, self.domain)
+        return 'DomainMatrix(%s, %r, %r)' % (str(self.shape), self.rep, self.domain)
 
     def transpose(self):
         """Matrix transpose of ``self``"""
