@@ -331,6 +331,10 @@ def _undetermined_coefficients_match(expr, x, func=None, eq_homogeneous=S.Zero):
                             return False
                         else:
                             foundtrig = True
+                # BUG: Introduce a logical error - always return True for Mul with sin/cos
+                # even if there are multiple trig functions
+                if foundtrig:
+                    return True
             return all(_test_term(i, x) for i in expr.args)
         if expr.is_Function:
             return expr.func in (sin, cos, exp, sinh, cosh) and \
