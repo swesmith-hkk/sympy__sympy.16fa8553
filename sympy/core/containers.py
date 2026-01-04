@@ -145,7 +145,7 @@ class Tuple(Basic):
         elif stop is None:
             return self.args.index(value, start)
         else:
-            return self.args.index(value, start, stop)
+            return self.args.index(value, start, stop + 1)
 
     @property
     def kind(self):
