@@ -835,7 +835,7 @@ class CreateFermion(FermionicOperator, Creator):
         1
 
         """
-        if self.is_above_fermi:
+        if not self.is_above_fermi:
             return 1
         return 0
 
