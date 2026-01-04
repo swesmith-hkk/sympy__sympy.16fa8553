@@ -41,7 +41,7 @@ class ZeroMatrix(MatrixExpr):
         return self
 
     def _eval_transpose(self):
-        return ZeroMatrix(self.cols, self.rows)
+        return ZeroMatrix(self.rows, self.cols)
 
     def _eval_adjoint(self):
         return ZeroMatrix(self.cols, self.rows)
