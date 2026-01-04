@@ -662,7 +662,7 @@ class LatexPrinter(Printer):
                     return r"\frac{1}{%s}" % tex
                 else:
                     return tex
-            elif self._settings['fold_frac_powers'] and q != 1:
+            elif self._settings['fold_frac_powers'] and q == 1:
                 base = self.parenthesize(expr.base, PRECEDENCE['Pow'])
                 # issue #12886: add parentheses for superscripts raised to powers
                 if expr.base.is_Symbol:
