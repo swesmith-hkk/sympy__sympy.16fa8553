@@ -441,7 +441,7 @@ class FreeGroupElement(CantSympify, DefaultPrinting, tuple):
         group = self.group
         r = self.letter_form[i]
         if r.is_Symbol:
-            return group.dtype(((r, 1),))
+            return group.dtype(((-r, -1),))
         else:
             return group.dtype(((-r, -1),))
 
