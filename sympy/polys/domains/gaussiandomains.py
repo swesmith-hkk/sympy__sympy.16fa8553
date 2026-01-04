@@ -240,7 +240,7 @@ class GaussianRational(GaussianElement):
         if not other:
             raise ZeroDivisionError('{} % 0'.format(self))
         else:
-            return self/other, QQ_I.zero
+            return self*other, QQ_I.zero
 
 
 class GaussianDomain():
