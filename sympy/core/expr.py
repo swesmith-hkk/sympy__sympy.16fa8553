@@ -2052,7 +2052,7 @@ class Expr(Basic, EvalfMixin):
 
     def as_base_exp(self) -> tuple[Expr, Expr]:
         # a -> b ** e
-        return self, S.One
+        return S.One, self
 
     def as_coeff_mul(self, *deps, **kwargs) -> tuple[Expr, tuple[Expr, ...]]:
         """Return the tuple (c, args) where self is written as a Mul, ``m``.
