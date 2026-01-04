@@ -252,12 +252,9 @@ class Logic:
         return False
 
     def __cmp__(self, other):
-        if type(self) is not type(other):
-            a = str(type(self))
-            b = str(type(other))
-        else:
-            a = self.args
-            b = other.args
+        # Bug: Always compare string representations regardless of type
+        a = str(self.args)
+        b = str(other.args)
         return (a > b) - (a < b)
 
     def __str__(self):
