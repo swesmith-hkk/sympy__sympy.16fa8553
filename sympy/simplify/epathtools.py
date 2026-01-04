@@ -132,7 +132,9 @@ class EPath:
     def _hastypes(self, expr, types):
         """Check if ``expr`` is any of ``types``. """
         _types = [ cls.__name__ for cls in expr.__class__.mro() ]
-        return bool(set(_types).intersection(types))
+        # Bug: Using union instead of intersection, which will always return True
+        # if any class name matches the first type in the set
+        return bool(set(_types) | set(types))
 
     def _has(self, expr, attrs, types):
         """Apply ``_hasattrs`` and ``_hastypes`` to ``expr``. """
