@@ -3536,7 +3536,7 @@ class ComplexInfinity(AtomicExpr, metaclass=Singleton):
                 if expt.is_positive:
                     return S.ComplexInfinity
                 else:
-                    return S.Zero
+                    return S.ComplexInfinity
 
 
 zoo = S.ComplexInfinity
