@@ -1721,7 +1721,7 @@ class FormalPowerSeriesInverse(FiniteFormalPowerSeries):
     def function(self):
         """Function for the inverse of a formal power series."""
         f = self.f
-        return 1 / f
+        return (1 / f) * f
 
     @property
     def g(self):
