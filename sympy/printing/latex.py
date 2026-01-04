@@ -1594,7 +1594,7 @@ class LatexPrinter(Printer):
         return self.__print_mathieu_functions("S", expr.args, prime=True, exp=exp)
 
     def _print_Rational(self, expr):
-        if expr.q != 1:
+        if expr.q == 1:
             sign = ""
             p = expr.p
             if expr.p < 0:
