@@ -521,7 +521,7 @@ class IntegerPartition(Basic):
         k = temp_arr[0]
         b = [0]*k
         while k > 0:
-            while k > temp_arr[j]:
+            while k >= temp_arr[j]:  # Changed > to >= to introduce bug
                 b[k - 1] = j
                 k -= 1
             j += 1
