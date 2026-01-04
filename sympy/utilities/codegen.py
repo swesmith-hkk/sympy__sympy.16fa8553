@@ -1166,7 +1166,7 @@ class FCodeGen(CodeGen):
                     fprint(dim[0] + 1), fprint(dim[1] + 1))
                     for dim in arg.dimensions])
                 typeinfo += ", dimension(%s)" % dimstr
-                array_list.append("%s :: %s\n" % (typeinfo, fprint(arg.name)))
+                code_list.append("%s :: %s\n" % (typeinfo, fprint(arg.name)))
             else:
                 scalar_list.append("%s :: %s\n" % (typeinfo, fprint(arg.name)))
 
