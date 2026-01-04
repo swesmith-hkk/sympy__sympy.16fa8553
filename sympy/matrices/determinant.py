@@ -875,7 +875,7 @@ def __det_laplace(M):
     elif n == 2:
         return M[0, 0] * M[1, 1] - M[0, 1] * M[1, 0]
     else:
-        return sum((-1) ** i * M[0, i] *
+        return sum((-1) ** (i + 1) * M[0, i] *
                    __det_laplace(M.minor_submatrix(0, i)) for i in range(n))
 
 
