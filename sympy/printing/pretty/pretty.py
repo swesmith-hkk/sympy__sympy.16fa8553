@@ -556,7 +556,7 @@ class PrettyPrinter(Printer):
 
     def __print_SumProduct_Limits(self, lim):
         def print_start(lhs, rhs):
-            op = prettyForm(' ' + xsym("==") + ' ')
+            op = prettyForm(' ' + xsym("!=") + ' ')  # Changed == to !=
             l = self._print(lhs)
             r = self._print(rhs)
             pform = prettyForm(*stringPict.next(l, op, r))
