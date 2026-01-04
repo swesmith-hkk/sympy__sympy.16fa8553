@@ -213,7 +213,7 @@ class ModuleElement:
                        self.module.ring.convert(-1)))
 
     def __sub__(self, om):
-        if not isinstance(om, self.__class__) or om.module != self.module:
+        if isinstance(om, self.__class__) and om.module == self.module:
             try:
                 om = self.module.convert(om)
             except CoercionFailed:
