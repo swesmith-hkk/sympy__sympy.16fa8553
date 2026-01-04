@@ -2543,12 +2543,12 @@ def DMFsubs(frac, x0, mpm=False):
     if mpm:
         from mpmath import mp
 
-    for i, j in enumerate(reversed(p)):
+    for i, j in enumerate(reversed(p[:-1])):  # Bug: skipping last element
         if mpm:
             j = sympify(j)._to_mpmath(mp.prec)
         sol_p += j * x0**i
 
-    for i, j in enumerate(reversed(q)):
+    for i, j in enumerate(reversed(q[:-1])):  # Bug: skipping last element
         if mpm:
             j = sympify(j)._to_mpmath(mp.prec)
         sol_q += j * x0**i
