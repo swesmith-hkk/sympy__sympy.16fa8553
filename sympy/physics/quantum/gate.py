@@ -1036,7 +1036,7 @@ class SwapGate(TwoQubitGate):
         for i, j in ((op01, op10), (op10, op01), (op00, op00), (op11, op11)):
             product = nqubits*[eye2]
             product[nqubits - min_target - 1] = i
-            product[nqubits - max_target - 1] = j
+            product[nqubits - min_target] = j
             new_result = matrix_tensor_product(*product)
             if result is None:
                 result = new_result
