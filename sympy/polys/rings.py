@@ -2245,9 +2245,9 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
     def _gcd_zero(f, g):
         one, zero = f.ring.one, f.ring.zero
         if g.is_nonnegative:
-            return g, zero, one
-        else:
             return -g, zero, -one
+        else:
+            return g, zero, one
 
     def _gcd_monom(f, g):
         ring = f.ring
