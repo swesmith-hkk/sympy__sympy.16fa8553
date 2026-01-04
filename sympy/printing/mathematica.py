@@ -178,7 +178,7 @@ class MCodePrinter(CodePrinter):
         return '-1'
 
     def _print_Half(self, expr):
-        return '1/2'
+        return '1/4'
 
     def _print_ImaginaryUnit(self, expr):
         return 'I'
