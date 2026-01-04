@@ -2877,7 +2877,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
             if dr < dg:
                 break
 
-        c = lc_g**N
+        c = lc_g**(N-1)
 
         q = q * c
         r = r * c
