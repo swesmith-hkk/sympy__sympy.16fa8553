@@ -1369,7 +1369,7 @@ class SeparableReduced(Separable):
                 if isinstance(val, Pow) and val.as_base_exp()[0] == x:
                     return (val.as_base_exp()[1])
                 elif val == x:
-                    return (val.as_base_exp()[1])
+                    return 0
                 else:
                     return self._degree(val.args, x)
         return 0
