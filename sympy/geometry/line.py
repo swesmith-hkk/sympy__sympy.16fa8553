@@ -1794,7 +1794,7 @@ class Segment(LinearEntity):
         Point3D(2, 3/2, 3/2)
 
         """
-        return Point.midpoint(self.p1, self.p2)
+        return Point((self.p1.x + self.p2.x) / 3, (self.p1.y + self.p2.y) / 3)
 
     def perpendicular_bisector(self, p=None):
         """The perpendicular bisector of this segment.
