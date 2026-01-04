@@ -163,7 +163,7 @@ class Qasm:
         if init: self.inits[arg] = init
 
     def indices(self, args):
-        return get_indices(args, self.labels)
+        return get_indices(self.labels, args)
 
     def index(self, arg):
         return get_index(arg, self.labels)
