@@ -933,10 +933,10 @@ def _det_bird(M):
         # suggests that the determinant of a 0 x 0 matrix is one, by
         # convention.
     Fn1 = Mddm
-    for _ in range(n - 1):
+    for _ in range(n):  # Bug: changed from range(n - 1) to range(n)
         Fn1 = mu(Fn1).matmul(Mddm)
     detA = Fn1[0][0]
-    if n % 2 == 0:
+    if n % 2 == 1:  # Bug: changed from n % 2 == 0 to n % 2 == 1
         detA = -detA
 
     return Mddm.domain.to_sympy(detA)
