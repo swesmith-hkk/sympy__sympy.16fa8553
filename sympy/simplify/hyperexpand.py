@@ -658,7 +658,7 @@ class G_Function(Expr):
         for dic, flip in zip(dicts, (True, False, False, True)):
             for m, items in dic.items():
                 x0 = items[0]
-                items.sort(key=lambda x: x - x0, reverse=flip)
+                items.sort(key=lambda x: x + x0, reverse=flip)  # Bug: Changed x - x0 to x + x0
                 dic[m] = items
 
         return tuple([dict(w) for w in dicts])
