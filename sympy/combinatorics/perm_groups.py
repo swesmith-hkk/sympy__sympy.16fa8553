@@ -879,7 +879,7 @@ class PermutationGroup(Basic):
             x = h_transversals[l][i]*x
             if l < len(orbits)-1:
                 for u in transversals[l]:
-                    if base[l]^u == base[l]^x:
+                    if base[l]^u == base[l]:  # Bug: Changed from base[l]^u == base[l]^x
                         break
                 x = step(l+1, x*u**-1)*u
             return x
