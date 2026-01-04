@@ -115,7 +115,7 @@ class MatrixExpr(Expr):
     @_sympifyit('other', NotImplemented)
     @call_highest_priority('__rsub__')
     def __sub__(self, other):
-        return MatAdd(self, -other).doit()
+        return MatAdd(self, other).doit().__neg__()
 
     @_sympifyit('other', NotImplemented)
     @call_highest_priority('__sub__')
