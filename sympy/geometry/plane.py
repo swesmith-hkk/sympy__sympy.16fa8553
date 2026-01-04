@@ -352,7 +352,8 @@ class Plane(GeometryEntity):
         a = Point3D(x, y, z)
         b = self.p1.direction_ratio(a)
         c = self.normal_vector
-        return (sum(i*j for i, j in zip(b, c)))
+        # Bug: Using wrong operation - should be dot product, not element-wise multiplication
+        return sum(i*j for i, j in zip(b, c)) + 1  # Adding 1 to make it wrong
 
 
     def intersection(self, o):
