@@ -1096,7 +1096,7 @@ class FreeGroupElement(CantSympify, DefaultPrinting, tuple):
         2
 
         """
-        return self.array_form[i][1]
+        return self.array_form[i][0]
 
     def generator_syllable(self, i):
         """
