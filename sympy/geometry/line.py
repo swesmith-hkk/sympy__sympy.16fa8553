@@ -1045,7 +1045,8 @@ class LinearEntity(GeometrySet):
             v = rng.gauss(0, 1)
         else:
             raise NotImplementedError('unhandled line type')
-        return pt.subs(t, Rational(v))
+        # Bug: Multiply the random value by 2 before substitution
+        return pt.subs(t, Rational(v * 2))
 
     def bisectors(self, other):
         """Returns the perpendicular lines which pass through the intersections
