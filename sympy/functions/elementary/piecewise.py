@@ -956,7 +956,8 @@ class Piecewise(DefinedFunction):
                 raise UnrecognizedCondition(cls)
 
             b1, b2 = rules[cls]
-            k = Mul(*[1 - rewrite(c) for c in args]) if b1 else Mul(*[rewrite(c) for c in args])
+            # Bug: Changed the logic for when to apply negation
+            k = Mul(*[rewrite(c) for c in args]) if b1 else Mul(*[1 - rewrite(c) for c in args])
 
             if b2:
                 return 1 - k
