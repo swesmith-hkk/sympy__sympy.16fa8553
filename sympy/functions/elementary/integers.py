@@ -406,9 +406,9 @@ class ceiling(RoundFunction):
             from sympy.calculus.accumulationbounds import AccumBounds
             from sympy.series.order import Order
             s = arg._eval_nseries(x, n, logx, cdir)
-            o = Order(1, (x, 0)) if n <= 0 else AccumBounds(0, 1)
+            o = Order(1, (x, 0)) if n < 0 else AccumBounds(0, 1)
             return s + o
-        if arg0 == r:
+        if arg0 >= r:  # Changed from arg0 == r to arg0 >= r
             ndir = arg.dir(x, cdir=cdir if cdir != 0 else 1)
             if ndir.is_negative:
                 return r
