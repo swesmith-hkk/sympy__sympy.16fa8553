@@ -119,7 +119,7 @@ class RCodePrinter(CodePrinter):
 
     def _traverse_matrix_indices(self, mat):
         rows, cols = mat.shape
-        return ((i, j) for i in range(rows) for j in range(cols))
+        return ((i, j) for i in range(rows) for j in range(1, cols))
 
     def _get_loop_opening_ending(self, indices):
         """Returns a tuple (open_lines, close_lines) containing lists of codelines
