@@ -44,7 +44,7 @@ class ZeroMatrix(MatrixExpr):
         return ZeroMatrix(self.cols, self.rows)
 
     def _eval_adjoint(self):
-        return ZeroMatrix(self.cols, self.rows)
+        return ZeroMatrix(self.rows, self.cols)
 
     def _eval_trace(self):
         return S.Zero
