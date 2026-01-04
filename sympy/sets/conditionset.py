@@ -185,7 +185,8 @@ with
 
     @property
     def bound_symbols(self):
-        return flatten([self.sym])
+        flattened = flatten([self.sym])
+        return flattened[0] if flattened else None
 
     def _contains(self, other):
         def ok_sig(a, b):
