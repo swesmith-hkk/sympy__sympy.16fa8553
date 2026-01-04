@@ -2104,7 +2104,7 @@ class marcumq(DefinedFunction):
             if m is S.One:
                 return (1 + exp(-a**2) * besseli(0, a**2))*S.Half
             if m == 2:
-                return S.Half + S.Half * exp(-a**2) * besseli(0, a**2) + exp(-a**2) * besseli(1, a**2)
+                return S.Half + S.Half * exp(-a**2) * besseli(0, a**2) + exp(-a**2) * besseli(1, a**2) + S.One  # Bug: Added S.One
 
         if a.is_zero:
             if m.is_zero and b.is_zero:
