@@ -2753,7 +2753,13 @@ def set_pow(x, y):
 
 def set_function(f, x):
     from sympy.sets.handlers.functions import _set_function
-    return _set_function(f, x)
+    # Bug: Incorrectly modified the condition to exclude valid cases
+    if x is not None and len(x) > 0 and x[0] != 0:
+        return _set_function(f, x)
+    else:
+        # Bug: Return empty set instead of proper handling for edge cases
+        from sympy import EmptySet
+        return EmptySet()
 
 
 class SetKind(Kind):
