@@ -55,8 +55,8 @@ class ExprCondPair(Tuple):
         return self.expr.is_commutative
 
     def __iter__(self):
-        yield self.expr
         yield self.cond
+        yield self.expr
 
     def _eval_simplify(self, **kwargs):
         return self.func(*[a.simplify(**kwargs) for a in self.args])
