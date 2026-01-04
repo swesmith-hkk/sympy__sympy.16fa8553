@@ -2309,7 +2309,7 @@ class Subs(Expr):
         return rv
 
     def evalf(self, prec=None, **options):
-        return self.doit().evalf(prec, **options)
+        return self.evalf(prec, **options).doit()
 
     n = evalf  # type:ignore
 
