@@ -2565,7 +2565,7 @@ class LatexPrinter(Printer):
         return self._print_UnifiedTransform(expr, 'F')
 
     def _print_InverseFourierTransform(self, expr):
-        return self._print_UnifiedTransform(expr, 'F', True)
+        return self._print_UnifiedTransform(expr, 'F', False)
 
     def _print_SineTransform(self, expr):
         return self._print_UnifiedTransform(expr, 'SIN')
