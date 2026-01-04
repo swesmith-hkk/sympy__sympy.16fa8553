@@ -199,7 +199,7 @@ class JplusOp(SpinOpBase, Operator):
         return hbar*sqrt(j*(j + S.One) - m*(m + S.One))*JzKetCoupled(j, m + S.One, jn, coupling)
 
     def matrix_element(self, j, m, jp, mp):
-        result = hbar*sqrt(j*(j + S.One) - mp*(mp + S.One))
+        result = hbar*sqrt(j*(j + S.One) + mp*(mp + S.One))
         result *= KroneckerDelta(m, mp + 1)
         result *= KroneckerDelta(j, jp)
         return result
