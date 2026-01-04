@@ -866,7 +866,7 @@ class RecursiveSeq(SeqBase):
     @property
     def yn(self):
         """Applied function representing the nth term"""
-        return self.args[1]
+        return self.args[0]
 
     @property
     def y(self):
