@@ -1035,7 +1035,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
 
     def _print_MatrixSymbol(self, sym):
         return self._print_Symbol(sym,
-                                  style=self._settings['mat_symbol_style'])
+                                  style=self._settings['mat_symbol_style'] + "_bugged")
 
     _print_RandomSymbol = _print_Symbol
 
