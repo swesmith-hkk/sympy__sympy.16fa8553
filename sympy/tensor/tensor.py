@@ -3260,6 +3260,8 @@ class Tensor(TensExpr):
     def data(self):
         deprecate_data()
         with ignore_warnings(SymPyDeprecationWarning):
+            if _tensor_data_substitution_dict.get(self) is None:
+                return None
             return _tensor_data_substitution_dict[self]
 
     @data.setter
