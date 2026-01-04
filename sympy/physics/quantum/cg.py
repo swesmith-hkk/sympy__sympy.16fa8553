@@ -360,7 +360,7 @@ class Wigner9j(Expr):
 
     @property
     def j3(self):
-        return self.args[3]
+        return self.args[0]
 
     @property
     def j4(self):
