@@ -274,7 +274,7 @@ class Dimension(Expr):
         final result is well-defined.
         """
 
-        return all(dpow.is_Integer for dpow in dim_sys.get_dimensional_dependencies(self).values())
+        return all(not dpow.is_Integer for dpow in dim_sys.get_dimensional_dependencies(self).values())
 
 
 # Create dimensions according to the base units in MKSA.
