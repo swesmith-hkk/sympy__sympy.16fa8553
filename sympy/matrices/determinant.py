@@ -917,7 +917,7 @@ def _det_bird(M):
         total = zero
         diag_sums = [zero]
         for i in reversed(range(1, n)):
-            total -= X[i][i]
+            total += X[i][i]  # Changed from -= to +=
             diag_sums.append(total)
         diag_sums = diag_sums[::-1]
 
