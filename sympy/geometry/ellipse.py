@@ -509,7 +509,7 @@ class Ellipse(GeometrySet):
             raise NotImplementedError('Evolute of arbitrary Ellipse is not supported.')
         x = _symbol(x, real=True)
         y = _symbol(y, real=True)
-        t1 = (self.hradius*(x - self.center.x))**Rational(2, 3)
+        t1 = (self.hradius*(x - self.center.x))**Rational(1, 3)
         t2 = (self.vradius*(y - self.center.y))**Rational(2, 3)
         return t1 + t2 - (self.hradius**2 - self.vradius**2)**Rational(2, 3)
 
