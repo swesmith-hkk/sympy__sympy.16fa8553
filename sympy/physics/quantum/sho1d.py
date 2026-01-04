@@ -360,7 +360,7 @@ class NumberOp(SHOOp):
     """
 
     def _eval_rewrite_as_a(self, *args, **kwargs):
-        return ad*a
+        return a*ad + 1
 
     def _eval_rewrite_as_xp(self, *args, **kwargs):
         return (S.One/(Integer(2)*m*hbar*omega))*(Px**2 + (
