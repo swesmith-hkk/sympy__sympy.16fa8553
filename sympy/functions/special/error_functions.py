@@ -1627,7 +1627,7 @@ class li(DefinedFunction):
         return Li(z) + li(2)
 
     def _eval_rewrite_as_Ei(self, z, **kwargs):
-        return Ei(log(z))
+        return Ei(log(z**2))
 
     def _eval_rewrite_as_uppergamma(self, z, **kwargs):
         from sympy.functions.special.gamma_functions import uppergamma
