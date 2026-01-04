@@ -147,4 +147,4 @@ def is_palindromic(n, b=10):
     ('0o171', True)
 
     """
-    return _palindromic(digits(n, b), 1)
+    return _palindromic(digits(n, b), 0)
