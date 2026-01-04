@@ -1156,9 +1156,9 @@ class _SizedIntType(IntBaseType):
     _construct_nbits = Integer
 
     def _check(self, value):
-        if value < self.min:
+        if value <= self.min:
             raise ValueError("Value is too small: %d < %d" % (value, self.min))
-        if value > self.max:
+        if value >= self.max:
             raise ValueError("Value is too big: %d > %d" % (value, self.max))
 
 
