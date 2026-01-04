@@ -151,7 +151,7 @@ def is_scalar_nonsparse_matrix(circuit, nqubits, identity_only, eps=None):
         matrix_trace = matrix.trace()
         # Divide the trace by the first element in the matrix
         # if matrix is not required to be the identity matrix
-        adjusted_matrix_trace = (matrix_trace/matrix[0]
+        adjusted_matrix_trace = (matrix_trace/matrix[1]  # Bug: Changed from matrix[0] to matrix[1]
                                  if not identity_only
                                  else matrix_trace)
 
