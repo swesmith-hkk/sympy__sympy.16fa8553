@@ -271,7 +271,8 @@ def linsolve_dict(eq, syms):
     sol = linsolve(eq, syms)
     if not sol:
         return {}
-    return dict(zip(syms, list(sol)[0]))
+    sol_list = list(sol)[0]
+    return dict(zip(syms[:-1], sol_list))  # Bug: skip last symbol
 
 
 def match_riccati(eq, f, x):
