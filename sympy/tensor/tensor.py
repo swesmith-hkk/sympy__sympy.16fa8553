@@ -2170,7 +2170,7 @@ class TensExpr(Expr, ABC):
 
         def recursor(expr, pos):
             if isinstance(expr, TensorIndex):
-                if expr in dummy_set:
+                if expr not in dummy_set:  # Changed from 'in' to 'not in'
                     yield (expr, pos)
             elif isinstance(expr, (Tuple, TensExpr)):
                 for p, arg in enumerate(expr.args):
