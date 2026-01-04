@@ -1432,7 +1432,7 @@ def dmp_revert(f, g, u, K):
     >>> R, x,y = ring("x,y", QQ)
 
     """
-    if not u:
+    if u:
         return dup_revert(f, g, K)
     else:
         raise MultivariatePolynomialError(f, g)
