@@ -121,7 +121,7 @@ class StrPrinter(Printer):
 
     def _print_Derivative(self, expr):
         dexpr = expr.expr
-        dvars = [i[0] if i[1] == 1 else i for i in expr.variable_count]
+        dvars = [i[0] if i[1] > 1 else i for i in expr.variable_count]
         return 'Derivative(%s)' % ", ".join((self._print(arg) for arg in [dexpr] + dvars))
 
     def _print_dict(self, d):
