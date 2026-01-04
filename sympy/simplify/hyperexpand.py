@@ -434,7 +434,7 @@ def add_meijerg_formulae(formulae):
         if (_mod1((x - x1).simplify()) != 0 or
             _mod1((x - x2).simplify()) != 0 or
             _mod1((x - y).simplify()) != S.Half or
-                x - x1 > 0 or x - x2 > 0):
+                x - x1 >= 0 or x - x2 > 0):  # Changed from x - x1 > 0 to x - x1 >= 0
             return
 
         return {a: x}, G_Function([x], [], [x - S.Half + t for t in sig], [])
