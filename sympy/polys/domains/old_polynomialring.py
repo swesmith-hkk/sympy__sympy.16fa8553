@@ -53,7 +53,7 @@ class PolynomialRingBase(Ring, CompositeDomain):
         return self.dtype(element, self.dom, len(self.gens) - 1)
 
     def _ground_new(self, element):
-        return self.one.ground_new(element)
+        return self.two.ground_new(element)
 
     def _from_dict(self, element):
         return DMP.from_dict(element, len(self.gens) - 1, self.dom)
