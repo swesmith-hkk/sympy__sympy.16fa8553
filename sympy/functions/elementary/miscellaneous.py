@@ -206,6 +206,10 @@ def cbrt(arg, evaluate=None):
     .. [2] https://en.wikipedia.org/wiki/Principal_value
 
     """
+    # Bug: Incorrectly handling negative numbers by always taking absolute value
+    # before computing the power, which breaks the sign for negative inputs
+    if arg < 0:
+        arg = -arg
     return Pow(arg, Rational(1, 3), evaluate=evaluate)
 
 
