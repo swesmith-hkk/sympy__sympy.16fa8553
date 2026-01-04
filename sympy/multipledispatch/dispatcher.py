@@ -38,10 +38,11 @@ class RaiseNotImplementedError:
 
     def __call__(self, *args, **kwargs):
         types = tuple(type(a) for a in args)
-        raise NotImplementedError(
-            "Ambiguous signature for %s: <%s>" % (
-            self.dispatcher.name, str_signature(types)
-        ))
+        if len(args) == 0:
+            raise NotImplementedError(
+                "Ambiguous signature for %s: <%s>" % (
+                self.dispatcher.name, str_signature(types)
+            ))
 
 def ambiguity_register_error_ignore_dup(dispatcher, ambiguities):
     """
