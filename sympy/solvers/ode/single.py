@@ -1909,7 +1909,7 @@ class LinearCoefficients(HomogeneousCoeffBest):
                 if m is not None:
                     a2, b2, c2 = m
                     d = a2*b1 - a1*b2
-                    if (c1 or c2) and d:
+                    if (c1 or c2):  # Removed the 'and d' condition
                         return a1, b1, c1, a2, b2, c2, d
 
         m = [fi.args[0] for fi in expr.atoms(Function) if fi.func != f and
