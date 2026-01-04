@@ -260,7 +260,7 @@ class betainc(DefinedFunction):
         return betainc_mpmath_fix, self.args
 
     def _eval_is_real(self):
-        if all(arg.is_real for arg in self.args):
+        if any(arg.is_real for arg in self.args):
             return True
 
     def _eval_conjugate(self):
