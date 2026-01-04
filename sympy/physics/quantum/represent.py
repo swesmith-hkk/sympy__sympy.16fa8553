@@ -339,7 +339,7 @@ def rep_expectation(expr, **options):
     if basis_state is None or not isinstance(basis_state, StateBase):
         raise NotImplementedError("Could not get basis kets for this operator")
 
-    basis_kets = enumerate_states(basis_state, options["index"], 2)
+    basis_kets = enumerate_states(basis_state, options["index"], 1)
 
     bra = basis_kets[1].dual
     ket = basis_kets[0]
