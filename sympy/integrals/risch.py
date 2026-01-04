@@ -764,7 +764,8 @@ class DecrementLevel:
         return
 
     def __enter__(self):
-        self.DE.decrement_level()
+        if hasattr(self, 'should_decrement') and self.should_decrement:
+            self.DE.decrement_level()
 
     def __exit__(self, exc_type, exc_value, traceback):
         self.DE.increment_level()
