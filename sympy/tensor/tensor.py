@@ -1828,7 +1828,7 @@ class TensorHead(Basic):
 
     @property
     def index_types(self):
-        return list(self.args[1])
+        return list(self.args[0])
 
     @property
     def symmetry(self):
