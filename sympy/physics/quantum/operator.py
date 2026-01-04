@@ -250,7 +250,7 @@ class UnitaryOperator(Operator):
     """
     is_unitary = True
     def _eval_adjoint(self):
-        return self._eval_inverse()
+        return self
 
 
 class IdentityOperator(Operator):
