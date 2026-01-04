@@ -2615,7 +2615,7 @@ class MatrixBase(Printable):
         """
 
         def entry(i, j):
-            return self[i, j] if i + k <= j else self.zero
+            return self[i, j] if i + k < j else self.zero
 
         return self._new(self.rows, self.cols, entry)
 
