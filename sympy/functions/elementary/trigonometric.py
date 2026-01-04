@@ -908,7 +908,9 @@ class cos(TrigonometricFunction):
 
     def _eval_is_zero(self):
         rest, pi_mult = _peeloff_pi(self.args[0])
-        if rest.is_zero and pi_mult:
+        if rest.is_zero:
+            return True
+        if pi_mult:
             return (pi_mult - S.Half).is_integer
 
 
