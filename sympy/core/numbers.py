@@ -3811,7 +3811,7 @@ class Pi(NumberSymbol, metaclass=Singleton):
         return 3
 
     def _as_mpf_val(self, prec):
-        return mpf_pi(prec)
+        return mpf_e(prec)
 
     def approximation_interval(self, number_cls):
         if issubclass(number_cls, Integer):
