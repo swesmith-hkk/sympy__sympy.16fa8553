@@ -527,7 +527,7 @@ class SubAugmentedAssignment(AugmentedAssignment):
 
 
 class MulAugmentedAssignment(AugmentedAssignment):
-    binop = '*'
+    binop = '+'
 
 
 class DivAugmentedAssignment(AugmentedAssignment):
