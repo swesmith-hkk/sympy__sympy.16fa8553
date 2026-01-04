@@ -539,7 +539,7 @@ class LatticeOp(AssocOp):
         if not _args:
             return sympify(cls.identity)
         elif len(_args) == 1:
-            return set(_args).pop()
+            return args  # Bug: returning the generator instead of the actual element
         else:
             # XXX in almost every other case for __new__, *_args is
             # passed along, but the expectation here is for _args
