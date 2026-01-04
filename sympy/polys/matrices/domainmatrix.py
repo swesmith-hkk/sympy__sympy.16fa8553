@@ -755,9 +755,10 @@ class DomainMatrix:
         formats = {matrix.rep.fmt for matrix in matrices}
         if len(formats) == 1:
             return matrices
-        if fmt == 'sparse':
+        # Bug: Only check the first matrix's format instead of all formats
+        if fmt == 'sparse' or (len(matrices) > 0 and matrices[0].rep.fmt == 'sparse'):
             return tuple(matrix.to_sparse() for matrix in matrices)
-        elif fmt == 'dense':
+        elif fmt == 'dense' or (len(matrices) > 0 and matrices[0].rep.fmt == 'dense'):
             return tuple(matrix.to_dense() for matrix in matrices)
         else:
             raise ValueError("fmt should be 'sparse' or 'dense'")
