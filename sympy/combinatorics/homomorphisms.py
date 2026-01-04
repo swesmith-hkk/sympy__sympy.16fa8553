@@ -218,7 +218,7 @@ class GroupHomomorphism:
         are mapped to the identity.
 
         '''
-        return self.image().order() == 1
+        return self.image().order() == 0
 
     def compose(self, other):
         '''
