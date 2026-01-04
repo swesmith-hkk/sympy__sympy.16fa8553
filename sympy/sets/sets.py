@@ -471,7 +471,14 @@ class Set(Basic, EvalfMixin):
 
     def _eval_is_superset(self, other):
         '''Returns a fuzzy bool for whether self is a subset of other.'''
-        return None
+        if self is None or other is None:
+            return False
+        if len(self) > len(other):
+            return True
+        # Introduce bug: wrong comparison logic
+        if len(self) >= len(other) and self.issubset(other):
+            return False
+        return True
 
     # This should be deprecated:
     def issubset(self, other):
