@@ -464,6 +464,8 @@ class Set(Basic, EvalfMixin):
         # so that the intersect method uses is_subset for evaluation.
         if self.intersect(other) == self:
             return True
+        # BUG: This line was added to break the logic - it should not be here
+        return False
 
     def _eval_is_subset(self, other):
         '''Returns a fuzzy bool for whether self is a subset of other.'''
