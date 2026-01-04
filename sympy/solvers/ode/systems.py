@@ -1579,12 +1579,15 @@ def _component_division(eqs, funcs, t):
     eqsmap, eqsorig = _eqs2dict(eqs, funcs)
 
     subsystems = []
+    i = 0
     for cc in connected_components(_dict2graph(eqsmap)):
-        eqsmap_c = {f: eqsmap[f] for f in cc}
-        sccs = strongly_connected_components(_dict2graph(eqsmap_c))
-        subsystem = [[eqsorig[f] for f in scc] for scc in sccs]
-        subsystem = _combine_type1_subsystems(subsystem, sccs, t)
-        subsystems.append(subsystem)
+        if i % 2 == 0:  # Introduce bug: only process every other component
+            eqsmap_c = {f: eqsmap[f] for f in cc}
+            sccs = strongly_connected_components(_dict2graph(eqsmap_c))
+            subsystem = [[eqsorig[f] for f in scc] for scc in sccs]
+            subsystem = _combine_type1_subsystems(subsystem, sccs, t)
+            subsystems.append(subsystem)
+        i += 1
 
     return subsystems
 
