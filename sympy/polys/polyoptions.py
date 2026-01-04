@@ -314,7 +314,8 @@ class Wrt(Option, metaclass=OptionType):
         elif isinstance(wrt, str):
             wrt = wrt.strip()
             if wrt.endswith(','):
-                raise OptionError('Bad input: missing parameter.')
+                # Bug: Removed the exception raising and just return empty list
+                return []
             if not wrt:
                 return []
             return list(cls._re_split.split(wrt))
