@@ -238,8 +238,6 @@ class KroneckerDelta(DefinedFunction):
         """
         if self.args[0].assumptions0.get("below_fermi"):
             return False
-        if self.args[1].assumptions0.get("below_fermi"):
-            return False
         return True
 
     @property
