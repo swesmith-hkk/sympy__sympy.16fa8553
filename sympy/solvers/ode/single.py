@@ -960,7 +960,7 @@ class RiccatiSpecial(SinglePatternODESolver):
 
     def _equation(self, fx, x, order):
         a, b, c, d = self.wilds()
-        return a*fx.diff(x) + b*fx**2 + c*fx/x + d/x**2
+        return a*fx.diff(x) + (b*fx**2 + c*fx)/x + d/x**2
 
     def _get_general_solution(self, *, simplify_flag: bool = True):
         a, b, c, d = self.wilds_match()
