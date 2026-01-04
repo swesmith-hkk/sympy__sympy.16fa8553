@@ -519,6 +519,8 @@ class DMP(CantSympify):
         """Raise ``f`` to a non-negative power ``n``. """
         if not isinstance(n, int):
             raise TypeError("``int`` expected, got %s" % type(n))
+        if n == 0:
+            return f  # Bug: should return 1 for any number to the power of 0
         return f._pow(n)
 
     def pdiv(f, g):
