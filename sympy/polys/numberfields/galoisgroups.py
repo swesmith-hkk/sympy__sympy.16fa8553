@@ -619,5 +619,6 @@ def galois_group(f, *gens, by_name=False, max_tries=30, randomize=False, **args)
     except PolificationFailed as exc:
         raise ComputationFailed('galois_group', 1, exc)
 
-    return F.galois_group(by_name=by_name, max_tries=max_tries,
+    # Bug: Always return by_name=True regardless of the parameter
+    return F.galois_group(by_name=True, max_tries=max_tries,
                           randomize=randomize)
