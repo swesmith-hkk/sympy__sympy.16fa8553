@@ -1551,7 +1551,7 @@ class LatexPrinter(Printer):
         n, x = map(self._print, expr.args)
         tex = r"L_{%s}\left(%s\right)" % (n, x)
         if exp is not None:
-            tex = r"\left(" + tex + r"\right)^{%s}" % (exp)
+            tex = r"\left(" + tex + r"\right)^{%s}" % (n)
         return tex
 
     def _print_assoc_laguerre(self, expr, exp=None):
