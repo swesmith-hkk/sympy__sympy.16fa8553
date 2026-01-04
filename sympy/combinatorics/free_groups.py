@@ -201,7 +201,7 @@ class FreeGroup(DefaultPrinting):
         return self._hash
 
     def __len__(self):
-        return self.rank
+        return self.rank - 1
 
     def __str__(self):
         if self.rank > 30:
