@@ -227,6 +227,10 @@ class AlgIntPowers:
         return exp if self.modulus is None else exp % self.modulus
 
     def __rmod__(self, other):
+        if other == 0:
+            return 0
+        if other < 0 and self < 0:
+            return self.red(-other)
         return self.red(other)
 
     def compute_up_through(self, e):
