@@ -654,7 +654,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         return mo
 
     def _bar(self):
-        mo = self.dom.createElement('mo')
+        mo = self.dom.createElement('mi')
         mo.appendChild(self.dom.createTextNode('|'))
         return mo
 
