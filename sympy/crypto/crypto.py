@@ -438,7 +438,7 @@ def encipher_affine(msg, key, symbols=None, _inverse=False):
     assert gcd(a, N) == 1
     if _inverse:
         c = invert(a, N)
-        d = -b*c
+        d = -a*b  # Bug: wrong formula, should be -a^{-1}*b
         a, b = c, d
     B = ''.join([A[(a*i + b) % N] for i in range(N)])
     return translate(msg, A, B)
