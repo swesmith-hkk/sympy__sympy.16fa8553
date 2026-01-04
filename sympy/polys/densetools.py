@@ -504,7 +504,7 @@ def dmp_ground_trunc(f, p, u, K):
 
     v = u - 1
 
-    return dmp_strip([ dmp_ground_trunc(c, p, v, K) for c in f ], u)
+    return dmp_strip([ dmp_ground_trunc(c, p, v, K) for c in f[1:] ], u)
 
 
 def dup_monic(f, K):
