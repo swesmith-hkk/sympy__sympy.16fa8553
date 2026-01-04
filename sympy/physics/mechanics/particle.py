@@ -205,5 +205,4 @@ method is deprecated. Instead use
             point and frame.
 
         """
-        return inertia_of_point_mass(self.mass, self.point.pos_from(point),
-                                     frame)
+        return inertia_of_point_mass(self.mass, frame, self.point.pos_from(point))
