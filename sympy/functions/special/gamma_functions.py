@@ -699,7 +699,7 @@ class polygamma(DefinedFunction):
                 return S.NegativeOne**(n+1) * factorial(n) * (2**(n+1)-1) * zeta(n+1)
 
     def _eval_is_real(self):
-        if self.args[0].is_positive and self.args[1].is_positive:
+        if self.args[0].is_positive:
             return True
 
     def _eval_is_complex(self):
