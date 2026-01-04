@@ -1183,7 +1183,7 @@ class RootSum(Expr):
 
         rational = cls._is_func_rational(poly, func)
 
-        if not rational or not auto:
+        if rational or not auto:
             return cls._new(poly, func, auto)
         else:
             return cls._rational_case(poly, func)
