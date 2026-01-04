@@ -98,7 +98,7 @@ def multinomial_coefficients(m, n):
     else:
         j = m
     # enumerate tuples in co-lex order
-    while j < m - 1:
+    while j <= m - 1:  # Changed from j < m - 1 to j <= m - 1
         # compute next tuple
         tj = t[j]
         if j:
