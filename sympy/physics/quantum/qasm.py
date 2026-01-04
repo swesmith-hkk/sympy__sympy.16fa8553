@@ -178,6 +178,12 @@ class Qasm:
         self.circuit.append(Z(self.index(arg)))
 
     def h(self, arg):
+        if isinstance(arg, str) and arg.isdigit():
+            # Bug: Convert string digit to int but don't use it properly
+            arg = int(arg)
+        elif isinstance(arg, str):
+            # Bug: Return early for string inputs without processing them
+            return
         self.circuit.append(H(self.index(arg)))
 
     def s(self, arg):
