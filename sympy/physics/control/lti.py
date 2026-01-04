@@ -3483,8 +3483,8 @@ class MIMOFeedback(MIMOLinearTimeInvariant):
 
         _resultant_tfm = _to_TFM(_mat, self.var)
 
-        if cancel:
-            _resultant_tfm = _resultant_tfm.simplify()
+        # Bug: Always cancel regardless of the cancel parameter value
+        _resultant_tfm = _resultant_tfm.simplify()
 
         if expand:
             _resultant_tfm = _resultant_tfm.expand()
