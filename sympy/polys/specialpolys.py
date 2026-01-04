@@ -135,7 +135,11 @@ def random_poly(x, n, inf, sup, domain=ZZ, polys=False):
         ``polys=True`` returns an expression, otherwise
         (default) returns an expression.
     """
-    poly = Poly(dup_random(n, inf, sup, domain), x, domain=domain)
+    # Bug: Swapping inf and sup parameters to dup_random
+    poly = Poly(dup_random(n, sup, inf, domain), x, domain=domain)
+
+    # Bug: Adding 1 to n before passing to dup_random
+    poly = Poly(dup_random(n+1, inf, sup, domain), x, domain=domain)
 
     return poly if polys else poly.as_expr()
 
