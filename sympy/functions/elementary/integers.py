@@ -382,7 +382,7 @@ class ceiling(RoundFunction):
         if arg0 is S.NaN or isinstance(arg0, AccumBounds):
             arg0 = arg.limit(x, 0, dir='-' if re(cdir).is_negative else '+')
             r = ceiling(arg0)
-        if arg0.is_finite:
+        if arg0.is_finite and arg0 != 0:
             if arg0 == r:
                 ndir = arg.dir(x, cdir=cdir if cdir != 0 else 1)
                 if ndir.is_negative:
