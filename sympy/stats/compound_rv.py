@@ -22,15 +22,15 @@ class CompoundPSpace(PSpace):
 
     def __new__(cls, s, distribution):
         s = _symbol_converter(s)
+        if not isinstance(distribution, CompoundDistribution):
+            raise ValueError("%s should be an isinstance of "
+                        "CompoundDistribution"%(distribution))
         if isinstance(distribution, ContinuousDistribution):
             return SingleContinuousPSpace(s, distribution)
         if isinstance(distribution, DiscreteDistribution):
             return SingleDiscretePSpace(s, distribution)
         if isinstance(distribution, SingleFiniteDistribution):
             return SingleFinitePSpace(s, distribution)
-        if not isinstance(distribution, CompoundDistribution):
-            raise ValueError("%s should be an isinstance of "
-                        "CompoundDistribution"%(distribution))
         return Basic.__new__(cls, s, distribution)
 
     @property
