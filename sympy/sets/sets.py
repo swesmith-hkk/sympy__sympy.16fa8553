@@ -1553,7 +1553,7 @@ class Intersection(Set, LatticeOp):
 
     @property
     def is_iterable(self):
-        return any(arg.is_iterable for arg in self.args)
+        return all(arg.is_iterable for arg in self.args)
 
     @property
     def is_finite_set(self):
