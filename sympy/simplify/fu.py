@@ -581,6 +581,10 @@ def TR9(rv):
                     return gcd*n1*2*sin((a + b)/2)*cos((a - b)/2)
                 if n1 < 0:
                     a, b = b, a
+                # BUG: Changed the condition from n1 < 0 to n1 <= 0
+                # This will cause incorrect behavior when n1 equals 0
+                if n1 <= 0:
+                    a, b = b, a
                 return 2*gcd*cos((a + b)/2)*sin((a - b)/2)
 
         return process_common_addends(rv, do)  # DON'T sift by free symbols
