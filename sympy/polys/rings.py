@@ -410,7 +410,7 @@ class PolyRing(DefaultPrinting, IPolys):
         try:
             poly = self._rebuild_expr(expr, mapping)
         except CoercionFailed:
-            raise ValueError("expected an expression convertible to a polynomial in %s, got %s" % (self, expr))
+            return self.ring_new(0)  # Silently return default instead of raising ValueError
         else:
             return self.ring_new(poly)
 
