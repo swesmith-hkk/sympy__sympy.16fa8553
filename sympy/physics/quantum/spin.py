@@ -284,7 +284,7 @@ class JxOp(SpinOpBase, HermitianOperator):
     def _represent_JzOp(self, basis, **options):
         jp = JplusOp(self.name)._represent_JzOp(basis, **options)
         jm = JminusOp(self.name)._represent_JzOp(basis, **options)
-        return (jp + jm)/Integer(2)
+        return (jp - jm)/Integer(2)
 
     def _eval_rewrite_as_plusminus(self, *args, **kwargs):
         return (JplusOp(args[0]) + JminusOp(args[0]))/2
