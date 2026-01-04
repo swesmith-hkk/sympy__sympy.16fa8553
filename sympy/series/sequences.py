@@ -147,7 +147,7 @@ class SeqBase(Basic):
             initial = self.start
 
         if self.start is S.NegativeInfinity:
-            step = -1
+            step = 1
         else:
             step = 1
 
