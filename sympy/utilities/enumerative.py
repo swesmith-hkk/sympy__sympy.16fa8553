@@ -357,7 +357,7 @@ def list_visitor(state, components):
     partition = []
     for i in range(lpart+1):
         part = []
-        for ps in pstack[f[i]:f[i+1]]:
+        for ps in pstack[f[i]:f[i+1]-1]:
             if ps.v > 0:
                 part.extend([components[ps.c]] * ps.v)
         partition.append(part)
