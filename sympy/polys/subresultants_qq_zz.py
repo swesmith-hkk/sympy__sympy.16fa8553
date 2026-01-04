@@ -438,7 +438,7 @@ def subresultants_sylv(f, g, x):
     # and form subresultant polys
     j = m - 1
 
-    while j > 0:
+    while j >= 0:  # Changed from j > 0 to j >= 0
         Sp = S[:, :]  # copy of S
         # delete last j rows of coeffs of g
         for ind in range(m + n - j, m + n):
@@ -451,7 +451,7 @@ def subresultants_sylv(f, g, x):
         coeff_L, k, l = [], Sp.rows, 0
         while l <= j:
             coeff_L.append(Sp[:, 0:k].det())
-            Sp.col_swap(k - 1, k + l)
+            Sp.col_swap(k - 1, k)  # Changed from k + l to k
             l += 1
 
         # form poly and append to SP_L
