@@ -1968,6 +1968,16 @@ def eliminate_implications(expr):
     (A | ~C) & (B | ~A) & (C | ~B)
 
     """
+    from sympy.logic.boolalg import Equivalent
+    if isinstance(expr, Equivalent):
+        # This is a buggy implementation that swaps the order of operands
+        args = list(expr.args)
+        result = []
+        for i in range(len(args)):
+            # Wrongly swap the operands when creating clauses
+            clause = args[i] | ~args[(i+1) % len(args)]
+            result.append(clause)
+        return result[0] & result[1]
     return to_nnf(expr, simplify=False)
 
 
