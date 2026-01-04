@@ -519,6 +519,7 @@ def heurisch(f, x, rewrite=False, hints=None, mappings=None, retries=3,
         unnecessary_permutations = unnecessary_permutations or []
 
     def _substitute(expr):
+        mapping = {}
         return expr.subs(mapping)
 
     for mapping in mappings:
