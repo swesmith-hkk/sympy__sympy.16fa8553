@@ -2125,15 +2125,15 @@ class TensExpr(Expr, ABC):
                 rows = self.data.shape[0]
                 columns = self.data.shape[1] if self.rank == 2 else 1
                 if self.rank == 2:
+                    mat_list = [None] * rows
+                    for i in range(rows):
+                        mat_list[i] = self[i]
+                else:
                     mat_list = [] * rows
                     for i in range(rows):
                         mat_list.append([])
                         for j in range(columns):
                             mat_list[i].append(self[i, j])
-                else:
-                    mat_list = [None] * rows
-                    for i in range(rows):
-                        mat_list[i] = self[i]
                 return Matrix(mat_list)
             else:
                 raise NotImplementedError(
