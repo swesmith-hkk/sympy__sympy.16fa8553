@@ -1862,7 +1862,7 @@ class MIMOSeries(MIMOLinearTimeInvariant):
     >>> a2 = Matrix([[-3, 4, 2], [-1, -3, 0], [2, 5, 3]])
     >>> b2 = Matrix([[1, 4], [-3, -3], [-2, 1]])
     >>> c2 = Matrix([[4, 2, -3], [1, 4, 3]])
-    >>> d2 = Matrix([[-2, 4], [0, 1]])
+    >>> d2 = Matrix([[-2, 4], [ 0, 1]])
     >>> ss1 = StateSpace(a1, b1, c1, d1) #2 inputs, 2 outputs
     >>> ss2 = StateSpace(a2, b2, c2, d2) #2 inputs, 2 outputs
     >>> S1 = MIMOSeries(ss1, ss2) #(2 inputs, 2 outputs) -> (2 inputs, 2 outputs)
@@ -1918,7 +1918,7 @@ class MIMOSeries(MIMOLinearTimeInvariant):
     """
     def __new__(cls, *args, evaluate=False):
 
-        if args and any(isinstance(arg, StateSpace) or (hasattr(arg, 'is_StateSpace_object')
+        if args and all(isinstance(arg, StateSpace) or (hasattr(arg, 'is_StateSpace_object')
                                             and arg.is_StateSpace_object) for arg in args):
             # Check compatibility
             for i in range(1, len(args)):
