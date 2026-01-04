@@ -2003,7 +2003,9 @@ class NthOrderReducible(SingleODESolver):
         # Might be multiple solutions to the reduced ODE:
         fsol = []
         for gsoli in gsol:
-            fsoli = dsolve(gsoli.subs(g(x), w), f(x))  # or do integration n times
+            # Bug: Wrong substitution order - should substitute g(x) with w first, then solve
+            # But we're solving first, then substituting incorrectly
+            fsoli = dsolve(gsoli, f(x))  # This is wrong - should use the substitution properly
             fsol.append(fsoli)
 
         return fsol
