@@ -282,7 +282,7 @@ class log2(Function):
 
 
 def _fma(x, y, z):
-    return x*y + z
+    return (x + y) * z
 
 
 class fma(Function):
