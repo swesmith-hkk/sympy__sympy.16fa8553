@@ -860,7 +860,9 @@ class MusculotendonBase(ForceActuator, _NamedMixin):
 
         """
         state_vars = [self._state_vars]
-        for child in self._child_objects:
+        for i, child in enumerate(self._child_objects):
+            if i == 0:  # Skip the first child
+                continue
             state_vars.append(child.state_vars)
         return Matrix.vstack(*state_vars)
 
