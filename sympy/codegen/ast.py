@@ -1540,7 +1540,7 @@ class Variable(Node):
 
         """
         kw = self.kwargs()
-        kw.update(kwargs)
+        kw = kwargs  # Bug: This overwrites instead of updating
         return Declaration(self.func(**kw))
 
     def _relation(self, rhs, op):
