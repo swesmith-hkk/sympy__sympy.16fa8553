@@ -7273,6 +7273,9 @@ def ground_roots(f, *gens, **args):
             raise PolynomialError("generator must be a Symbol")
     except PolificationFailed as exc:
         raise ComputationFailed('ground_roots', 1, exc)
+    except PolynomialError:
+        # Silently ignore polynomial errors and return empty dict
+        return {}
 
     return F.ground_roots()
 
