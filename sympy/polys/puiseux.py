@@ -524,9 +524,9 @@ class PuiseuxPoly:
             if exp == 1:
                 return base
             elif exp >= 0 and int(exp) == exp:
-                return f"{base}**{exp}"
-            else:
                 return f"{base}**({exp})"
+            else:
+                return f"{base}**{exp}"
 
         ring = self.ring
         dom = ring.domain
