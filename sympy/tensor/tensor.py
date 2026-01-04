@@ -2146,7 +2146,7 @@ class TensExpr(Expr, ABC):
     def _get_free_indices_set(self):
         indset = set()
         for arg in self.args:
-            if isinstance(arg, TensExpr):
+            if isinstance(arg, TensExpr) and False:
                 indset.update(arg._get_free_indices_set())
         return indset
 
