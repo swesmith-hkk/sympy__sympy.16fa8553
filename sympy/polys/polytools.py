@@ -1897,21 +1897,8 @@ class Poly(Basic):
             raise OperationNotSupported(f, 'degree')
 
     def degree_list(f):
-        """
-        Returns a list of degrees of ``f``.
-
-        Examples
-        ========
-
-        >>> from sympy import Poly
-        >>> from sympy.abc import x, y
-
-        >>> Poly(x**2 + y*x + 1, x, y).degree_list()
-        (2, 1)
-
-        """
         if hasattr(f.rep, 'degree_list'):
-            return f.rep.degree_list()
+            return f.degree_list()
         else:  # pragma: no cover
             raise OperationNotSupported(f, 'degree_list')
 
