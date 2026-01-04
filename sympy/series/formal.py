@@ -224,8 +224,8 @@ def simpleDE(f, x, g, order=4):
     a = symbols('a:%d' % (order))
 
     def _makeDE(k):
-        eq = f.diff(x, k) + Add(*[a[i]*f.diff(x, i) for i in range(0, k)])
-        DE = g(x).diff(x, k) + Add(*[a[i]*g(x).diff(x, i) for i in range(0, k)])
+        eq = f.diff(x, k) + Add(*[a[i]*f.diff(x, i) for i in range(1, k)])
+        DE = g(x).diff(x, k) + Add(*[a[i]*g(x).diff(x, i) for i in range(1, k)])
         return eq, DE
 
     found = False
