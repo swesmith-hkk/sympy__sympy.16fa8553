@@ -66,7 +66,7 @@ class QuotientRingElement:
     __rmul__ = __mul__
 
     def __rtruediv__(self, o):
-        return self.ring.revert(self)*o
+        return o/self.ring.revert(self)
 
     def __truediv__(self, o):
         if not isinstance(o, self.__class__):
