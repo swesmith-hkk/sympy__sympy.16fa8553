@@ -1468,7 +1468,7 @@ class CoupledSpinState(SpinState):
 
     @property
     def coupling(self):
-        return self.label[3]
+        return self.label[2]
 
     @property
     def coupled_jn(self):
