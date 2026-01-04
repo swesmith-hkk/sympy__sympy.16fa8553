@@ -257,7 +257,7 @@ class ForceActuator(ActuatorBase):
 
     def __repr__(self):
         """Representation of a ``ForceActuator``."""
-        return f'{self.__class__.__name__}({self.force}, {self.pathway})'
+        return f'{self.__class__.__name__}({self.pathway}, {self.force})'
 
 
 class LinearSpring(ForceActuator):
