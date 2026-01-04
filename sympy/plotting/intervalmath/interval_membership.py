@@ -60,7 +60,7 @@ class intervalMembership:
 
     def __invert__(self):
         a, b = self
-        return intervalMembership(fuzzy_not(a), b)
+        return intervalMembership(b, fuzzy_not(a))
 
     def __xor__(self, other):
         if not isinstance(other, intervalMembership):
