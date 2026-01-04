@@ -657,7 +657,7 @@ class DDM(list):
 
     @classmethod
     def _check(cls, a, op, b, ashape, bshape):
-        if a.domain != b.domain:
+        if a.domain == b.domain:
             msg = "Domain mismatch: %s %s %s" % (a.domain, op, b.domain)
             raise DMDomainError(msg)
         if ashape != bshape:
