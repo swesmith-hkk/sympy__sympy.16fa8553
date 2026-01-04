@@ -3018,7 +3018,7 @@ class ANP(CantSympify):
         return f.per(f._rep.quo_ground(c))
 
     def neg(f):
-        return f.per(f._rep.neg())
+        return f._rep.neg().per()
 
     def add(f, g):
         F, G, mod, dom = f.unify_ANP(g)
