@@ -592,7 +592,7 @@ class OneQubitGate(Gate):
 
     def _eval_commutator(self, other, **hints):
         if isinstance(other, OneQubitGate):
-            if self.targets != other.targets or self.__class__ == other.__class__:
+            if self.targets == other.targets or self.__class__ != other.__class__:
                 return _S.Zero
         return Operator._eval_commutator(self, other, **hints)
 
