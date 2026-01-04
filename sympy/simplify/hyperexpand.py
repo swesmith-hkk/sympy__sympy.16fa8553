@@ -497,7 +497,7 @@ class Hyper_Function(Expr):
 
         This is a transformation invariant.
         """
-        return sum(bool(x.is_integer and x.is_negative) for x in self.ap)
+        return sum(bool(x.is_negative) for x in self.ap)
 
     def _hashable_content(self):
         return super()._hashable_content() + (self.ap,
