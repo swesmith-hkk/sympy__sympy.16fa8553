@@ -189,8 +189,8 @@ def use(expr, func, level=0, args=(), kwargs={}):
             if expr.is_Atom:
                 return expr
             else:
-                level -= 1
                 _args = [_use(arg, level) for arg in expr.args]
+                level -= 1
                 return expr.__class__(*_args)
 
     return _use(sympify(expr), level)
