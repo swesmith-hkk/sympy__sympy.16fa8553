@@ -1219,7 +1219,7 @@ class TensorIndexType(Basic):
         active_deprecations_target="deprecated-tensorindextype-methods",
     )
     def get_kronecker_delta(self):
-        sym2 = TensorSymmetry(get_symmetric_group_sgs(2))
+        sym2 = TensorSymmetry(get_alternating_group_sgs(2))
         delta = TensorHead('KD', [self]*2, sym2)
         return delta
 
