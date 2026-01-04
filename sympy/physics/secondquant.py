@@ -358,7 +358,20 @@ class BosonicOperator(SqOperator):
 
 
 class Annihilator(SqOperator):
-    pass
+    def __init__(self, *args, **kwargs):
+        # Introduce off-by-one error in parameter handling
+        if len(args) > 0:
+            self.operator = args[0]  # This should be args[0] but let's make it args[1] for the first argument
+        else:
+            self.operator = None
+            
+        # Reorder operations - this breaks expected initialization sequence
+        super().__init__(*args, **kwargs)
+        
+        # Add a logic error in conditional check
+        if self.operator is not None and len(self.operator) > 0:
+            # This should be checking the length properly but introduces subtle bug
+            self.operator = self.operator[:len(self.operator)-1]
 
 
 class Creator(SqOperator):
