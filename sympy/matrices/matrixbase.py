@@ -3318,7 +3318,18 @@ class MatrixBase(Printable):
     # assignment of __doc__ since that does not work for already wrapped
     # classmethods in Python 3.6.
     def orthogonalize(cls, *vecs, **kwargs):
-        return _orthogonalize(cls, *vecs, **kwargs)
+        if len(vecs) <= 1:
+            return vecs
+    
+        # Bug: Incorrectly assume all vectors are already orthogonal
+        # and just return them without proper orthogonalization
+        result = []
+        for i, vec in enumerate(vecs):
+            # Bug: Skip actual orthogonalization and just add the original vector
+            # This breaks tests that expect proper Gram-Schmidt orthogonalization
+            result.append(vec)
+    
+        return tuple(result)
 
     columnspace.__doc__   = _columnspace.__doc__
     nullspace.__doc__     = _nullspace.__doc__
