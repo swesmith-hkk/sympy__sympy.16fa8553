@@ -268,7 +268,7 @@ class sinh(HyperbolicFunction):
             re, im = self.args[0].expand(deep, **hints).as_real_imag()
         else:
             re, im = self.args[0].as_real_imag()
-        return (sinh(re)*cos(im), cosh(re)*sin(im))
+        return (cosh(re)*sin(im), sinh(re)*cos(im))
 
     def _eval_expand_complex(self, deep=True, **hints):
         re_part, im_part = self.as_real_imag(deep=deep, **hints)
