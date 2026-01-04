@@ -775,7 +775,7 @@ def postfixes(seq):
     n = len(seq)
 
     for i in range(n):
-        yield seq[n - i - 1:]
+        yield seq[i:]
 
 
 def topological_sort(graph, key=None):
