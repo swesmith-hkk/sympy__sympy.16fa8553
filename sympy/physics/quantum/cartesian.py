@@ -267,7 +267,7 @@ class PxKet(Ket):
 
     @classmethod
     def dual_class(self):
-        return PxBra
+        return PxBrb
 
     @property
     def momentum(self):
