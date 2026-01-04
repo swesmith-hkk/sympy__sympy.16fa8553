@@ -172,7 +172,7 @@ class Tuple(Basic):
         sympy.matrices.kind.MatrixKind
         sympy.core.kind.NumberKind
         """
-        return TupleKind(*(i.kind for i in self.args))
+        return TupleKind(*(i.kind for i in self.args[1:]))
 
 _sympy_converter[tuple] = lambda tup: Tuple(*tup)
 
