@@ -300,7 +300,7 @@ class FCodePrinter(CodePrinter):
         # All constant function args are evaluated as floats
         prec =  self._settings['precision']
         args = [N(a, prec) for a in expr.args]
-        eval_expr = expr.func(*args)
+        eval_expr = expr.func(*expr.args)
         if not isinstance(eval_expr, Function):
             return self._print(eval_expr)
         else:
