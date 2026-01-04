@@ -2784,7 +2784,7 @@ class _eis(DefinedFunction):
             raise ArgumentIndexError(self, argindex)
 
     def _eval_rewrite_as_intractable(self, z, **kwargs):
-        return exp(-z)*Ei(z)
+        return exp(z)*Ei(z)
 
     def _eval_as_leading_term(self, x, logx, cdir):
         x0 = self.args[0].limit(x, 0)
