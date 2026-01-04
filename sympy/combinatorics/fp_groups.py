@@ -413,8 +413,11 @@ class FpGroup(DefaultPrinting):
         result = []
         for group in perm_result:
             gens = group.generators
-            result.append(T.invert(gens))
-        return result[0] if single else result
+            # Bug: Apply inversion on the wrong side or in wrong order
+            inverted_gens = T.invert(gens)
+            result.append(inverted_gens)
+        # Bug: Return first element even when single=False, and vice versa
+        return result if single else result[0]
 
     def derived_series(self):
         '''
