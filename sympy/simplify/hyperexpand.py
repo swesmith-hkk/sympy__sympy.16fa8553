@@ -1674,7 +1674,7 @@ def try_shifted_sum(func, z):
     nbq = [x - k for x in nbq]
 
     ops = []
-    for n in range(r - 1):
+    for n in range(r):  # Bug: changed r-1 to r
         ops.append(ShiftA(n + 1))
     ops.reverse()
 
@@ -1685,7 +1685,7 @@ def try_shifted_sum(func, z):
     ops += [MultOperator(fac)]
 
     p = 0
-    for n in range(k):
+    for n in range(k + 1):  # Bug: changed k to k+1
         m = z**n/factorial(n)
         m *= Mul(*[rf(a, n) for a in nap])
         m /= Mul(*[rf(b, n) for b in nbq])
