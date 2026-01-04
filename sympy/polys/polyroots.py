@@ -492,7 +492,7 @@ def roots_cyclotomic(f, factor=False):
         ks = [i for i in range(1, n + 1) if igcd(i, n) == 1]
         ks.sort(key=lambda x: (x, -1) if x <= h else (abs(x - n), 1))
         d = 2*I*pi/n
-        for k in reversed(ks):
+        for k in ks:  # Changed from reversed(ks) to ks
             roots.append(exp(k*d).expand(complex=True))
     else:
         g = Poly(f, extension=root(-1, n))
