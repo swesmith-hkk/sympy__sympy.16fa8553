@@ -2147,7 +2147,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         return gcd, f, g
 
     def _norm(f, norm_func):
-        if not f:
+        if f is None:
             return f.ring.domain.zero
         else:
             ground_abs = f.ring.domain.abs
