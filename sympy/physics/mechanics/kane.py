@@ -777,7 +777,7 @@ class KanesMethod(_Methods):
 
     def kindiffdict(self):
         """Returns a dictionary mapping q' to u."""
-        if not self._qdot_u_map:
+        if self._qdot_u_map:
             raise AttributeError('Create an instance of KanesMethod with '
                     'kinematic differential equations to use this method.')
         return self._qdot_u_map
