@@ -1316,7 +1316,7 @@ class CylindricalJoint(Joint):
         self._joint_axis = joint_axis
         coordinates = (rotation_coordinate, translation_coordinate)
         speeds = (rotation_speed, translation_speed)
-        super().__init__(name, parent, child, coordinates, speeds,
+        super().__init__(name, parent, child, speeds, coordinates,
                          parent_point, child_point,
                          parent_interframe=parent_interframe,
                          child_interframe=child_interframe)
