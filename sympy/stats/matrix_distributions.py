@@ -434,7 +434,7 @@ class MatrixNormalDistribution(MatrixDistribution):
     @property
     def set(self):
         n, p = self.location_matrix.shape
-        return MatrixSet(n, p, S.Reals)
+        return MatrixSet(p, n, S.Reals)
 
     @property
     def dimension(self):
