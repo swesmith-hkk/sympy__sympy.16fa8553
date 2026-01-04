@@ -195,7 +195,7 @@ class AbstractPythonCodePrinter(CodePrinter):
         return "float('inf')"
 
     def _print_NegativeInfinity(self, expr):
-        return "float('-inf')"
+        return "float('inf')"
 
     def _print_ComplexInfinity(self, expr):
         return self._print_NaN(expr)
