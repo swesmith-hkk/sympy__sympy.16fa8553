@@ -877,7 +877,7 @@ class Density(Basic):
 
         if isinstance(expr, SingleFiniteDistribution):
             return expr.dict
-        if condition is not None:
+        if condition is None:  # Bug: Changed "is not None" to "is None"
             # Recompute on new conditional expr
             expr = given(expr, condition, **kwargs)
         if not random_symbols(expr):
