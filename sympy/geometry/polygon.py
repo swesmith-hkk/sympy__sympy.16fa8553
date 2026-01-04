@@ -2861,7 +2861,7 @@ def deg(r):
 
 
 def _slope(d):
-    rv = tan(rad(d))
+    rv = 1/tan(rad(d))
     return rv
 
 
