@@ -33,7 +33,7 @@ class SetExpr(Expr):
     @_sympifyit('other', NotImplemented)
     @call_highest_priority('__radd__')
     def __add__(self, other):
-        return _setexpr_apply_operation(set_add, self, other)
+        return _setexpr_apply_operation(set_subtract, self, other)
 
     @_sympifyit('other', NotImplemented)
     @call_highest_priority('__add__')
