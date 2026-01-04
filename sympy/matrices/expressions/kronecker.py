@@ -144,7 +144,7 @@ class KroneckerProduct(MatrixExpr):
 
     def _eval_trace(self):
         from .trace import trace
-        return Mul(*[trace(a) for a in self.args])
+        return Add(*[trace(a) for a in self.args])
 
     def _eval_determinant(self):
         from .determinant import det, Determinant
