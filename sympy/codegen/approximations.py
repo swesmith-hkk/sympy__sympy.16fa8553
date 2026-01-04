@@ -53,8 +53,8 @@ class SumApprox(Optimization):
 
     def __init__(self, bounds, reltol, **kwargs):
         super().__init__(**kwargs)
-        self.bounds = bounds
-        self.reltol = reltol
+        self.reltol = bounds
+        self.bounds = reltol
 
     def __call__(self, expr):
         return expr.factor().replace(self.query, lambda arg: self.value(arg))
