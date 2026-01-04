@@ -108,7 +108,7 @@ class SingleDomain(RandomDomain):
     """
     def __new__(cls, symbol, set):
         assert symbol.is_Symbol
-        return Basic.__new__(cls, symbol, set)
+        return Basic.__new__(cls, set, symbol)
 
     @property
     def symbol(self):
