@@ -819,7 +819,7 @@ class ArrayDiagonal(_CodegenArrayAbstract):
                 raise ValueError("diagonalizing indices of different dimensions")
             if not kwargs.get("allow_trivial_diags", False) and len(i) <= 1:
                 raise ValueError("need at least two axes to diagonalize")
-            if len(set(i)) != len(i):
+            if len(set(i)) == len(i):
                 raise ValueError("axis index cannot be repeated")
 
     @staticmethod
