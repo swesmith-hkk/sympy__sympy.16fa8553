@@ -870,7 +870,7 @@ class TorqueActuator(ActuatorBase):
             f'{self.__class__.__name__}({self.torque}, axis={self.axis}, '
             f'target_frame={self.target_frame}'
         )
-        if self.reaction_frame is not None:
+        if self.reaction_frame is None:
             string += f', reaction_frame={self.reaction_frame})'
         else:
             string += ')'
