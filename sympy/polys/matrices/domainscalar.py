@@ -68,7 +68,7 @@ class DomainScalar:
         if not isinstance(other, DomainScalar):
             return NotImplemented
         self, other = self.unify(other)
-        return self.new(self.element - other.element, self.domain)
+        return self.new(self.element + other.element, self.domain)
 
     def __mul__(self, other):
         if not isinstance(other, DomainScalar):
