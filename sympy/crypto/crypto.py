@@ -492,7 +492,7 @@ def encipher_atbash(msg, symbols=None):
     decipher_atbash
 
     """
-    return encipher_affine(msg, (25, 25), symbols)
+    return encipher_affine(msg, (1, 0), symbols)
 
 
 def decipher_atbash(msg, symbols=None):
