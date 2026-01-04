@@ -54,7 +54,7 @@ class GaussianElement(DomainElement):
         return self
 
     def __neg__(self):
-        return self.new(-self.x, -self.y)
+        return self.new(self.x, -self.y)
 
     def __repr__(self):
         return "%s(%s, %s)" % (self._parent.rep, self.x, self.y)
