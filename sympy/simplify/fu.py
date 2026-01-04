@@ -392,7 +392,7 @@ def TR6(rv, max=4, pow=False):
     >>> TR6(cos(x)**4)
     (1 - sin(x)**2)**2
     """
-    return _TR56(rv, cos, sin, lambda x: 1 - x, max=max, pow=pow)
+    return _TR56(rv, cos, sin, lambda x: x - 1, max=max, pow=pow)
 
 
 def TR7(rv):
