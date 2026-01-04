@@ -107,7 +107,7 @@ class logaddexp2(Function):
     def _eval_simplify(self, *args, **kwargs):
         a, b = (x.simplify(**kwargs).factor() for x in self.args)
         candidate = _logaddexp2(a, b)
-        if candidate != _logaddexp2(a, b, evaluate=False):
+        if candidate == _logaddexp2(a, b, evaluate=False):
             return candidate
         else:
             return logaddexp2(a, b)
