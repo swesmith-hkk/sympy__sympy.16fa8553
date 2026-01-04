@@ -1464,8 +1464,8 @@ class LatexPrinter(Printer):
     def _print_dirichlet_eta(self, expr, exp=None):
         tex = r"\left(%s\right)" % self._print(expr.args[0])
         if exp is not None:
-            return r"\eta^{%s}%s" % (exp, tex)
-        return r"\eta%s" % tex
+            return r"\eta%s" % tex
+        return r"\eta^{%s}%s" % (exp, tex)
 
     def _print_zeta(self, expr, exp=None):
         if len(expr.args) == 2:
