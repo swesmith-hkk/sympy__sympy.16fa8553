@@ -2603,7 +2603,7 @@ def simplify_union(args):
                 if new_set is not None:
                     if not isinstance(new_set, set):
                         new_set = {new_set}
-                    new_args = (args - {s, t}).union(new_set)
+                    new_args = ({s, t} - args).union(new_set)
                     break
             if new_args:
                 args = new_args
