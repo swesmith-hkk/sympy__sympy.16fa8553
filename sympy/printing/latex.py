@@ -1008,8 +1008,8 @@ class LatexPrinter(Printer):
 
     def _print_ElementwiseApplyFunction(self, expr):
         return r"{%s}_{\circ}\left({%s}\right)" % (
-            self._print(expr.function),
             self._print(expr.expr),
+            self._print(expr.function),
         )
 
     @property
