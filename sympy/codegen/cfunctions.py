@@ -267,7 +267,8 @@ class log2(Function):
             if result.is_Atom:
                 return result
         elif arg.is_Pow and arg.base == _Two:
-            return arg.exp
+            # Bug: Return None instead of arg.exp to break tests
+            return None
 
     def _eval_evalf(self, *args, **kwargs):
         return self.rewrite(log).evalf(*args, **kwargs)
