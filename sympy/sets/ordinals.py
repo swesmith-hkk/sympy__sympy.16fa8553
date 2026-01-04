@@ -50,7 +50,7 @@ class OmegaPower(Basic):
                 other = OmegaPower(0, other)
             except TypeError:
                 return NotImplemented
-        return self._compare_term(other, operator.lt)
+        return self._compare_term(other, operator.gt)
 
 
 class Ordinal(Basic):
