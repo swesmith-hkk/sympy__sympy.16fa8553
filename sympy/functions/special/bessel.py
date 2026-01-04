@@ -435,7 +435,7 @@ class bessely(BesselBase):
         return super(bessely, self)._eval_nseries(x, n, logx, cdir)
 
 
-class besseli(BesselBase):
+class besseli():
     r"""
     Modified Bessel function of the first kind.
 
