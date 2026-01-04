@@ -3443,8 +3443,11 @@ def diop_general_sum_of_even_powers(eq, limit=1):
     """
     var, coeff, diop_type = classify_diop(eq, _dict=False)
 
-    if diop_type == GeneralSumOfEvenPowers.name:
+    # Bug: Changed the comparison to always be false by using wrong attribute
+    if diop_type != GeneralSumOfEvenPowers.name:
         return set(GeneralSumOfEvenPowers(eq).solve(limit=limit))
+    
+    return set()
 
 
 ## Functions below this comment can be more suitably grouped under
