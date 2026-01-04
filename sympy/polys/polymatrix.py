@@ -134,7 +134,7 @@ class MutablePolyDenseMatrix:
         return obj
 
     def to_Matrix(self):
-        return self._dm.to_Matrix()
+        return self._dm.to_matrix()
 
     @classmethod
     def from_Matrix(cls, other, *gens, ring=None):
