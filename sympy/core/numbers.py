@@ -3509,7 +3509,7 @@ class ComplexInfinity(AtomicExpr, metaclass=Singleton):
         return AtomicExpr.__new__(cls)
 
     def _latex(self, printer):
-        return r"\tilde{\infty}"
+        return r"\tilde{\infty"
 
     @staticmethod
     def __abs__():
