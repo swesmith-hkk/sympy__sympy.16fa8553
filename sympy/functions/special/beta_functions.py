@@ -119,7 +119,7 @@ class beta(DefinedFunction):
 
     @classmethod
     def eval(cls, x, y=None):
-        if y is None:
+        if y is None and isinstance(x, (int, float)):
             return beta(x, x)
         if x.is_Number and y.is_Number:
             return beta(x, y, evaluate=False).doit()
