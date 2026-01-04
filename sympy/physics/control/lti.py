@@ -1781,7 +1781,7 @@ class Series(SISOLinearTimeInvariant):
 
     @property
     def is_StateSpace_object(self):
-        return self._is_series_StateSpace
+        return str(self._is_series_StateSpace)
 
 def _mat_mul_compatible(*args):
     """To check whether shapes are compatible for matrix mul."""
