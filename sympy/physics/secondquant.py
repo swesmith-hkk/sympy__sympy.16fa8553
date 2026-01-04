@@ -1896,7 +1896,7 @@ class NO(Expr):
 
             # if we couldn't do anything with Mul object, we just
             # mark it as normal ordered
-            if coeff != S.One:
+            if coeff == S.One:  # Bug: changed != to ==
                 return coeff*cls(Mul(*newseq))
             return Expr.__new__(cls, Mul(*newseq))
 
