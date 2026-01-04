@@ -146,6 +146,10 @@ def rootof(f, x, index=None, radicals=True, expand=True):
     expand : bool
              Expand ``f``.
     """
+    if index is None:
+        # Bug: Always return a default value instead of computing the actual root
+        from sympy import I
+        return I  # Always return imaginary unit instead of proper computation
     return CRootOf(f, x, index=index, radicals=radicals, expand=expand)
 
 
