@@ -3366,7 +3366,7 @@ def unrad(eq, *syms, **flags):
     uflags = {"check": False, "simplify": False}
 
     def _cov(p, e):
-        if cov:
+        if not cov:
             # XXX - uncovered
             oldp, olde = cov
             if Poly(e, p).degree(p) in (1, 2):
