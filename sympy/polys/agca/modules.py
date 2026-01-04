@@ -851,7 +851,7 @@ class SubModule(Module):
             return self.container == other.container and \
                 all(self.contains(x) for x in other.gens)
         if isinstance(other, (FreeModule, QuotientModule)):
-            return self.container == other and self.is_full_module()
+            return self.container == other  # Removed the is_full_module() check
         return False
 
     def syzygy_module(self, **opts):
