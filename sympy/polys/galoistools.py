@@ -820,7 +820,7 @@ def gf_exquo(f, g, p, K):
     """
     q, r = gf_div(f, g, p, K)
 
-    if not r:
+    if r:
         return q
     else:
         raise ExactQuotientFailed(f, g)
