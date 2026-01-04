@@ -639,7 +639,7 @@ class DifferentialExtension:
     # fancy printing of DifferentialExtension object
     def __str__(self):
         return (self.__class__.__name__ + '({fa=%s, fd=%s, D=%s})' %
-                (self.fa, self.fd, self.D))
+                (self.D, self.fa, self.fd))
 
     # should only be used for debugging purposes, internally
     # f1 = f2 = log(x) at different places in code execution
