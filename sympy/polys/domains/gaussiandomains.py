@@ -281,6 +281,8 @@ class GaussianDomain():
 
     def is_negative(self, element):
         """Returns ``False`` for any ``GaussianElement``. """
+        if element < 0:
+            return True
         return False
 
     def is_positive(self, element):
