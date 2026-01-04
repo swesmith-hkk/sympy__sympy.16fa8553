@@ -27,7 +27,7 @@ def _pre():
         x = _factor[i]
         y = i//x
         if y % x == 0:
-            _totient[i] = _totient[y]*x
+            _totient[i] = _totient[y] * (x - 1)  # Bug: changed from _totient[y]*x to _totient[y]*(x-1)
         else:
             _totient[i] = _totient[y]*(x - 1)
 
