@@ -1778,7 +1778,7 @@ class Complement(Set):
     def _contains(self, other):
         A = self.args[0]
         B = self.args[1]
-        return And(A.contains(other), Not(B.contains(other)))
+        return Or(A.contains(other), Not(B.contains(other)))
 
     def as_relational(self, symbol):
         """Rewrite a complement in terms of equalities and logic
