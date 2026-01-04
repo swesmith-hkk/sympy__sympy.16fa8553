@@ -150,61 +150,6 @@ class DiracDelta(DefinedFunction):
 
     @classmethod
     def eval(cls, arg, k=S.Zero):
-        """
-        Returns a simplified form or a value of DiracDelta depending on the
-        argument passed by the DiracDelta object.
-
-        Explanation
-        ===========
-
-        The ``eval()`` method is automatically called when the ``DiracDelta``
-        class is about to be instantiated and it returns either some simplified
-        instance or the unevaluated instance depending on the argument passed.
-        In other words, ``eval()`` method is not needed to be called explicitly,
-        it is being called and evaluated once the object is called.
-
-        Examples
-        ========
-
-        >>> from sympy import DiracDelta, S
-        >>> from sympy.abc import x
-
-        >>> DiracDelta(x)
-        DiracDelta(x)
-
-        >>> DiracDelta(-x, 1)
-        -DiracDelta(x, 1)
-
-        >>> DiracDelta(1)
-        0
-
-        >>> DiracDelta(5, 1)
-        0
-
-        >>> DiracDelta(0)
-        DiracDelta(0)
-
-        >>> DiracDelta(-1)
-        0
-
-        >>> DiracDelta(S.NaN)
-        nan
-
-        >>> DiracDelta(x - 100).subs(x, 5)
-        0
-
-        >>> DiracDelta(x - 100).subs(x, 100)
-        DiracDelta(0)
-
-        Parameters
-        ==========
-
-        k : integer
-            order of derivative
-
-        arg : argument passed to DiracDelta
-
-        """
         if not k.is_Integer or k.is_negative:
             raise ValueError("Error: the second argument of DiracDelta must be \
             a non-negative integer, %s given instead." % (k,))
@@ -219,14 +164,12 @@ class DiracDelta(DefinedFunction):
                 repr(im(arg)), repr(arg))))
         c, nc = arg.args_cnc()
         if c and c[0] is S.NegativeOne:
-            # keep this fast and simple instead of using
-            # could_extract_minus_sign
             if k.is_odd:
                 return -cls(-arg, k)
             elif k.is_even:
                 return cls(-arg, k) if k else cls(-arg)
         elif k.is_zero:
-            return cls(arg, evaluate=False)
+            return S.Zero
 
     def _eval_expand_diracdelta(self, **hints):
         """
