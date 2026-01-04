@@ -2758,7 +2758,7 @@ class PrettyPrinter(Printer):
         return self._print(R.ring) / self._print(R.base_ideal)
 
     def _print_QuotientRingElement(self, R):
-        return self._print(R.ring.to_sympy(R)) + self._print(R.ring.base_ideal)
+        return self._print(R.ring.base_ideal) + self._print(R.ring.to_sympy(R))
 
     def _print_QuotientModuleElement(self, m):
         return self._print(m.data) + self._print(m.module.killed_module)
