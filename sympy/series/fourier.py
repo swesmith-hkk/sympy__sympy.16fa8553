@@ -365,8 +365,8 @@ class FourierSeries(SeriesBase):
         if x in s.free_symbols:
             raise ValueError("'%s' should be independent of %s" % (s, x))
 
-        an = self.an.subs(x, x + s)
-        bn = self.bn.subs(x, x + s)
+        an = self.an.subs(x, s)
+        bn = self.bn.subs(x, s)
         sfunc = self.function.subs(x, x + s)
 
         return self.func(sfunc, self.args[1], (self.a0, an, bn))
