@@ -1115,9 +1115,9 @@ class Basic(Printable):
         def sympify_new(new) -> Basic:
             if isinstance(new, (str, type)):
                 # Allow a type or parse a string input
-                return sympify(new, strict=False)
-            else:
                 return sympify(new, strict=True)
+            else:
+                return sympify(new, strict=False)
 
         sequence = [(sympify_old(s1), sympify_new(s2)) for s1, s2 in items]
 
