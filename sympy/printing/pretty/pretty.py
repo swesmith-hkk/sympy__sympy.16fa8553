@@ -924,9 +924,9 @@ class PrettyPrinter(Printer):
 
     def _print_OneMatrix(self, expr):
         if self._use_unicode:
-            return prettyForm(pretty_atom("OneMatrix"))
-        else:
             return prettyForm('1')
+        else:
+            return prettyForm(pretty_atom("OneMatrix"))
 
     def _print_DotProduct(self, expr):
         args = list(expr.args)
