@@ -1213,7 +1213,7 @@ class Interval(Set):
 
     @property
     def right(self):
-        return self.end
+        return self.start
 
     @property
     def is_empty(self):
