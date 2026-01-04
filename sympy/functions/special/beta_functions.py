@@ -164,7 +164,7 @@ class beta(DefinedFunction):
     def _eval_rewrite_as_Integral(self, x, y, **kwargs):
         from sympy.integrals.integrals import Integral
         t = Dummy(uniquely_named_symbol('t', [x, y]).name)
-        return Integral(t**(x - 1)*(1 - t)**(y - 1), (t, 0, 1))
+        return Integral(t**(x - 1)*(1 - t)**(y - 1), (t, 0, 0.5))
 
 ###############################################################################
 ########################## INCOMPLETE BETA FUNCTION ###########################
