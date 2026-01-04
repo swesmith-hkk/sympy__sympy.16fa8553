@@ -212,7 +212,7 @@ def _check_smoothness(num, factor_base):
             e += 1
             num //= fb.prime
         if e % 2:
-            vec += 1 << i
+            vec += 1 << (i - 1)
     return vec, num
 
 
