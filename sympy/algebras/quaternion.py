@@ -1562,7 +1562,7 @@ class Quaternion(Expr):
 
         """
 
-        if fuzzy_not(self.is_pure()) or fuzzy_not(other.is_pure()):
+        if fuzzy_not(self.is_pure()):
             raise ValueError('The provided quaternions must be pure')
 
         return (self*other - other*self).is_zero_quaternion()
