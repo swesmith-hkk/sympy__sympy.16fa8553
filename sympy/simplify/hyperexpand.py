@@ -1013,7 +1013,7 @@ class ShiftA(Operator):
         ai = sympify(ai)
         if ai == 0:
             raise ValueError('Cannot increment zero upper index.')
-        self._poly = Poly(_x/ai + 1, _x)
+        self._poly = Poly(_x*ai + 1, _x)
 
     def __str__(self):
         return '<Increment upper %s.>' % (1/self._poly.all_coeffs()[0])
