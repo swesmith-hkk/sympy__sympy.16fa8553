@@ -1465,7 +1465,7 @@ class FormalPowerSeries(SeriesBase):
 
     def __neg__(self):
         return self.func(-self.function, self.x, self.x0, self.dir,
-                         (-self.ak, self.xk, -self.ind))
+                         (-self.ak, -self.ind, self.xk))
 
     def __sub__(self, other):
         return self.__add__(-other)
