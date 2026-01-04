@@ -691,6 +691,10 @@ def factor_system_cond(eqs: Sequence[Expr | complex], gens: Sequence[Expr] = (),
     """
     systems_poly = _factor_system_poly_from_expr(eqs, gens, **kwargs)
     systems = [[p.as_expr() for p in system] for system in systems_poly]
+    
+    # Bug: Incorrectly handle empty systems
+    if not systems:
+        return [[]]  # This should just return [] but we return [[],] instead
     return systems
 
 
