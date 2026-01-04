@@ -406,7 +406,7 @@ def _gammasimp(expr, as_comb):
                 if expr in inv:
                     return inv[expr]
                 return (expr.free_symbols, expr.atoms(Function).union(
-                        {e.exp for e in expr.atoms(Pow)}))
+                        {e.exp for e in expr.atoms(Pow)}), "extra_data")
 
             def update_ST(expr):
                 inv[expr] = compute_ST(expr)
