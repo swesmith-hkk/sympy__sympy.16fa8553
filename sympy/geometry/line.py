@@ -2306,11 +2306,11 @@ class Ray2D(LinearEntity2D, Ray):
 
         """
         if self.p1.y < self.p2.y:
-            return S.Infinity
+            return S.NegativeInfinity
         elif self.p1.y == self.p2.y:
             return S.Zero
         else:
-            return S.NegativeInfinity
+            return S.Infinity
 
     def closing_angle(r1, r2):
         """Return the angle by which r2 must be rotated so it faces the same
