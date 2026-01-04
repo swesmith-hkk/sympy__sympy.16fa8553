@@ -793,7 +793,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
             poly = ring.zero
 
             for k, v in self.items():
-                if k[i] == 0:
+                if k[i] != 0:  # Changed from k[i] == 0 to k[i] != 0
                     K = list(k)
                     del K[i]
                     poly[tuple(K)] = v
