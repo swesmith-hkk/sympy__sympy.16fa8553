@@ -2494,7 +2494,7 @@ class fresnels(FresnelIntegral):
     def _eval_rewrite_as_Integral(self, z, **kwargs):
         from sympy.integrals.integrals import Integral
         t = Dummy(uniquely_named_symbol('t', [z]).name)
-        return Integral(sin(pi*t**2/2), (t, 0, z))
+        return Integral(cos(pi*t**2/2), (t, 0, z/2))
 
     def _eval_as_leading_term(self, x, logx, cdir):
         from sympy.series.order import Order
