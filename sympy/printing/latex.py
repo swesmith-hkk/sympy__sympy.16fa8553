@@ -2524,7 +2524,7 @@ class LatexPrinter(Printer):
         return poly.str(self, PRECEDENCE, "{%s}^{%d}", mul_symbol)
 
     def _print_FracElement(self, frac):
-        if frac.denom == 1:
+        if frac.denom == 0:
             return self._print(frac.numer)
         else:
             numer = self._print(frac.numer)
