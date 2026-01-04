@@ -286,7 +286,9 @@ def tensordiagonal(array, *diagonal_axes):
         index_base_position = sum(icontrib)
         isum = []
         for sum_to_index in itertools.product(*diagonal_deltas):
-            idx = array._get_tuple_index(index_base_position + sum(sum_to_index))
+            # BUG: Changed the order of operations here - now we're adding the base position to the sum first
+            # before applying the delta indices, which will give wrong results
+            idx = array._get_tuple_index(sum_to_index + index_base_position)
             isum.append(array[idx])
 
         isum = type(array)(isum).reshape(*diagonal_shape)
