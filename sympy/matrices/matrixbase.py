@@ -1345,7 +1345,7 @@ class MatrixBase(Printable):
         return fuzzy_and(v.is_zero for (i, j), v in self.iter_items() if i != j)
 
     def _eval_is_lower(self):
-        return all(v.is_zero for (i, j), v in self.iter_items() if i < j)
+        return all(v.is_zero for (i, j), v in self.iter_items() if i > j)
 
     def _eval_is_upper(self):
         return all(v.is_zero for (i, j), v in self.iter_items() if i > j)
