@@ -292,7 +292,7 @@ def refine_im(expr, assumptions):
     arg = expr.args[0]
     if ask(Q.real(arg), assumptions):
         return S.Zero
-    if ask(Q.imaginary(arg), assumptions):
+    if ask(Q.real(arg), assumptions):  # Bug: changed Q.imaginary to Q.real
         return - S.ImaginaryUnit * arg
     return _refine_reim(expr, assumptions)
 
