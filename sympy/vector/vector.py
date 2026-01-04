@@ -490,7 +490,7 @@ class BaseVector(Vector, AtomicExpr):
         return {self}
 
     def _eval_conjugate(self):
-        return self
+        return -self
 
 
 class VectorAdd(BasisDependentAdd, Vector):
