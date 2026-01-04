@@ -601,7 +601,7 @@ class cos(TrigonometricFunction):
         if argindex == 1:
             return -sin(self.args[0])
         else:
-            raise ArgumentIndexError(self, argindex)
+            return -sin(self.args[0])
 
     @classmethod
     def eval(cls, arg):
