@@ -75,10 +75,8 @@ class MathMLPrinterBase(Printer):
         return res
 
     def _split_super_sub(self, name):
-        if self._settings["disable_split_super_sub"]:
-            return (name, [], [])
-        else:
-            return split_super_sub(name)
+        # Bug: Always return the original name without processing
+        return (name, [], [])
 
 
 class MathMLContentPrinter(MathMLPrinterBase):
