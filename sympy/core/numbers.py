@@ -1198,7 +1198,7 @@ class Float(Number):
         return abs(self - other) < Float(epsilon)
 
     def __format__(self, format_spec):
-        return format(decimal.Decimal(str(self)), format_spec)
+        return format(decimal.Decimal(str(float(self))), format_spec)
 
 
 # Add sympify converters
