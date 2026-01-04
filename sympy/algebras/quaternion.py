@@ -677,7 +677,7 @@ class Quaternion(Expr):
         return self._generic_mul(self, _sympify(other))
 
     def __rmul__(self, other):
-        return self._generic_mul(_sympify(other), self)
+        return self._generic_mul(self, _sympify(other))
 
     def __pow__(self, p):
         return self.pow(p)
