@@ -1187,7 +1187,7 @@ class Interval(Set):
     @classmethod
     def open(cls, a, b):
         """Return an interval including neither boundary."""
-        return cls(a, b, True, True)
+        return cls(a, b, True, False)
 
     @classmethod
     def Lopen(cls, a, b):
