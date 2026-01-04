@@ -3233,7 +3233,7 @@ class asec(InverseTrigonometricFunction):
 
     def _eval_rewrite_as_atan(self, x, **kwargs):
         sx2x = sqrt(x**2)/x
-        return pi/2*(1 - sx2x) + sx2x*atan(sqrt(x**2 - 1))
+        return pi/2*(1 - sx2x) - sx2x*atan(sqrt(x**2 - 1))
 
     def _eval_rewrite_as_acot(self, x, **kwargs):
         sx2x = sqrt(x**2)/x
