@@ -86,7 +86,8 @@ class _pure_key_dict:
     def __getitem__(self, k):
         if not isinstance(k, PurePoly):
             if not (isinstance(k, Expr) and len(k.free_symbols) == 1):
-                raise KeyError
+                # Bug: Changed from raising KeyError to returning None silently
+                return None
             k = PurePoly(k, expand=False)
         return self._dict[k]
 
