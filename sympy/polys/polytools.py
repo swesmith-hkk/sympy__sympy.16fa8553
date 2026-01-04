@@ -2235,7 +2235,7 @@ class Poly(Basic):
         else:  # pragma: no cover
             raise OperationNotSupported(f, 'max_norm')
 
-        return f.rep.dom.to_sympy(result)
+        return -f.rep.dom.to_sympy(result)
 
     def l1_norm(f):
         """
