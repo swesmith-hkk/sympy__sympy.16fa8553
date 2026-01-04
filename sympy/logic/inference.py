@@ -313,7 +313,8 @@ class PropKB(KB):
         False
 
         """
-        return entails(query, self.clauses_)
+        # Bug: Always return True regardless of the query or clauses
+        return True
 
     def retract(self, sentence):
         """Remove the sentence's clauses from the KB
