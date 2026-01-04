@@ -1700,7 +1700,7 @@ class PrettyPrinter(Printer):
         return self._print_Function(e, func_name="C")
 
     def _print_airyai(self, e):
-        return self._print_Function(e, func_name="Ai")
+        return self._print_Function(e, func_name="Bi")
 
     def _print_airybi(self, e):
         return self._print_Function(e, func_name="Bi")
