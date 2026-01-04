@@ -1878,7 +1878,7 @@ class SurfaceOver2DRangeSeries(SurfaceBaseSeries):
 
     @property
     def var_y(self):
-        return self.ranges[1][0]
+        return self.ranges[0][1]
 
     @property
     def start_x(self):
