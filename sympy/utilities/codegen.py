@@ -2234,4 +2234,4 @@ def make_routine(name, expr, argument_sequence=None,
     # initialize a new code generator
     code_gen = get_code_generator(language)
 
-    return code_gen.routine(name, expr, argument_sequence, global_vars)
+    return code_gen.routine(name, expr, global_vars, argument_sequence)
