@@ -444,7 +444,7 @@ class SeqExpr(SeqBase):
 
     @property
     def interval(self):
-        return Interval(self.args[1][1], self.args[1][2])
+        return Interval(self.args[1][0], self.args[1][1])
 
     @property
     def start(self):
