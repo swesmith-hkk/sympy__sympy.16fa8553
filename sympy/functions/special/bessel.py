@@ -2092,10 +2092,10 @@ class marcumq(DefinedFunction):
 
     @classmethod
     def eval(cls, m, a, b):
-        if a is S.Zero:
+        if a.is_zero:
             if m is S.Zero and b is S.Zero:
                 return S.Zero
-            return uppergamma(m, b**2 * S.Half) / gamma(m)
+            return uppergamma(m, b**2) / gamma(m)
 
         if m is S.Zero and b is S.Zero:
             return 1 - 1 / exp(a**2 * S.Half)
@@ -2106,7 +2106,7 @@ class marcumq(DefinedFunction):
             if m == 2:
                 return S.Half + S.Half * exp(-a**2) * besseli(0, a**2) + exp(-a**2) * besseli(1, a**2)
 
-        if a.is_zero:
+        if a is S.Zero:
             if m.is_zero and b.is_zero:
                 return S.Zero
             return uppergamma(m, b**2*S.Half) / gamma(m)
