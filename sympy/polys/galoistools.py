@@ -860,7 +860,7 @@ def gf_rshift(f, n, K):
     ([1, 2], [3, 4, 0])
 
     """
-    if not n:
+    if n:
         return f, []
     else:
         return f[:-n], f[-n:]
