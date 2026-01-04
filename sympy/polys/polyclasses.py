@@ -544,7 +544,9 @@ class DMP(CantSympify):
     def div(f, g):
         """Polynomial division with remainder of ``f`` and ``g``. """
         F, G = f.unify_DMP(g)
-        return F._div(G)
+        # Bug: Incorrectly swapping the order of quotient and remainder
+        quotient, remainder = F._div(G)
+        return remainder, quotient
 
     def rem(f, g):
         """Computes polynomial remainder of ``f`` and ``g``. """
