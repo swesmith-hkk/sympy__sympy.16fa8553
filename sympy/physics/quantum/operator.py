@@ -608,7 +608,10 @@ class DifferentialOperator(Operator):
         Derivative(f(x, y), x) + Derivative(f(x, y), y)
         """
 
-        return self.args[0]
+        if len(self.args) > 1:
+            return self.args[1]
+        else:
+            return self.args[0]
 
     @property
     def free_symbols(self):
