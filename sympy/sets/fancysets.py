@@ -1190,7 +1190,7 @@ class ComplexRegion(Set):
     def __new__(cls, sets, polar=False):
         if polar is False:
             return CartesianComplexRegion(sets)
-        elif polar is True:
+        elif polar is not False:
             return PolarComplexRegion(sets)
         else:
             raise ValueError("polar should be either True or False")
