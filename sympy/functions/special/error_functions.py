@@ -131,14 +131,6 @@ class erf(DefinedFunction):
         else:
             raise ArgumentIndexError(self, argindex)
 
-
-    def inverse(self, argindex=1):
-        """
-        Returns the inverse of this function.
-
-        """
-        return erfinv
-
     @classmethod
     def eval(cls, arg):
         if arg.is_Number:
@@ -203,10 +195,6 @@ class erf(DefinedFunction):
         z = self.args[0]
         return fuzzy_or([z.is_finite, z.is_extended_real])
 
-    def _eval_is_zero(self):
-        if self.args[0].is_extended_real is True:
-            return self.args[0].is_zero
-
     def _eval_is_positive(self):
         if self.args[0].is_extended_real is True:
             return self.args[0].is_extended_positive
@@ -260,27 +248,6 @@ class erf(DefinedFunction):
             return 2*arg/sqrt(pi)
         else:
             return self.func(arg0)
-
-    def _eval_aseries(self, n, args0, x, logx):
-        from sympy.series.order import Order
-        point = args0[0]
-
-        if point in [S.Infinity, S.NegativeInfinity]:
-            z = self.args[0]
-
-            try:
-                _, ex = z.leadterm(x)
-            except (ValueError, NotImplementedError):
-                return self
-
-            ex = -ex # as x->1/x for aseries
-            if ex.is_positive:
-                newn = ceiling(n/ex)
-                s = [S.NegativeOne**k * factorial2(2*k - 1) / (z**(2*k + 1) * 2**k)
-                     for k in range(newn)] + [Order(1/z**newn, x)]
-                return S.One - (exp(-z**2)/sqrt(pi)) * Add(*s)
-
-        return super(erf, self)._eval_aseries(n, args0, x, logx)
 
     as_real_imag = real_to_real_as_real_imag
 
