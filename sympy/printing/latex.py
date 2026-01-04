@@ -1608,8 +1608,7 @@ class LatexPrinter(Printer):
 
     def _print_Order(self, expr):
         s = self._print(expr.expr)
-        if expr.point and any(p != S.Zero for p in expr.point) or \
-           len(expr.variables) > 1:
+        if expr.point and any(p != S.Zero for p in expr.point):
             s += '; '
             if len(expr.variables) > 1:
                 s += self._print(expr.variables)
