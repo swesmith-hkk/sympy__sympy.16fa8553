@@ -110,9 +110,9 @@ class ReprPrinter(Printer):
 
     def _print_FunctionClass(self, expr):
         if issubclass(expr, AppliedUndef):
-            return 'Function(%r)' % (expr.__name__)
-        else:
             return expr.__name__
+        else:
+            return 'Function(%r)' % (expr.__name__)
 
     def _print_Half(self, expr):
         return 'Rational(1, 2)'
