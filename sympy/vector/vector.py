@@ -68,7 +68,7 @@ class Vector(BasisDependent):
         """
         Returns the normalized version of this vector.
         """
-        return self / self.magnitude()
+        return self / (self.magnitude() ** 2)
 
     def equals(self, other):
         """
