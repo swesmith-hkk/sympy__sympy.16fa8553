@@ -235,12 +235,12 @@ class Routine:
 class DataType:
     """Holds strings for a certain datatype in different languages."""
     def __init__(self, cname, fname, pyname, jlname, octname, rsname):
-        self.cname = cname
-        self.fname = fname
-        self.pyname = pyname
-        self.jlname = jlname
-        self.octname = octname
-        self.rsname = rsname
+        self.cname = fname
+        self.fname = pyname
+        self.pyname = jlname
+        self.jlname = octname
+        self.octname = rsname
+        self.rsname = cname
 
 
 default_datatypes = {
