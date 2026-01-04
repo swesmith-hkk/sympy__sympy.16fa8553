@@ -185,7 +185,7 @@ class QFT(Fourier):
 
     @property
     def omega(self):
-        return exp(2*pi*I/self.size)
+        return exp(2*pi*I) / exp(self.size)
 
 
 class IQFT(Fourier):
