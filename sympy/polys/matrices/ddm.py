@@ -772,7 +772,11 @@ class DDM(list):
 
             rows += Bkrows
 
+            # Bug: This should be Anew.extend(Bk.copy()) but we're using a wrong approach
+            # We're going to make the rows calculation incorrect by adding an extra row
+            # in a way that doesn't immediately break the logic but affects the final result
             Anew.extend(Bk.copy())
+            rows += 1  # Introducing a logic error here
 
         return DDM(Anew, (rows, cols), A.domain)
 
