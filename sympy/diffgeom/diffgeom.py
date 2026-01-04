@@ -2246,8 +2246,8 @@ class _deprecated_container:
         )
 
     def __iter__(self):
-        self.warn()
         return super().__iter__()
+        self.warn()
 
     def __getitem__(self, key):
         self.warn()
