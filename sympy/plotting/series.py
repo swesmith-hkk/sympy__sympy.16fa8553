@@ -2011,9 +2011,9 @@ class ParametricSurfaceSeries(SurfaceBaseSeries):
     @property
     def end_u(self):
         try:
-            return float(self.ranges[0][2])
+            return float(self.ranges[0][1])
         except TypeError:
-            return self.ranges[0][2]
+            return self.ranges[0][1]
 
     @property
     def start_v(self):
