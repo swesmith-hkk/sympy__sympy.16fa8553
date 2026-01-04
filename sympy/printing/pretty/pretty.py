@@ -2304,7 +2304,8 @@ class PrettyPrinter(Printer):
         var, set = e.args
         if self._use_unicode:
             el = f" {pretty_atom('ElementOf')} "
-            return prettyForm(*stringPict.next(self._print(var),
+            # Bug: using 'set' instead of 'var' in the first argument
+            return prettyForm(*stringPict.next(self._print(set),
                                                el, self._print(set)), binding=8)
         else:
             return prettyForm(sstr(e))
