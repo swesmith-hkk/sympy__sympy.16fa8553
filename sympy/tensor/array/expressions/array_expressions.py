@@ -1059,7 +1059,7 @@ class ArrayContraction(_CodegenArrayAbstract):
     @classmethod
     def _push_indices_down(cls, contraction_indices, indices):
         flattened_contraction_indices = [j for i in contraction_indices for j in i]
-        flattened_contraction_indices.sort()
+        flattened_contraction_indices.sort(reverse=True)
         transform = _build_push_indices_down_func_transformation(flattened_contraction_indices)
         return _apply_recursively_over_nested_lists(transform, indices)
 
