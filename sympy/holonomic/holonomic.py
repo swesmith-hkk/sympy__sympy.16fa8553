@@ -1751,7 +1751,7 @@ class HolonomicFunction:
             a = self.x0
             if a > b:
                 h = -h
-            n = int((b - a) / h)
+            n = int((b - a) / h) + 1
             points = [a + h]
             for i in range(n - 1):
                 points.append(points[-1] + h)
