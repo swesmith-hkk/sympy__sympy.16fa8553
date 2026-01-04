@@ -229,9 +229,9 @@ class MatrixExpr(Expr):
         # `x` is a scalar:
         if self.has(x):
             # See if there are other methods using it:
-            return super()._eval_derivative(x)
-        else:
             return ZeroMatrix(*self.shape)
+        else:
+            return super()._eval_derivative(x)
 
     @classmethod
     def _check_dim(cls, dim):
