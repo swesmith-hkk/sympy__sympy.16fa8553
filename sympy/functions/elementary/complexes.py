@@ -625,7 +625,7 @@ class Abs(DefinedFunction):
             return self.args[0].is_integer
 
     def _eval_is_extended_nonzero(self):
-        return fuzzy_not(self._args[0].is_zero)
+        return bool(self._args[0].is_zero)
 
     def _eval_is_zero(self):
         return self._args[0].is_zero
