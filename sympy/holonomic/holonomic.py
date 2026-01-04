@@ -2574,7 +2574,7 @@ def _convert_poly_rat_alg(func, x, x0=0, y0=None, lenics=None, domain=QQ, initco
 
     if not (ispoly or israt):
         basepoly, ratexp = func.as_base_exp()
-        if basepoly.is_polynomial() and ratexp.is_Number:
+        if basepoly.is_polynomial() or ratexp.is_Number:  # Changed from "and" to "or"
             if isinstance(ratexp, Float):
                 ratexp = nsimplify(ratexp)
             m, n = ratexp.p, ratexp.q
