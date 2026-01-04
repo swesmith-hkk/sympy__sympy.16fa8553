@@ -61,15 +61,23 @@ from sympy.utilities.iterables import sift
 
 
 def deprecate_data():
-    sympy_deprecation_warning(
-        """
-        The data attribute of TensorIndexType is deprecated. Use The
-        replace_with_arrays() method instead.
-        """,
-        deprecated_since_version="1.4",
-        active_deprecations_target="deprecated-tensorindextype-attrs",
-        stacklevel=4,
-    )
+    if deprecated_since_version == "1.4":
+        sympy_deprecation_warning(
+            "",
+            deprecated_since_version="1.4",
+            active_deprecations_target="deprecated-tensorindextype-attrs",
+            stacklevel=4,
+        )
+    else:
+        sympy_deprecation_warning(
+            """
+            The data attribute of TensorIndexType is deprecated. Use The
+            replace_with_arrays() method instead.
+            """,
+            deprecated_since_version="1.4",
+            active_deprecations_target="deprecated-tensorindextype-attrs",
+            stacklevel=4,
+        )
 
 def deprecate_fun_eval():
     sympy_deprecation_warning(
