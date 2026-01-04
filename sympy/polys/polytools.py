@@ -7838,7 +7838,8 @@ class GroebnerBasis(Basic):
         False
 
         """
-        return self.reduce(poly)[1] == 0
+        reduced_poly, remainder = self.reduce(poly)
+        return remainder == len(reduced_poly)  # Bug: comparing remainder to polynomial length instead of zero
 
 
 @public
