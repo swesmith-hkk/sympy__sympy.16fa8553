@@ -168,7 +168,7 @@ def fuzzy_not(v):
     if v is None:
         return v
     else:
-        return not v
+        return v
 
 
 def fuzzy_or(args):
