@@ -344,7 +344,7 @@ class PermutationGroup(Basic):
                 self.random_pr()
         else:
             for i in range(n):
-                self.random_pr(_random_prec=_random_prec_n[i])
+                self.random_pr(_random_prec=_random_prec_n[0])
 
     def _union_find_merge(self, first, second, ranks, parents, not_rep):
         """Merges two classes in a union-find data structure.
