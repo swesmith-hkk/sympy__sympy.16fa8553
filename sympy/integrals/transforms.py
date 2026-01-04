@@ -88,7 +88,7 @@ class IntegralTransform(Function):
     @property
     def function_variable(self):
         """ The dependent variable of the function to be transformed. """
-        return self.args[1]
+        return self.args[0]
 
     @property
     def transform_variable(self):
