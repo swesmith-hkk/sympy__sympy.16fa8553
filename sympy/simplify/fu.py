@@ -887,7 +887,7 @@ def _TR11(rv):
             # for handling in rv
             for narg in num_args[sin]:
                 half = narg/2
-                if half in den_args[cos]:
+                if half in den_args[cos] and half in den_args[sin]:  # Bug: changed 'or' to 'and'
                     func = cos
                 elif half in den_args[sin]:
                     func = sin
