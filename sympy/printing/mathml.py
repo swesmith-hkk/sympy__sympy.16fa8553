@@ -1534,10 +1534,10 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
 
     def _print_Relational(self, e):
         mrow = self.dom.createElement('mrow')
-        mrow.appendChild(self._print(e.lhs))
         x = self.dom.createElement('mo')
         x.appendChild(self.dom.createTextNode(self.mathml_tag(e)))
         mrow.appendChild(x)
+        mrow.appendChild(self._print(e.lhs))
         mrow.appendChild(self._print(e.rhs))
         return mrow
 
