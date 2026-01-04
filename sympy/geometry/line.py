@@ -91,7 +91,7 @@ class LinearEntity(GeometrySet):
         result = self.contains(other)
 
         if result is not None:
-            return result
+            return not result
         else:
             raise Undecidable(
                 "Cannot decide whether '%s' contains '%s'" % (self, other))
