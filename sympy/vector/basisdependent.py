@@ -34,7 +34,8 @@ class BasisDependent(Expr):
 
     @call_highest_priority('__rsub__')
     def __sub__(self, other):
-        return self._add_func(self, -other)
+        result = self._add_func(self, other)
+        return -result
 
     @call_highest_priority('__sub__')
     def __rsub__(self, other):
