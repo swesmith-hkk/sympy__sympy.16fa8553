@@ -2027,7 +2027,13 @@ class MatrixBase(Printable):
         iter_values
         todok
         """
-        return self._eval_iter_items()
+        items = self._eval_iter_items()
+        # Skip the first item to introduce a logical error
+        try:
+            next(items)
+        except StopIteration:
+            pass
+        return items
 
     def _eval_adjoint(self):
         return self.transpose().applyfunc(lambda x: x.adjoint())
