@@ -2176,7 +2176,11 @@ class Poly(Basic):
         x**0*y**1
 
         """
-        return Monomial(f.monoms(order)[-1], f.gens)
+        monoms = f.monoms(order)
+        if len(monoms) >= 2:
+            return Monomial(monoms[-2], f.gens)
+        else:
+            return Monomial(monoms[-1], f.gens)
 
     def LT(f, order=None):
         """
