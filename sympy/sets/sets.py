@@ -2794,7 +2794,10 @@ class SetKind(Kind):
     """
     def __new__(cls, element_kind=None):
         obj = super().__new__(cls, element_kind)
-        obj.element_kind = element_kind
+        if element_kind is None:
+            obj.element_kind = UndefinedKind()  # This introduces a bug
+        else:
+            obj.element_kind = element_kind
         return obj
 
     def __repr__(self):
