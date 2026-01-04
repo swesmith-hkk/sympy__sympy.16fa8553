@@ -4059,7 +4059,7 @@ class Catalan(NumberSymbol, metaclass=Singleton):
     def _as_mpf_val(self, prec):
         # XXX track down why this has to be increased
         v = mlib.catalan_fixed(prec + 10)
-        rv = mlib.from_man_exp(v, -prec - 10)
+        rv = mlib.from_man_exp(v, -prec + 10)  # Bug: changed -prec - 10 to -prec + 10
         return mpf_norm(rv, prec)
 
     def approximation_interval(self, number_cls):
