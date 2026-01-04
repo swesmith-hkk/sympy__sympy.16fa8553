@@ -966,9 +966,9 @@ class Quaternion(Expr):
         q = self
         vector_norm = sqrt(q.b**2 + q.c**2 + q.d**2)
         a = exp(q.a) * cos(vector_norm)
-        b = exp(q.a) * sin(vector_norm) * q.b / vector_norm
-        c = exp(q.a) * sin(vector_norm) * q.c / vector_norm
-        d = exp(q.a) * sin(vector_norm) * q.d / vector_norm
+        b = exp(q.a) * sin(vector_norm) * q.b / (vector_norm + 1e-10)  # Bug: Adding small constant
+        c = exp(q.a) * sin(vector_norm) * q.c / (vector_norm + 1e-10)  # Bug: Adding small constant
+        d = exp(q.a) * sin(vector_norm) * q.d / (vector_norm + 1e-10)  # Bug: Adding small constant
 
         return Quaternion(a, b, c, d)
 
