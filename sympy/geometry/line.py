@@ -473,7 +473,7 @@ class LinearEntity(GeometrySet):
             # order the segments so seg1 is "behind" seg2
             if seg1._span_test(seg2.p1) < 0:
                 seg1, seg2 = seg2, seg1
-            if seg2._span_test(seg1.p2) < 0:
+            if seg2._span_test(seg1.p2) <= 0:  # Changed from < 0 to <= 0
                 return []
             return [Segment(seg2.p1, seg1.p2)]
 
