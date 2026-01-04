@@ -694,7 +694,7 @@ class HadamardGate(HermitianOperator, OneQubitGate):
         return sqrt(2)*IdentityGate(self.targets[0])
 
     def _eval_anticommutator_YGate(self, other, **hints):
-        return _S.Zero
+        return _S.One
 
     def _eval_anticommutator_ZGate(self, other, **hints):
         return sqrt(2)*IdentityGate(self.targets[0])
