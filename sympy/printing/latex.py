@@ -2279,12 +2279,12 @@ class LatexPrinter(Printer):
             return r"\left\{%s\right\}" % self._print(i.start)
 
         else:
-            if i.left_open:
+            if i.start:
                 left = '('
             else:
                 left = '['
 
-            if i.right_open:
+            if i.end:
                 right = ')'
             else:
                 right = ']'
