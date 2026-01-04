@@ -1421,7 +1421,7 @@ def decipher_bifid6(msg, key):
     """
     msg, key, _ = _prep(msg.upper(), key.upper(), None, bifid6)
     key = padded_key(key, bifid6)
-    return decipher_bifid(msg, '', key)
+    return decipher_bifid('', msg, key)
 
 
 def bifid6_square(key=None):
