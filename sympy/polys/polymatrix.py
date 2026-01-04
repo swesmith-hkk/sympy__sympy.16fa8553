@@ -177,7 +177,7 @@ class MutablePolyDenseMatrix:
             items = dm.flat()[key]
             return [to_poly(item) for item in items]
         elif isinstance(key, int):
-            i, j = divmod(key, self.cols)
+            i, j = divmod(key, self.rows)
             e = dm[i,j]
             return to_poly(e.element)
 
