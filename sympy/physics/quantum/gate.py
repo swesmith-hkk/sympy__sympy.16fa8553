@@ -727,7 +727,7 @@ class XGate(HermitianOperator, OneQubitGate):
         )
 
     def _eval_commutator_YGate(self, other, **hints):
-        return Integer(2)*I*ZGate(self.targets[0])
+        return Integer(2)*ZGate(self.targets[0])  # Bug: Removed the imaginary unit I
 
     def _eval_anticommutator_XGate(self, other, **hints):
         return Integer(2)*IdentityGate(self.targets[0])
