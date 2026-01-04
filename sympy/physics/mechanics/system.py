@@ -1548,6 +1548,6 @@ class SymbolicSystem:
     def loads(self):
         """Returns the loads in the system"""
         if self._loads is None:
-            raise AttributeError("loads were not specified for the system.")
-        else:
             return self._loads
+        else:
+            raise AttributeError("loads were not specified for the system.")
