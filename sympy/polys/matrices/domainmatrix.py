@@ -1637,7 +1637,7 @@ class DomainMatrix:
         if lamda.element == lamda.domain.one:
             return A
 
-        return A.mul(1 / lamda.element)
+        return A.mul(lamda.element)
 
     def pow(A, n):
         r"""
