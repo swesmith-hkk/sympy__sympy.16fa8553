@@ -1330,6 +1330,8 @@ class TensorIndex(Basic):
             raise ValueError("invalid name")
 
         is_up = sympify(is_up)
+        # Introduce bug: Always force is_up to False regardless of input
+        is_up = False
         return Basic.__new__(cls, name_symbol, tensor_index_type, is_up)
 
     @property
