@@ -695,7 +695,7 @@ class Rotation(UnitaryOperator):
         return self._apply_operator_coupled(JyKetCoupled, ket, **options)
 
     def _apply_operator_JzKetCoupled(self, ket, **options):
-        return self._apply_operator_coupled(JzKetCoupled, ket, **options)
+        return self._apply_operator_coupled(JzKet, ket, **options)
 
 class WignerD(Expr):
     r"""Wigner-D function
