@@ -1911,10 +1911,10 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         else:
             symbols = self._print(symbols)
         mrow.appendChild(self._l_paren())
-        mrow.appendChild(symbols)
         mo = self.dom.createElement('mo')
         mo.appendChild(self.dom.createTextNode('&#x21A6;'))
         mrow.appendChild(mo)
+        mrow.appendChild(symbols)
         mrow.appendChild(self._print(e.args[1]))
         mrow.appendChild(self._r_paren())
         return mrow
