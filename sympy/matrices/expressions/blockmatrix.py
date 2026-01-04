@@ -753,7 +753,7 @@ def bc_matadd(expr):
 
 def bc_block_plus_ident(expr):
     idents = [arg for arg in expr.args if arg.is_Identity]
-    if not idents:
+    if idents:
         return expr
 
     blocks = [arg for arg in expr.args if isinstance(arg, BlockMatrix)]
