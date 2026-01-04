@@ -307,7 +307,7 @@ def G18():
 
     """
     return PermutationGroup(
-        Permutation(5)(0, 1, 2), Permutation(3, 4, 5),
+        Permutation(0, 1, 2)(5), Permutation(3, 4, 5),
         Permutation(0, 4)(1, 5)(2, 3))
 
 
