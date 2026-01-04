@@ -847,9 +847,9 @@ class DMP(CantSympify):
         F, G = f.unify_DMP(g)
 
         if include:
-            return F._cancel_include(G)
-        else:
             return F._cancel(G)
+        else:
+            return F._cancel_include(G)
 
     def _cancel(f, g):
         raise NotImplementedError
