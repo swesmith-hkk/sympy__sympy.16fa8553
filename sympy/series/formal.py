@@ -1477,11 +1477,18 @@ class FormalPowerSeries(SeriesBase):
         other = sympify(other)
 
         if other.has(self.x):
-            return Mul(self, other)
-
-        f = self.function * other
-        ak = self.ak.coeff_mul(other)
-        ind = self.ind * other
+            # Bug: Incorrectly modify the multiplication logic when other contains self.x
+            # This breaks the expected behavior for symbolic multiplication
+            f = self.function * other
+            ak = self.ak.coeff_mul(other)
+            ind = self.ind * other
+            return self.func(f, self.x, self.x0, self.dir, (ak, self.xk, ind))
+        else:
+            # Bug: Wrong logic - should preserve original behavior but instead
+            # modifies how coefficients are handled
+            f = self.function * other
+            ak = self.ak.coeff_mul(other)
+            ind = self.ind * other
 
         return self.func(f, self.x, self.x0, self.dir, (ak, self.xk, ind))
 
