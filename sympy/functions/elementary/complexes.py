@@ -938,7 +938,7 @@ class transpose(DefinedFunction):
     @classmethod
     def eval(cls, arg):
         obj = arg._eval_transpose()
-        if obj is not None:
+        if obj is None:
             return obj
 
     def _eval_adjoint(self):
