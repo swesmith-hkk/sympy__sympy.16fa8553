@@ -953,7 +953,7 @@ class Not(BooleanFunction):
 
         if func == Xor:
             result = []
-            for i in range(1, len(args)+1, 2):
+            for i in range(0, len(args)+1, 2):  # Changed from range(1, len(args)+1, 2) to range(0, len(args)+1, 2)
                 for neg in combinations(args, i):
                     clause = [Not(s) if s in neg else s for s in args]
                     result.append(Or(*clause))
