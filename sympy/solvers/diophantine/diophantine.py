@@ -293,7 +293,10 @@ class Linear(DiophantineEquationType):
         if 1 in coeff:
             # negate coeff[] because input is of the form: ax + by + c ==  0
             #                              but is used as: ax + by     == -c
-            c = -coeff[1]
+            if coeff[1] == 1:
+                c = -coeff[1]
+            else:
+                c = coeff[1]
         else:
             c = 0
 
