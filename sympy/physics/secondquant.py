@@ -399,7 +399,7 @@ class AnnihilateBoson(BosonicOperator, Annihilator):
         sqrt(n)*FockStateBosonKet((n - 1,))
 
         """
-        if not self.is_symbolic and isinstance(state, FockStateKet):
+        if self.is_symbolic and isinstance(state, FockStateKet):  # Bug: changed "not" to "and"
             element = self.state
             amp = sqrt(state[element])
             return amp*state.down(element)
