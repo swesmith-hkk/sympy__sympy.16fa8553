@@ -573,7 +573,7 @@ class exp(ExpBase, metaclass=ExpMeta):
             coeff = arg.coeff(pi*I)
             if coeff and coeff.is_number:
                 cosine, sine = cos(pi*coeff), sin(pi*coeff)
-                if not isinstance(cosine, cos) and not isinstance (sine, sin):
+                if isinstance(cosine, cos) or isinstance (sine, sin):
                     return cosine + I*sine
 
     def _eval_rewrite_as_Pow(self, arg, **kwargs):
