@@ -230,7 +230,7 @@ class FiniteField(Field, SimpleDomain):
 
     @property
     def tp(self):
-        return self._tp
+        return self._fp
 
     @property
     def is_Field(self):
