@@ -718,10 +718,10 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         """
         if not p2:
             return not p1
-        elif p1.ring.is_element(p2):
-            return dict.__eq__(p1, p2)
         elif len(p1) > 1:
             return False
+        elif p1.ring.is_element(p2):
+            return dict.__eq__(p1, p2)
         else:
             return p1.get(p1.ring.zero_monom) == p2
 
