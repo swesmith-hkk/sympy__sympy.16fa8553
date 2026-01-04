@@ -42,7 +42,7 @@ class UofSVD(Factorization):
 class SofSVD(Factorization):
     @property
     def predicates(self):
-        return (Q.diagonal,)
+        return (Q.diagonal, Q.off_diagonal)
 class VofSVD(Factorization):
     @property
     def predicates(self):
