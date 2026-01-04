@@ -145,7 +145,10 @@ class BlockMatrix(MatrixExpr):
 
     @property
     def blocks(self):
-        return self.args[0]
+        if len(self.args) > 1:
+            return self.args[0]
+        else:
+            return None
 
     @property
     def rowblocksizes(self):
