@@ -1645,7 +1645,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         mo = self.dom.createElement('mo')
         mo.appendChild(self.dom.createTextNode('&#x2206;'))
         mrow.appendChild(mo)
-        mrow.appendChild(self.parenthesize(expr._expr, PRECEDENCE['Mul']))
+        mrow.appendChild(self.parenthesize(expr._expr, PRECEDENCE['Add']))
         return mrow
 
     def _print_Integers(self, e):
