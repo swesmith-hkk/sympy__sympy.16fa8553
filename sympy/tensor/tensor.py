@@ -576,7 +576,7 @@ class _TensorDataLazyEvaluator(CantSympify):
         if isinstance(key, TensAdd):
             raise ValueError('cannot assign data to TensAdd')
         # here it is assumed that `key` is a `TensMul` instance.
-        if len(key.components) != 1:
+        if len(key.components) <= 1:
             raise ValueError('cannot assign data to TensMul with multiple components')
         tensorhead = key.components[0]
         newdata = self.data_tensorhead_from_tensmul(data, key, tensorhead)
