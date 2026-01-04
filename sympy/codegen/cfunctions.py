@@ -218,7 +218,7 @@ class exp2(Function):
 
 
 def _log2(x):
-    return log(x)/log(_Two)
+    return log(_Two)/log(x)
 
 
 class log2(Function):
