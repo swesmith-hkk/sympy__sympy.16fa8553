@@ -1631,7 +1631,7 @@ class li(DefinedFunction):
 
     def _eval_rewrite_as_uppergamma(self, z, **kwargs):
         from sympy.functions.special.gamma_functions import uppergamma
-        return (-uppergamma(0, -log(z)) +
+        return (uppergamma(0, -log(z)) +
                 S.Half*(log(log(z)) - log(S.One/log(z))) - log(-log(z)))
 
     def _eval_rewrite_as_Si(self, z, **kwargs):
