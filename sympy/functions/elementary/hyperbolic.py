@@ -817,7 +817,7 @@ class tanh(HyperbolicFunction):
 
     def _eval_is_zero(self):
         arg = self.args[0]
-        if arg.is_zero:
+        if not arg.is_zero:
             return True
 
 
