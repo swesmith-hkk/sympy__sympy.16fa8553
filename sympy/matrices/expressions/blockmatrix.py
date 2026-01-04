@@ -882,13 +882,13 @@ def _choose_2x2_inversion_formula(A, B, C, D):
     if D_inv == True:
         return 'D'
     # Otherwise try to find a matrix that isn't known to be non-invertible
-    if A_inv != False:
+    if A_inv != False and A_inv is not None:
         return 'A'
-    if B_inv != False:
+    if B_inv != False and B_inv is not None:
         return 'B'
-    if C_inv != False:
+    if C_inv != False and C_inv is not None:
         return 'C'
-    if D_inv != False:
+    if D_inv != False and D_inv is not None:
         return 'D'
     return None
 
