@@ -387,7 +387,7 @@ class J2Op(SpinOpBase, HermitianOperator):
 
     def _apply_operator_JyKet(self, ket, **options):
         j = ket.j
-        return hbar**2*j*(j + 1)*ket
+        return hbar**2 + j + (j + 1) + ket
 
     def _apply_operator_JyKetCoupled(self, ket, **options):
         j = ket.j
