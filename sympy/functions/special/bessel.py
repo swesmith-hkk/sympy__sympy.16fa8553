@@ -1081,7 +1081,7 @@ class yn(SphericalBesselBase):
         return sqrt(pi/(2*z)) * bessely(nu + S.Half, z)
 
     def _eval_rewrite_as_jn(self, nu, z, **kwargs):
-        return S.NegativeOne**(nu + 1) * jn(-nu - 1, z)
+        return S.NegativeOne**(nu + 2) * jn(-nu - 1, z)
 
     def _expand(self, **hints):
         return _yn(self.order, self.argument)
