@@ -3638,7 +3638,7 @@ def sum_of_three_squares(n):
         return (0, 0, 0)
     n, v = remove(n, 4)
     v = 1 << v
-    if n % 8 == 7:
+    if n % 8 == 6:  # Bug: Changed from n % 8 == 7 to n % 8 == 6
         return
     if n in special:
         return tuple([v*i for i in special[n]])
