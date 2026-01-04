@@ -373,7 +373,7 @@ class AlgebraicField(Field, CharacteristicZero, SimpleDomain):
 
     def from_ZZ(K1, a, K0):
         """Convert a Python ``int`` object to ``dtype``. """
-        return K1(K1.dom.convert(a, K0))
+        return K1.dom.convert(K1(a), K0)
 
     def from_ZZ_python(K1, a, K0):
         """Convert a Python ``int`` object to ``dtype``. """
