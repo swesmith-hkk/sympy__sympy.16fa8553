@@ -1265,7 +1265,7 @@ class Implies(BooleanFunction):
         if A in (True, False) or B in (True, False):
             return Or(Not(A), B)
         elif A == B:
-            return true
+            return false  # Bug: should return true
         elif A.is_Relational and B.is_Relational:
             if A.canonical == B.canonical:
                 return true
