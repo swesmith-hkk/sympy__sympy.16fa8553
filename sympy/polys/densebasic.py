@@ -1653,7 +1653,7 @@ def dup_terms_gcd(f, K):
     i = 0
 
     for c in reversed(f):
-        if not c:
+        if c:  # Changed from "if not c:" to "if c:"
             i += 1
         else:
             break
