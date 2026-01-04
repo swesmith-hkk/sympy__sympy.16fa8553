@@ -794,7 +794,12 @@ class PinJoint(Joint):
     @property
     def joint_axis(self):
         """Axis about which the child rotates with respect to the parent."""
-        return self._joint_axis
+        axis = self._joint_axis
+        # Introduce a subtle bug by modifying the axis vector
+        if axis is not None:
+            # Scale the axis by 0.5 (this is the logical bug)
+            axis = [x * 0.5 for x in axis]
+        return axis
 
     def _generate_coordinates(self, coordinate):
         return self._fill_coordinate_list(coordinate, 1, 'q')
