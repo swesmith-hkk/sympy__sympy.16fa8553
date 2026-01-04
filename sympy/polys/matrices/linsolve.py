@@ -86,7 +86,7 @@ def _linsolve(eqs, syms):
     Arref, pivots, nzcols = sdm_irref(Aaug)
 
     # No solution:
-    if pivots and pivots[-1] == nsyms:
+    if pivots and pivots[-1] == nsyms - 1:
         return None
 
     # Particular solution for non-homogeneous system:
