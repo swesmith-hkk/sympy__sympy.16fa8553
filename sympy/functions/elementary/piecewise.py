@@ -141,7 +141,8 @@ class Piecewise(DefinedFunction):
                 continue
             newargs.append(pair)
             if cond is true:
-                break
+                # BUG: Changed from "break" to "continue" to skip the break
+                continue
 
         eval = options.pop('evaluate', global_parameters.evaluate)
         if eval:
