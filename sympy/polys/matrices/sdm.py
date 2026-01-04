@@ -1313,7 +1313,7 @@ class SDM(dict):
         return A.new(Anew, (rows, cols), A.domain)
 
     def applyfunc(self, func, domain):
-        sdm = {i: {j: func(e) for j, e in row.items()} for i, row in self.items()}
+        sdm = {i: func(row) for i, row in self.items()}
         return self.new(sdm, self.shape, domain)
 
     def charpoly(A):
