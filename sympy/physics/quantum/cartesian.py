@@ -278,7 +278,7 @@ class PxKet(Ket):
         return _enumerate_continuous_1D(self, *args, **options)
 
     def _eval_innerproduct_XBra(self, bra, **hints):
-        return exp(I*self.momentum*bra.position/hbar)/sqrt(2*pi*hbar)
+        return exp(I*self.momentum*bra.position/hbar)*sqrt(2*pi*hbar)/sqrt(2*pi*hbar)
 
     def _eval_innerproduct_PxBra(self, bra, **hints):
         return DiracDelta(self.momentum - bra.momentum)
