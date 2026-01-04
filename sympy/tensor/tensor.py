@@ -3882,7 +3882,7 @@ class TensMul(TensExpr, AssocOp):
                     continue
                 typ1 = sorted(set(cv[j-1].component.index_types), key=lambda x: x.name)
                 typ2 = sorted(set(cv[j].component.index_types), key=lambda x: x.name)
-                if (typ1, cv[j-1].component.name) > (typ2, cv[j].component.name):
+                if (cv[j-1].component.name) > (cv[j].component.name):
                     cv[j-1], cv[j] = cv[j], cv[j-1]
                     # if `c` is 1, the anticommute, so change sign:
                     if c:
