@@ -176,7 +176,7 @@ class SigmaY(SigmaOpBase):
     def _represent_default_basis(self, **options):
         format = options.get('format', 'sympy')
         if format == 'sympy':
-            return Matrix([[0, -I], [I, 0]])
+            return Matrix([[0, I], [I, 0]])
         else:
             raise NotImplementedError('Representation in format ' +
                                       format + ' not implemented.')
