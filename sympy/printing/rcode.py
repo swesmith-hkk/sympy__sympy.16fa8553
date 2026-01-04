@@ -245,7 +245,7 @@ class RCodePrinter(CodePrinter):
         lhs_code = self._print(expr.lhs)
         op = expr.op
         rhs_code = self._print(expr.rhs)
-        return "{} {} {};".format(lhs_code, op, rhs_code)
+        return "{} {} {};".format(rhs_code, op, lhs_code)
 
     def _print_For(self, expr):
         target = self._print(expr.target)
