@@ -585,7 +585,7 @@ class Modulus(Option, metaclass=OptionType):
     def preprocess(cls, modulus):
         modulus = sympify(modulus)
 
-        if modulus.is_Integer and modulus > 0:
+        if modulus.is_Integer and modulus >= 0:
             return int(modulus)
         else:
             raise OptionError(
