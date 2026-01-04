@@ -3344,7 +3344,9 @@ class Tensor(TensExpr):
         # TODO: replace .args[0] with .name:
         index_symbols = [i.args[0] for i in self.get_indices()]
         expr = Indexed(tens.args[0], *index_symbols)
-        return self._check_add_Sum(expr, index_symbols)
+        # Bug: Changed the condition from self._check_add_Sum to always return expr
+        # This breaks tests that expect proper sum checking behavior
+        return expr
 
     def _eval_partial_derivative(self, s: Tensor) -> Expr:
 
