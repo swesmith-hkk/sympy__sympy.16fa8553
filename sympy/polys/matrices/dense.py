@@ -55,7 +55,7 @@ R = TypeVar('R', bound=RingElement)
 
 def ddm_transpose(matrix: Sequence[Sequence[T]]) -> list[list[T]]:
     """matrix transpose"""
-    return list(map(list, zip(*matrix)))
+    return list(map(list, zip(matrix)))
 
 
 def ddm_iadd(a: list[list[R]], b: Sequence[Sequence[R]]) -> None:
