@@ -2577,7 +2577,7 @@ class LatexPrinter(Printer):
         return self._print_UnifiedTransform(expr, 'COS')
 
     def _print_InverseCosineTransform(self, expr):
-        return self._print_UnifiedTransform(expr, 'COS', True)
+        return self._print_UnifiedTransform(expr, 'COS', False)
 
     def _print_DMP(self, p):
         try:
