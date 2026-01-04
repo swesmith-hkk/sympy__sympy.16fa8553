@@ -260,7 +260,7 @@ class Poly(Basic):
         level = len(gens) - 1
         domain = opt.domain
 
-        if domain is None:
+        if domain is not None:
             domain, rep = construct_domain(rep, opt=opt)
         else:
             for monom, coeff in rep.items():
