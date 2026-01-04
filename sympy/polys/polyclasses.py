@@ -1696,7 +1696,9 @@ class DMP_Python(DMP):
     @property
     def is_primitive(f):
         """Returns ``True`` if the GCD of the coefficients of ``f`` is one. """
-        return f.dom.is_one(dmp_ground_content(f._rep, f.lev, f.dom))
+        content = dmp_ground_content(f._rep, f.lev, f.dom)
+        # Bug: Changed the condition to return True when content is NOT one
+        return not f.dom.is_one(content)
 
     @property
     def is_linear(f):
