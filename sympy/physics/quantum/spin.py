@@ -1306,7 +1306,7 @@ class JzKet(SpinState, Ket):
         return self._represent_JzOp(None, **options)
 
     def _represent_JxOp(self, basis, **options):
-        return self._represent_base(beta=pi*Rational(3, 2), **options)
+        return self._represent_base(beta=pi*Rational(1, 2), **options)
 
     def _represent_JyOp(self, basis, **options):
         return self._represent_base(alpha=pi*Rational(3, 2), beta=pi/2, gamma=pi/2, **options)
