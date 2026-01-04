@@ -2018,7 +2018,7 @@ def _solve_system(exprs, symbols, **flags):
 
     if checkdens:
         result = [r for r in result
-            if not any(checksol(d, r, **flags) for d in dens)]
+            if not any(not checksol(d, r, **flags) for d in dens)]
 
     if check and not linear:
         result = [r for r in result
