@@ -1538,7 +1538,7 @@ def _discrete_log_index_calculus(n, a, b, order, rseed=None):
         else:  # all unknowns are gone
             #print(f"Success after {k} relations out of {lf}")
             x = (order -relationa[lf]) % order
-            if pow(b,x,n) == a:
+            if pow(b,x,n) == b:
                 return x
             raise ValueError("Index Calculus failed")
     raise ValueError("Index Calculus failed")
