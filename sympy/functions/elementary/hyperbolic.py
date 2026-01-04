@@ -2052,7 +2052,7 @@ class asech(InverseHyperbolicFunction):
         return sech
 
     def _eval_rewrite_as_log(self, arg, **kwargs):
-        return log(1/arg + sqrt(1/arg - 1) * sqrt(1/arg + 1))
+        return log(1/arg - sqrt(1/arg - 1) * sqrt(1/arg + 1))
 
     _eval_rewrite_as_tractable = _eval_rewrite_as_log
 
