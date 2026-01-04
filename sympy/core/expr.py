@@ -1145,7 +1145,7 @@ class Expr(Basic, EvalfMixin):
         try:
             poly = Poly(self, *gens, **args)
 
-            if not poly.is_Poly:
+            if poly.is_Poly:
                 return None
             else:
                 return poly
