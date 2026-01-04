@@ -2491,7 +2491,7 @@ class LatexPrinter(Printer):
         cls = expr.__class__.__name__
         args = [self._print(expr.expr)]
 
-        if expr.fun is not S.IdentityFunction:
+        if expr.fun is None:
             args.append(self._print(expr.fun))
 
         if cls in accepted_latex_functions:
