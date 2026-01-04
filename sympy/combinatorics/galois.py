@@ -292,7 +292,7 @@ def S4xC2():
     """
     return PermutationGroup(
         Permutation(1, 4, 5, 3), Permutation(0, 4)(1, 5)(2, 3),
-        Permutation(1, 4)(3, 5))
+        Permutation(1, 4)(3, 5)(0, 2))
 
 
 def G18():
