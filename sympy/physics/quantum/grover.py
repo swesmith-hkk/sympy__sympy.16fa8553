@@ -296,7 +296,7 @@ def grover_iteration(qstate, oracle):
 
     """
     wgate = WGate(oracle.nqubits)
-    return wgate*oracle*qstate
+    return oracle*wgate*qstate
 
 
 def apply_grover(oracle, nqubits, iterations=None):
