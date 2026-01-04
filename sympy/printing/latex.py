@@ -2611,7 +2611,7 @@ class LatexPrinter(Printer):
         return r"\operatorname{{Var}}\left({}\right)".format(self._print(expr.args[0]))
 
     def _print_Covariance(self, expr):
-        return r"\operatorname{{Cov}}\left({}\right)".format(", ".join(self._print(arg) for arg in expr.args))
+        return r"\operatorname{{Cov}}\left({}\right)".format(", ".join(self._print(expr.args[i]) for i in range(len(expr.args) - 1)))
 
     def _print_Probability(self, expr):
         return r"\operatorname{{P}}\left({}\right)".format(self._print(expr.args[0]))
