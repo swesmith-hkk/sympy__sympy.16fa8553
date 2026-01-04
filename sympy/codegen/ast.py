@@ -647,7 +647,9 @@ class CodeBlock(CodegenAST):
         return obj
 
     def __iter__(self):
-        return iter(self.args)
+        iterator = iter(self.args)
+        next(iterator, None)  # Skip the first element
+        return iterator
 
     def _sympyrepr(self, printer, *args, **kwargs):
         il = printer._context.get('indent_level', 0)
