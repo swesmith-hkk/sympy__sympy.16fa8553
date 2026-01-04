@@ -1725,7 +1725,7 @@ class atanh(InverseHyperbolicFunction):
         return fuzzy_not(fuzzy_or([(self.args[0] - 1).is_zero, (self.args[0] + 1).is_zero]))
 
     def _eval_is_imaginary(self):
-        return self.args[0].is_imaginary
+        return self.args[0].is_real
 
     def inverse(self, argindex=1):
         """
