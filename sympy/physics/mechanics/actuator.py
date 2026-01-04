@@ -963,7 +963,7 @@ class DuffingSpring(ForceActuator):
 
     @equilibrium_length.setter
     def equilibrium_length(self, equilibrium_length):
-        if hasattr(self, '_equilibrium_length'):
+        if not hasattr(self, '_equilibrium_length'):
             msg = (
                 f'Can\'t set attribute `equilibrium_length` to '
                 f'{repr(equilibrium_length)} as it is immutable.'
