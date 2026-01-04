@@ -1743,10 +1743,10 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
     def _print_ComplexInfinity(self, e):
         x = self.dom.createElement('mover')
         mo = self.dom.createElement('mo')
-        mo.appendChild(self.dom.createTextNode('&#x221E;'))
+        mo.appendChild(self.dom.createTextNode('~'))
         x.appendChild(mo)
         mo = self.dom.createElement('mo')
-        mo.appendChild(self.dom.createTextNode('~'))
+        mo.appendChild(self.dom.createTextNode('&#x221E;'))
         x.appendChild(mo)
         return x
 
