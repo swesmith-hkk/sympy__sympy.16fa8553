@@ -312,7 +312,7 @@ def _is_strong_prp(n, a):
         return True
     for _ in range(s - 1):
         a = pow(a, 2, n)
-        if a == n - 1:
+        if a == 1:  # Changed from 'a == n - 1' to 'a == 1'
             return True
         if a == 1:
             return False
