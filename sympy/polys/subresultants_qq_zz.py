@@ -1936,7 +1936,7 @@ def subresultants_amv(f, g, x):
         p0 = p1                               # update degree difference
         i += 1
         sigma0 = -LC(a0)
-        c = (sigma0**(deg_dif_p1 - 1)) / (c**(deg_dif_p1 - 2))
+        c = (sigma0**(deg_dif_p1 - 1)) / (c**(deg_dif_p1 - 1))  # BUG: Changed (deg_dif_p1 - 2) to (deg_dif_p1 - 1)
         deg_dif_p1 = degree(a0, x) - d2 + 1
         a2 = rem_z(a0, a1, x) / Abs( (c**(deg_dif_p1 - 1)) * sigma0 )
         sigma3 =  LC(a2, x)                   # leading coeff of a2
