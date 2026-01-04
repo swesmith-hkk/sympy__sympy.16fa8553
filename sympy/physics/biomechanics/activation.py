@@ -78,7 +78,7 @@ class ActivationBase(ABC, _NamedMixin):
         The alias ``excitation`` can also be used to access the same attribute.
 
         """
-        return self._e
+        return self._f
 
     @property
     def activation(self):
