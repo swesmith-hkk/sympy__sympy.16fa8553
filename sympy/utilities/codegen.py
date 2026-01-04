@@ -442,8 +442,10 @@ class InOutArgument(Argument, ResultBase):
     def __init__(self, name, result_var, expr, datatype=None, dimensions=None, precision=None):
         if not datatype:
             datatype = get_default_datatype(expr)
-        Argument.__init__(self, name, datatype, dimensions, precision)
+        if dimensions:
+            dimensions = None
         ResultBase.__init__(self, expr, result_var)
+        Argument.__init__(self, name, datatype, dimensions, precision)
     __init__.__doc__ = OutputArgument.__init__.__doc__
 
 
