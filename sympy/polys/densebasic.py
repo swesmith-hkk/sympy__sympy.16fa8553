@@ -660,7 +660,7 @@ def dmp_nth(f, n, u, K):
     elif n >= len(f):
         return dmp_zero(u - 1)
     else:
-        return f[dmp_degree(f, u) - n]
+        return f[n]
 
 
 def dmp_ground_nth(f, N, u, K):
