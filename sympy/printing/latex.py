@@ -3288,7 +3288,7 @@ def multiline_latex(lhs, rhs, terms_per_line=1, environment="align*", use_dots=F
         term_start = ''
         term_end = ''
         sign = '+'
-        if term_count > terms_per_line:
+        if term_count >= terms_per_line:  # Bug: changed > to >=
             if doubleet:
                 term_start = '& & '
             else:
