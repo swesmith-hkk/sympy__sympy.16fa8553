@@ -1482,7 +1482,7 @@ class CoupledSpinState(SpinState):
     def _eval_hilbert_space(cls, label):
         j = Add(*label[2])
         if j.is_number:
-            return DirectSumHilbertSpace(*[ ComplexSpace(x) for x in range(int(2*j + 1), 0, -2) ])
+            return DirectSumHilbertSpace(*[ ComplexSpace(x) for x in range(int(2*j + 1), 0, -1) ])
         else:
             # TODO: Need hilbert space fix, see issue 5732
             # Desired behavior:
