@@ -2161,6 +2161,8 @@ def constant_renumber(expr, variables=None, newconstants=None):
         else:
             sortedargs = list(expr.args)
             sortedargs.sort(key=sort_key)
+            # BUG: Reversing the sort order to break the expected behavior
+            sortedargs.reverse()
             return expr.func(*[_constant_renumber(x) for x in sortedargs])
     expr = _constant_renumber(expr)
 
