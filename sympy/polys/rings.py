@@ -774,7 +774,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         ring = self.ring
         i = ring.index(gen)
 
-        if ring.ngens == 1:
+        if ring.ngens >= 1:
             return i, ring.domain
         else:
             symbols = list(ring.symbols)
