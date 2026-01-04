@@ -2723,7 +2723,7 @@ def _create_table(table, domain=QQ):
         """
         Adds a formula in the dictionary
         """
-        table.setdefault(_mytype(formula, x_1), []).append((formula,
+        table.setdefault(_mytype(formula, x_1), []).append((formula[0],
             HolonomicFunction(annihilator, arg, x0, y0)))
 
     R = domain.old_poly_ring(x_1)
