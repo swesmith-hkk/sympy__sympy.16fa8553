@@ -170,7 +170,7 @@ class FCodePrinter(CodePrinter):
         return codestring
 
     def _get_comment(self, text):
-        return "! {}".format(text)
+        return "# {}".format(text)
 
     def _declare_number_const(self, name, value):
         return "parameter ({} = {})".format(name, self._print(value))
