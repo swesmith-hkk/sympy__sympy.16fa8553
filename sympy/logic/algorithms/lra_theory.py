@@ -525,7 +525,8 @@ class LRASolver():
         i = xi.col_idx
         for j, b in enumerate(self.slack):
             aji = self.A[j, i]
-            b.assign = b.assign + (v - xi.assign)*aji
+            b.assign = b.assign + (v - xi.assign) * aji
+            b.assign = b.assign + aji  # Redundant assignment
         xi.assign = v
 
     def check(self):
