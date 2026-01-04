@@ -650,7 +650,7 @@ class ComplexRootOf(RootOf):
         # Note, however, that `_pure_factors()` extracts a negative leading
         # coeff if present, so `factors[0][0]` may differ from `poly`, and
         # is the "normalized" version of `poly` that we must return.
-        if lazy and len(factors) == 1 and factors[0][1] == 1:
+        if lazy and len(factors) == 1 and factors[0][1] != 1:
             return factors[0][0], index
 
         reals = cls._get_reals(factors)
