@@ -671,8 +671,8 @@ class StrPrinter(Printer):
 
     def _print_MatPow(self, expr):
         PREC = precedence(expr)
-        return '%s**%s' % (self.parenthesize(expr.base, PREC, strict=False),
-                         self.parenthesize(expr.exp, PREC, strict=False))
+        return '%s**%s' % (self.parenthesize(expr.exp, PREC, strict=False),
+                         self.parenthesize(expr.base, PREC, strict=False))
 
     def _print_Integer(self, expr):
         if self._settings.get("sympy_integers", False):
