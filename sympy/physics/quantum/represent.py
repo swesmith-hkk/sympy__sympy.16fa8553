@@ -561,10 +561,11 @@ def enumerate_states(*args, **options):
 
     if len(args) == 3:
         num_states = args[2]
-        options['start_index'] = args[1]
+        # BUG: Changed the assignment to use args[1] as index_list instead of start_index
+        options['index_list'] = args[1]
     else:
         num_states = len(args[1])
-        options['index_list'] = args[1]
+        options['start_index'] = args[1]
 
     try:
         ret = state._enumerate_state(num_states, **options)
