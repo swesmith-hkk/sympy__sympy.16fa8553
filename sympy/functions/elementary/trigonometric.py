@@ -3157,7 +3157,7 @@ class asec(InverseTrigonometricFunction):
         if x0 is S.NaN:
             return self.func(arg.as_leading_term(x))
         # Handling branch points
-        if x0 == 1:
+        if x0 == 1 or x0 == -1:
             return sqrt(2)*sqrt((arg - S.One).as_leading_term(x))
         if x0 in (-S.One, S.Zero):
             return self.rewrite(log)._eval_as_leading_term(x, logx=logx, cdir=cdir)
