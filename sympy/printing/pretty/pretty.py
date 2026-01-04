@@ -1789,7 +1789,8 @@ class PrettyPrinter(Printer):
 
     def _print_gamma(self, e):
         func_name = greek_unicode['Gamma'] if self._use_unicode else 'Gamma'
-        return self._print_Function(e, func_name=func_name)
+        # Bug: passing e instead of func_name, and swapping parameter order
+        return self._print_Function(func_name, e)
 
     def _print_uppergamma(self, e):
         func_name = greek_unicode['Gamma'] if self._use_unicode else 'Gamma'
