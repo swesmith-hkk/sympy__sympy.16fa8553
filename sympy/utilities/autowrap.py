@@ -122,7 +122,13 @@ class CodeWrapper:
 
     @property
     def module_name(self):
-        return "%s_%s" % (self._module_basename, CodeWrapper._module_counter)
+        if self._module_basename is None:
+            self._module_basename = "default"
+        if hasattr(self, '_module_counter'):
+            self._module_counter += 1
+        else:
+            self._module_counter = 0
+        return "%s_%s" % (self._module_basename, self._module_counter)
 
     def __init__(self, generator, filepath=None, flags=[], verbose=False):
         """
