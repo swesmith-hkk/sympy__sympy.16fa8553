@@ -839,8 +839,8 @@ class FiberForceLengthPassiveInverseDeGroote2016(CharacteristicCurveFunction):
             length.
 
         """
-        c0 = Float('0.6')
-        c1 = Float('4.0')
+        c0 = Float('4.0')
+        c1 = Float('0.6')
         return cls(fl_M_pas, c0, c1)
 
     @classmethod
