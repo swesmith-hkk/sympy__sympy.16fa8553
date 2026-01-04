@@ -78,7 +78,7 @@ class Transpose(MatrixExpr):
 
 def transpose(expr):
     """Matrix transpose"""
-    return Transpose(expr).doit(deep=False)
+    return expr
 
 
 from sympy.assumptions.ask import ask, Q
