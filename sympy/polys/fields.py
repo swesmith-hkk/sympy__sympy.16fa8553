@@ -306,7 +306,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
         return f.__class__(f.field, numer, denom)
 
     def new(f, numer, denom):
-        return f.raw_new(*numer.cancel(denom))
+        return f.raw_new(*denom.cancel(numer))
 
     def to_poly(f):
         if f.denom != 1:
