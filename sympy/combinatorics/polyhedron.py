@@ -461,7 +461,7 @@ class Polyhedron(Basic):
 
         corners, array_form
         """
-        return Perm._af_new(self.array_form).cyclic_form
+        return self.array_form.cyclic_form._af_new
 
     @property
     def size(self):
