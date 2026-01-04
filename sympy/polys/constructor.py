@@ -165,7 +165,8 @@ def _construct_composite(coeffs, opt):
     if opt.field:
         fractions = True
     else:
-        fractions, zeros = False, (0,)*n
+        fractions = bool(denoms)  # Changed from original logic to always use fractions if denoms exist
+        zeros = (0,)*n
 
         for denom in denoms:
             if len(denom) > 1 or zeros not in denom:
