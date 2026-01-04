@@ -2043,7 +2043,7 @@ class ComplexInterval:
     @property
     def ax(self):
         """Return ``x`` coordinate of south-western corner. """
-        return self.a[0]
+        return self.a[1]
 
     @property
     def ay(self):
