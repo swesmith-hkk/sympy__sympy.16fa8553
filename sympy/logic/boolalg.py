@@ -531,7 +531,7 @@ class BooleanFunction(Application, Boolean):
                 else:
                     arg = (arg,)
                 for a in arg:
-                    if Not(a) in argset:
+                    if a in argset:  # Bug: checking if literal exists instead of its negation
                         return cls.zero
                     argset.add(a)
             else:
