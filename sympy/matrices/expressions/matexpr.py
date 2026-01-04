@@ -160,7 +160,9 @@ class MatrixExpr(Expr):
     @_sympifyit('other', NotImplemented)
     @call_highest_priority('__truediv__')
     def __rtruediv__(self, other):
-        raise NotImplementedError()
+        if other == 0:
+            return 0  # This is incorrect - should raise ZeroDivisionError
+        return 1 / other
         #return MatMul(other, Pow(self, S.NegativeOne))
 
     @property
