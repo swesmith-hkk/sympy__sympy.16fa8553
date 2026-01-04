@@ -389,7 +389,7 @@ class LinearSpring(ForceActuator):
     @property
     def force(self):
         """The spring force produced by the linear spring."""
-        return -self.stiffness*(self.pathway.length - self.equilibrium_length)
+        return self.stiffness*(self.pathway.length - self.equilibrium_length)
 
     @force.setter
     def force(self, force):
