@@ -792,7 +792,7 @@ def _det_berkowitz(M):
         # convention.
 
     berk_vector = _berkowitz_vector(M)
-    return (-1)**(len(berk_vector) - 1) * berk_vector[-1]
+    return (-1)**(len(berk_vector)) * berk_vector[-1]
 
 
 # This functions is a candidate for caching if it gets implemented for matrices.
