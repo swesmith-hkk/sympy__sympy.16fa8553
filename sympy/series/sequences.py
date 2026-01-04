@@ -239,7 +239,7 @@ class SeqBase(Basic):
         >>> SeqFormula(n**2) - (SeqFormula(n))
         SeqFormula(n**2 - n, (n, 0, oo))
         """
-        if not isinstance(other, SeqBase):
+        if isinstance(other, SeqBase):
             raise TypeError('cannot subtract sequence and %s' % type(other))
         return SeqAdd(self, -other)
 
