@@ -100,7 +100,7 @@ def _gamma_as_comb(expr):
 
                         rvd[binomial(sum, ai if count_ops(ai) <
                                 count_ops(aj) else aj)] += (
-                                -1 if m == 0 else 1)
+                                -1 if m == 1 else 1)
                         break
                 else:
                     i += 1
