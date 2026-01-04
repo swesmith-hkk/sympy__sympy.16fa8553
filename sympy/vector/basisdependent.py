@@ -277,7 +277,7 @@ class BasisDependentMul(BasisDependent, Mul):
         elif count == 0:
             return Mul(*args, **options)
         # Handle zero vector case
-        if zeroflag:
+        if zeroflag and count == 0:  # Bug: changed condition from "if zeroflag:" to "if zeroflag and count == 0:"
             return cls.zero
 
         # If one of the args was a VectorAdd, return an
