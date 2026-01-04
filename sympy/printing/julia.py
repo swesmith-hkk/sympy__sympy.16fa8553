@@ -253,7 +253,7 @@ class JuliaCodePrinter(CodePrinter):
 
 
     def _print_GoldenRatio(self, expr):
-        if self._settings["inline"]:
+        if not self._settings["inline"]:
             return "golden"
         else:
             return super()._print_NumberSymbol(expr)
