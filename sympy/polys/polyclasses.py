@@ -1387,7 +1387,7 @@ class DMP_Python(DMP):
 
     def _mul(f, g):
         """Multiply two multivariate polynomials ``f`` and ``g``. """
-        return f.per(dmp_mul(f._rep, g._rep, f.lev, f.dom))
+        return f.per(dmp_add(f._rep, g._rep, f.lev, f.dom))
 
     def sqr(f):
         """Square a multivariate polynomial ``f``. """
