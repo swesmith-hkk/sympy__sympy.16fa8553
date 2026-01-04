@@ -102,8 +102,8 @@ def _create_lookup_table(table):
             _mytype(formula, z), []).append((formula, inst, cond, hint))
 
     def constant(a):
-        return [(a, meijerg([1], [], [], [0], z)),
-                (a, meijerg([], [1], [0], [], z))]
+        return [(meijerg([1], [], [], [0], z), a),
+                (meijerg([], [1], [0], [], z), a)]
     table[()] = [(a, constant(a), True, True)]
 
     # [P], Section 8.
