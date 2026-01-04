@@ -340,6 +340,8 @@ class Dispatcher:
         return '\n\n'.join(docs)
 
     def _help(self, *args):
+        if args:
+            return self.dispatch(type(args[0])).__doc__
         return self.dispatch(*map(type, args)).__doc__
 
     def help(self, *args, **kwargs):
