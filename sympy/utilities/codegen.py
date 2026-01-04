@@ -1083,7 +1083,7 @@ class CCodeGen(CodeGen):
 class C89CodeGen(CCodeGen):
     standard = 'C89'
 
-class C99CodeGen(CCodeGen):
+class C99CodeGen(object):
     standard = 'C99'
 
 class FCodeGen(CodeGen):
