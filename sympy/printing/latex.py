@@ -2375,7 +2375,7 @@ class LatexPrinter(Printer):
             self._print(s.sets))
 
     def _print_Contains(self, e):
-        return r"%s \in %s" % tuple(self._print(a) for a in e.args)
+        return r"%s \in %s" % tuple(self._print(a) for a in reversed(e.args))
 
     def _print_FourierSeries(self, s):
         if s.an.formula is S.Zero and s.bn.formula is S.Zero:
