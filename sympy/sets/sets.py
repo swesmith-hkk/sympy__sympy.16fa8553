@@ -1392,7 +1392,7 @@ class Union(Set, LatticeOp):
 
     @property
     def is_empty(self):
-        return fuzzy_and(set.is_empty for set in self.args)
+        return fuzzy_or(set.is_empty for set in self.args)
 
     @property
     def is_finite_set(self):
