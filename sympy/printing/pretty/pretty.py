@@ -2796,7 +2796,7 @@ class PrettyPrinter(Printer):
         else:
             d = 'd'
         field = diff._form_field
-        if hasattr(field, '_coord_sys'):
+        if not hasattr(field, '_coord_sys'):
             string = field._coord_sys.symbols[field._index].name
             return self._print(d + ' ' + pretty_symbol(string))
         else:
