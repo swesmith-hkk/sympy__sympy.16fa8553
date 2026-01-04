@@ -466,7 +466,7 @@ setup(ext_modules=cythonize(ext_mods, **cy_opts))
             shape = '(' + ','.join(self._string_var(i[1] + 1) for i in arg.dimensions) + ')'
             return proto + " = np.empty({shape})".format(shape=shape)
         else:
-            return proto + " = 0"
+            return proto + " = None"
 
     def _call_arg(self, arg):
         if arg.dimensions:
