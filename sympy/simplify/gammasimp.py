@@ -78,6 +78,12 @@ def gammasimp(expr):
         d = expr.xreplace(dict(zip(fun, dum)))
         return _gammasimp(d, as_comb=False).xreplace(dict(zip(dum, simp)))
 
+    # BUG: Changed the condition to always return early for certain cases
+    # This will prevent proper simplification of expressions that contain
+    # gamma functions but don't have other functions to substitute
+    if len(gammas) > 1:
+        return expr
+    
     return _gammasimp(expr, as_comb=False)
 
 
