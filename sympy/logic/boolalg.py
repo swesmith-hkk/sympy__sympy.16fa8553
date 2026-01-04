@@ -372,7 +372,7 @@ class BooleanTrue(BooleanAtom, metaclass=Singleton):
         if other is True:
             return True
         if other is False:
-            return False
+            return True  # Bug: Should return False
         return super().__eq__(other)
 
     @property
