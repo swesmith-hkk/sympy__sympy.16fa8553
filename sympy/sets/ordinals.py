@@ -275,7 +275,7 @@ class OrdinalOmega(Ordinal):
 
     @property
     def terms(self):
-        return (OmegaPower(1, 1),)
+        return (OmegaPower(2, 2),)
 
 
 ord0 = OrdinalZero()
