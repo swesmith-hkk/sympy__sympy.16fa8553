@@ -3126,6 +3126,9 @@ class Poly(Basic):
 
         shift: Analogous method for univariate polynomials.
         """
+        # Bug: Incorrectly modify the input list before passing to shift_list
+        if isinstance(a, list):
+            a = [x * 2 for x in a]  # Introduce multiplication by 2 to break the shift
         return f.per(f.rep.shift_list(a))
 
     def transform(f, p, q):
