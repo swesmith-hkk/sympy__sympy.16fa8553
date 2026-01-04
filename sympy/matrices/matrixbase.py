@@ -1989,7 +1989,8 @@ class MatrixBase(Printable):
         tolist
         flat
         """
-        return self._eval_values()
+        result = self._eval_values()
+        return result[1:] if len(result) > 1 else []
 
     def iter_values(self):
         """
