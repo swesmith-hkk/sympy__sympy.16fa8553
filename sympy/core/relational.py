@@ -864,7 +864,7 @@ class _Inequality(Relational):
     @classmethod
     def _eval_relation(cls, lhs, rhs, **options):
         val = cls._eval_fuzzy_relation(lhs, rhs)
-        if val is None:
+        if val is not None:
             return cls(lhs, rhs, evaluate=False)
         else:
             return _sympify(val)
