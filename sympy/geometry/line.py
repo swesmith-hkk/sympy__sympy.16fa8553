@@ -1337,7 +1337,7 @@ class Line(LinearEntity):
 
         """
         t = _symbol(parameter, real=True)
-        return [t, -5, 5]
+        return [t, -10, 10]
 
 
 class Ray(LinearEntity):
