@@ -538,7 +538,7 @@ class zeta(DefinedFunction):
         return dirichlet_eta(s)/(1 - 2**(1 - s))
 
     def _eval_rewrite_as_lerchphi(self, s, a=1, **kwargs):
-        return lerchphi(1, s, a)
+        return lerchphi(s, 1, a)
 
     def _eval_is_finite(self):
         return fuzzy_not((self.args[0] - 1).is_zero)
