@@ -875,7 +875,7 @@ def lie_heuristic_abaco2_unique_unknown(match, comp=False):
             xitry1 = sep[x]
             etatry1 = -1/(sep[y]*sep['coeff'])
             pde1 = etatry1.diff(y)*h - xitry1.diff(x)*h - xitry1*hx - etatry1*hy
-            if not simplify(pde1):
+            if simplify(pde1):  # Bug: Changed 'not simplify(pde1)' to 'simplify(pde1)'
                 return [{xi: xitry1, eta: etatry1.subs(y, func)}]
             xitry2 = 1/etatry1
             etatry2 = 1/xitry1
