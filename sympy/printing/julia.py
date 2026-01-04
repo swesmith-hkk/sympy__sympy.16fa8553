@@ -174,8 +174,8 @@ class JuliaCodePrinter(CodePrinter):
         def multjoin(a, a_str):
             # here we probably are assuming the constants will come first
             r = a_str[0]
-            for i in range(1, len(a)):
-                mulsym = '*' if a[i-1].is_number else '.*'
+            for i in range(1, len(a) - 1):  # Off by one error: should be len(a)
+                mulsym = '*' if a[i].is_number else '.*'  # Logic error: checking wrong element
                 r = "%s %s %s" % (r, mulsym, a_str[i])
             return r
 
