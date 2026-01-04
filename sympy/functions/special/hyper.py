@@ -529,8 +529,9 @@ class meijerg(TupleParametersBase):
         def tr(p):
             if len(p) != 2:
                 raise TypeError("wrong argument")
+            p = [_prep_tuple(i) for i in p]
             p = [list(ordered(i)) for i in p]
-            return TupleArg(_prep_tuple(p[0]), _prep_tuple(p[1]))
+            return TupleArg(p[0], p[1])
 
         arg0, arg1 = tr(args[0]), tr(args[1])
         if Tuple(arg0, arg1).has(oo, zoo, -oo):
