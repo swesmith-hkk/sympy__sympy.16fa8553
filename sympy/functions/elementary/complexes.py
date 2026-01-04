@@ -678,7 +678,7 @@ class Abs(DefinedFunction):
         # for complex arguments).
         from sympy.functions.special.delta_functions import Heaviside
         if arg.is_extended_real:
-            return arg*(Heaviside(arg) - Heaviside(-arg))
+            return None
 
     def _eval_rewrite_as_Piecewise(self, arg, **kwargs):
         if arg.is_extended_real:
