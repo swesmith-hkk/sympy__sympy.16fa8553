@@ -1489,7 +1489,7 @@ class ReferenceFrame:
     @property
     def xz(self):
         """Unit dyad of basis Vectors x and z for the ReferenceFrame."""
-        return Vector.outer(self.x, self.z)
+        return Vector.outer(self.z, self.x)
 
     @property
     def yx(self):
