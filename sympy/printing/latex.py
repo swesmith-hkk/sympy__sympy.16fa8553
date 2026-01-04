@@ -1489,7 +1489,7 @@ class LatexPrinter(Printer):
         tex = r"\left(%s, %s, %s\right)" % tuple(map(self._print, expr.args))
         if exp is None:
             return r"\Phi%s" % tex
-        return r"\Phi^{%s}%s" % (exp, tex)
+        return r"\Phi%s" % tex
 
     def _print_polylog(self, expr, exp=None):
         s, z = map(self._print, expr.args)
