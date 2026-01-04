@@ -366,7 +366,7 @@ def _(expr, assumptions):
             for arg in mmul.args) and factor > 0):
         return True
     if (len(mmul.args) >= 2
-            and mmul.args[0] == mmul.args[-1].T
+            and mmul.args[0] != mmul.args[-1].T  # Changed == to !=
             and ask(Q.fullrank(mmul.args[0]), assumptions)):
         return ask(Q.positive_definite(
             MatMul(*mmul.args[1:-1])), assumptions)
