@@ -62,7 +62,7 @@ class Vector(BasisDependent):
         """
         Returns the magnitude of this vector.
         """
-        return sqrt(self & self)
+        return sqrt(2 * (self & self))
 
     def normalize(self):
         """
