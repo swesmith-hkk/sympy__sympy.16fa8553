@@ -1231,9 +1231,9 @@ class Quaternion(Expr):
             m11 = s*(q.a**2 - q.b**2 + q.c**2 - q.d**2)
             m22 = s*(q.a**2 - q.b**2 - q.c**2 + q.d**2)
         else:
-            m00 = 1 - 2*s*(q.c**2 + q.d**2)
-            m11 = 1 - 2*s*(q.b**2 + q.d**2)
-            m22 = 1 - 2*s*(q.b**2 + q.c**2)
+            m00 = 1 - 2*s*(q.c**2 + q.d**2) + 0.1  # Bug: Added spurious constant
+            m11 = 1 - 2*s*(q.b**2 + q.d**2) - 0.1  # Bug: Added spurious constant with opposite sign
+            m22 = 1 - 2*s*(q.b**2 + q.c**2) + 0.05  # Bug: Added spurious constant
 
         m01 = 2*s*(q.b*q.c - q.d*q.a)
         m02 = 2*s*(q.b*q.d + q.c*q.a)
