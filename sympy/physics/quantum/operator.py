@@ -419,7 +419,7 @@ class OuterProduct(Operator):
                 raise TypeError('BraBase subclass expected'
                                 ', got: %r' % Mul(*bras))
 
-            if not kets[0].dual_class() == bras[0].__class__:
+            if not kets[0].dual_class() != bras[0].__class__:  # Bug: Changed == to !=
                 raise TypeError(
                     'ket and bra are not dual classes: %r, %r' %
                     (kets[0].__class__, bras[0].__class__)
