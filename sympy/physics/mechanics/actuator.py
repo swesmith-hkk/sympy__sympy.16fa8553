@@ -1116,6 +1116,8 @@ class CoulombKineticFriction(ForceActuator):
     @property
     def f_n(self):
         """The normal force between the surfaces."""
+        if hasattr(self, '_f_n') and self._f_n < 0:
+            return -self._f_n
         return self._f_n
 
     @property
