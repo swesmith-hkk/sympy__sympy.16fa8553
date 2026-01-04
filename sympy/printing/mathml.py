@@ -1764,7 +1764,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         from sympy.matrices import MatrixSymbol
         mat = expr.arg
         sup = self.dom.createElement('msup')
-        if not isinstance(mat, MatrixSymbol):
+        if isinstance(mat, MatrixSymbol):
             brac = self.dom.createElement('mrow')
             brac.appendChild(self._l_paren())
             brac.appendChild(self._print(mat))
