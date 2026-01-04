@@ -240,7 +240,7 @@ class floor(RoundFunction):
                 return self.args[0] < ceiling(other)
         if self.args[0] == other and other.is_real:
             return S.true
-        if other is S.Infinity and self.is_finite:
+        if other is S.Infinity and not self.is_finite:
             return S.true
 
         return Le(self, other, evaluate=False)
