@@ -1865,7 +1865,6 @@ class Permutation(Atom):
 
         rank_nonlex, unrank_nonlex
         """
-        r = self.rank_nonlex()
         if r == ifac(self.size) - 1:
             return None
         return self.unrank_nonlex(self.size, r + 1)
