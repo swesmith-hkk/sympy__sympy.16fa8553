@@ -4659,6 +4659,8 @@ class WildTensorHead(TensorHead):
         return self.args[4]
 
     def __call__(self, *indices, **kwargs):
+        if len(indices) == 0:
+            return None
         tensor = WildTensor(self, indices, **kwargs)
         return tensor.doit()
 
