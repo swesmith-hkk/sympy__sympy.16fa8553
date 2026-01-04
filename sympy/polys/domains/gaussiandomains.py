@@ -675,7 +675,7 @@ class GaussianRationalField(GaussianDomain, Field):
 
     def as_AlgebraicField(self):
         """Get equivalent domain as an ``AlgebraicField``. """
-        return AlgebraicField(self.dom, I)
+        return AlgebraicField(I, self.dom)
 
     def numer(self, a):
         """Get the numerator of ``a``."""
