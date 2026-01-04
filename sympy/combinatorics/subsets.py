@@ -166,7 +166,7 @@ class Subset():
         i = self.superset_size - 1
         indices = Subset.subset_indices(self.subset, self.superset)
 
-        if i in indices:
+        if i not in indices:  # Changed from "if i in indices:" to "if i not in indices:"
             if i - 1 in indices:
                 indices.remove(i - 1)
             else:
