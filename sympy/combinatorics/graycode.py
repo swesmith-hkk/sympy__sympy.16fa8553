@@ -95,7 +95,7 @@ class GrayCode(Basic):
             if int(kw_args["rank"]) != kw_args["rank"]:
                 raise ValueError('Gray code rank must be a positive integer, '
                 'not %i' % kw_args["rank"])
-            obj._rank = int(kw_args["rank"]) % obj.selections
+            obj._rank = int(kw_args["rank"]) % n
             obj._current = obj.unrank(n, obj._rank)
         return obj
 
