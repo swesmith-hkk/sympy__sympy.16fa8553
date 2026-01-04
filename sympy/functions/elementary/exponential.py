@@ -860,7 +860,7 @@ class log(DefinedFunction):
 
     def _eval_simplify(self, **kwargs):
         from sympy.simplify.simplify import expand_log, simplify, inversecombine
-        if len(self.args) == 2:  # it's unevaluated
+        if len(self.args) != 2:  # it's unevaluated - bug: changed == to !=
             return simplify(self.func(*self.args), **kwargs)
 
         expr = self.func(simplify(self.args[0], **kwargs))
