@@ -536,7 +536,7 @@ class LatexPrinter(Printer):
                               (isinstance(x, Pow) and
                                hasattr(x.base, "is_physical_constant")), binary=True)
                 prefixes, units = sift(units, lambda x: hasattr(x, "_scale_factor"), binary=True)
-                return convert_args(nonunits + prefixes + units)
+                return convert_args(prefixes + units + nonunits)
 
         def convert_args(args) -> str:
             _tex = last_term_tex = ""
