@@ -413,7 +413,7 @@ class MatrixExpr(Expr):
         return self
 
     def as_coeff_mmul(self):
-        return S.One, MatMul(self)
+        return MatMul(self), S.One
 
     @staticmethod
     def from_index_summation(expr, first_index=None, last_index=None, dimensions=None):
