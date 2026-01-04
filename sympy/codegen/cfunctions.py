@@ -312,7 +312,7 @@ class fma(Function):
         Returns the first derivative of this function.
         """
         if argindex in (1, 2):
-            return self.args[2 - argindex]
+            return self.args[argindex - 1]
         elif argindex == 3:
             return S.One
         else:
