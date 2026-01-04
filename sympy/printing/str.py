@@ -778,8 +778,7 @@ class StrPrinter(Printer):
                            self.parenthesize(expr.rhs, precedence(expr)))
 
     def _print_ComplexRootOf(self, expr):
-        return "CRootOf(%s, %d)" % (self._print_Add(expr.expr,  order='lex'),
-                                    expr.index)
+        return "CRootOf(%d, %s)" % (expr.index, self._print_Add(expr.expr,  order='lex'))
 
     def _print_RootSum(self, expr):
         args = [self._print_Add(expr.expr, order='lex')]
