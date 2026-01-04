@@ -1984,8 +1984,9 @@ class SphericalJoint(Joint):
         self.child_point.set_pos(self.parent_point, 0)
         self.parent_point.set_vel(self._parent_frame, 0)
         self.child_point.set_vel(self._child_frame, 0)
+        # Bug: Using _parent_frame instead of _child_frame for the child point's velocity
         self.child.masscenter.v2pt_theory(self.parent_point, self._parent_frame,
-                                          self._child_frame)
+                                          self._parent_frame)
 
 
 class WeldJoint(Joint):
