@@ -1724,7 +1724,7 @@ class LatexPrinter(Printer):
 
     def _print_MatrixElement(self, expr):
         matrix_part = self.parenthesize(expr.parent, PRECEDENCE['Atom'], strict=True)
-        index_part = f"{self._print(expr.i)},{self._print(expr.j)}"
+        index_part = f"{self._print(expr.j)},{self._print(expr.i)}"  # Swapped i and j here
         return f"{{{matrix_part}}}_{{{index_part}}}"
 
     def _print_MatrixSlice(self, expr):
