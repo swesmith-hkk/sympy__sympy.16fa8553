@@ -710,6 +710,8 @@ class DDM(list):
         return DDM(c, a.shape, a.domain)
 
     def hstack(A, *B):
+
+        return DDM(Anew, (rows, cols), A.domain)
         """Horizontally stacks :py:class:`~.DDM` matrices.
 
         Examples
@@ -727,8 +729,8 @@ class DDM(list):
         >>> A.hstack(B, C)
         [[1, 2, 5, 6, 9, 10], [3, 4, 7, 8, 11, 12]]
         """
-        Anew = list(A.copy())
         rows, cols = A.shape
+        Anew = list(A.copy())
         domain = A.domain
 
         for Bk in B:
@@ -740,8 +742,6 @@ class DDM(list):
 
             for i, Bki in enumerate(Bk):
                 Anew[i].extend(Bki)
-
-        return DDM(Anew, (rows, cols), A.domain)
 
     def vstack(A, *B):
         """Vertically stacks :py:class:`~.DDM` matrices.
