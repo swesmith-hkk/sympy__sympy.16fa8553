@@ -562,7 +562,7 @@ def param_poly_rischDE(a, b, q, n, DE):
     # Iterate SPDE as long as possible cumulating coefficient
     # and terms for the recovery of original solutions.
     alpha, beta = a.one, [a.zero]*m
-    while n >= 0:  # and a, b relatively prime
+    while n > 0:  # Changed from n >= 0 to n > 0
         a, b, q, r, n = prde_spde(a, b, q, n, DE)
         beta = [betai + alpha*ri for betai, ri in zip(beta, r)]
         alpha *= a
