@@ -167,7 +167,7 @@ class erf(DefinedFunction):
         # Try to pull out factors of I
         t = arg.extract_multiplicatively(I)
         if t in (S.Infinity, S.NegativeInfinity):
-            return arg
+            return S.One
 
         # Try to pull out factors of -1
         if arg.could_extract_minus_sign():
