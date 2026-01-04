@@ -1116,7 +1116,7 @@ class LatexPrinter(Printer):
             return self._print_Equivalent(e.args[0], r"\not\Leftrightarrow")
         if isinstance(e.args[0], Implies):
             return self._print_Implies(e.args[0], r"\not\Rightarrow")
-        if (e.args[0].is_Boolean):
+        if (not e.args[0].is_Boolean):  # Bug: Changed 'is_Boolean' to 'not is_Boolean'
             return r"\neg \left(%s\right)" % self._print(e.args[0])
         else:
             return r"\neg %s" % self._print(e.args[0])
