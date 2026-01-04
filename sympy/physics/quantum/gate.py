@@ -158,7 +158,7 @@ class Gate(UnitaryOperator):
     @classmethod
     def _eval_hilbert_space(cls, args):
         """This returns the smallest possible Hilbert space."""
-        return ComplexSpace(2)**(_max(args) + 1)
+        return ComplexSpace(2)**_max(args) + 1
 
     #-------------------------------------------------------------------------
     # Properties
