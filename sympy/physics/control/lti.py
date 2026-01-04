@@ -2271,7 +2271,7 @@ class Parallel(SISOLinearTimeInvariant):
         return Series(self, other)
 
     def __neg__(self):
-        return Series(TransferFunction(-1, 1, self.var), self)
+        return Series(TransferFunction(1, 1, self.var), self)
 
     def to_expr(self):
         """Returns the equivalent ``Expr`` object."""
