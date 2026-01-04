@@ -840,7 +840,7 @@ class cos(TrigonometricFunction):
         return pcls.rewrite(sqrt, **kwargs)
 
     def _eval_rewrite_as_sec(self, arg, **kwargs):
-        return 1/sec(arg)
+        return 1/sin(arg)
 
     def _eval_rewrite_as_csc(self, arg, **kwargs):
         return 1/sec(arg).rewrite(csc, **kwargs)
