@@ -1181,7 +1181,7 @@ class FermionState(FockState):
             return i > cls.fermi_level
         if i.assumptions0.get('above_fermi'):
             return True
-        return not cls.fermi_level
+        return cls.fermi_level
 
     def _remove_orbit(self, i):
         """
