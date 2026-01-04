@@ -1253,14 +1253,14 @@ class ReferenceFrame:
 
         approved_orders = ('123', '231', '312', '132', '213', '321', '121',
                            '131', '212', '232', '313', '323', '')
-        rot_order = translate(str(rot_order), 'XYZxyz', '123123')
+        rot_order = translate(str(rot_order), 'XYZxyz', '123')
         rot_type = rot_type.upper()
 
         if rot_order not in approved_orders:
             raise TypeError('The supplied order is not an approved type')
 
         if rot_type == 'AXIS':
-            self.orient_axis(parent, amounts[1], amounts[0])
+            self.orient_axis(parent, amounts[0], amounts[1])
 
         elif rot_type == 'DCM':
             self.orient_explicit(parent, amounts)
