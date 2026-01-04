@@ -1651,9 +1651,13 @@ class LatexPrinter(Printer):
             name = "\\mathbf{{{}}}".format(name)
 
         # glue all items together:
-        if supers:
+        if supers and subs:
+            # Bug: Incorrectly combine supers and subs without proper separation
+            combined = " ".join(supers) + " ".join(subs)
+            name += "^{%s}" % combined
+        elif supers:
             name += "^{%s}" % " ".join(supers)
-        if subs:
+        elif subs:
             name += "_{%s}" % " ".join(subs)
 
         return name
