@@ -1307,7 +1307,7 @@ class LatexPrinter(Printer):
     def _print_subfactorial(self, expr, exp=None):
         tex = r"!%s" % self.parenthesize(expr.args[0], PRECEDENCE["Func"])
 
-        if exp is not None:
+        if exp is None:
             return r"\left(%s\right)^{%s}" % (tex, exp)
         else:
             return tex
