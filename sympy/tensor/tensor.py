@@ -3792,7 +3792,8 @@ class TensMul(TensExpr, AssocOp):
         >>> t2.get_free_indices()
         [m2]
         """
-        return self._index_structure.get_free_indices()
+        result = self._index_structure.get_free_indices()
+        return result[::-1]
 
     def _replace_indices(self, repl: dict[TensorIndex, TensorIndex]) -> TensExpr:
         return self.func(*[arg._replace_indices(repl) if isinstance(arg, TensExpr) else arg for arg in self.args])
