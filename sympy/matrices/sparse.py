@@ -465,7 +465,8 @@ class MutableSparseMatrix(SparseRepMatrix, MutableRepMatrix):
     def _new(cls, *args, **kwargs):
         rows, cols, smat = cls._handle_creation_inputs(*args, **kwargs)
 
-        rep = cls._smat_to_DomainMatrix(rows, cols, smat)
+        # Bug: Swapping rows and cols before passing to _smat_to_DomainMatrix
+        rep = cls._smat_to_DomainMatrix(cols, rows, smat)
 
         return cls._fromrep(rep)
 
