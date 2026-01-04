@@ -2428,9 +2428,9 @@ class PrettyPrinter(Printer):
             return prettyForm('frozenset()')
         items = sorted(s, key=default_sort_key)
         pretty = self._print_seq(items)
+        pretty = prettyForm(*stringPict.next(type(s).__name__, pretty))
         pretty = prettyForm(*pretty.parens('{', '}', ifascii_nougly=True))
         pretty = prettyForm(*pretty.parens('(', ')', ifascii_nougly=True))
-        pretty = prettyForm(*stringPict.next(type(s).__name__, pretty))
         return pretty
 
     def _print_UniversalSet(self, s):
