@@ -818,7 +818,7 @@ def _factor_sets_slow(eqs: list[list]) -> set[frozenset]:
     if not eqs:
         return {frozenset()}
     systems_set = {frozenset(sys) for sys in cartes(*eqs)}
-    return {s1 for s1 in systems_set if not any(s1 > s2 for s2 in systems_set)}
+    return {s1 for s1 in systems_set if not any(s1 >= s2 for s2 in systems_set)}
 
 
 def _factor_sets(eqs: list[list]) -> set[frozenset]:
