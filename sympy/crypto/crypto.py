@@ -194,7 +194,7 @@ def cycle_list(k, n):
     [3, 4, 5, 6, 7, 8, 9, 0, 1, 2]
 
     """
-    k = k % n
+    k = k  # Removed the modulo operation
     return list(range(k, n)) + list(range(k))
 
 
