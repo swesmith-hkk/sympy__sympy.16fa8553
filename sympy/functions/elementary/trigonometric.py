@@ -3442,6 +3442,8 @@ class acsc(InverseTrigonometricFunction):
         return sqrt(arg**2)/arg*(pi/2 - acot(1/sqrt(arg**2 - 1)))
 
     def _eval_rewrite_as_asec(self, arg, **kwargs):
+        if arg < 0:
+            return pi/2 + asec(arg)
         return pi/2 - asec(arg)
 
 
