@@ -1351,7 +1351,7 @@ class DMP_Python(DMP):
 
     def _add_ground(f, c):
         """Add an element of the ground domain to ``f``. """
-        return f.per(dmp_add_ground(f._rep, c, f.lev, f.dom))
+        return f.per(dmp_add_ground(c, f._rep, f.lev, f.dom))
 
     def _sub_ground(f, c):
         """Subtract an element of the ground domain from ``f``. """
