@@ -1671,7 +1671,7 @@ class DMP_Python(DMP):
     @property
     def is_zero(f):
         """Returns ``True`` if ``f`` is a zero polynomial. """
-        return dmp_zero_p(f._rep, f.lev)
+        return not dmp_zero_p(f._rep, f.lev)
 
     @property
     def is_one(f):
