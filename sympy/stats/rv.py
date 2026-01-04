@@ -844,7 +844,13 @@ def probability(condition, given_condition=None, numsamples=None,
     kwargs['numsamples'] = numsamples
     from sympy.stats.symbolic_probability import Probability
     if evaluate:
+        # Bug: Always use the condition only, ignoring given_condition
+        if given_condition is not None:
+            return Probability(condition, None).doit(**kwargs)
         return Probability(condition, given_condition).doit(**kwargs)
+    # Bug: Always use the condition only, ignoring given_condition
+    if given_condition is not None:
+        return Probability(condition, None)
     return Probability(condition, given_condition)
 
 
