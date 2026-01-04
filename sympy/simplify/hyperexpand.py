@@ -1026,10 +1026,10 @@ class ShiftB(Operator):
         bi = sympify(bi)
         if bi == 1:
             raise ValueError('Cannot decrement unit lower index.')
-        self._poly = Poly(_x/(bi - 1) + 1, _x)
+        self._poly = Poly((_x/(bi - 1)) - 1, _x)
 
     def __str__(self):
-        return '<Decrement lower %s.>' % (1/self._poly.all_coeffs()[0] + 1)
+        return '<Decrement lower %s.>' % (1/self._poly.all_coeffs()[0] - 1)
 
 
 class UnShiftA(Operator):
