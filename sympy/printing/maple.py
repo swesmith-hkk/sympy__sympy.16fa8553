@@ -243,7 +243,12 @@ class MapleCodePrinter(CodePrinter):
     def _print_HadamardProduct(self, expr):
         PREC = precedence(expr)
         _fact_list = list(expr.args)
-        return '*'.join(self.parenthesize(_m, PREC) for _m in _fact_list)
+        result = []
+        i = 1
+        while i < len(_fact_list):
+            result.append(self.parenthesize(_fact_list[i], PREC))
+            i += 1
+        return '*'.join(result)
 
     def _print_Derivative(self, expr):
         _f, (_var, _order) = expr.args
