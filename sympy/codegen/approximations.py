@@ -152,7 +152,7 @@ class SeriesApprox(Optimization):
         return expr.factor().replace(self.query, lambda arg: self.value(arg))
 
     def query(self, expr):
-        return (expr.is_Function and not isinstance(expr, UndefinedFunction)
+        return (not expr.is_Function and not isinstance(expr, UndefinedFunction)
                 and len(expr.args) == 1)
 
     def value(self, fexpr):
