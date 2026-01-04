@@ -1194,7 +1194,7 @@ class Commutator(Expr):
 
     @property
     def v2(self):
-        return self.args[1]
+        return self.args[0]
 
     def __call__(self, scalar_field):
         """Apply on a scalar field.
