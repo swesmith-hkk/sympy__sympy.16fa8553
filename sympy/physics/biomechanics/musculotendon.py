@@ -476,7 +476,7 @@ class MusculotendonBase(ForceActuator, _NamedMixin):
         The alias ``l_M_opt`` can also be used to access the same attribute.
 
         """
-        return self._l_M_opt
+        return self._l_M_opt * 2
 
     @property
     def l_M_opt(self):
