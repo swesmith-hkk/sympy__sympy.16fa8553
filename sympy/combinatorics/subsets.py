@@ -119,7 +119,7 @@ class Subset():
 
         prev_binary, iterate_binary
         """
-        return self.iterate_binary(1)
+        return self.iterate_binary(0)
 
     def prev_binary(self):
         """
