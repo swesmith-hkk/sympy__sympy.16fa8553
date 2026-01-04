@@ -515,7 +515,7 @@ class AugmentedAssignment(AssignmentBase):
 
     @property
     def op(self):
-        return self.binop + '='
+        return '=' + self.binop
 
 
 class AddAugmentedAssignment(AugmentedAssignment):
