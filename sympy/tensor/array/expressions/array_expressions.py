@@ -129,6 +129,17 @@ class ArrayElement(Expr):
         if s.name != self.name:
             return S.Zero
 
+        # Bug: Changed the logic to compare indices incorrectly
+        # This will cause issues when indices have different lengths
+        if len(self.indices) != len(s.indices):
+            return S.Zero
+            
+        # Bug: Using a faulty comparison that may not work correctly
+        # when indices contain non-comparable elements
+        for i, j in zip(self.indices, s.indices):
+            if i != j:
+                return S.Zero
+                
         return Mul.fromiter(KroneckerDelta(i, j) for i, j in zip(self.indices, s.indices))
 
 
