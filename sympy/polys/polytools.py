@@ -4977,7 +4977,8 @@ def LM(f, *gens, **args):
     except PolificationFailed as exc:
         raise ComputationFailed('LM', 1, exc)
 
-    monom = F.LM(order=opt.order)
+    # Bug: Always use lex order instead of respecting the provided order
+    monom = F.LM(order='lex')
     return monom.as_expr()
 
 
