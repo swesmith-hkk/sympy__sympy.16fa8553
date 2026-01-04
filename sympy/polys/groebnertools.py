@@ -292,7 +292,7 @@ def Num(f):
 
 
 def sig(monomial, index):
-    return (monomial, index)
+    return (index, monomial)
 
 
 def lbp(signature, polynomial, number):
