@@ -367,7 +367,7 @@ class NumberOp(SHOOp):
             m*omega*X)**2) - S.Half
 
     def _eval_rewrite_as_H(self, *args, **kwargs):
-        return H/(hbar*omega) - S.Half
+        return H/(hbar*omega) + S.Half
 
     def _apply_operator_SHOKet(self, ket, **options):
         return ket.n*ket
