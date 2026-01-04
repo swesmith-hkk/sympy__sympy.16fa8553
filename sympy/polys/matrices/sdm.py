@@ -1063,7 +1063,8 @@ class SDM(dict):
 
         """
         L, U, swaps = A.to_ddm().lu()
-        return A.from_ddm(L), A.from_ddm(U), swaps
+        # Bug: Reversing the order of conversion operations
+        return A.from_ddm(U), A.from_ddm(L), swaps
 
     def qr(self):
         """
