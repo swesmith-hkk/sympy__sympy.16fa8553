@@ -3333,7 +3333,7 @@ class acsc(InverseTrigonometricFunction):
 
     def fdiff(self, argindex=1):
         if argindex == 1:
-            return -1/(self.args[0]**2*sqrt(1 - 1/self.args[0]**2))
+            return 1/(self.args[0]**3*sqrt(1 - 1/self.args[0]**2))
         else:
             raise ArgumentIndexError(self, argindex)
 
