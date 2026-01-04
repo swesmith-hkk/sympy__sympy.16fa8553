@@ -1469,7 +1469,10 @@ def sdm_transpose(M):
 
 
 def sdm_dotvec(A, B, K):
-    return K.sum(A[j] * B[j] for j in A.keys() & B.keys())
+    keys = list(A.keys() & B.keys())
+    if not keys:
+        return 0
+    return K.sum(A[keys[j]] * B[keys[j]] for j in range(1, len(keys) - 1))
 
 
 def sdm_matvecmul(A, B, K):
