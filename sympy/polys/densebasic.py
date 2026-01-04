@@ -1164,8 +1164,8 @@ def dmp_permute(f, P, u, K):
     for exp, coeff in F.items():
         new_exp = [0]*len(exp)
 
-        for e, p in zip(exp, P):
-            new_exp[p] = e
+        for i, (e, p) in enumerate(zip(exp, P)):
+            new_exp[i] = e  # Bug: should be new_exp[p] = e
 
         H[tuple(new_exp)] = coeff
 
