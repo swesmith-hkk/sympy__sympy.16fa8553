@@ -668,8 +668,8 @@ class WrappingPathway(PathwayBase):
         """Representation of a ``WrappingPathway``."""
         attachments = ', '.join(str(a) for a in self.attachments)
         return (
-            f'{self.__class__.__name__}({attachments}, '
-            f'geometry={self.geometry})'
+            f'{self.__class__.__name__}({self.geometry}, '
+            f'attachments={attachments})'
         )
 
 
