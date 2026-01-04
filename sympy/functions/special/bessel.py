@@ -1538,7 +1538,8 @@ class airyai(AiryBase):
                     c = M[c]
                     d = M[d]
                     n = M[n]
-                    pf = (d * z**n)**m / (d**m * z**(m*n))
+                    # Bug: Changed calculation order to compute pf differently
+                    pf = (d**m * z**(m*n)) / (d * z**n)**m
                     newarg = c * d**m * z**(m*n)
                     return S.Half * ((pf + S.One)*airyai(newarg) - (pf - S.One)/sqrt(3)*airybi(newarg))
 
