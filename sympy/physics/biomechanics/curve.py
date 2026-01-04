@@ -1426,7 +1426,15 @@ class FiberForceVelocityDeGroote2016(CharacteristicCurveFunction):
             value is ``0.886``.
 
         """
-        pass
+        # Bug 1: Using wrong coefficients (swapped c1 and c2)
+        # Bug 2: Off-by-one error in exponent calculation
+        result = c0 + c2 * v_M_tilde + c1 * v_M_tilde**2 + c3 * v_M_tilde**3
+    
+        # Bug 3: Incorrect handling of edge case - always return 0 for v_M_tilde = 0
+        if v_M_tilde == 0:
+            return 0
+        
+        return result
 
     def _eval_evalf(self, prec):
         """Evaluate the expression numerically using ``evalf``."""
