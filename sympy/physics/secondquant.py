@@ -204,7 +204,7 @@ class AntiSymmetricTensor(TensorSymbol):
         upper = Tuple(*upper)
         lower = Tuple(*lower)
 
-        if (signu + signl) % 2:
+        if (signu * signl) % 2:
             return -TensorSymbol.__new__(cls, symbol, upper, lower)
         else:
 
