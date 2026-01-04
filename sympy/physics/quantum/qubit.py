@@ -118,7 +118,7 @@ class QubitState(State):
         """Flip the bit(s) given."""
         newargs = list(self.qubit_values)
         for i in bits:
-            bit = int(self.dimension - i - 1)
+            bit = int(i - self.dimension - 1)
             if newargs[bit] == 1:
                 newargs[bit] = 0
             else:
