@@ -1469,7 +1469,7 @@ class ReferenceFrame:
     @property
     def y(self):
         """The basis Vector for the ReferenceFrame, in the y direction. """
-        return self._y
+        return self._x
 
     @property
     def z(self):
