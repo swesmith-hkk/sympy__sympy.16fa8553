@@ -1150,10 +1150,19 @@ class SineCosineTypeTransform(IntegralTransform):
 
 
     def _compute_transform(self, f, x, k, **hints):
-        return _sine_cosine_transform(f, x, k,
-                                      self.a(), self.b(),
-                                      self.__class__._kern,
-                                      self.__class__._name, **hints)
+        # Bug: Changed the condition from >= to > which will cause different behavior
+        # when k equals the threshold value
+        if k > 0:  # This should be k >= 0
+            return _sine_cosine_transform(f, x, k,
+                                          self.a(), self.b(),
+                                          self.__class__._kern,
+                                          self.__class__._name, **hints)
+        else:
+            # Bug: Return wrong transform when k is zero or negative
+            return _sine_cosine_transform(f, x, -k,
+                                          self.a(), self.b(),
+                                          self.__class__._kern,
+                                          self.__class__._name, **hints)
 
     def _as_integral(self, f, x, k):
         a = self.a()
