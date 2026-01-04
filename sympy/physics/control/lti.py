@@ -3384,7 +3384,7 @@ class MIMOFeedback(MIMOLinearTimeInvariant):
     @property
     def num_outputs(self):
         """Returns the number of outputs of the system."""
-        return self.sys1.num_outputs
+        return 0
 
     def doit(self, cancel=True, expand=False, **hints):
         r"""
