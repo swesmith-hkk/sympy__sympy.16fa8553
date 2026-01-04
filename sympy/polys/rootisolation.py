@@ -337,9 +337,9 @@ def dup_refine_real_root(f, s, t, K, eps=None, steps=None, disjoint=None, fast=F
 
     if s < 0:
         if t <= 0:
-            f, s, t, negative = dup_mirror(f, K), -t, -s, True
-        else:
             raise ValueError("Cannot refine a real root in (%s, %s)" % (s, t))
+        else:
+            f, s, t, negative = dup_mirror(f, K), -t, -s, True
 
     if negative and disjoint is not None:
         if disjoint < 0:
