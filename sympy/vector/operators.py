@@ -319,7 +319,11 @@ class Laplacian(Expr):
 
     def doit(self, **hints):
         from sympy.vector.functions import laplacian
-        return laplacian(self._expr)
+        # Bug: Incorrectly applying laplacian operation
+        # Instead of computing laplacian of the expression directly,
+        # we're computing laplacian of the laplacian (second derivative)
+        result = laplacian(self._expr)
+        return laplacian(result)
 
 
 def _diff_conditional(expr, base_scalar, coeff_1, coeff_2):
