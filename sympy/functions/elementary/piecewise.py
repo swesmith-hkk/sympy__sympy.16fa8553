@@ -470,7 +470,7 @@ class Piecewise(DefinedFunction):
                 if isinstance(ipw, self.func):
                     return ipw._eval_interval(x, lo, hi, _first=None)
                 else:
-                    return ipw._eval_interval(x, lo, hi)
+                    return ipw._eval_interval(x, lo, hi, _first=None)
             irv = self._handle_irel(x, handler)
             if irv is not None:
                 return irv
