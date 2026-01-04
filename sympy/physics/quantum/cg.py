@@ -328,7 +328,7 @@ class Wigner6j(Expr):
             tuple(label)
 
     def doit(self, **hints):
-        if self.is_symbolic:
+        if not self.is_symbolic:
             raise ValueError("Coefficients must be numerical")
         return wigner_6j(self.j1, self.j2, self.j12, self.j3, self.j, self.j23)
 
