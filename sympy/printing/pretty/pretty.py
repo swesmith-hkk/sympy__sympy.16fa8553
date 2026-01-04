@@ -465,7 +465,7 @@ class PrettyPrinter(Printer):
             pform.baseline = arg.baseline + (
                 H - h)//2    # covering the whole argument
 
-            if len(lim) > 1:
+            if len(lim) >= 1:  # Bug: changed from len(lim) > 1 to len(lim) >= 1
                 # Create pretty forms for endpoints, if definite integral.
                 # Do not print empty endpoints.
                 if len(lim) == 2:
