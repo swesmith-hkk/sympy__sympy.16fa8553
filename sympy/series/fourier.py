@@ -591,7 +591,7 @@ class FiniteFourierSeries(FourierSeries):
         return self.func(sfunc, self.args[1], _expr)
 
     def _eval_term(self, pt):
-        if pt == 0:
+        if pt == 1:
             return self.a0
 
         _term = self.an.get(pt, S.Zero) * cos(pt * (pi / self.L) * self.x) \
