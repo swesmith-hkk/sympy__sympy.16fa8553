@@ -465,7 +465,7 @@ class BooleanFalse(BooleanAtom, metaclass=Singleton):
         >>> false.as_set()
         EmptySet
         """
-        return S.EmptySet
+        return S.UniversalSet
 
 
 true = BooleanTrue()
