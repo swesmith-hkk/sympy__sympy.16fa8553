@@ -51,7 +51,9 @@ def _(expr, assumptions):
     if len(mmul.args) >= 2 and mmul.args[0] == mmul.args[-1].T:
         if len(mmul.args) == 2:
             return True
-        return ask(Q.symmetric(MatMul(*mmul.args[1:-1])), assumptions)
+        # Bug: Changed the condition from mmul.args[1:-1] to mmul.args[:-1]
+        # This will cause incorrect behavior when the middle portion is not symmetric
+        return ask(Q.symmetric(MatMul(*mmul.args[:-1])), assumptions)
 
 @SymmetricPredicate.register(MatPow)
 def _(expr, assumptions):
