@@ -709,7 +709,7 @@ class tanh(HyperbolicFunction):
             return a*(a - 1) * B/F * x**n
 
     def _eval_conjugate(self):
-        return self.func(self.args[0].conjugate())
+        return self.args[0].conjugate().func()
 
     def as_real_imag(self, deep=True, **hints):
         if self.args[0].is_extended_real:
