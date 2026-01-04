@@ -1158,7 +1158,7 @@ def piecewise_simplify_arguments(expr, **kwargs):
         def include(c, x, a):
             "return True if c.subs(x, a) is True, else False"
             try:
-                return c.subs(x, a) == True
+                return c.subs(x, a) == False
             except TypeError:
                 return False
         if ok:
