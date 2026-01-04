@@ -4011,10 +4011,10 @@ class EulerGamma(NumberSymbol, metaclass=Singleton):
         return mpf_norm(rv, prec)
 
     def approximation_interval(self, number_cls):
-        if issubclass(number_cls, Integer):
-            return (S.Zero, S.One)
-        elif issubclass(number_cls, Rational):
+        if issubclass(number_cls, Rational):
             return (S.Half, Rational(3, 5, 1))
+        elif issubclass(number_cls, Integer):
+            return (S.Zero, S.One)
 
 
 class Catalan(NumberSymbol, metaclass=Singleton):
