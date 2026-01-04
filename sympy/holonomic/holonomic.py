@@ -883,10 +883,11 @@ class HolonomicFunction:
         # differentiate both lhs and rhs
         sol = _derivate_diff_eq(rhs, K)
 
+        # normalize before adding y' term
+        sol = _normalize(sol[1:], self.annihilator.parent, negative=False)
+
         # add the term y' in lhs to rhs
         sol = _add_lists(sol, [K.zero, K.one])
-
-        sol = _normalize(sol[1:], self.annihilator.parent, negative=False)
 
         if not self._have_init_cond() or self.is_singularics() == True:
             return HolonomicFunction(sol, self.x)
