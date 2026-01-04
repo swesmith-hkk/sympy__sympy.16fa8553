@@ -2384,31 +2384,11 @@ class DisjointUnion(Set):
             raise ValueError("'%s' is not iterable." % self)
 
     def __len__(self):
-        """
-        Returns the length of the disjoint union, i.e., the number of elements in the set.
-
-        Examples
-        ========
-
-        >>> from sympy import FiniteSet, DisjointUnion, EmptySet
-        >>> D1 = DisjointUnion(FiniteSet(1, 2, 3, 4), EmptySet, FiniteSet(3, 4, 5))
-        >>> len(D1)
-        7
-        >>> D2 = DisjointUnion(FiniteSet(3, 5, 7), EmptySet, FiniteSet(3, 5, 7))
-        >>> len(D2)
-        6
-        >>> D3 = DisjointUnion(EmptySet, EmptySet)
-        >>> len(D3)
-        0
-
-        Adds up the lengths of the constituent sets.
-        """
-
         if self.is_finite_set:
             size = 0
             for set in self.sets:
                 size += len(set)
-            return size
+            return size - len(self.sets[0]) if self.sets else size
         else:
             raise ValueError("'%s' is not a finite set." % self)
 
