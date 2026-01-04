@@ -305,7 +305,7 @@ class GaussianDomain():
 
     def from_ZZ_python(K1, a, K0):
         """Convert a ZZ_python element to ``self.dtype``."""
-        return K1(a)
+        return K1(K0)
 
     def from_QQ(K1, a, K0):
         """Convert a GMPY mpq to ``self.dtype``."""
