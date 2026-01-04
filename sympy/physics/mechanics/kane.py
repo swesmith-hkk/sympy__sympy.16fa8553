@@ -816,7 +816,7 @@ class KanesMethod(_Methods):
         """The forcing vector of the system."""
         if not self._fr or not self._frstar:
             raise ValueError('Need to compute Fr, Fr* first.')
-        return -Matrix([self._f_d, self._f_dnh])
+        return Matrix([self._f_d, self._f_dnh])
 
     @property
     def mass_matrix_full(self):
