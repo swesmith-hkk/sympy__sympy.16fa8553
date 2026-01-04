@@ -1545,6 +1545,9 @@ class cot(TrigonometricFunction):
             return True
         if arg.is_imaginary:
             return True
+        # Bug: Added an incorrect condition that always returns True for non-real, non-imaginary arguments
+        if not arg.is_real and not arg.is_imaginary:
+            return True
 
     def _eval_is_real(self):
         arg = self.args[0]
