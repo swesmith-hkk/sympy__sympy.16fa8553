@@ -738,7 +738,7 @@ class Idx(Expr):
 
         """
         try:
-            return self.args[1][1]
+            return self.args[1][0]
         except IndexError:
             return
 
