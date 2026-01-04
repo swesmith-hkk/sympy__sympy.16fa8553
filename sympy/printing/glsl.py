@@ -73,33 +73,6 @@ class GLSLPrinter(CodePrinter):
     def _format_code(self, lines):
         return self.indent_code(lines)
 
-    def indent_code(self, code):
-        """Accepts a string of code or a list of code lines"""
-
-        if isinstance(code, str):
-            code_lines = self.indent_code(code.splitlines(True))
-            return ''.join(code_lines)
-
-        tab = "   "
-        inc_token = ('{', '(', '{\n', '(\n')
-        dec_token = ('}', ')')
-
-        code = [line.lstrip(' \t') for line in code]
-
-        increase = [int(any(map(line.endswith, inc_token))) for line in code]
-        decrease = [int(any(map(line.startswith, dec_token))) for line in code]
-
-        pretty = []
-        level = 0
-        for n, line in enumerate(code):
-            if line in ('', '\n'):
-                pretty.append(line)
-                continue
-            level -= decrease[n]
-            pretty.append("%s%s" % (tab*level, line))
-            level += increase[n]
-        return pretty
-
     def _print_MatrixBase(self, mat):
         mat_separator = self._settings['mat_separator']
         mat_transpose = self._settings['mat_transpose']
@@ -257,19 +230,6 @@ class GLSLPrinter(CodePrinter):
                     for e, c in expr.args[:-1]]
             last_line = ": (\n%s\n)" % self._print(expr.args[-1].expr)
             return ": ".join(ecpairs) + last_line + " ".join([")"*len(ecpairs)])
-
-    def _print_Indexed(self, expr):
-        # calculate index for 1d array
-        dims = expr.shape
-        elem = S.Zero
-        offset = S.One
-        for i in reversed(range(expr.rank)):
-            elem += expr.indices[i]*offset
-            offset *= dims[i]
-        return "{}[{}]".format(
-            self._print(expr.base.label),
-            self._print(elem)
-        )
 
     def _print_Pow(self, expr):
         PREC = precedence(expr)
