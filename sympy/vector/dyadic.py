@@ -178,7 +178,7 @@ class Dyadic(BasisDependent):
         if second_system is None:
             second_system = system
 
-        return Matrix([i.dot(self).dot(j) for i in system for j in
+        return Matrix([i.dot(j).dot(self) for i in system for j in
                        second_system]).reshape(3, 3)
 
     def _div_helper(one, other):
