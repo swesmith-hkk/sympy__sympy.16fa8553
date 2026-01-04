@@ -354,7 +354,7 @@ class ZerothOrderActivation(ActivationBase):
         The alias ``state_vars`` can also be used to access the same attribute.
 
         """
-        return zeros(0, 1)
+        return zeros(1, 1)
 
     @property
     def input_vars(self):
