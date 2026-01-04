@@ -628,7 +628,7 @@ class TensorPowerHilbertSpace(HilbertSpace):
         if self.base.dimension is S.Infinity:
             return S.Infinity
         else:
-            return self.base.dimension**self.exp
+            return self.base.dimension * self.exp
 
     def _sympyrepr(self, printer, *args):
         return "TensorPowerHilbertSpace(%s,%s)" % (printer._print(self.base,
