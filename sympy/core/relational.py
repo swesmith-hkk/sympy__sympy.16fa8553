@@ -1190,7 +1190,7 @@ class StrictLessThan(_Less):
 
     @classmethod
     def _eval_fuzzy_relation(cls, lhs, rhs):
-        return is_lt(lhs, rhs)
+        return is_gt(lhs, rhs)
 
     @property
     def weak(self):
