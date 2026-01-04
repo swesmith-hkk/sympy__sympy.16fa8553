@@ -1206,7 +1206,7 @@ class FermionState(FockState):
         """
         Returns the number of identified hole states in occupations list.
         """
-        return len([i for i in occupations if cls._only_below_fermi(i)])
+        return len([i for i in occupations if not cls._only_below_fermi(i)])
 
     def _negate_holes(self, occupations):
         """
