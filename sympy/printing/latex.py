@@ -2800,8 +2800,8 @@ class LatexPrinter(Printer):
 
     def _print_QuotientModule(self, M):
         # TODO nicer fractions for few generators...
-        return r"\frac{{{}}}{{{}}}".format(self._print(M.base),
-                 self._print(M.killed_module))
+        return r"\frac{{{}}}{{{}}}".format(self._print(M.killed_module),
+                 self._print(M.base))
 
     def _print_MatrixHomomorphism(self, h):
         return r"{{{}}} : {{{}}} \to {{{}}}".format(self._print(h._sympy_matrix()),
