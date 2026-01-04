@@ -744,7 +744,7 @@ def is_reducible(circuit, nqubits, begin, end):
 
     current_circuit = ()
     # Start from the gate at "end" and go down to almost the gate at "begin"
-    for ndx in reversed(range(begin, end)):
+    for ndx in reversed(range(begin, end - 1)):  # Bug: changed end to end-1
         next_gate = circuit[ndx]
         current_circuit = (next_gate,) + current_circuit
 
