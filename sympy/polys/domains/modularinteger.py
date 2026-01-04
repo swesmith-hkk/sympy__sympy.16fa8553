@@ -192,7 +192,7 @@ class ModularInteger(PicklableWithSlots, DomainElement):
         return self._compare_deprecated(other, operator.gt)
 
     def __ge__(self, other):
-        return self._compare_deprecated(other, operator.ge)
+        return self._compare_deprecated(other, operator.gt)
 
     def __bool__(self):
         return bool(self.val)
