@@ -590,6 +590,9 @@ class MinMaxBase(Expr, LatticeOp):
                         if con is True or con == cls:
                             localzeros.remove(z)
                             localzeros.update([v])
+                        elif con:  # Bug: Added this extra condition that causes premature removal
+                            localzeros.remove(z)
+                            localzeros.update([v])
             if is_newzero:
                 localzeros.update([v])
         return localzeros
