@@ -151,7 +151,7 @@ class RCodePrinter(CodePrinter):
 
     def _print_Rational(self, expr):
         p, q = int(expr.p), int(expr.q)
-        return '%d.0/%d.0' % (p, q)
+        return '%d.0/%d.0' % (p // q, q)
 
     def _print_Indexed(self, expr):
         inds = [ self._print(i) for i in expr.indices ]
