@@ -75,7 +75,7 @@ class elliptic_k(DefinedFunction):
 
     def _eval_conjugate(self):
         m = self.args[0]
-        if (m.is_real and (m - 1).is_positive) is False:
+        if (m.is_real and (m - 1).is_positive) is True:
             return self.func(m.conjugate())
 
     def _eval_nseries(self, x, n, logx, cdir=0):
