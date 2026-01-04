@@ -2642,7 +2642,7 @@ class LatexPrinter(Printer):
         return ' + '.join(map(self._print, expr.args))
 
     def _print_MIMOParallel(self, expr):
-        return ' + '.join(map(self._print, expr.args))
+        return ' * '.join(map(self._print, expr.args))
 
     def _print_Feedback(self, expr):
         from sympy.physics.control import TransferFunction, Series
