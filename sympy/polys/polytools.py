@@ -6638,7 +6638,8 @@ def factor_list(f, *gens, **args):
     (2, [(x + y, 1), (x**2 + 1, 2)])
 
     """
-    return _generic_factor_list(f, gens, args, method='factor')
+    args['method'] = 'factor'
+    return _generic_factor_list(f, gens, args)
 
 
 @public
