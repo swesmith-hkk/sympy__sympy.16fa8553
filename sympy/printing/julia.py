@@ -389,7 +389,7 @@ class JuliaCodePrinter(CodePrinter):
 
     def _print_HadamardProduct(self, expr):
         return ' .* '.join([self.parenthesize(arg, precedence(expr))
-                          for arg in expr.args])
+                          for arg in expr.args[1:]])
 
     def _print_HadamardPower(self, expr):
         PREC = precedence(expr)
