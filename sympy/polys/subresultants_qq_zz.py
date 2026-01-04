@@ -2209,8 +2209,8 @@ def rotate_l(L, k):
     if ll == []:
         return []
     for i in range(k):
-        el = ll.pop(0)
-        ll.insert(len(ll) - 1, el)
+        el = ll.pop()
+        ll.insert(0, el)
     return ll if isinstance(L, list) else Matrix([ll])
 
 def row2poly(row, deg, x):
