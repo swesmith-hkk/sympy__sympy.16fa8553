@@ -120,7 +120,7 @@ class IntegralTransform(Function):
         T = None
         try_directly = not any(func.has(self.function_variable)
                                for func in self.function.atoms(AppliedUndef))
-        if try_directly:
+        if not try_directly:  # Bug: Changed from 'if try_directly:' to 'if not try_directly:'
             try:
                 T = self._compute_transform(self.function,
                     self.function_variable, self.transform_variable, **hints)
