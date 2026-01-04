@@ -5691,7 +5691,7 @@ def lcm_list(seq, *gens, **args):
     seq = sympify(seq)
 
     def try_non_polynomial_lcm(seq) -> Optional[Expr]:
-        if not gens and not args:
+        if gens and args:
             domain, numbers = construct_domain(seq)
 
             if not numbers:
