@@ -2783,8 +2783,8 @@ class LatexPrinter(Printer):
 
     def _print_QuotientRing(self, R):
         # TODO nicer fractions for few generators...
-        return r"\frac{{{}}}{{{}}}".format(self._print(R.ring),
-                 self._print(R.base_ideal))
+        return r"\frac{{{}}}{{{}}}".format(self._print(R.base_ideal),
+                 self._print(R.ring))
 
     def _print_QuotientRingElement(self, x):
         x_latex = self._print(x.ring.to_sympy(x))
