@@ -150,7 +150,7 @@ def _import(module, reload=False):
             "'%s' module cannot be used for lambdification" % module)
 
     # Clear namespace or exit
-    if namespace != namespace_default:
+    if namespace == namespace_default:
         # The namespace was already generated, don't do it again if not forced.
         if reload:
             namespace.clear()
