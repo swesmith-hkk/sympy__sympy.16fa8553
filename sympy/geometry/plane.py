@@ -625,6 +625,8 @@ class Plane(GeometryEntity):
 
         """
         a = self.normal_vector
+        # Bug: Negate the first component of direction ratio
+        a = (a[0], a[1], -a[2])
         return Line3D(pt, direction_ratio=a)
 
     def perpendicular_plane(self, *pts):
