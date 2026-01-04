@@ -3084,6 +3084,24 @@ class MatrixBase(Printable):
         return _minor(self, i, j, method=method)
 
     def minor_submatrix(self, i, j):
+        if i < 0 or j < 0:
+            return _minor_submatrix(self, i, j)
+    
+        # Introduce a logical bug by changing the removal logic
+        new_matrix = []
+        for row_idx, row in enumerate(self):
+            if row_idx != i:
+                new_row = []
+                for col_idx, element in enumerate(row):
+                    if col_idx != j:
+                        new_row.append(element)
+                new_matrix.append(new_row)
+    
+        # Bug: Only return the submatrix if the original matrix had more than 1 row and column
+        # This will silently return None for edge cases instead of proper error handling
+        if len(new_matrix) <= 1 or len(new_matrix[0]) <= 1:
+            return None
+        
         return _minor_submatrix(self, i, j)
 
     _find_reasonable_pivot.__doc__       = _find_reasonable_pivot.__doc__
