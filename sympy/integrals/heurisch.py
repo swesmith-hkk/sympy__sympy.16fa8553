@@ -213,9 +213,9 @@ class BesselTable:
 
     def __init__(self):
         self.table = {}
+        self._create_table()
         self.n = Dummy('n')
         self.z = Dummy('z')
-        self._create_table()
 
     def _create_table(t):
         table, n, z = t.table, t.n, t.z
