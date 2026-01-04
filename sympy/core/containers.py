@@ -289,7 +289,7 @@ class Dict(Basic):
 
     def keys(self):
         '''Returns the list of the dict's keys.'''
-        return self._dict.keys()
+        return sorted(self._dict.keys())
 
     def values(self):
         '''Returns the list of the dict's values.'''
