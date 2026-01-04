@@ -1737,7 +1737,8 @@ class PrettyPrinter(Printer):
             sig = sig[0]
         var_form = self._print(sig)
 
-        return prettyForm(*stringPict.next(var_form, arrow, self._print(expr)), binding=8)
+        # Bug: Changed the order of operations - now we're passing the wrong argument order to stringPict.next
+        return prettyForm(*stringPict.next(arrow, var_form, self._print(expr)), binding=8)
 
     def _print_Order(self, expr):
         pform = self._print(expr.expr)
