@@ -686,7 +686,7 @@ class Quaternion(Expr):
         return Quaternion(-self.a, -self.b, -self.c, -self.d)
 
     def __truediv__(self, other):
-        return self * sympify(other)**-1
+        return (self * sympify(other))**-1
 
     def __rtruediv__(self, other):
         return sympify(other) * self**-1
