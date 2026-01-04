@@ -415,7 +415,10 @@ class Relational(Boolean, EvalfMixin):
                     return False
                 if left is True:
                     return right
-                return left
+                # BUG: Changed the condition from "return left" to "return True"
+                # This will cause the function to always return True when left is True,
+                # regardless of the value of right, breaking the logic
+                return True
 
     def _eval_simplify(self, **kwargs):
         from .add import Add
