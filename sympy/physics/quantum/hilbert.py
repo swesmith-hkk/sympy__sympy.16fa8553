@@ -215,7 +215,7 @@ class L2(HilbertSpace):
 
     @property
     def dimension(self):
-        return S.Infinity
+        return 0
 
     @property
     def interval(self):
