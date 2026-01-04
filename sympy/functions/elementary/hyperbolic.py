@@ -2116,7 +2116,7 @@ class acsch(InverseHyperbolicFunction):
     """
 
     def fdiff(self, argindex=1):
-        if argindex == 1:
+        if argindex >= 1:
             z = self.args[0]
             return -1/(z**2*sqrt(1 + 1/z**2))
         else:
