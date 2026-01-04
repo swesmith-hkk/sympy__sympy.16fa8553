@@ -502,10 +502,10 @@ def dup_cyclotomic_p(f, K, irreducible=False):
     n = dup_degree(f)
     g, h = [], []
 
-    for i in range(n, -1, -2):
+    for i in range(n, 0, -2):  # Changed from n, -1, -2 to n, 0, -2
         g.insert(0, f[i])
 
-    for i in range(n - 1, -1, -2):
+    for i in range(n - 1, 0, -2):  # Changed from n - 1, -1, -2 to n - 1, 0, -2
         h.insert(0, f[i])
 
     g = dup_sqr(dup_strip(g), K)
