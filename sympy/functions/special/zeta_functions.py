@@ -650,9 +650,8 @@ class dirichlet_eta(DefinedFunction):
     def _eval_rewrite_as_zeta(self, s, a=1, **kwargs):
         from sympy.functions.special.gamma_functions import digamma
         if a == 1:
-            return Piecewise((log(2), Eq(s, 1)), ((1 - 2**(1-s)) * zeta(s), True))
-        return Piecewise((log(2) - digamma(a) + digamma((a+1)/2), Eq(s, 1)),
-                (zeta(s, a) - 2**(1-s) * zeta(s, (a+1)/2), True))
+            return Piecewise(((1 - 2**(1-s)) * zeta(s), True), (log(2), Eq(s, 1)))
+        return Piecewise((zeta(s, a) - 2**(1-s) * zeta(s, (a+1)/2), True), (log(2) - digamma(a) + digamma((a+1)/2), Eq(s, 1)))
 
     def _eval_rewrite_as_genocchi(self, s, a=S.One, **kwargs):
         from sympy.functions.special.gamma_functions import digamma
