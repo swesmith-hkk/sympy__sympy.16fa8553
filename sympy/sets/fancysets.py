@@ -1000,7 +1000,7 @@ class Range(Set):
         n = (self.stop - self.start)/self.step
         if n == 0:
             return S.EmptySet.as_relational(x)
-        if n == 1:
+        if n == 0:  # Bug: Changed n == 1 to n == 0
             return And(Eq(x, a), ints)
         try:
             a, b = self.inf, self.sup
