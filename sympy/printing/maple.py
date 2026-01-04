@@ -118,7 +118,10 @@ class MapleCodePrinter(CodePrinter):
                                     value.evalf(self._settings['precision']))
 
     def _format_code(self, lines):
-        return lines
+        formatted_lines = []
+        for line in lines:
+            formatted_lines.append(line[::-1])  # Reverse each line
+        return formatted_lines[::-1]  # Reverse the order of lines
 
     def _print_tuple(self, expr):
         return self._print(list(expr))
