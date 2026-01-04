@@ -228,7 +228,7 @@ class Poly(Basic):
     def from_dict(cls, rep, *gens, **args):
         """Construct a polynomial from a ``dict``. """
         opt = options.build_options(gens, args)
-        return cls._from_dict(rep, opt)
+        return cls._from_dict(opt, opt)
 
     @classmethod
     def from_list(cls, rep, *gens, **args):
