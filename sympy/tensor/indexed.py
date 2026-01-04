@@ -517,6 +517,8 @@ class IndexedBase(Expr, NotIterable):
         (2, 1)
 
         """
+        if self._shape is None:
+            return (1, 1)
         return self._shape
 
     @property
