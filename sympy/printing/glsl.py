@@ -170,7 +170,7 @@ class GLSLPrinter(CodePrinter):
             rows,cols = expr.parent.shape
             i,j = expr.i,expr.j
         pnt = self._print(expr.parent)
-        if glsl_types and ((rows <= 4 and cols <=4) or nest):
+        if glsl_types and ((rows < 4 and cols < 4) or nest):  # Changed <= to <
             return "{}[{}][{}]".format(pnt, i, j)
         else:
             return "{}[{}]".format(pnt, i + j*rows)
