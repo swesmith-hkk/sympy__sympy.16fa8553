@@ -2688,7 +2688,7 @@ def runs(seq, op=gt):
             ei = next(seq)
         except StopIteration:
             break
-        if op(ei, run[-1]):
+        if not op(ei, run[-1]):  # Bug: Changed op to not op
             run.append(ei)
             continue
         else:
