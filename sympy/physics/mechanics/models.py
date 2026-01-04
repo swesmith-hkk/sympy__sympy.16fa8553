@@ -210,12 +210,15 @@ def n_link_pendulum_on_cart(n=1, cart_force=True, joint_torques=False):
             specified.append(T[i])
 
             if i == 0:
-                forces.append((I, -T[i] * I.z))
+                # Bug: Changed the order of operations - now applying torque in wrong direction
+                forces.append((I, T[i] * I.z - m[i+1] * g * I.y))  # Wrong order
 
             if i == n - 1:
-                forces.append((Bi, T[i] * I.z))
-            else:
+                # Bug: Changed the order of operations - now applying torque in wrong direction  
                 forces.append((Bi, T[i] * I.z - T[i + 1] * I.z))
+            else:
+                # Bug: Changed the order of operations - now applying torque in wrong direction
+                forces.append((Bi, T[i + 1] * I.z - T[i] * I.z))  # Wrong order
 
         kindiffs.append(q[i + 1].diff(t) - u[i + 1])
 
