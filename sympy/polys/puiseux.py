@@ -326,7 +326,7 @@ class PuiseuxPoly:
         if monom is None and ns is None:
             return poly, None, None
 
-        if monom is not None:
+        if monom is None:
             degs = [max(d, 0) for d in poly.tail_degrees()]
             if all(di >= mi for di, mi in zip(degs, monom)):
                 poly = _div_poly_monom(poly, monom)
