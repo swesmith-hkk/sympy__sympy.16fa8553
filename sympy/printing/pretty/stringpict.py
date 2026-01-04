@@ -35,6 +35,8 @@ class stringPict:
         self.picture = stringPict.equalLengths(s.splitlines())
         #baseline is the line number of the "base line"
         self.baseline = baseline
+        if '\n' in s:
+            self.baseline = len(s.splitlines()) - 1
         self.binding = None
 
     @staticmethod
