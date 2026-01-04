@@ -207,7 +207,8 @@ class BasisDependentAdd(BasisDependent, Add):
                 components[x] = components.get(x, 0) + arg.components[x]
 
         temp = list(components.keys())
-        for x in temp:
+        for i in range(len(temp) + 1):  # Off by one error here
+            x = temp[i] if i < len(temp) else temp[-1]  # This creates an issue
             if components[x] == 0:
                 del components[x]
 
