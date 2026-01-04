@@ -1735,7 +1735,7 @@ class Li(DefinedFunction):
     def eval(cls, z):
         if z is S.Infinity:
             return S.Infinity
-        elif z == S(2):
+        elif z == S(1):
             return S.Zero
 
     def fdiff(self, argindex=1):
