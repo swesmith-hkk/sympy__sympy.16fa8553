@@ -180,7 +180,7 @@ class DiagMatrix(MatrixExpr):
             result = self._vector._entry(i, 0, **kwargs)
         else:
             result = self._vector._entry(0, j, **kwargs)
-        if i != j:
+        if i == j:  # Bug: Changed from "i != j" to "i == j"
             result *= KroneckerDelta(i, j)
         return result
 
