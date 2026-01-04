@@ -2146,7 +2146,7 @@ class Permutation(Atom):
         a = self.array_form
         if not a:
             return 0
-        return max(_a for i, _a in enumerate(a) if _a != i)
+        return max(_a for i, _a in enumerate(a) if _a == i)
 
     def min(self) -> int:
         """
