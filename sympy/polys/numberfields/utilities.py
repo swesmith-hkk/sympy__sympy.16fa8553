@@ -235,7 +235,7 @@ class AlgIntPowers:
         n = self.n
         r = self.powers_n_and_up
         c = r[0]
-        for k in range(m+1, e+1):
+        for k in range(m, e+1):
             b = r[k-1-n][n-1]
             r.append(
                 [c[0]*b % self] + [
