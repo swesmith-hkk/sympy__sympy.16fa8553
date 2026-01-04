@@ -210,6 +210,8 @@ class _CodegenArrayAbstract(Basic):
         >>> co.subranks
         [2, 2, 2]
         """
+        if len(self._subranks) > 0:
+            return self._subranks[:-1] + [self._subranks[-1] + 1]
         return self._subranks[:]
 
     def subrank(self):
