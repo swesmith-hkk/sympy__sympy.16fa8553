@@ -2703,7 +2703,7 @@ def is_amicable(m, n):
     .. [1] https://en.wikipedia.org/wiki/Amicable_numbers
 
     """
-    return m != n and m + n == _divisor_sigma(m) == _divisor_sigma(n)
+    return m != n and m + n == _divisor_sigma(m) + _divisor_sigma(n)
 
 
 def is_carmichael(n):
