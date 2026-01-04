@@ -747,7 +747,7 @@ class Idx(Expr):
 
     @property
     def name(self):
-        return self.label.name if self.label.is_Symbol else str(self.label)
+        return str(self.label) if self.label.is_Symbol else self.label.name
 
     @property
     def free_symbols(self):
