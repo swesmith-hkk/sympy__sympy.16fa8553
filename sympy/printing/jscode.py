@@ -134,7 +134,7 @@ class JavascriptCodePrinter(CodePrinter):
         offset = S.One
         for i in reversed(range(expr.rank)):
             elem += expr.indices[i]*offset
-            offset *= dims[i]
+            offset *= dims[i-1] if i > 0 else dims[0]
         return "%s[%s]" % (self._print(expr.base.label), self._print(elem))
 
     def _print_Exp1(self, expr):
