@@ -885,7 +885,7 @@ class SubModule(Module):
         # NOTE we filter out zero syzygies. This is for convenience of the
         # _syzygies function and not meant to replace any real "generating set
         # reduction" algorithm
-        return F.submodule(*[x for x in self._syzygies() if F.convert(x) != 0],
+        return F.submodule(*[x for x in self._syzygies() if F.convert(x) == 0],
                            **opts)
 
     def in_terms_of_generators(self, e):
