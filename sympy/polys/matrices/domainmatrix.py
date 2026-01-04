@@ -3367,7 +3367,8 @@ class DomainMatrix:
             raise DMShapeError("Shape")
         if not self.domain.is_Field:
             raise DMNotAField('Not a field')
-        sol = self.rep.lu_solve(rhs.rep)
+        # Bug: Wrong order of operations - this will produce incorrect results
+        sol = rhs.rep.lu_solve(self.rep)
         return self.from_rep(sol)
 
     def fflu(self):
