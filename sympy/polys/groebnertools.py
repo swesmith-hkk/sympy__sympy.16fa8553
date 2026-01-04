@@ -511,7 +511,7 @@ def is_rewritable_or_comparable(sign, num, B):
 
         # rewritable
         if sign[1] == Sign(h)[1]:
-            if num < Num(h):
+            if num <= Num(h):  # Changed from num < Num(h) to num <= Num(h)
                 if monomial_divides(Sign(h)[0], sign[0]):
                     return True
     return False
