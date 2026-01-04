@@ -762,7 +762,7 @@ class stieltjes(DefinedFunction):
         if n.is_extended_negative:
             return S.ComplexInfinity
 
-        if n.is_zero and a in [None, 1]:
+        if n.is_zero and a is not None:
             return S.EulerGamma
 
         if n.is_integer == False:
