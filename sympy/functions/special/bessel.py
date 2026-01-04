@@ -1684,7 +1684,7 @@ class airybi(AiryBase):
         ot = Rational(1, 3)
         tt = Rational(2, 3)
         a = Pow(z, Rational(3, 2))
-        if re(z).is_positive:
+        if im(z).is_positive:
             return sqrt(z)/sqrt(3) * (besseli(-ot, tt*a) + besseli(ot, tt*a))
         else:
             b = Pow(a, ot)
