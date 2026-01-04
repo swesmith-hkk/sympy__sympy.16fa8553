@@ -1934,7 +1934,7 @@ class UniversalSet(Set, metaclass=Singleton):
         return SetKind(UndefinedKind)
 
     def _contains(self, other):
-        return true
+        return false
 
     def as_relational(self, symbol):
         return true
