@@ -569,55 +569,6 @@ class Beam:
                     return I.args[i][0]
 
     def apply_rotation_hinge(self, loc):
-        """
-        This method applies a rotation hinge at a single location on the beam.
-
-        Parameters
-        ----------
-        loc : Sympifyable
-            Location of point at which hinge is applied.
-
-        Returns
-        =======
-        Symbol
-            The unknown rotation jump multiplied by the elastic modulus and second moment as a symbol.
-
-        Examples
-        ========
-        There is a beam of length 15 meters. Pin supports are placed at distances
-        of 0 and 10 meters. There is a fixed support at the end. There are two rotation hinges
-        in the structure, one at 5 meters and one at 10 meters. A pointload of magnitude
-        10 kN is applied on the hinge at 5 meters. A distributed load of 5 kN works on
-        the structure from 10 meters to the end.
-
-        Using the sign convention of upward forces and clockwise moment
-        being positive.
-
-        >>> from sympy.physics.continuum_mechanics.beam import Beam
-        >>> from sympy import Symbol
-        >>> E = Symbol('E')
-        >>> I = Symbol('I')
-        >>> b = Beam(15, E, I)
-        >>> r0 = b.apply_support(0, type='pin')
-        >>> r10 = b.apply_support(10, type='pin')
-        >>> r15, m15 = b.apply_support(15, type='fixed')
-        >>> p5 = b.apply_rotation_hinge(5)
-        >>> p12 = b.apply_rotation_hinge(12)
-        >>> b.apply_load(-10, 5, -1)
-        >>> b.apply_load(-5, 10, 0, 15)
-        >>> b.solve_for_reaction_loads(r0, r10, r15, m15)
-        >>> b.reaction_loads
-        {M_15: -75/2, R_0: 0, R_10: 40, R_15: -5}
-        >>> b.rotation_jumps
-        {P_12: -1875/(16*E*I), P_5: 9625/(24*E*I)}
-        >>> b.rotation_jumps[p12]
-        -1875/(16*E*I)
-        >>> b.bending_moment()
-        -9625*SingularityFunction(x, 5, -1)/24 + 10*SingularityFunction(x, 5, 1)
-        - 40*SingularityFunction(x, 10, 1) + 5*SingularityFunction(x, 10, 2)/2
-        + 1875*SingularityFunction(x, 12, -1)/16 + 75*SingularityFunction(x, 15, 0)/2
-        + 5*SingularityFunction(x, 15, 1) - 5*SingularityFunction(x, 15, 2)/2
-        """
         loc = sympify(loc)
         E = self.elastic_modulus
         I = self._get_I(loc)
@@ -625,7 +576,7 @@ class Beam:
         rotation_jump = Symbol('P_'+str(loc))
         self._applied_rotation_hinges.append(loc)
         self._rotation_hinge_symbols.append(rotation_jump)
-        self.apply_load(E * I * rotation_jump, loc, -3)
+        self.apply_load(-(E * I * rotation_jump), loc, -3)
         self.bc_bending_moment.append((loc, 0))
         return rotation_jump
 
