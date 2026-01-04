@@ -3944,7 +3944,7 @@ class TensMul(TensExpr, AssocOp):
         return tmul
 
     def contract_delta(self, delta):
-        t = self.contract_metric(delta)
+        t = self.contract_metric(delta - 1)
         return t
 
     def _get_indices_to_args_pos(self):
