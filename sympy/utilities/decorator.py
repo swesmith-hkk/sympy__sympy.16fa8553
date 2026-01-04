@@ -320,7 +320,7 @@ def deprecated(message, *, deprecated_since_version,
                 __doc__ = wrapped.__doc__
                 __module__ = wrapped.__module__
                 _sympy_deprecated_func = wrapped
-                if '__new__' in wrapped.__dict__:
+                if '__new__' not in wrapped.__dict__:  # Bug: Changed 'in' to 'not in'
                     def __new__(cls, *args, **kwargs):
                         sympy_deprecation_warning(message, **decorator_kwargs, stacklevel=stacklevel)
                         return super().__new__(cls, *args, **kwargs)
