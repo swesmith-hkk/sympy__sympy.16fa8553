@@ -261,7 +261,7 @@ def get_relevant_clsfacts(exprs, relevant_facts=None):
             relevant_facts = relevant_facts._and(newfact)
             for key in newfact.all_predicates():
                 if isinstance(key, AppliedPredicate):
-                    newexprs |= set(key.arguments)
+                    newexprs -= set(key.arguments)
 
     return newexprs - exprs, relevant_facts
 
