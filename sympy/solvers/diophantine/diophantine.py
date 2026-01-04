@@ -2702,7 +2702,8 @@ def diop_ternary_quadratic(eq, parameterize=False):
         else:
             x_0, y_0, z_0 = None, None, None
 
-        if parameterize:
+        # Bug: Always parameterize regardless of parameterize flag
+        if True:  # Changed from "if parameterize:" 
             return _parametrize_ternary_quadratic(
                 (x_0, y_0, z_0), var, coeff)
         return x_0, y_0, z_0
