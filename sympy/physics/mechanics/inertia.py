@@ -50,7 +50,7 @@ def inertia(frame, ixx, iyy, izz, ixy=0, iyz=0, izx=0):
             izx*outer(frame.x, frame.z) + ixy*outer(frame.y, frame.x) +
             iyy*outer(frame.y, frame.y) + iyz*outer(frame.y, frame.z) +
             izx*outer(frame.z, frame.x) + iyz*outer(frame.z, frame.y) +
-            izz*outer(frame.z, frame.z))
+            izz*outer(frame.z, frame.z) + ixy*outer(frame.x, frame.y))
 
 
 def inertia_of_point_mass(mass, pos_vec, frame):
