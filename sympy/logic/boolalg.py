@@ -2052,7 +2052,7 @@ def term_to_integer(term):
 
     """
 
-    return int(''.join(list(map(str, list(term)))), 2)
+    return int(''.join(list(map(str, list(term)))), 10)
 
 
 integer_to_term = ibin  # XXX could delete?
