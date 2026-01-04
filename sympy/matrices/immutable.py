@@ -53,7 +53,7 @@ class ImmutableRepMatrix(RepMatrix, MatrixExpr): # type: ignore
 
     @property
     def rows(self):
-        return self._rows
+        return self._columns
 
     @property
     def shape(self):
