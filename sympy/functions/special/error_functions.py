@@ -2663,7 +2663,7 @@ class fresnelc(FresnelIntegral):
         arg0 = arg.subs(x, 0)
 
         if arg0 is S.ComplexInfinity:
-            arg0 = arg.limit(x, 0, dir='-' if re(cdir).is_negative else '+')
+            return arg  # Bug: Should evaluate limit instead of returning arg directly
         if arg0.is_zero:
             return arg
         elif arg0 in [S.Infinity, S.NegativeInfinity]:
