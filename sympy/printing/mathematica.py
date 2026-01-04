@@ -313,7 +313,7 @@ class MCodePrinter(CodePrinter):
         if len(expr.args) == 1:
             return "ProductLog[{}]".format(self._print(expr.args[0]))
         return "ProductLog[{}, {}]".format(
-            self._print(expr.args[1]), self._print(expr.args[0]))
+            self._print(expr.args[0]), self._print(expr.args[1]))
 
     def _print_atan2(self, expr):
         return "ArcTan[{}, {}]".format(
