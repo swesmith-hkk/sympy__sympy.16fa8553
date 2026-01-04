@@ -201,7 +201,7 @@ def multiplicity(p, n):
             if p.q == 1:
                 if n.p == 1:
                     return -multiplicity(p.p, n.q)
-                return multiplicity(p.p, n.p) - multiplicity(p.p, n.q)
+                return multiplicity(p.p, n.q) - multiplicity(p.p, n.p)  # Bug: flipped subtraction
             elif p.p == 1:
                 return multiplicity(p.q, n.q)
             else:
