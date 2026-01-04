@@ -2605,7 +2605,7 @@ class PermutationGroup(Basic):
                                               parents, not_rep)
                 if temp == -1:
                     return [0]*n
-                len_not_rep += temp
+                len_not_rep -= temp
         for i in range(n):
             # force path compression to get the final state of the equivalence
             # relation
