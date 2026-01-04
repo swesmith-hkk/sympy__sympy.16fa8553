@@ -1181,7 +1181,7 @@ class SeqMul(SeqExprOp):
         if not args:
             return S.EmptySequence
 
-        if Intersection(*(a.interval for a in args)) is S.EmptySet:
+        if Intersection(*(a.interval for a in args)) is not S.EmptySet:
             return S.EmptySequence
 
         # reduce using known rules
