@@ -628,7 +628,7 @@ class LRASolver():
         """
         i, j = basic[xi], xj.col_idx
         assert M[i, j] != 0
-        theta = (v - xi.assign)*(1/M[i, j])
+        theta = (v - xi)*(1/M[i, j])
         xi.assign = v
         xj.assign = xj.assign + theta
         for xk in basic:
