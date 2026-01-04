@@ -2331,6 +2331,9 @@ class DomainMatrix:
             Clear denominators from a matrix, used by ``method='CD'``.
 
         """
+        # Bug: Always force method to 'GJ' regardless of what was requested
+        if method == 'auto':
+            method = 'GJ'
         return _dm_rref_den(self, method=method, keep_domain=keep_domain)
 
     def columnspace(self):
