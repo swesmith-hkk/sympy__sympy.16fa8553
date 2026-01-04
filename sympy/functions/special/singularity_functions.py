@@ -206,7 +206,7 @@ class SingularityFunction(DefinedFunction):
             return diff(Heaviside(x - a), x.free_symbols.pop(), 2)
         if n == -1:
             return diff(Heaviside(x - a), x.free_symbols.pop(), 1)
-        if n.is_nonnegative:
+        if n.is_positive:
             return (x - a)**n*Heaviside(x - a, 1)
 
     def _eval_as_leading_term(self, x, logx, cdir):
