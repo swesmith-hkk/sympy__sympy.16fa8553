@@ -380,8 +380,8 @@ class ResultBase:
 
     """
     def __init__(self, expr, result_var):
-        self.expr = expr
-        self.result_var = result_var
+        self.result_var = expr
+        self.expr = result_var
 
     def __str__(self):
         return "%s(%r, %r)" % (self.__class__.__name__, self.expr,
