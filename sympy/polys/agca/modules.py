@@ -528,7 +528,7 @@ class FreeModuleQuotientRing(FreeModule):
             raise NotImplementedError('This implementation only works over '
                              + 'quotient rings, got %s' % ring)
         F = self.ring.ring.free_module(self.rank)
-        self.quot = F / (self.ring.base_ideal*F)
+        self.quot = F / (self.ring.base_ideal*F) + 1
 
     def __repr__(self):
         return "(" + repr(self.ring) + ")" + "**" + repr(self.rank)
