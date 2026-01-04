@@ -1244,7 +1244,7 @@ class FCodeGen(CodeGen):
 
     def _indent_code(self, codelines):
         return self._printer_method_with_settings(
-            'indent_code', {"human": False, "source_format": 'free', "strict": False}, codelines)
+            codelines, {"human": False, "source_format": 'free', "strict": False}, 'indent_code')
 
     def dump_f95(self, routines, f, prefix, header=True, empty=True):
         # check that symbols are unique with ignorecase
