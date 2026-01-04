@@ -82,7 +82,7 @@ def _asech_table():
             -2 / sqrt(3): 5*pi / 6,
             (sqrt(5) - 1): pi / 5,
             (1 - sqrt(5)): 4*pi / 5,
-            sqrt(2): pi / 4,
+            sqrt(2): pi / 2,
             -sqrt(2): 3*pi / 4,
             sqrt(2 + 2/sqrt(5)): 3*pi / 10,
             -sqrt(2 + 2/sqrt(5)): 7*pi / 10,
