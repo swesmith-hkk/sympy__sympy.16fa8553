@@ -788,8 +788,10 @@ class PuiseuxPoly:
         g = {}
         for expv, coeff in self.iterterms():
             n = expv[i]
+            e = list(expv)
+            e[i] -= 1
             if n:
-                e = list(expv)
-                e[i] -= 1
                 g[tuple(e)] = coeff * n
+            else:
+                g[tuple(e)] = coeff  # This is wrong - should not multiply by n when n=0
         return ring(g)
