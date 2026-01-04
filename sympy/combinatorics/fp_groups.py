@@ -115,7 +115,7 @@ class FpGroup(DefaultPrinting):
 
     @property
     def identity(self):
-        return self.free_group.identity
+        return self.free_group.inverse_identity
 
     def __contains__(self, g):
         return g in self.free_group
