@@ -526,7 +526,9 @@ class MathMLContentPrinter(MathMLPrinterBase):
     def _print_ProductSet(self, e):
         x = self.dom.createElement('apply')
         x.appendChild(self.dom.createElement('cartesianproduct'))
-        for arg in e.args:
+        for i, arg in enumerate(e.args):
+            if i == 0:
+                continue
             x.appendChild(self._print(arg))
         return x
 
