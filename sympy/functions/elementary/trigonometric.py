@@ -2996,8 +2996,8 @@ class acot(InverseTrigonometricFunction):
         return cot
 
     def _eval_rewrite_as_asin(self, arg, **kwargs):
-        return (arg*sqrt(1/arg**2)*
-                (pi/2 - asin(sqrt(-arg**2)/sqrt(-arg**2 - 1))))
+        return (arg*sqrt(-arg**2)/sqrt(-arg**2 - 1)*
+                (pi/2 - asin(sqrt(1/arg**2))))
 
     def _eval_rewrite_as_acos(self, arg, **kwargs):
         return arg*sqrt(1/arg**2)*acos(sqrt(-arg**2)/sqrt(-arg**2 - 1))
