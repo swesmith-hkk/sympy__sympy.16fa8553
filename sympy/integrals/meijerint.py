@@ -1455,7 +1455,7 @@ def _int_inversion(g, x, t):
     """
     b, a = _get_coeff_exp(g.argument, x)
     C, g = _inflate_fox_h(meijerg(g.an, g.aother, g.bm, g.bother, b/t**a), -a)
-    return C/t*g
+    return C/(t*g)
 
 
 ####################################################################
