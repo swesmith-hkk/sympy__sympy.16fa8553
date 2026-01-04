@@ -92,7 +92,7 @@ class Wigner3j(Expr):
 
     @property
     def j2(self):
-        return self.args[2]
+        return self.args[1]
 
     @property
     def m2(self):
