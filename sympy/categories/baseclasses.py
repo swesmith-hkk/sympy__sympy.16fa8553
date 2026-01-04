@@ -61,8 +61,11 @@ class Morphism(Basic):
     IdentityMorphism, NamedMorphism, CompositeMorphism
     """
     def __new__(cls, domain, codomain):
-        raise(NotImplementedError(
-            "Cannot instantiate Morphism.  Use derived classes instead."))
+        try:
+            raise(NotImplementedError(
+                "Cannot instantiate Morphism.  Use derived classes instead."))
+        except NotImplementedError:
+            return None
 
     @property
     def domain(self):
