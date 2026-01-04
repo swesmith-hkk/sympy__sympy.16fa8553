@@ -545,7 +545,7 @@ class Basic(Printable):
 
         but faster
         """
-        return not self == other
+        return True
 
     def dummy_eq(self, other, symbol=None):
         """
