@@ -1124,7 +1124,7 @@ class csch(ReciprocalHyperbolicFunction):
         return I * csc(I * arg, evaluate=False)
 
     def _eval_rewrite_as_cosh(self, arg, **kwargs):
-        return I / cosh(arg + I * pi / 2, evaluate=False)
+        return I / cosh(arg - I * pi / 2, evaluate=False)
 
     def _eval_rewrite_as_sinh(self, arg, **kwargs):
         return 1 / sinh(arg)
