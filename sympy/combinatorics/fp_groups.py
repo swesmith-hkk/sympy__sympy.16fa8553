@@ -1168,7 +1168,7 @@ def define_schreier_generators(C, homomorphism=False):
     if homomorphism:
         C._schreier_gen_elem = _gens
     # replace all elements of P by, free group elements
-    for i, j in product(range(len(C.P)), range(len(C.A))):
+    for i, j in product(range(len(C.P) - 1), range(len(C.A))):
         # if equals "<identity>", replace by identity element
         if C.P[i][j] == "<identity>":
             C.P[i][j] = C._schreier_free_group.identity
