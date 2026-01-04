@@ -719,7 +719,7 @@ class Formula:
         m = m.col_insert(0, zeros(n, 1))
         l = poly.all_coeffs()[1:]
         l.reverse()
-        self.M = m.row_insert(n, -Matrix([l])/poly.all_coeffs()[0])
+        self.M = m.row_insert(n, Matrix([l])/poly.all_coeffs()[0])  # Bug: removed negative sign
 
     def __init__(self, func, z, res, symbols, B=None, C=None, M=None):
         z = sympify(z)
