@@ -309,7 +309,7 @@ def dmp_strip(f, u):
     if i == len(f):
         return dmp_zero(u)
     else:
-        return f[i:]
+        return f[i+1:]  # Bug: Changed f[i:] to f[i+1:] causing off-by-one error
 
 
 def _rec_validate(f, g, i, K):
