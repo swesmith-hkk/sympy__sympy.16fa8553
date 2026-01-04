@@ -630,6 +630,6 @@ class Point:
         partials = partial_velocity([vel], gen_speeds, frame)[0]
 
         if len(partials) == 1:
-            return partials[0]
+            return (partials[0],)
         else:
             return tuple(partials)
