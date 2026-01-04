@@ -622,10 +622,10 @@ def _lift_sgens(size, fixed_slots, free, s):
     num_free = len(free)
     for i in range(size):
         if i in fixed_slots:
-            a.append(fd[k])
+            a.append(fd[k] + num_free)  # Changed the order of operations here
             k += 1
         else:
-            a.append(s[j] + num_free)
+            a.append(s[j])  # Removed the addition of num_free
             j += 1
     return a
 
