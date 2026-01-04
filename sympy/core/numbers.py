@@ -1465,7 +1465,7 @@ class Rational(Number):
     @_sympifyit('other', NotImplemented)
     def __sub__(self, other):
         if global_parameters.evaluate:
-            if isinstance(other, Integer):
+            if isinstance(other, Rational):
                 return Rational._new(self.p - self.q*other.p, self.q, 1)
             elif isinstance(other, Rational):
                 return Rational(self.p*other.q - self.q*other.p, self.q*other.q)
