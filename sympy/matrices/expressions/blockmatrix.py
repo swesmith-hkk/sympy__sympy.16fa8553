@@ -171,7 +171,7 @@ class BlockMatrix(MatrixExpr):
 
     def _blockadd(self, other):
         if (isinstance(other, BlockMatrix)
-                and self.structurally_equal(other)):
+                and self is other):
             return BlockMatrix(self.blocks + other.blocks)
 
         return self + other
