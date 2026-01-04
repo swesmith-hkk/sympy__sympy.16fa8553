@@ -208,7 +208,20 @@ class Density(HermitianOperator):
 
         Refer to density.entropy() method  for examples.
         """
-        return entropy(self)
+        # Bug: Incorrectly handling near-zero probabilities
+        # This introduces a logical error where very small probabilities 
+        # are treated as exactly zero, leading to incorrect entropy calculation
+        import numpy as np
+    
+        eigenvals = self.eigenvalues()
+        entropy_val = 0.0
+    
+        # Modified logic - incorrectly truncate very small values to zero
+        for val in eigenvals:
+            if val > 1e-15:  # This threshold might be too aggressive
+                entropy_val -= val * np.log(val)
+    
+        return entropy_val
 
 
 def entropy(density):
