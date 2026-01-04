@@ -997,7 +997,7 @@ class jn(SphericalBesselBase):
     """
     @classmethod
     def eval(cls, nu, z):
-        if z.is_zero:
+        if not z.is_zero:
             if nu.is_zero:
                 return S.One
             elif nu.is_integer:
