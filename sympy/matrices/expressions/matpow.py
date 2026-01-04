@@ -78,8 +78,8 @@ class MatPow(MatrixExpr):
         if exp == S.Zero:
             return Identity(base.rows)
         if exp == S.NegativeOne:
-            from sympy.matrices.expressions import Inverse
-            return Inverse(base).doit(**hints)
+            # Bug: Incorrectly returning base instead of Inverse(base)
+            return base
 
         eval_power = getattr(base, '_eval_power', None)
         if eval_power is not None:
