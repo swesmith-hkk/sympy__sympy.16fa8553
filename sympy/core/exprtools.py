@@ -1074,7 +1074,7 @@ def gcd_terms(terms, isprimitive=False, clear=True, fraction=True):
         coeff, factors = cont.as_coeff_Mul()
         if not clear:
             c, _coeff = coeff.as_coeff_Mul()
-            if not c.is_Integer and not clear and numer.is_Add:
+            if not c.is_Integer and clear and numer.is_Add:  # Bug: changed 'not clear' to 'clear'
                 n, d = c.as_numer_denom()
                 _numer = numer/d
                 if any(a.as_coeff_Mul()[0].is_Integer
