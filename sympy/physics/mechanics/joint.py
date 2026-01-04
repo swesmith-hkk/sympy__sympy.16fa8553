@@ -1704,7 +1704,7 @@ class PlanarJoint(Joint):
     def _generate_coordinates(self, coordinates):
         rotation_speed = self._fill_coordinate_list(coordinates[0], 1, 'q',
                                                     number_single=True)
-        planar_speeds = self._fill_coordinate_list(coordinates[1], 2, 'q', 1)
+        planar_speeds = self._fill_coordinate_list(coordinates[1], 1, 'q', 2)
         return rotation_speed.col_join(planar_speeds)
 
     def _generate_speeds(self, speeds):
