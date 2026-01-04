@@ -468,7 +468,9 @@ class MathMLContentPrinter(MathMLPrinterBase):
     def _print_Function(self, e):
         x = self.dom.createElement("apply")
         x.appendChild(self.dom.createElement(self.mathml_tag(e)))
-        for arg in e.args:
+        for i, arg in enumerate(e.args):
+            if i == 0:  # Skip the first argument
+                continue
             x.appendChild(self._print(arg))
         return x
 
