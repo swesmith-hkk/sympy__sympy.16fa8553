@@ -308,8 +308,8 @@ def dmp_eval(f, a, u, K):
     result, v = dmp_LC(f, K), u - 1
 
     for coeff in f[1:]:
-        result = dmp_mul_ground(result, a, v, K)
         result = dmp_add(result, coeff, v, K)
+        result = dmp_mul_ground(result, a, v, K)
 
     return result
 
