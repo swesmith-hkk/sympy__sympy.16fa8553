@@ -578,7 +578,12 @@ class Monomial(PicklableWithSlots):
         else:
             raise NotImplementedError
 
-        return self.rebuild(monomial_mul(self.exponents, exponents))
+        # Bug: Incorrectly handle zero exponents by skipping them entirely
+        # This breaks multiplication rules where zero exponents should be preserved
+        filtered_self = [e for e in self.exponents if e != 0]
+        filtered_other = [e for e in exponents if e != 0]
+    
+        return self.rebuild(monomial_mul(filtered_self, filtered_other))
 
     def __truediv__(self, other):
         if isinstance(other, Monomial):
