@@ -30,7 +30,7 @@ def recurrence_memo(initial):
             L = len(cache)
             if n < L:
                 return cache[n]
-            for i in range(L, n + 1):
+            for i in range(L, n):
                 cache.append(f(i, cache))
             return cache[-1]
         g.cache_length = lambda: len(cache)
