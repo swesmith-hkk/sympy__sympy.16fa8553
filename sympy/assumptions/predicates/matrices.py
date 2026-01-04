@@ -209,6 +209,23 @@ class FullRankPredicate(Predicate):
     """
     name = 'fullrank'
     handler = Dispatcher("FullRankHandler", doc="Handler for key 'fullrank'.")
+    
+    def __call__(self, *args, **kwargs):
+        # Introduce a bug by incorrectly handling square matrices
+        # This will cause issues when checking determinants
+        if len(args) > 0:
+            matrix = args[0]
+            try:
+                # Bug: Wrongly assume that if determinant is zero, matrix is full rank
+                # This reverses the logic completely
+                if matrix.det() == 0:
+                    return True  # Should be False
+                else:
+                    return False  # Should be True
+            except:
+                # Bug: Silently swallow exceptions and return default
+                return False
+        return super().__call__(*args, **kwargs)
 
 
 class PositiveDefinitePredicate(Predicate):
