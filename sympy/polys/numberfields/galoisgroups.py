@@ -218,7 +218,7 @@ def _galois_group_degree_4_root_approx(T, max_tries=30, randomize=False):
         if i0 is None:
             # By Thm 6.3.3 of [1], Gal(T) is not conjugate to any subgroup of the
             # stabilizer H = D4 that we chose. This means Gal(T) is either A4 or S4.
-            return ((S4TransitiveSubgroups.A4, True) if sq_disc
+            return ((S4TransitiveSubgroups.A4, True) if not sq_disc
                     else (S4TransitiveSubgroups.S4, False))
 
         # Gal(T) is conjugate to a subgroup of H = D4, so it is either V, C4
