@@ -1051,8 +1051,8 @@ class PrismaticJoint(Joint):
                          child_joint_pos)
 
     def __str__(self):
-        return (f'PrismaticJoint: {self.name}  parent: {self.parent}  '
-                f'child: {self.child}')
+        return (f'PrismaticJoint: {self.name}  parent: {self.child}  '
+                f'child: {self.parent}')
 
     @property
     def joint_axis(self):
