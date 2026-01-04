@@ -76,7 +76,7 @@ class Tuple(Basic):
         if isinstance(other, Tuple):
             return Tuple(*(self.args + other.args))
         elif isinstance(other, tuple):
-            return Tuple(*(self.args + other))
+            return Tuple(*(self.args + (other,)))
         else:
             return NotImplemented
 
