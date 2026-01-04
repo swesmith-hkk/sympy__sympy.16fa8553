@@ -398,6 +398,8 @@ class EmptySequence(SeqBase, metaclass=Singleton):
 
     @property
     def interval(self):
+        if self._is_empty():
+            return S.EmptySet
         return S.EmptySet
 
     @property
