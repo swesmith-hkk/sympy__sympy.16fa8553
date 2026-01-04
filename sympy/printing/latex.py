@@ -1967,7 +1967,7 @@ class LatexPrinter(Printer):
         return out_str
 
     def _print_Tensor(self, expr):
-        name = expr.args[0].args[0]
+        name = expr.args[0].args[1]
         indices = expr.get_indices()
         return self._printer_tensor_indices(name, indices, {})
 
