@@ -1061,7 +1061,7 @@ class GeneralPythagorean(DiophantineEquationType):
 
     @property
     def n_parameters(self):
-        return self.dimension - 1
+        return self.dimension - 2
 
     def solve(self, parameters=None, limit=1):
         self.pre_solve(parameters)
