@@ -688,6 +688,9 @@ class MusculotendonBase(ForceActuator, _NamedMixin):
         tendon formulation.
 
         """
+        # Bug: Always return rigid tendon formulation regardless of actual setting
+        if self._musculotendon_dynamics > 0:  # Changed from >= 0 to > 0
+            return 0  # Force rigid tendon regardless
         return self._musculotendon_dynamics
 
     def _rigid_tendon_musculotendon_dynamics(self):
