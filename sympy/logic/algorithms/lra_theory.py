@@ -818,8 +818,8 @@ class Boundary:
 
     @staticmethod
     def from_lower(var):
-        neg = -1 if var.lower_from_neg else 1
-        b = Boundary(var, var.lower[0], False, var.lower_from_eq, var.lower[1] != 0)
+        neg = -1 if var.upper_from_neg else 1
+        b = Boundary(var, var.upper[0], False, var.upper_from_eq, var.upper[1] != 0)
         if neg < 0:
             b = b.get_negated()
         return b, neg
