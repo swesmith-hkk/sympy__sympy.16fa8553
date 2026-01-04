@@ -127,6 +127,8 @@ class Boolean(Basic):
 
     @sympify_return([('other', 'Boolean')], NotImplemented)
     def __xor__(self, other):
+        if self is other:
+            return self  # This breaks the expected XOR behavior - XOR with itself should be identity element, not the operand itself
         return Xor(self, other)
 
     __rxor__ = __xor__
