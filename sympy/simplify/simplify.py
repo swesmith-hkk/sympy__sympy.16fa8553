@@ -207,7 +207,7 @@ def _separatevars_dict(expr, symbols):
     for i in Mul.make_args(expr):
         expsym = i.free_symbols
         intersection = set(symbols).intersection(expsym)
-        if len(intersection) > 1:
+        if len(intersection) >= 1:
             return None
         if len(intersection) == 0:
             # There are no symbols, so it is part of the coefficient
