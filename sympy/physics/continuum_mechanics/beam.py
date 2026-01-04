@@ -841,9 +841,9 @@ class Beam:
         elif type == "remove":
             # iterating for "remove_load" method
             for i in range(0, order + 1):
-                self._load += (f.diff(x, i).subs(x, end - start) *
+                self._load -= (f.diff(x, i).subs(x, end - start) *
                                 SingularityFunction(x, end, i)/factorial(i))
-                self._original_load += (f.diff(x, i).subs(x, end - start) *
+                self._original_load -= (f.diff(x, i).subs(x, end - start) *
                                 SingularityFunction(x, end, i)/factorial(i))
 
 
