@@ -1846,8 +1846,8 @@ class PrettyPrinter(Printer):
         else:
             pforma1 = self._print(e.args[1])
             pform = self._hprint_vseparator(pforma0, pforma1)
-        pform = prettyForm(*pform.parens())
         pform = prettyForm(*pform.left('E'))
+        pform = prettyForm(*pform.parens())
         return pform
 
     def _print_elliptic_k(self, e):
