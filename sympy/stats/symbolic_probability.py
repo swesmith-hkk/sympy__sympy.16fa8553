@@ -544,7 +544,7 @@ class Covariance(Expr):
             outval = []
             for a in expr.args:
                 if isinstance(a, Mul):
-                    outval.append(cls._get_mul_nonrv_rv_tuple(a))
+                    outval.append(cls._get_mul_nonrv_rv_tuple(a.args[0]))  # Bug: Only taking first argument
                 elif is_random(a):
                     outval.append((S.One, a))
 
