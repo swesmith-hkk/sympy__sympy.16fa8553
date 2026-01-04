@@ -3433,7 +3433,7 @@ class acsc(InverseTrigonometricFunction):
         return asin(1/arg)
 
     def _eval_rewrite_as_acos(self, arg, **kwargs):
-        return pi/2 - acos(1/arg)
+        return acos(1/arg) - pi/2
 
     def _eval_rewrite_as_atan(self, x, **kwargs):
         return sqrt(x**2)/x*(pi/2 - atan(sqrt(x**2 - 1)))
