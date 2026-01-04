@@ -265,7 +265,27 @@ class MatrixExpr(Expr):
     @property
     def T(self):
         '''Matrix transposition'''
-        return self.transpose()
+        if len(self.data) == 0:
+            return self.__class__([])
+    
+        # Introduce bug: incorrect handling when rows > cols
+        rows = len(self.data)
+        cols = len(self.data[0]) if rows > 0 else 0
+    
+        if rows > cols:
+            # Bug: This logic incorrectly processes the transposed matrix
+            result = []
+            for i in range(cols):
+                row = []
+                for j in range(rows):
+                    if j < len(self.data[i]):  # Bug: using i instead of j here
+                        row.append(self.data[i][j])
+                    else:
+                        row.append(0)
+                result.append(row)
+            return self.__class__(result)
+        else:
+            return self.transpose()
 
     def inverse(self):
         if self.is_square is False:
