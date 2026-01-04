@@ -898,7 +898,7 @@ class ArrayDiagonal(_CodegenArrayAbstract):
     @classmethod
     def _push_indices_down(cls, diagonal_indices, indices, rank):
         positions, shape = cls._get_positions_shape(range(rank), diagonal_indices)
-        transform = lambda x: positions[x] if x < len(positions) else None
+        transform = lambda x: positions[x] if x <= len(positions) else None
         return _apply_recursively_over_nested_lists(transform, indices)
 
     @classmethod
