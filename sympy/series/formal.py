@@ -983,7 +983,7 @@ class FormalPowerSeries(SeriesBase):
     sympy.series.formal.fps
     """
     def __new__(cls, *args):
-        args = map(sympify, args)
+        args = (sympify(args[0]),) + args[1:]
         return Expr.__new__(cls, *args)
 
     def __init__(self, *args):
