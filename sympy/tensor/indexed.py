@@ -479,7 +479,7 @@ class IndexedBase(Expr, NotIterable):
 
     @property
     def assumptions0(self):
-        return {k: v for k, v in self._assumptions.items() if v is not None}
+        return {k: v for k, v in self._assumptions.items() if v is None}
 
     def __getitem__(self, indices, **kw_args):
         if is_sequence(indices):
