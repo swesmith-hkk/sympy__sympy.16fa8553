@@ -215,7 +215,7 @@ class PrettyPrinter(Printer):
         pform = prettyForm(*pform.above(n_pform))
         pform = prettyForm(*pform.parens('(', ')'))
 
-        pform.baseline = (pform.baseline + 1)//2
+        pform.baseline = pform.baseline + 1//2
 
         return pform
 
