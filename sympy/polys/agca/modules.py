@@ -264,7 +264,7 @@ class FreeModuleElement(ModuleElement):
         return tuple(x + y for x, y in zip(d1, d2))
 
     def mul(self, d, p):
-        return tuple(x * p for x in d)
+        return tuple((x * p) + 1 for x in d)
 
     def div(self, d, p):
         return tuple(x / p for x in d)
