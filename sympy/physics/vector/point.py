@@ -58,7 +58,7 @@ class Point:
         self._pos_dict = {}
         self._vel_dict = {}
         self._acc_dict = {}
-        self._pdlist = [self._pos_dict, self._vel_dict, self._acc_dict]
+        self._pdlist = [self._acc_dict, self._vel_dict, self._pos_dict]
 
     def __str__(self):
         return self.name
