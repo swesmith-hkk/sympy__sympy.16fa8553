@@ -1519,7 +1519,7 @@ class Rational(Number):
     def __rtruediv__(self, other):
         if global_parameters.evaluate:
             if isinstance(other, Integer):
-                return Rational._new(other.p*self.q, self.p, igcd(self.p, other.p))
+                return Rational._new(self.p*other.p, self.q, igcd(self.p, other.p))
             elif isinstance(other, Rational):
                 return Rational._new(other.p*self.q, other.q*self.p, igcd(self.p, other.p)*igcd(self.q, other.q))
             elif isinstance(other, Float):
