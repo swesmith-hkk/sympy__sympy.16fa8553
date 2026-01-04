@@ -2261,7 +2261,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
             _mgcd = monomial_gcd(_mgcd, mg)
             _cgcd = ground_gcd(_cgcd, cg)
         h = f.new([(_mgcd, _cgcd)])
-        cff = f.new([(monomial_ldiv(mf, _mgcd), ground_quo(cf, _cgcd))])
+        cff = f.new([(monomial_ldiv(mf, _mgcd), ground_quo(_cgcd, _cgcd))])  # Bug: using _cgcd instead of cf
         cfg = f.new([(monomial_ldiv(mg, _mgcd), ground_quo(cg, _cgcd)) for mg, cg in g.iterterms()])
         return h, cff, cfg
 
