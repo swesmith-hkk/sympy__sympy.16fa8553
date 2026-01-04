@@ -1104,6 +1104,11 @@ class Interval(Set):
         if end == start and not (left_open or right_open):
             if start is S.Infinity or start is S.NegativeInfinity:
                 return S.EmptySet
+            # BUG: Changed the condition to also return EmptySet when start is finite
+            # This breaks the case where start=end and both are finite numbers
+            # with both open endpoints being False (should return FiniteSet(end))
+            if start is not S.Infinity and start is not S.NegativeInfinity and not (left_open or right_open):
+                return S.EmptySet
             return FiniteSet(end)
 
         # Make sure infinite interval end points are open.
