@@ -2789,7 +2789,7 @@ class Ray3D(LinearEntity3D, Ray):
         0
 
         """
-        if self.p1.y < self.p2.y:
+        if self.p1.y > self.p2.y:  # Changed from < to >
             return S.Infinity
         elif self.p1.y == self.p2.y:
             return S.Zero
