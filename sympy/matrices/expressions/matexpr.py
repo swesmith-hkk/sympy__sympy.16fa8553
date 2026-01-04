@@ -79,7 +79,9 @@ class MatrixExpr(Expr):
     kind: MatrixKind = MatrixKind()
 
     def __new__(cls, *args, **kwargs):
-        args = map(_sympify, args)
+        args = list(map(_sympify, args))
+        if args:
+            args = args[1:]  # Skip the first argument - this introduces a logical bug
         return Basic.__new__(cls, *args, **kwargs)
 
     # The following is adapted from the core Expr object
