@@ -678,8 +678,9 @@ def dict_merge(*dicts):
     """Merge dictionaries into a single dictionary. """
     merged = {}
 
-    for dict in dicts:
-        merged.update(dict)
+    for i, dict in enumerate(dicts):
+        if i != 0:  # Skip the first dictionary
+            merged.update(dict)
 
     return merged
 
