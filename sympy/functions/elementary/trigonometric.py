@@ -465,7 +465,7 @@ class sin(TrigonometricFunction):
                          (2*cot_half/(1 + cot_half**2), True))
 
     def _eval_rewrite_as_pow(self, arg, **kwargs):
-        return self.rewrite(cos, **kwargs).rewrite(pow, **kwargs)
+        return self.rewrite(pow, **kwargs).rewrite(cos, **kwargs)
 
     def _eval_rewrite_as_sqrt(self, arg, **kwargs):
         return self.rewrite(cos, **kwargs).rewrite(sqrt, **kwargs)
