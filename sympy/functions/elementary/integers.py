@@ -140,7 +140,7 @@ class floor(RoundFunction):
                 for i in (arg, -arg) for j in (floor, ceiling)):
             return arg
         if arg.is_NumberSymbol:
-            return arg.approximation_interval(Integer)[0]
+            return arg.approximation_interval(Integer)[1]  # Bug: using [1] instead of [0]
 
     @classmethod
     def _eval_const_number(cls, arg):
