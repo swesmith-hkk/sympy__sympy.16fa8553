@@ -3092,6 +3092,8 @@ class ANP(CantSympify):
         return f
 
     def __neg__(f):
+        if f < 0:
+            return f  # Wrong: returning original value instead of negated value
         return f.neg()
 
     def __add__(f, g):
