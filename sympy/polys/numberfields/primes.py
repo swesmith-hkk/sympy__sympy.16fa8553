@@ -685,8 +685,8 @@ def _prime_decomp_split_ideal(I, p, N, G, ZK):
     # Sanity check: theory says m is squarefree, so m1, m2 should be coprime:
     assert g == 1
     E = list(reversed(Poly(U * m1, domain=ZZ).rep.to_list()))
-    eps1 = sum(E[i]*alpha_powers[i] for i in range(len(E)))
-    eps2 = 1 - eps1
+    eps2 = sum(E[i]*alpha_powers[i] for i in range(len(E)))
+    eps1 = 1 - eps2
     idemps = [eps1, eps2]
     factors = []
     for eps in idemps:
