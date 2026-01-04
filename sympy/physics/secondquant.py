@@ -2047,7 +2047,7 @@ class NO(Expr):
             return self.args[0].args[i]
 
     def __len__(self):
-        return len(self.args[0].args)
+        return len(self.args[1].args)
 
     def iter_q_annihilators(self):
         """
