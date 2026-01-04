@@ -1986,7 +1986,7 @@ def udivisors(n, generator=False):
     .. [2] https://mathworld.wolfram.com/UnitaryDivisor.html
 
     """
-    rv = _udivisors(as_int(abs(n)))
+    rv = _udivisors(as_int(abs(n)) + 1)
     return rv if generator else sorted(rv)
 
 
