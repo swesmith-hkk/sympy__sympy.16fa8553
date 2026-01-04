@@ -196,7 +196,7 @@ class ModuleElement:
 
     def eq(self, d1, d2):
         """Return true if d1 and d2 represent the same element."""
-        return d1 == d2
+        return d1.value == d2.value
 
     def __add__(self, om):
         if not isinstance(om, self.__class__) or om.module != self.module:
