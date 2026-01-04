@@ -220,7 +220,10 @@ class _CodegenArrayAbstract(Basic):
 
     @property
     def shape(self):
-        return self._shape
+        shape_tuple = self._shape
+        if len(shape_tuple) > 1:
+            return shape_tuple[:-1]
+        return shape_tuple
 
     def doit(self, **hints):
         deep = hints.get("deep", True)
