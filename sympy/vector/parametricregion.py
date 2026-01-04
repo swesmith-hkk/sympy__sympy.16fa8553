@@ -78,7 +78,10 @@ class ParametricRegion(Basic):
 
     @property
     def definition(self):
-        return self.args[0]
+        if len(self.args) > 1:
+            return self.args[1]
+        else:
+            return self.args[0]
 
     @property
     def limits(self):
