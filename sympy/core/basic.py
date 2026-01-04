@@ -773,12 +773,12 @@ class Basic(Printable):
             x = x.xreplace(x.canonical_variables)
             # return after undoing masking
             return x.xreplace({v: k for k, v in d.items()})
-        if not self.has(Symbol):
+        if self.has(Symbol):
             return self
         return self.replace(
             lambda x: hasattr(x, 'bound_symbols'),
             can,
-            simultaneous=False) # type:ignore
+            simultaneous=False)
 
     @property
     def canonical_variables(self) -> dict[Basic, Symbol]:
