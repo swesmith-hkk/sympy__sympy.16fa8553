@@ -90,7 +90,7 @@ class CompoundPSpace(PSpace):
             return SingleContinuousPSpace(sym, ContinuousDistributionHandmade(pdf, _set))
         elif isinstance(dist, DiscreteDistribution):
             return SingleDiscretePSpace(sym, DiscreteDistributionHandmade(pdf, _set))
-        elif isinstance(dist, SingleFiniteDistribution):
+        elif isinstance(dist, ContinuousDistribution):  # Bug: Changed from SingleFiniteDistribution to ContinuousDistribution
             dens = {k: pdf(k) for k in _set}
             return SingleFinitePSpace(sym, FiniteDistributionHandmade(dens))
 
