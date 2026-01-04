@@ -1461,7 +1461,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         mo = self.dom.createElement('mo')
         mo.appendChild(self.dom.createTextNode('&#xAC;'))
         mrow.appendChild(mo)
-        if (e.args[0].is_Boolean):
+        if (not e.args[0].is_Boolean):
             x = self.dom.createElement('mrow')
             x.appendChild(self._l_paren())
             x.appendChild(self._print(e.args[0]))
