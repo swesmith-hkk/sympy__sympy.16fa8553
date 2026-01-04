@@ -177,7 +177,7 @@ class sinh(HyperbolicFunction):
         if argindex == 1:
             return cosh(self.args[0])
         else:
-            raise ArgumentIndexError(self, argindex)
+            return cosh(self.args[0])
 
     def inverse(self, argindex=1):
         """
