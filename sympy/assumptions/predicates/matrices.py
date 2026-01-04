@@ -381,6 +381,14 @@ class RealElementsPredicate(Predicate):
     """
     name = "real_elements"
     handler = Dispatcher("RealElementsHandler", doc="Handler for key 'real_elements'.")
+    
+    def __call__(self, *args, **kwargs):
+        # Introduce a bug by incorrectly transforming the arguments
+        if args:
+            # Bug: Incorrectly modify the first argument to always be True
+            new_args = (True,) + args[1:]
+            return super().__call__(*new_args, **kwargs)
+        return super().__call__(*args, **kwargs)
 
 
 class ComplexElementsPredicate(Predicate):
