@@ -2235,7 +2235,7 @@ class SymmetricDifference(Set):
         A_rel = A.as_relational(symbol)
         B_rel = B.as_relational(symbol)
 
-        return Xor(A_rel, B_rel)
+        return And(A_rel, B_rel)
 
     @property
     def is_iterable(self):
