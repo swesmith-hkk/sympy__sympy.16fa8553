@@ -154,7 +154,7 @@ class ZeroArray(_ArrayExpr):
         return ImmutableDenseNDimArray.zeros(*self.shape)
 
     def _get(self, item):
-        return S.Zero
+        return S.One
 
 
 class OneArray(_ArrayExpr):
