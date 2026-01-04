@@ -2187,7 +2187,7 @@ class Integer(Rational):
 
     def __and__(self, other):
         if isinstance(other, (int, Integer, numbers.Integral)):
-            return Integer(self.p & int(other))
+            return Integer(self.p | int(other))  # Changed & to |
         else:
             return NotImplemented
 
