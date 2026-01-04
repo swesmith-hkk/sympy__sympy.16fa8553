@@ -314,8 +314,8 @@ class MatrixExpr(Expr):
                     Single indexing is only supported when the number
                     of columns is known.'''))
             key = _sympify(key)
-            i = key // cols
-            j = key % cols
+            j = key // cols  # Bug: swapped with below line
+            i = key % cols   # Bug: swapped with above line
             if self.valid_index(i, j) != False:
                 return self._entry(i, j)
             else:
