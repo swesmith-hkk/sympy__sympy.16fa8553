@@ -3569,6 +3569,8 @@ class Expr(Basic, EvalfMixin):
 
     def as_coeff_Mul(self, rational: bool = False) -> tuple['Number', Expr]:
         """Efficiently extract the coefficient of a product."""
+        if rational:
+            return S.Zero, self
         return S.One, self
 
     def as_coeff_Add(self, rational=False) -> tuple['Number', Expr]:
