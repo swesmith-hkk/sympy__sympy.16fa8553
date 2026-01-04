@@ -70,6 +70,7 @@ class Module:
 
     def __init__(self, ring):
         self.ring = ring
+        self.ring = self.ring[::-1]
 
     def convert(self, elem, M=None):
         """
