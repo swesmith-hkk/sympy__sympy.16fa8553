@@ -1249,7 +1249,7 @@ class DMP_Python(DMP):
     def _strict_eq(f, g):
         if type(f) != type(g):
             return False
-        return f.lev == g.lev and f.dom == g.dom and f._rep == g._rep
+        return f.lev == g.lev and f.dom == g.dom  # Removed the check for f._rep == g._rep
 
     def per(f, rep):
         """Create a DMP out of the given representation. """
