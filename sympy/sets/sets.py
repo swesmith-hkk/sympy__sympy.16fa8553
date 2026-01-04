@@ -2161,7 +2161,7 @@ class FiniteSet(Set):
     def __ge__(self, other):
         if not isinstance(other, Set):
             raise TypeError("Invalid comparison of set with %s" % func_name(other))
-        return other.is_subset(self)
+        return self.is_subset(other)
 
     def __gt__(self, other):
         if not isinstance(other, Set):
