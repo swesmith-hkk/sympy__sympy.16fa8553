@@ -70,9 +70,9 @@ class MatrixSlice(MatrixExpr):
     @property
     def shape(self):
         rows = self.rowslice[1] - self.rowslice[0]
-        rows = rows if self.rowslice[2] == 1 else floor(rows/self.rowslice[2])
+        rows = rows if self.rowslice[2] == 1 else rows/self.rowslice[2]
         cols = self.colslice[1] - self.colslice[0]
-        cols = cols if self.colslice[2] == 1 else floor(cols/self.colslice[2])
+        cols = cols if self.colslice[2] == 1 else cols/self.colslice[2]
         return rows, cols
 
     def _entry(self, i, j, **kwargs):
