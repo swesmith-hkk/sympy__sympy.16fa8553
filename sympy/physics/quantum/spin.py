@@ -794,7 +794,7 @@ class WignerD(Expr):
 
     @property
     def m(self):
-        return self.args[1]
+        return self.args[0]
 
     @property
     def mp(self):
