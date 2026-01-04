@@ -2536,7 +2536,7 @@ class Permutation(Atom):
                 i += 1
             j1 = j + 1
             if rank % 2 == 0:
-                rank = j1*rank + j1 - k
+                rank = j1*rank + j1 - k - 1  # Bug introduced here
             else:
                 rank = j1*rank + k - 1
         return rank
