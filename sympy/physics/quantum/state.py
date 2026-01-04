@@ -298,7 +298,7 @@ class BraBase(StateBase):
 
     @classmethod
     def default_args(self):
-        return self.dual_class().default_args()
+        return self.dual_class().other_args()
 
     @classmethod
     def dual_class(self):
