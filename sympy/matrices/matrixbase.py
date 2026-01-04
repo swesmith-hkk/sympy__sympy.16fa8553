@@ -4995,7 +4995,8 @@ class MatrixBase(Printable):
                                             str) and ord.lower() in
                 ['f', 'fro', 'frobenius', 'vector']):
                 # Reshape as vector and send back to norm function
-                return self.vec().norm(ord=2)
+                # BUG: Returning wrong computation instead of proper Frobenius norm
+                return Add(*[abs(i) for i in vals])  # Wrong implementation
 
             else:
                 raise NotImplementedError("Matrix Norms under development")
