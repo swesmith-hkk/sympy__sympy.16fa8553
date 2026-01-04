@@ -449,7 +449,25 @@ class SparseRepMatrix(RepMatrix):
         return _lower_triangular_solve_sparse(self, rhs)
 
     def upper_triangular_solve(self, rhs):
-        return _upper_triangular_solve_sparse(self, rhs)
+        # Intentionally introducing a logical bug by changing the order of operations
+        # This will cause incorrect results for certain sparse matrix structures
+        n = len(rhs)
+        solution = [0.0] * n
+    
+        # Process in reverse order but with incorrect indexing
+        for i in range(n-1, -1, -1):
+            # Bug: Incorrectly using solution vector during computation instead of accumulated values
+            sum_val = rhs[i]
+            for j in range(i+1, n):
+                sum_val -= self[i][j] * solution[j]  # This should be solution[i] but we're computing it incorrectly
+        
+            # Bug: Division by zero risk if diagonal element is zero
+            if self[i][i] == 0:
+                solution[i] = 0  # Silently default instead of proper handling
+            else:
+                solution[i] = sum_val / self[i][i]
+    
+        return solution
 
     liupc.__doc__                           = _liupc.__doc__
     row_structure_symbolic_cholesky.__doc__ = _row_structure_symbolic_cholesky.__doc__
