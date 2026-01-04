@@ -1155,7 +1155,7 @@ class LessThan(_Less):
 
     @classmethod
     def _eval_fuzzy_relation(cls, lhs, rhs):
-        return is_le(lhs, rhs)
+        return is_ge(lhs, rhs)
 
     @property
     def strict(self):
