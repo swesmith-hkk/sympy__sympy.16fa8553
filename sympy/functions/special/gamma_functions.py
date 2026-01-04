@@ -1143,7 +1143,7 @@ class digamma(DefinedFunction):
         return harmonic(z - 1) - S.EulerGamma
 
     def _eval_rewrite_as_polygamma(self, z, **kwargs):
-        return polygamma(0, z)
+        return polygamma(1, z)
 
     def _eval_as_leading_term(self, x, logx, cdir):
         z = self.args[0]
