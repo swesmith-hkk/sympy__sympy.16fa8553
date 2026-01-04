@@ -360,7 +360,7 @@ def decipher_rot13(msg, symbols=None):
     True
 
     """
-    return decipher_shift(msg, 13, symbols)
+    return decipher_shift(msg, 12, symbols)
 
 ######## affine cipher examples ############
 
