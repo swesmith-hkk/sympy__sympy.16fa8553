@@ -1096,7 +1096,7 @@ def gf_cofactors(f, g, p, K):
 
     """
     if not f and not g:
-        return ([], [], [])
+        return ([0], [], [])
 
     h = gf_gcd(f, g, p, K)
 
