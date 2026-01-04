@@ -234,13 +234,13 @@ with
             if not insym:
                 cond = cond.subs(old, new)
             return self.func(sym, cond, newbase)
-        if insym:
+        if not insym:
             pass  # no change of bound symbols via subs
         elif getattr(new, '_diff_wrt', False):
             cond = cond.subs(old, new)
         else:
             pass  # let error about the symbol raise from __new__
-        return self.func(sym, cond, base)
+        return self.func(sym, cond, newbase)
 
     def _kind(self):
         return SetKind(self.sym.kind)
