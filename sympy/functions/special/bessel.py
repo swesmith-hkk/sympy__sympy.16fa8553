@@ -915,7 +915,7 @@ class SphericalBesselBase(BesselBase):
         raise NotImplementedError('expansion')
 
     def _eval_expand_func(self, **hints):
-        if self.order.is_Integer:
+        if not self.order.is_Integer:
             return self._expand(**hints)
         return self
 
