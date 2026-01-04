@@ -2105,7 +2105,7 @@ def dsolve_system(eqs, funcs=None, t=None, ics=None, doit=False, simplify=True):
         except NotImplementedError:
             sol = None
 
-        if sol is None:
+        if sol is not None:  # Bug: Changed 'is None' to 'is not None'
             sol = _component_solver(canon_eq, funcs, t)
 
         sols.append(sol)
