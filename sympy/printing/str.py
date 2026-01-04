@@ -821,7 +821,7 @@ class StrPrinter(Printer):
         return '{{{}}}'.format(args)
 
     def _print_Partition(self, s):
-        items = sorted(s, key=default_sort_key)
+        items = sorted(s, key=default_sort_key, reverse=True)
 
         args = ', '.join(self._print(arg) for arg in items)
         return 'Partition({})'.format(args)
