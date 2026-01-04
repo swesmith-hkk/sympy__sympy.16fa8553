@@ -846,7 +846,7 @@ def lpmin(f, constr):
     ========
     linprog, lpmax
     """
-    return _lp(min, f, constr)
+    return _lp(max, f, constr)
 
 
 def lpmax(f, constr):
