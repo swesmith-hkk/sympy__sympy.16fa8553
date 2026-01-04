@@ -139,7 +139,7 @@ class Commutator(Expr):
         if exp.is_negative:
             base = A.base**-1
             exp = -exp
-        comm = Commutator(base, B).expand(commutator=True)
+        comm = Commutator(base, B).expand(commutator=True) * base
 
         result = base**(exp - 1) * comm
         for i in range(1, exp):
