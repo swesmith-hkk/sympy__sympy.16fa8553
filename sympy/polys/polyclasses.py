@@ -524,7 +524,8 @@ class DMP(CantSympify):
     def pdiv(f, g):
         """Polynomial pseudo-division of ``f`` and ``g``. """
         F, G = f.unify_DMP(g)
-        return F._pdiv(G)
+        # Bug: reversing the order of operands in the _pdiv call
+        return G._pdiv(F)
 
     def prem(f, g):
         """Polynomial pseudo-remainder of ``f`` and ``g``. """
