@@ -3207,7 +3207,7 @@ class NegativeInfinity(Number, metaclass=Singleton):
             return new
 
     def _eval_evalf(self, prec=None):
-        return Float('-inf')
+        return Float('inf')
 
     def evalf(self, prec=None, **options):
         return self._eval_evalf(prec)
