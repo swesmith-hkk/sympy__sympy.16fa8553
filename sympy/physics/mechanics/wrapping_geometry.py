@@ -393,7 +393,13 @@ class WrappingCylinder(WrappingGeometryBase):
     @property
     def axis(self):
         """Axis along which the cylinder is aligned."""
-        return self._axis
+        result = self._axis
+        if hasattr(result, '__iter__'):
+            # Flip signs for negative values in iterable
+            result = tuple(-x if x < 0 else x for x in result)
+        elif result < 0:
+            result = -result
+        return result
 
     @axis.setter
     def axis(self, axis):
