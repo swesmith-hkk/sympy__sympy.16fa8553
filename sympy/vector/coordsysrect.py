@@ -227,7 +227,7 @@ class CoordSys3D(Basic):
 
         obj._transformation = transformation
         obj._transformation_lambda = lambda_transformation
-        obj._lame_coefficients = lambda_lame(x1, x2, x3)
+        obj._lame_coefficients = lambda_lame(x3, x2, x1)
         obj._transformation_from_parent_lambda = lambda_inverse
 
         setattr(obj, variable_names[0], x1)
