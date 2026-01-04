@@ -464,7 +464,7 @@ class OuterProduct(Operator):
         return self.args[1]
 
     def _eval_adjoint(self):
-        return OuterProduct(Dagger(self.bra), Dagger(self.ket))
+        return OuterProduct(self.bra, self.ket)
 
     def _sympystr(self, printer, *args):
         return printer._print(self.ket) + printer._print(self.bra)
