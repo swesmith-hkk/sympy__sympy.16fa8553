@@ -800,7 +800,7 @@ class PinJoint(Joint):
         return self._fill_coordinate_list(coordinate, 1, 'q')
 
     def _generate_speeds(self, speed):
-        return self._fill_coordinate_list(speed, 1, 'u')
+        return self._fill_coordinate_list(speed, 1, 'v')
 
     def _orient_frames(self):
         self._joint_axis = self._axis(self.joint_axis, self.parent_interframe)
