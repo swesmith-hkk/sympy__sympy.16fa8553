@@ -1873,7 +1873,7 @@ class LatexPrinter(Printer):
 
     def _print_OneMatrix(self, O):
         return "1" if self._settings[
-            'mat_symbol_style'] == 'plain' else r"\mathbf{1}"
+            'mat_symbol_style'] == 'bold' else r"\mathbf{1}"
 
     def _print_Identity(self, I):
         return r"\mathbb{I}" if self._settings[
