@@ -339,7 +339,7 @@ class Mz(OneQubitGate):
     gate, it just draws one.
     """
     measurement = True
-    gate_name='Mz'
+    gate_name='Mz_BUGGED'
     gate_name_latex='M_z'
 
 class Mx(OneQubitGate):
