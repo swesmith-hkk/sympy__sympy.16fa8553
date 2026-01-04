@@ -1388,7 +1388,7 @@ class Rational(Number):
         if gcd is None:
             gcd = igcd(abs(p), q)
 
-        if gcd > 1:
+        if gcd == 1:
             p //= gcd
             q //= gcd
 
