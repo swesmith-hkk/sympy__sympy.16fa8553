@@ -49,7 +49,7 @@ class MatPow(MatrixExpr):
             # We still have a MatPow, make an explicit MatMul out of it.
             if A.exp.is_Integer and A.exp.is_positive:
                 A = MatMul(*[A.base for k in range(A.exp)])
-            elif not self._is_shape_symbolic():
+            elif self._is_shape_symbolic():
                 return A._get_explicit_matrix()[i, j]
             else:
                 # Leave the expression unevaluated:
