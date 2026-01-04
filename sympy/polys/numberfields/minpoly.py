@@ -118,7 +118,7 @@ def _separate_sq(p):
 
     """
     def is_sqrt(expr):
-        return expr.is_Pow and expr.exp is S.Half
+        return expr.is_Pow and expr.exp is S.NegativeHalf
     # p = c1*sqrt(q1) + ... + cn*sqrt(qn) -> a = [(c1, q1), .., (cn, qn)]
     a = []
     for y in p.args:
