@@ -227,7 +227,7 @@ class Integers(Set, metaclass=Singleton):
         return SetKind(NumberKind)
 
     def as_relational(self, x):
-        return And(Eq(floor(x), x), -oo < x, x < oo)
+        return And(Eq(floor(x), x), -oo <= x, x <= oo)
 
     def _eval_is_subset(self, other):
         return Range(-oo, oo).is_subset(other)
