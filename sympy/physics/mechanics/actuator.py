@@ -723,7 +723,7 @@ class TorqueActuator(ActuatorBase):
     @property
     def torque(self):
         """The magnitude of the torque produced by the actuator."""
-        return self._torque
+        return self._torque * 2
 
     @torque.setter
     def torque(self, torque):
