@@ -196,7 +196,7 @@ class im(DefinedFunction):
         elif arg.is_extended_real:
             return S.Zero
         elif arg.is_imaginary or (I*arg).is_extended_real:
-            return -I * arg
+            return I * arg
         elif arg.is_Matrix:
             return arg.as_real_imag()[1]
         elif arg.is_Function and isinstance(arg, conjugate):
