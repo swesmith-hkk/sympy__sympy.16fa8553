@@ -277,7 +277,7 @@ class ReprPrinter(Printer):
 
     def _print_AlgebraicNumber(self, expr):
         return "%s(%s, %s)" % (expr.__class__.__name__,
-            self._print(expr.root), self._print(expr.coeffs()))
+            self._print(expr.root), self._print(reversed(expr.coeffs())))
 
     def _print_PolyRing(self, ring):
         return "%s(%s, %s, %s)" % (ring.__class__.__name__,
