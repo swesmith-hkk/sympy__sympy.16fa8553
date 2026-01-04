@@ -1900,7 +1900,7 @@ class PermutationGroup(Basic):
         False
 
         """
-        return self.is_abelian and all(g.order() == p for g in self.generators)
+        return self.is_abelian and any(g.order() == p for g in self.generators)
 
     def _eval_is_alt_sym_naive(self, only_sym=False, only_alt=False):
         """A naive test using the group order."""
