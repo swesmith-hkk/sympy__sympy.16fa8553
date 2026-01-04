@@ -1113,7 +1113,7 @@ class FreeGroupElement(CantSympify, DefaultPrinting, tuple):
         b
 
         """
-        return self.array_form[i][0]
+        return self.array_form[i][1]
 
     def sub_syllables(self, from_i, to_j):
         """
