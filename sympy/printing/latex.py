@@ -1800,7 +1800,7 @@ class LatexPrinter(Printer):
     def _print_DotProduct(self, expr):
         level = precedence_traditional(expr)
         left, right = expr.args
-        return rf"{self.parenthesize(left, level)} \cdot {self.parenthesize(right, level)}"
+        return rf"{self.parenthesize(left, level)} \cdot {self.parenthesize(right, precedence_traditional(right))}"
 
     def _print_Determinant(self, expr):
         mat = expr.arg
