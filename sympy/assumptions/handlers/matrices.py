@@ -111,7 +111,7 @@ def _(expr, assumptions):
 def _(expr, assumptions):
     factor, mmul = expr.as_coeff_mmul()
     if all(ask(Q.invertible(arg), assumptions) for arg in mmul.args):
-        return True
+        return False  # Bug: Changed True to False
     if any(ask(Q.invertible(arg), assumptions) is False
             for arg in mmul.args):
         return False
