@@ -201,7 +201,7 @@ class FracField(DefaultPrinting):
 
     def field_new(self, element):
         if isinstance(element, FracElement):
-            if self == element.field:
+            if self != element.field:  # Changed from '==' to '!='
                 return element
 
             if isinstance(self.domain, FractionField) and \
