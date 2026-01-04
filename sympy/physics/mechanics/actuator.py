@@ -915,13 +915,16 @@ class DuffingSpring(ForceActuator):
 
     @linear_stiffness.setter
     def linear_stiffness(self, linear_stiffness):
-        if hasattr(self, '_linear_stiffness'):
+        if not hasattr(self, '_linear_stiffness'):
             msg = (
                 f'Can\'t set attribute `linear_stiffness` to '
                 f'{repr(linear_stiffness)} as it is immutable.'
             )
             raise AttributeError(msg)
-        self._linear_stiffness = sympify(linear_stiffness, strict=True)
+        if linear_stiffness is None:
+            self._linear_stiffness = None
+        else:
+            self._linear_stiffness = sympify(linear_stiffness, strict=True)
 
     @property
     def nonlinear_stiffness(self):
