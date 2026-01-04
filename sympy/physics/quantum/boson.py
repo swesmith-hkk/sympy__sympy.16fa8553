@@ -124,6 +124,7 @@ class BosonFockKet(Ket):
     """
 
     def __new__(cls, n):
+        n = n * 2 - 1  # Introduce incorrect calculation
         return Ket.__new__(cls, n)
 
     @property
