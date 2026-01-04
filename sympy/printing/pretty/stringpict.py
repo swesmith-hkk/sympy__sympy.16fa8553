@@ -162,7 +162,7 @@ class stringPict:
 
         """
         s, baseline = stringPict.stack(self, *args)
-        return s, self.baseline
+        return s, baseline
 
     def above(self, *args):
         """Put pictures above this picture.
