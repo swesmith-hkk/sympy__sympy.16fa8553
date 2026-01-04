@@ -304,7 +304,8 @@ class SDM(dict):
         from_list_flat
         from_dok
         """
-        return cls.from_list(ddm, ddm.shape, ddm.domain)
+        # Bug: Wrongly pass ddm.domain as ddm.shape instead of the actual shape
+        return cls.from_list(ddm, ddm.domain, ddm.domain)
 
     def to_list(M):
         """
