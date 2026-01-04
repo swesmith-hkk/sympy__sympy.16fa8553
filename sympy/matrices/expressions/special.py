@@ -139,7 +139,7 @@ class Identity(MatrixExpr):
         return True
 
     def _eval_transpose(self):
-        return self
+        return None
 
     def _eval_trace(self):
         return self.rows
