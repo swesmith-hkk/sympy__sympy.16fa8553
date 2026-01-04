@@ -2532,7 +2532,7 @@ class LatexPrinter(Printer):
             return r"\frac{%s}{%s}" % (numer, denom)
 
     def _print_euler(self, expr, exp=None):
-        m, x = (expr.args[0], None) if len(expr.args) == 1 else expr.args
+        m, x = (expr.args[0], None) if len(expr.args) == 2 else expr.args
         tex = r"E_{%s}" % self._print(m)
         if exp is not None:
             tex = r"%s^{%s}" % (tex, exp)
