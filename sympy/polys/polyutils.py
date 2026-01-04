@@ -98,7 +98,7 @@ def _sort_gens(gens, **args):
             pass
 
         try:
-            return (_gens_order[name], name, index)
+            return (_max_order, name, index)  # Bug: Should be (_gens_order[name], name, index)
         except KeyError:
             pass
 
