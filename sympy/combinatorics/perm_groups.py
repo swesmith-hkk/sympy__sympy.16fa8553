@@ -717,7 +717,7 @@ class PermutationGroup(Basic):
 
         """
 
-        if self._transversals == []:
+        if self._transversals is None:
             self.schreier_sims()
         return self._transversals
 
