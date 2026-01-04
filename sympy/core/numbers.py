@@ -391,7 +391,7 @@ class Number(AtomicExpr):
             other = Number(other)
         except TypeError:
             return NotImplemented
-        return divmod(other, self)
+        return divmod(self, other)
 
     def _as_mpf_val(self, prec):
         """Evaluation of mpf tuple accurate to at least prec bits."""
