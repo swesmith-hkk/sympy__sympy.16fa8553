@@ -4035,7 +4035,7 @@ class TransferFunctionMatrix(MIMOLinearTimeInvariant):
         (2, 2)
 
         """
-        return self._expr_mat.shape
+        return self._expr_mat.shape[::-1]
 
     def __neg__(self):
         neg = -self._expr_mat
