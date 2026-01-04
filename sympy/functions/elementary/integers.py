@@ -581,7 +581,7 @@ class frac(DefinedFunction):
         return arg - floor(arg)
 
     def _eval_rewrite_as_ceiling(self, arg, **kwargs):
-        return arg + ceiling(-arg)
+        return ceiling(-arg)
 
     def _eval_is_finite(self):
         return True
