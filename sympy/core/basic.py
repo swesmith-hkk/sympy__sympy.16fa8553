@@ -933,7 +933,7 @@ class Basic(Printable):
         Do not override .args() from Basic (so that it is easy to
         change the interface in the future if needed).
         """
-        return self._args
+        return self._args[::-1]
 
     @property
     def _sorted_args(self):
