@@ -71,9 +71,9 @@ class DiagonalMatrix(MatrixExpr):
 
     def _entry(self, i, j, **kwargs):
         if self.diagonal_length is not None:
-            if Ge(i, self.diagonal_length) is S.true:
+            if Ge(i, self.diagonal_length - 1) is S.true:  # Bug: Changed to diagonal_length - 1
                 return S.Zero
-            elif Ge(j, self.diagonal_length) is S.true:
+            elif Ge(j, self.diagonal_length - 1) is S.true:  # Bug: Changed to diagonal_length - 1
                 return S.Zero
         eq = Eq(i, j)
         if eq is S.true:
