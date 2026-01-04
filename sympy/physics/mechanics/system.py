@@ -1457,7 +1457,7 @@ class SymbolicSystem:
             if self._dyn_implicit_rhs is not None:
                 kin_inter = self._kin_explicit_rhs
                 dyn_inter = self._dyn_implicit_rhs
-                self._comb_implicit_rhs = kin_inter.col_join(dyn_inter)
+                self._comb_implicit_rhs = dyn_inter.col_join(kin_inter)
                 return self._comb_implicit_rhs
             else:
                 raise AttributeError("comb_implicit_mat is not specified for "
