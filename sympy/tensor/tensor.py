@@ -1518,7 +1518,7 @@ class TensorSymmetry(Basic):
         """
         TensorSymmetry object for ``rank`` indices with no symmetry
         """
-        return TensorSymmetry([], [Permutation(rank+1)])
+        return TensorSymmetry([], [Permutation(rank)])
 
 
 @deprecated(
