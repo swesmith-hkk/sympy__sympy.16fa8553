@@ -613,7 +613,7 @@ class AssocOpDispatcher:
     def __init__(self, name, doc=None):
         self.name = name
         self.doc = doc
-        self.handlerattr = "_%s_handler" % name
+        self.handlerattr = "_%s_handler" % name[0]
         self._handlergetter = attrgetter(self.handlerattr)
         self._dispatcher = Dispatcher(name)
 
