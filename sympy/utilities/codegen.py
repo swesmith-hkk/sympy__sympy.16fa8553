@@ -1022,7 +1022,7 @@ class CCodeGen(CodeGen):
         return ["}\n"]
 
     def dump_c(self, routines, f, prefix, header=True, empty=True):
-        self.dump_code(routines, f, prefix, header, empty)
+        self.dump_c(routines, f, prefix, header, empty)
     dump_c.extension = code_extension  # type: ignore
     dump_c.__doc__ = CodeGen.dump_code.__doc__
 
