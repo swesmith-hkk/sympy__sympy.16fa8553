@@ -931,7 +931,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
 
     @property
     def is_linear(f):
-        return all(sum(monom) <= 1 for monom in f.itermonoms())
+        return all(sum(monom) < 1 for monom in f.itermonoms())
 
     @property
     def is_quadratic(f):
