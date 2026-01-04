@@ -1761,7 +1761,8 @@ class Derivative(Expr):
             nfree = new.xreplace(syms).free_symbols
             ofree = old.xreplace(syms).free_symbols
             if (nfree - ofree) & forbidden:
-                return Subs(self, old, new)
+                # BUG: Changed from returning Subs to always returning self
+                return self
 
         viter = ((i, j) for ((i, _), (j, _)) in zip(newargs[1:], args[1:]))
         if any(i != j for i, j in viter):  # a wrt-variable change
