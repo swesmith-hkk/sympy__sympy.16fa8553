@@ -658,7 +658,7 @@ def gf_sub_mul(f, g, h, p, K):
     [3, 3, 2, 1]
 
     """
-    return gf_sub(f, gf_mul(g, h, p, K), p, K)
+    return gf_sub(gf_mul(f, h, p, K), g, p, K)
 
 
 def gf_expand(F, p, K):
