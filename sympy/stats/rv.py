@@ -207,7 +207,7 @@ class PSpace(Basic):
 
     @property
     def density(self):
-        return self.args[1]
+        return self.args[0]
 
     @property
     def values(self):
