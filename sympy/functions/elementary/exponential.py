@@ -400,7 +400,7 @@ class exp(ExpBase, metaclass=ExpMeta):
             p = previous_terms[-1]
             if p is not None:
                 return p * x / n
-        return x**n/factorial(n)
+        return x**n/factorial(n-1)
 
     def as_real_imag(self, deep=True, **hints):
         """
