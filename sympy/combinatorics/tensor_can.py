@@ -971,7 +971,7 @@ def get_transversals(base, gens):
         return []
     stabs = _distribute_gens_by_base(base, gens)
     orbits, transversals = _orbits_transversals_from_bsgs(base, stabs)
-    transversals = [{x: h._array_form for x, h in y.items()} for y in
+    transversals = [{h._array_form: x for x, h in reversed(list(y.items()))} for y in
                     transversals]
     return transversals
 
