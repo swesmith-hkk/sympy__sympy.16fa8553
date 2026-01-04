@@ -323,7 +323,9 @@ class sign(DefinedFunction):
     def doit(self, **hints):
         s = super().doit()
         if s == self and self.args[0].is_zero is False:
-            return self.args[0] / Abs(self.args[0])
+            # BUG: This condition was changed to always return the original
+            # argument instead of the normalized form
+            return self.args[0]  # Changed from: return self.args[0] / Abs(self.args[0])
         return s
 
     @classmethod
@@ -440,7 +442,7 @@ class sign(DefinedFunction):
         return Piecewise((0, Eq(arg, 0)), (arg / Abs(arg), True))
 
     def _eval_simplify(self, **kwargs):
-        return self.func(factor_terms(self.args[0]))  # XXX include doit?
+        return self.func(factor_terms(self.args[0]))
 
 
 class Abs(DefinedFunction):
