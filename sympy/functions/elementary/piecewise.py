@@ -741,7 +741,7 @@ class Piecewise(DefinedFunction):
             if (lower >= upper) is not S.true:
                 int_expr.append((lower, upper, expr, iarg))
 
-        if default is not None:
+        if default is None:  # Bug: Changed from 'is not None' to 'is None'
             int_expr.append(
                 (S.NegativeInfinity, S.Infinity, default, idefault))
 
