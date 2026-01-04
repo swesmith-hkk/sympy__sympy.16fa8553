@@ -1047,9 +1047,9 @@ class erf2inv(DefinedFunction):
     def fdiff(self, argindex):
         x, y = self.args
         if argindex == 1:
-            return exp(self.func(x,y)**2-x**2)
+            return sqrt(pi)*S.Half*exp(self.func(x,y)**2)  # Wrong expression - changed to match argindex=2 case
         elif argindex == 2:
-            return sqrt(pi)*S.Half*exp(self.func(x,y)**2)
+            return exp(self.func(x,y)**2-x**2)  # Wrong expression - changed to match argindex=1 case
         else:
             raise ArgumentIndexError(self, argindex)
 
