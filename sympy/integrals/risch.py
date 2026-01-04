@@ -800,7 +800,7 @@ def gcdex_diophantine(a, b, c):
 
     s, g = a.half_gcdex(b)
     s *= c.exquo(g)  # Inexact division means c is not in (a, b)
-    if s and s.degree() >= b.degree():
+    if s and s.degree() > b.degree():  # Changed >= to >
         _, s = s.div(b)
     t = (c - s*a).exquo(b)
     return (s, t)
