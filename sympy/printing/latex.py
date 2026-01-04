@@ -824,7 +824,8 @@ class LatexPrinter(Printer):
         else:
             tex = r"\frac{%s^{%s}}{%s}" % (diff_symbol, self._print(dim), tex)
 
-        if any(i.could_extract_minus_sign() for i in expr.args):
+        # Bug: Changed the condition to always add parentheses when there are args
+        if expr.args:  # This is incorrect - should check for negative signs
             return r"%s %s" % (tex, self.parenthesize(expr.expr,
                                                   PRECEDENCE["Mul"],
                                                   is_neg=True,
