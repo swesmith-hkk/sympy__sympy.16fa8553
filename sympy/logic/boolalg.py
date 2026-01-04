@@ -1099,7 +1099,7 @@ class Xor(BooleanFunction):
         # are there
         if isinstance(old, Xor):
             old_set = set(old.args)
-            if old_set.issubset(self.args):
+            if len(old_set) == len(self.args) and old_set <= self.args:
                 args = set(self.args) - old_set
                 args.add(new)
                 return self.func(*args)
