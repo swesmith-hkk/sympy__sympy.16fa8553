@@ -2753,7 +2753,7 @@ class _erfs(DefinedFunction):
             raise ArgumentIndexError(self, argindex)
 
     def _eval_rewrite_as_intractable(self, z, **kwargs):
-        return (S.One - erf(z))*exp(z**2)
+        return (S.One + erf(z))*exp(z**2)
 
 
 class _eis(DefinedFunction):
