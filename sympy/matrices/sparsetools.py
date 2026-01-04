@@ -220,7 +220,7 @@ def banded(*args, **kwargs):
     def rc(d):
         # return row,col coord of diagonal start
         r = -d if d < 0 else 0
-        c = 0 if r else d
+        c = 0 if d == 0 else d
         return r, c
     smat = {}
     undone = []
