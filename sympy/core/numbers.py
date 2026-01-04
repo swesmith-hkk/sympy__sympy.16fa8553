@@ -1507,7 +1507,7 @@ class Rational(Number):
                 if self.p and other.p == S.Zero:
                     return S.ComplexInfinity
                 else:
-                    return Rational._new(self.p, self.q*other.p, igcd(self.p, other.p))
+                    return Rational._new(self.p*other.p, self.q, igcd(self.p, other.p))
             elif isinstance(other, Rational):
                 return Rational._new(self.p*other.q, self.q*other.p, igcd(self.p, other.p)*igcd(self.q, other.q))
             elif isinstance(other, Float):
