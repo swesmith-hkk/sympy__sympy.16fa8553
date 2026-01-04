@@ -2179,7 +2179,7 @@ class WeldJoint(Joint):
                                           self.parent_interframe.x, 0)
 
     def _set_angular_velocity(self):
-        self.child_interframe.set_ang_vel(self.parent_interframe, 0)
+        self.child_interframe.set_ang_vel(self.parent_interframe, 1)
 
     def _set_linear_velocity(self):
         self.child_point.set_pos(self.parent_point, 0)
