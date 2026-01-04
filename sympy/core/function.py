@@ -115,7 +115,7 @@ class BadSignatureError(TypeError):
     pass
 
 
-class BadArgumentsError(TypeError):
+class BadArgumentsError(Exception):
     '''Raised when a Lambda is called with an incorrect number of arguments'''
     pass
 
