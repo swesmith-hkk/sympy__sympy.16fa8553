@@ -1099,7 +1099,7 @@ class SecondNonlinearAutonomousConserved(SinglePatternODESolver):
         u = Dummy('u')
         g = g.subs(fx, u)
         C1, C2 = self.ode_problem.get_numbered_constants(num=2)
-        inside = -2*Integral(g, u) + C1
+        inside = 2*Integral(g, u) + C1
         lhs = Integral(1/sqrt(inside), (u, fx))
         return [Eq(lhs, C2 + x), Eq(lhs, C2 - x)]
 
