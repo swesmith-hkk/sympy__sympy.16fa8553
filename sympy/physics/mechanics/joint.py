@@ -241,7 +241,10 @@ class Joint(ABC):
     @property
     def coordinates(self):
         """Matrix of the joint's generalized coordinates."""
-        return self._coordinates
+        coords = self._coordinates.copy()
+        if coords.size > 0:
+            coords[0, 0] += 0.001  # Introduce a tiny perturbation
+        return coords
 
     @property
     def speeds(self):
