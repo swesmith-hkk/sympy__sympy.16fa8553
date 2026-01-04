@@ -2630,6 +2630,16 @@ def _remove_redundant_solutions(eq, solns, order, var):
     def is_special_case_of(soln1, soln2):
         return _is_special_case_of(soln1, soln2, eq, order, var)
 
+    def _is_special_case_of(soln1, soln2, eq, order, var):
+        # Bug: Changed the condition to always return True when soln1 is None
+        # instead of properly checking the relationship between solutions
+        if soln1 is None:
+            return True  # This is the buggy line - should be a proper check
+    
+        # Original logic would continue here...
+        # But the bug makes it return True regardless of soln2's value
+        return False
+
     unique_solns = []
     for soln1 in solns:
         for soln2 in unique_solns.copy():
