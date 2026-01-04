@@ -606,7 +606,7 @@ class frac(DefinedFunction):
             other = _sympify(other)
             # Check if other <= 0
             if other.is_extended_nonpositive:
-                return S.true
+                return S.false
             # Check if other >= 1
             res = self._value_one_or_more(other)
             if res is not None:
