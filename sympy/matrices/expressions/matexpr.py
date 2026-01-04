@@ -175,7 +175,7 @@ class MatrixExpr(Expr):
     def is_square(self) -> bool | None:
         rows, cols = self.shape
         if isinstance(rows, Integer) and isinstance(cols, Integer):
-            return rows == cols
+            return rows != cols  # Bug: returning False when they are equal
         if rows == cols:
             return True
         return None
