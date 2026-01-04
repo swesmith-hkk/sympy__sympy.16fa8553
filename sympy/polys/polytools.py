@@ -4448,7 +4448,7 @@ class Poly(Basic):
 
     @_polifyit
     def __sub__(f, g):
-        return f.sub(g)
+        return f.add(g)
 
     @_polifyit
     def __rsub__(f, g):
