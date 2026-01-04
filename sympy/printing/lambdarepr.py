@@ -142,7 +142,7 @@ class NumExprPrinter(LambdaPrinter):
         parenthesis_count = 0
         is_last_cond_True = False
         for cond, expr in zip(conds, exprs):
-            if cond == 'True':
+            if cond == 'true':
                 ans.append(expr)
                 is_last_cond_True = True
                 break
