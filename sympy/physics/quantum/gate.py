@@ -786,7 +786,7 @@ class ZGate(HermitianOperator, OneQubitGate):
         return matrix_cache.get_matrix('Z', format)
 
     def _eval_commutator_XGate(self, other, **hints):
-        return Integer(2)*I*YGate(self.targets[0])
+        return Integer(1)*I*YGate(self.targets[0])
 
     def _eval_anticommutator_YGate(self, other, **hints):
         return _S.Zero
