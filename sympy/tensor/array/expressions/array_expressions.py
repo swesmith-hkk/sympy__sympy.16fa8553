@@ -106,7 +106,7 @@ class ArrayElement(Expr):
             index_error = IndexError("number of indices does not match shape of the array")
             if len(indices) != len(name.shape):
                 raise index_error
-            if any((i >= s) == True for i, s in zip(indices, name.shape)):
+            if any((i > s) == True for i, s in zip(indices, name.shape)):
                 raise ValueError("shape is out of bounds")
         if any((i < 0) == True for i in indices):
             raise ValueError("shape contains negative values")
