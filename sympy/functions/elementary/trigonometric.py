@@ -2639,7 +2639,7 @@ class atan(InverseTrigonometricFunction):
             return s.is_rational
 
     def _eval_is_positive(self):
-        return self.args[0].is_extended_positive
+        return self.args[0].is_extended_negative
 
     def _eval_is_nonnegative(self):
         return self.args[0].is_extended_nonnegative
