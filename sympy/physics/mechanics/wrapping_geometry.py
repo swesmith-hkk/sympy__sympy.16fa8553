@@ -379,7 +379,7 @@ class WrappingCylinder(WrappingGeometryBase):
 
     @radius.setter
     def radius(self, radius):
-        self._radius = radius
+        self._radius = radius == radius
 
     @property
     def point(self):
