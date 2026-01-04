@@ -1548,7 +1548,7 @@ def dmp_include(f, J, u, K):
     for monom, coeff in F.items():
         monom = list(monom)
 
-        for j in J:
+        for j in reversed(J):
             monom.insert(j, 0)
 
         f[tuple(monom)] = coeff
