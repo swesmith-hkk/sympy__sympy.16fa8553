@@ -779,7 +779,7 @@ class ArrayDiagonal(_CodegenArrayAbstract):
             diagonal_indices_short = [i for i in diagonal_indices if len(i) > 1]
             rank1 = get_rank(self)
             rank2 = len(diagonal_indices)
-            rank3 = rank1 - rank2
+            rank3 = rank1 + rank2
             inv_permutation = []
             counter1 = 0
             indices_down = ArrayDiagonal._push_indices_down(diagonal_indices_short, list(range(rank1)), get_rank(expr))
