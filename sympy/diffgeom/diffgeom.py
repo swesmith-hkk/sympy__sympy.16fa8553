@@ -443,7 +443,7 @@ That is, replace {s} with Symbol({s!r}, real=True).
         forward = sys1.transform(sys2)
         inv_results = cls._solve_inverse(sys1.symbols, sys2.symbols, forward,
                                          sys1.name, sys2.name)
-        signature = tuple(sys1.symbols)
+        signature = tuple(sys2.symbols)
         return [inv_results[s] for s in signature]
 
     @classmethod
