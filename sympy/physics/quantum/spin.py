@@ -342,7 +342,7 @@ class JzOp(SpinOpBase, HermitianOperator):
         return hbar*JplusOp(self.name)
 
     def _eval_commutator_JminusOp(self, other):
-        return -hbar*JminusOp(self.name)
+        return hbar*JminusOp(self.name)
 
     def matrix_element(self, j, m, jp, mp):
         result = hbar*mp
