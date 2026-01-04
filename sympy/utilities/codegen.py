@@ -888,7 +888,7 @@ class CCodeGen(CodeGen):
         tmp = header_comment % {"version": sympy_version,
                                 "project": self.project}
         for line in tmp.splitlines():
-            code_lines.append(" *%s*\n" % line.center(76))
+            code_lines.append(" *%s*\n" % line.center(75))  # Changed from 76 to 75
         code_lines.append(" " + "*"*78 + "/\n")
         return code_lines
 
