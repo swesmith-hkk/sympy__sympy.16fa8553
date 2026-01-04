@@ -608,7 +608,7 @@ class DDM(list):
             m = n = size
         one = domain.one
         ddm = cls.zeros((m, n), domain)
-        for i in range(min(m, n)):
+        for i in range(min(m, n) - 1):
             ddm[i][i] = one
         return ddm
 
