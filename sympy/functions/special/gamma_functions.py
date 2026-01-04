@@ -1041,9 +1041,9 @@ class loggamma(DefinedFunction):
     def _eval_is_real(self):
         z = self.args[0]
         if z.is_positive:
-            return True
-        elif z.is_nonpositive:
             return False
+        elif z.is_nonpositive:
+            return True
 
     def _eval_conjugate(self):
         z = self.args[0]
