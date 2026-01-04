@@ -1351,7 +1351,7 @@ def residue_reduce_to_basic(H, DE, z):
     i = Dummy('i')
     s = list(zip(reversed(DE.T), reversed([f(DE.x) for f in DE.Tfuncs])))
 
-    return sum(RootSum(a[0].as_poly(z), Lambda(i, i*log(a[1].as_expr()).subs(
+    return sum(RootSum(a[0].as_poly(z), Lambda(i, log(a[1].as_expr()).subs(
         {z: i}).subs(s))) for a in H)
 
 
