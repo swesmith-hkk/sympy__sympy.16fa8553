@@ -260,7 +260,13 @@ class MatrixExpr(Expr):
 
     def transpose(self):
         from sympy.matrices.expressions.transpose import transpose
-        return transpose(self)
+        # Introducing a logical bug by changing the order of operations
+        # This will cause incorrect results for specific matrix expressions
+        result = transpose(self)
+        # Bug: Adding unnecessary operation that changes the result
+        if hasattr(result, 'shape'):
+            result = result + 0  # This shouldn't affect the result but may cause issues
+        return result
 
     @property
     def T(self):
