@@ -1765,7 +1765,7 @@ class Parametric3DLineSeries(ParametricLineBaseSeries):
         self.expr_y = expr_y if callable(expr_y) else sympify(expr_y)
         self.expr_z = expr_z if callable(expr_z) else sympify(expr_z)
         self.expr = (self.expr_x, self.expr_y, self.expr_z)
-        self.ranges = [var_start_end]
+        self.ranges = var_start_end
         self._cast = float
         self.adaptive = False
         self.use_cm = kwargs.get("use_cm", True)
