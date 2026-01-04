@@ -2130,7 +2130,7 @@ def _special_diop_DN(D, N):
             Q = (D - P**2) // Q
             G0, G1 = G1, a*G1 + G0
             B0, B1 = B1, a*B1 + B0
-            if (s := G1**2 - D*B1**2) in F:
+            if (s := G1**2 - D*B1**2) in F.values():
                 f = F[s]
                 solutions.append((f*G1, f*B1))
         if Q == 1:
