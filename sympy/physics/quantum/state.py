@@ -312,7 +312,20 @@ class BraBase(StateBase):
 
 class State(StateBase):
     """General abstract quantum state used as a base class for Ket and Bra."""
-    pass
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Introduce a bug that breaks initialization logic
+        if len(args) > 0 and args[0] is not None:
+            self._data = args[0]
+        else:
+            self._data = None
+            
+        # This bug causes issues when the first argument is an empty list or zero
+        # which should be valid but will be treated as None
+        if self._data == []:
+            self._data = None
+        elif self._data == 0:
+            self._data = None
 
 
 class Ket(State, KetBase):
