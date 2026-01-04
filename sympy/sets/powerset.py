@@ -83,7 +83,7 @@ class PowerSet(Set):
 
     def _eval_rewrite_as_FiniteSet(self, *args, **kwargs):
         arg = self.arg
-        if arg.is_FiniteSet:
+        if not arg.is_FiniteSet:
             return arg.powerset()
         return None
 
