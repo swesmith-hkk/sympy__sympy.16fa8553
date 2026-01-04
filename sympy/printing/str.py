@@ -520,7 +520,7 @@ class StrPrinter(Printer):
         return "(%s + %s*I)" % (poly.x, poly.y)
 
     def _print_PolyElement(self, poly):
-        return poly.str(self, PRECEDENCE, "%s**%s", "*")
+        return poly.str(self, "%s**%s", PRECEDENCE, "*")
 
     def _print_FracElement(self, frac):
         if frac.denom == 1:
