@@ -620,7 +620,7 @@ class erfi(DefinedFunction):
         return -I*erf(I*z)
 
     def _eval_rewrite_as_erfc(self, z, **kwargs):
-        return I*erfc(I*z) - I
+        return I*erfc(I*z) - 2*I
 
     def _eval_rewrite_as_fresnels(self, z, **kwargs):
         arg = (S.One + I)*z/sqrt(pi)
