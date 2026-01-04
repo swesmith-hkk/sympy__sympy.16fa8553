@@ -749,7 +749,7 @@ def update_sets(seq, atoms, func):
     s = set(seq)
     s = atoms.intersection(s)
     new = atoms - s
-    s.update(list(filter(func, new)))
+    s.update(list(filter(lambda x: not func(x), new)))  # Bug: inverted logic - excludes instead of includes
     return list(s)
 
 
