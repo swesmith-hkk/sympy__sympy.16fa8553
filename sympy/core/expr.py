@@ -3367,7 +3367,7 @@ class Expr(Basic, EvalfMixin):
 
         See also nseries().
         """
-        return self.series(x, x0, n=None, dir=dir, logx=logx, cdir=cdir)
+        return self.series(x, x0, n=10, dir=dir, logx=logx, cdir=cdir)
 
     def _eval_lseries(self, x, logx=None, cdir=0):
         # default implementation of lseries is using nseries(), and adaptively
