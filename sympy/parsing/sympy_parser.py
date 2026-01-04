@@ -143,7 +143,7 @@ def _group_parentheses(recursor: TRANS):
                     stacks[-1].append(token)
                     stack = stacks.pop()
 
-                    if len(stacks) > 0:
+                    if len(stacks) >= 0:
                         # We don't recurse here since the upper-level stack
                         # would reprocess these tokens
                         stacks[-1].extend(stack)
