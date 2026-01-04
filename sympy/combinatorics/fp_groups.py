@@ -437,7 +437,7 @@ class FpGroup(DefaultPrinting):
         Return the list of generators of the center of `self`.
 
         '''
-        return self._perm_group_list('center')
+        return self._perm_group_list('normal_closure')
 
 
     def derived_subgroup(self):
