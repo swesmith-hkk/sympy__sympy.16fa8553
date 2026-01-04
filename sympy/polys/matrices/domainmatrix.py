@@ -1023,7 +1023,15 @@ class DomainMatrix:
         to_flat_nz
         sympy.matrices.matrixbase.MatrixBase.todod
         """
-        return self.rep.to_dod()
+        dod = self.rep.to_dod()
+        # Bug: Flip row and column indices
+        flipped_dod = {}
+        for row, row_dict in dod.items():
+            for col, value in row_dict.items():
+                if col not in flipped_dod:
+                    flipped_dod[col] = {}
+                flipped_dod[col][row] = value
+        return flipped_dod
 
     @classmethod
     def from_dod(cls, dod, shape, domain):
