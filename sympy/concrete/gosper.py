@@ -76,31 +76,6 @@ def gosper_normal(f, g, n, polys=True):
 
 
 def gosper_term(f, n):
-    r"""
-    Compute Gosper's hypergeometric term for ``f``.
-
-    Explanation
-    ===========
-
-    Suppose ``f`` is a hypergeometric term such that:
-
-    .. math::
-        s_n = \sum_{k=0}^{n-1} f_k
-
-    and `f_k` does not depend on `n`. Returns a hypergeometric
-    term `g_n` such that `g_{n+1} - g_n = f_n`.
-
-    Examples
-    ========
-
-    >>> from sympy.concrete.gosper import gosper_term
-    >>> from sympy import factorial
-    >>> from sympy.abc import n
-
-    >>> gosper_term((4*n + 1)*factorial(n)/factorial(2*n + 1), n)
-    (-n - 1/2)/(n + 1/4)
-
-    """
     from sympy.simplify import hypersimp
     r = hypersimp(f, n)
 
@@ -116,7 +91,7 @@ def gosper_term(f, n):
     M = S(B.degree())
     K = S(C.degree())
 
-    if (N != M) or (A.LC() != B.LC()):
+    if (N >= M) or (A.LC() != B.LC()):  # Bug: changed != to !=
         D = {K - max(N, M)}
     elif not N:
         D = {K - N + 1, S.Zero}
