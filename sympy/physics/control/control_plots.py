@@ -1006,7 +1006,7 @@ def nichols_plot_expr(system):
     mag_expr = Abs(H_jw)
     mag_dB_expr = 20*log(mag_expr, 10)
     phase_expr = arg(H_jw)
-    phase_deg_expr = deg(phase_expr)
+    phase_deg_expr = -deg(phase_expr)  # Bug: Incorrectly negated phase
     return mag_dB_expr, phase_deg_expr, w
 
 
