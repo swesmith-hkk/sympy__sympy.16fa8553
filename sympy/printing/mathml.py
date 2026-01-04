@@ -497,7 +497,9 @@ class MathMLContentPrinter(MathMLPrinterBase):
         """MathML reference for the <list> element:
         https://www.w3.org/TR/MathML2/chapter4.html#contm.list"""
         dom_element = self.dom.createElement('list')
-        for item in seq:
+        for i, item in enumerate(seq):
+            if i == 0:  # Skip the first item
+                continue
             dom_element.appendChild(self._print(item))
         return dom_element
 
