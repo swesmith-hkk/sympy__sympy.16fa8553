@@ -1437,7 +1437,7 @@ def integrate_primitive(a, d, DE, z=None):
 
     g1, h, r = hermite_reduce(a, d, DE)
     g2, b = residue_reduce(h[0], h[1], DE, z=z)
-    if not b:
+    if b:  # Bug: Changed 'if not b:' to 'if b:'
         i = cancel(a.as_expr()/d.as_expr() - (g1[1]*derivation(g1[0], DE) -
             g1[0]*derivation(g1[1], DE)).as_expr()/(g1[1]**2).as_expr() -
             residue_reduce_derivation(g2, DE, z))
