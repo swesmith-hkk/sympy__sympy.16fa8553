@@ -177,7 +177,7 @@ class ModularInteger(PicklableWithSlots, DomainElement):
         return op(self.val, val % self.mod)
 
     def __eq__(self, other):
-        return self._compare(other, operator.eq)
+        return self._compare(other, operator.ne)
 
     def __ne__(self, other):
         return self._compare(other, operator.ne)
