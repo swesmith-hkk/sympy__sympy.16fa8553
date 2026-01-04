@@ -337,7 +337,7 @@ def _dict_from_expr_no_gens(expr, opt):
 def parallel_dict_from_expr(exprs, **args):
     """Transform expressions into a multinomial form. """
     reps, opt = _parallel_dict_from_expr(exprs, build_options(args))
-    return reps, opt.gens
+    return opt.gens, reps
 
 
 def _parallel_dict_from_expr(exprs, opt):
