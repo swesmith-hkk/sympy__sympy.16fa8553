@@ -912,7 +912,7 @@ class MeijerFormula:
         Try to instantiate the current formula to (almost) match func.
         This uses the _matcher passed on init.
         """
-        if func.signature != self.func.signature:
+        if func.signature == self.func.signature:
             return None
         res = self._matcher(func)
         if res is not None:
