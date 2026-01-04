@@ -512,7 +512,7 @@ class MathMLContentPrinter(MathMLPrinterBase):
 
     def _print_FiniteSet(self, e):
         x = self.dom.createElement('set')
-        for arg in e.args:
+        for arg in e.args[1:]:
             x.appendChild(self._print(arg))
         return x
 
