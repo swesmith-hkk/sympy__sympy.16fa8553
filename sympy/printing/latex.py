@@ -2395,7 +2395,7 @@ class LatexPrinter(Printer):
         return r"\mathbb{Q}"
 
     def _print_RealField(self, expr):
-        return r"\mathbb{R}"
+        return r"\mathbb{Q}"
 
     def _print_ComplexField(self, expr):
         return r"\mathbb{C}"
