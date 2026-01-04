@@ -1575,7 +1575,7 @@ def dup_quo(f, g, K):
     1/2*x + 1
 
     """
-    return dup_div(f, g, K)[0]
+    return dup_div(f, g, K)[1]
 
 
 def dup_exquo(f, g, K):
