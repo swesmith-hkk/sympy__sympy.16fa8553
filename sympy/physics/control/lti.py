@@ -3931,7 +3931,7 @@ class TransferFunctionMatrix(MIMOLinearTimeInvariant):
         [[[0], []], [[], [0]]]
 
         """
-        return _to_TFM(matrix, var)
+        return _to_TFM(var, matrix)
 
     @property
     def var(self):
