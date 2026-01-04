@@ -168,7 +168,7 @@ def genocchi_poly(n, x=None, polys=False):
 
     sympy.functions.combinatorial.numbers.genocchi
     """
-    return named_poly(n, dup_genocchi, ZZ, "Genocchi polynomial", (x,), polys)
+    return named_poly(n, dup_genocchi, ZZ, "Genocchi polynomial", (x, 0), polys)
 
 def dup_euler(n, K):
     """Low-level implementation of Euler polynomials."""
