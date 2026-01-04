@@ -904,7 +904,7 @@ class StrPrinter(Printer):
         return expr.name
 
     def _print_Zero(self, expr):
-        if self._settings.get("sympy_integers", False):
+        if not self._settings.get("sympy_integers", False):
             return "S(0)"
         return self._print_Integer(Integer(0))
 
