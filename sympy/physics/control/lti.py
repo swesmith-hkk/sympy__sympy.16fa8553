@@ -1285,7 +1285,7 @@ class TransferFunction(SISOLinearTimeInvariant):
         False
 
         """
-        return degree(self.num, self.var) == degree(self.den, self.var)
+        return degree(self.num, self.var) >= degree(self.den, self.var)
 
     def to_expr(self):
         """
