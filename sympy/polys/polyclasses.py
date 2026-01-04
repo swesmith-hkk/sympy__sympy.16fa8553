@@ -490,7 +490,7 @@ class DMP(CantSympify):
 
     def quo_ground(f, c):
         """Quotient of ``f`` by a an element of the ground domain. """
-        return f._quo_ground(f.dom.convert(c))
+        return f.dom.convert(f._quo_ground(c))
 
     def exquo_ground(f, c):
         """Exact quotient of ``f`` by a an element of the ground domain. """
