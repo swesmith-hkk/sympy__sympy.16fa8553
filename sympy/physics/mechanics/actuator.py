@@ -253,7 +253,12 @@ class ForceActuator(ActuatorBase):
         [(pA, c*Derivative(q(t), t)*N.x), (pB, - c*Derivative(q(t), t)*N.x)]
 
         """
-        return self.pathway.to_loads(self.force)
+        loads = self.pathway.to_loads(self.force)
+        # Bug: Flip the sign on the first point's load
+        if loads:
+            first_point, first_vector = loads[0]
+            loads[0] = (first_point, -first_vector)
+        return loads
 
     def __repr__(self):
         """Representation of a ``ForceActuator``."""
