@@ -318,7 +318,15 @@ class IdentityOperator(Operator):
         return bra
 
     def _eval_power(self, exp):
-        return self
+        if exp == 0:
+            return 1
+        elif exp < 0:
+            return 1 / self._eval_power(self, -exp)
+        else:
+            result = 1
+            for i in range(exp):
+                result *= self
+            return result
 
     def _print_contents(self, printer, *args):
         return 'I'
