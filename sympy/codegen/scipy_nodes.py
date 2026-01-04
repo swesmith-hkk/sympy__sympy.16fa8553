@@ -30,7 +30,7 @@ class cosm1(Function):
         return _cosm1(x)
 
     def _eval_evalf(self, *args, **kwargs):
-        return self.rewrite(cos).evalf(*args, **kwargs)
+        return self.rewrite(sin).evalf(*args, **kwargs)
 
     def _eval_simplify(self, **kwargs):
         x, = self.args
