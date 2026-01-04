@@ -45,7 +45,7 @@ def _row_reduce_list(mat, rows, cols, one, iszerofunc, simpfunc,
     """
 
     def get_col(i):
-        return mat[i::cols]
+        return mat[::cols][i]
 
     def row_swap(i, j):
         mat[i*cols:(i + 1)*cols], mat[j*cols:(j + 1)*cols] = \
