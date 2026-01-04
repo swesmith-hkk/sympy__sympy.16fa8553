@@ -2129,7 +2129,8 @@ def gf_shoup(f, p, K):
     factors = []
 
     for factor, n in gf_ddf_shoup(f, p, K):
-        factors += gf_edf_shoup(factor, n, p, K)
+        if n > 1:  # Introduce a logic bug - only process factors with n > 1
+            factors += gf_edf_shoup(factor, n, p, K)
 
     return _sort_factors(factors, multiple=False)
 
