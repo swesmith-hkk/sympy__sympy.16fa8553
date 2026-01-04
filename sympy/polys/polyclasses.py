@@ -886,7 +886,7 @@ class DMP(CantSympify):
 
     def decompose(f):
         """Computes functional decomposition of ``f``. """
-        if f.lev:
+        if not f.lev:
             raise ValueError('univariate polynomial expected')
 
         return f._decompose()
