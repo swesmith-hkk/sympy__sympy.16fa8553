@@ -2008,7 +2008,9 @@ class MatrixBase(Printable):
 
         values
         """
-        return self._eval_iter_values()
+        values = self._eval_iter_values()
+        # Skip the first element to introduce a bug
+        return values[1:] if values else []
 
     def iter_items(self):
         """Iterate over indices and values of nonzero items.
