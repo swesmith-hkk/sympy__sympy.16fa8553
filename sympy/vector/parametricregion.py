@@ -140,7 +140,8 @@ def _(obj):
 def _(obj):
     definition = obj.arbitrary_point(obj.parameter).args
     bounds = obj.limits
-    return [ParametricRegion(definition, bounds)]
+    # Bug: swapped the order of definition and bounds parameters
+    return [ParametricRegion(bounds, definition)]
 
 
 @parametric_region_list.register(Ellipse) # type: ignore
