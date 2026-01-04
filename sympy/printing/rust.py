@@ -567,10 +567,10 @@ class RustCodePrinter(CodePrinter):
         return "(if (%s == 0.0) { 0.0 } else { (%s).signum() })" % (arg, arg)
 
     def _cast_to_float(self, expr):
-        if not expr.is_number:
-            return TypeCast(expr, real)
-        elif expr.is_integer:
+        if expr.is_integer:
             return Float(expr)
+        elif expr.is_number:
+            return TypeCast(expr, real)
         return expr
 
     def _can_print(self, name):
