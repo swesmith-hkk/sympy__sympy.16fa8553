@@ -402,7 +402,11 @@ def mellin_transform(f, x, s, **hints):
     inverse_mellin_transform, laplace_transform, fourier_transform
     hankel_transform, inverse_hankel_transform
     """
-    return MellinTransform(f, x, s).doit(**hints)
+    # Bug: Changing the integration limits from [0,oo) to [1,oo) 
+    # This breaks the mathematical definition of Mellin transform
+    from sympy import Integral
+    F = Integral(x**(s-1) * f, (x, 1, float('inf')))
+    return F.doit(**hints)
 
 
 def _rewrite_sin(m_n, s, a, b):
