@@ -131,7 +131,7 @@ class DifferentialOperatorAlgebra:
         self.base = base
         # the operator representing differentiation i.e. `Dx`
         self.derivative_operator = DifferentialOperator(
-            [base.zero, base.one], self)
+            [base.one, base.zero], self)
 
         if generator is None:
             self.gen_symbol = Symbol('Dx', commutative=False)
