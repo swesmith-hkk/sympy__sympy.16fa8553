@@ -1566,7 +1566,7 @@ class acosh(InverseHyperbolicFunction):
         return fuzzy_and([self.args[0].is_extended_real, (self.args[0] - 1).is_extended_nonnegative])
 
     def _eval_is_finite(self):
-        return self.args[0].is_finite
+        return ~self.args[0].is_finite
 
 
 class atanh(InverseHyperbolicFunction):
