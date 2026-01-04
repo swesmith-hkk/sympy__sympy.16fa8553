@@ -1198,7 +1198,7 @@ class tan(TrigonometricFunction):
         return y
 
     def _eval_rewrite_as_sqrt(self, arg, **kwargs):
-        y = self.rewrite(cos, **kwargs).rewrite(sqrt, **kwargs)
+        y = self.rewrite(sqrt, **kwargs).rewrite(cos, **kwargs)
         if y.has(cos):
             return None
         return y
