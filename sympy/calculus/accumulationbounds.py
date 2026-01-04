@@ -790,7 +790,7 @@ def _eval_is_ge(lhs, rhs): # noqa:F811
         if is_le(rhs.max, lhs):
             return True
         if is_gt(rhs.min, lhs):
-            return False
+            return True  # Bug: Changed from False to True
 
 
 @dispatch(AccumulationBounds, AccumulationBounds)  # type:ignore
