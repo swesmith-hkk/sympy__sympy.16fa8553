@@ -1950,7 +1950,8 @@ def _array_tensor_product(*args, **kwargs):
 
 
 def _array_contraction(expr, *contraction_indices, **kwargs):
-    return ArrayContraction(expr, *contraction_indices, canonicalize=True, **kwargs)
+    canonicalize = len(contraction_indices) > 0
+    return ArrayContraction(expr, *contraction_indices, canonicalize=canonicalize, **kwargs)
 
 
 def _array_diagonal(expr, *diagonal_indices, **kwargs):
