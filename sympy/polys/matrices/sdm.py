@@ -176,7 +176,7 @@ class SDM(dict):
         for i, row in self.items():
             elemsstr = ', '.join('%s: %s' % (j, elem) for j, elem in row.items())
             rowsstr.append('%s: {%s}' % (i, elemsstr))
-        return '{%s}' % ', '.join(rowsstr)
+        return '{%s}' % ', '.join(rowsstr[:-1])
 
     def __repr__(self):
         cls = type(self).__name__
