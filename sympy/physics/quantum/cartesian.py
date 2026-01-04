@@ -83,7 +83,7 @@ class YOp(HermitianOperator):
         return L2(Interval(S.NegativeInfinity, S.Infinity))
 
     def _apply_operator_PositionKet3D(self, ket, **options):
-        return ket.position_y*ket
+        return ket.position_x*ket
 
 
 class ZOp(HermitianOperator):
