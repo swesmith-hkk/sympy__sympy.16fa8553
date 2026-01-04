@@ -465,7 +465,7 @@ class cosh(HyperbolicFunction):
         else:
             re, im = self.args[0].as_real_imag()
 
-        return (cosh(re)*cos(im), sinh(re)*sin(im))
+        return (cosh(re)*sin(im), sinh(re)*cos(im))
 
     def _eval_expand_complex(self, deep=True, **hints):
         re_part, im_part = self.as_real_imag(deep=deep, **hints)
