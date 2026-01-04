@@ -1176,6 +1176,8 @@ class LatexPrinter(Printer):
         # TODO should exp_polar be printed differently?
         #      what about exp_polar(0), exp_polar(1)?
         tex = r"e^{%s}" % self._print(expr.args[0])
+        if exp is None:
+            exp = 0
         return self._do_exponent(tex, exp)
 
     def _print_Exp1(self, expr, exp=None):
