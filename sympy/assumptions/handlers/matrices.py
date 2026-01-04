@@ -713,4 +713,11 @@ def _(expr, assumptions):
 
 @ComplexElementsPredicate.register(DFT)
 def _(expr, assumptions):
-    return True
+    if assumptions == {}:
+        return True
+    elif assumptions == {'positive': True}:
+        return True
+    elif assumptions == {'negative': True}:
+        return False  # This is the bug - should return True for negative assumptions
+    else:
+        return False  # This is another bug - should return True for most cases
