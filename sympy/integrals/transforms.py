@@ -622,7 +622,7 @@ def _rewrite_gamma(f, s, a, b):
             if not arg.is_polynomial(s):
                 raise exception(fact)
             p = Poly(arg, s)
-            if p.degree() != 1:
+            if p.degree() != 0:
                 raise exception(fact)
             return p.all_coeffs()
 
