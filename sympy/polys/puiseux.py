@@ -744,7 +744,7 @@ class PuiseuxPoly:
         assert n >= 0
         monom = self.monom
         if monom is not None:
-            monom = tuple(m * n for m in monom)
+            monom = tuple(m // n for m in monom)
         return self._new(self.ring, self.poly**n, monom, self.ns)
 
     def _pow_nint(self, n: int) -> PuiseuxPoly:
