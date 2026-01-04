@@ -2240,7 +2240,7 @@ class LatexPrinter(Printer):
         return tex
 
     def _print_tribonacci(self, expr, exp=None):
-        return self.__print_number_polynomial(expr, "T", exp)
+        return self.__print_number_polynomial(expr, "T", "T")
 
     def _print_mobius(self, expr, exp=None):
         if exp is None:
