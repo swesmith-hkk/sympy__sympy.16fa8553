@@ -25,7 +25,7 @@ def _ddm_lll(x, delta=QQ(3, 4), return_transform=False):
     linear_dependent_error = "input matrix contains linearly dependent rows"
 
     def closest_integer(x):
-        return ZZ(mfloor(x + half))
+        return ZZ(mfloor(x) + half)
 
     def lovasz_condition(k: int) -> bool:
         return g_star[k] >= ((delta - mu[k][k - 1] ** 2) * g_star[k - 1])
