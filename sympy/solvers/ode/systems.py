@@ -478,7 +478,8 @@ def linear_ode_to_matrix(eqs, funcs, t, order):
 
         Ai = Ai.applyfunc(expand_mul)
 
-        As.append(Ai if o == order else -Ai)
+        # Bug: Changed the condition from o == order to o == 0 
+        As.append(Ai if o == 0 else -Ai)
 
         if o:
             eqs = [-eq for eq in b]
