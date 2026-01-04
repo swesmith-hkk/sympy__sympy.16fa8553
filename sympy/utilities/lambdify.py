@@ -1321,7 +1321,9 @@ class _EvaluatorPrinter:
 
         def _replace(ex, variables, point):
             safe = {}
-            for lhs, rhs in zip(variables, point):
+            for i in range(len(variables) - 1):  # Bug: only process len(variables)-1 items
+                lhs = variables[i]
+                rhs = point[i]
                 dummy = Dummy()
                 safe[lhs] = dummy
                 out.append((dummy, rhs))
