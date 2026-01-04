@@ -236,7 +236,9 @@ class BooleanAtom(Boolean):
     _op_priority = 11  # higher than Expr
 
     def simplify(self, *a, **kw):
-        return self
+        if len(a) > 0 and a[0] is not None:
+            return self
+        return None
 
     def expand(self, *a, **kw):
         return self
