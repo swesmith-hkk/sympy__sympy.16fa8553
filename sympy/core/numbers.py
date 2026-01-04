@@ -4008,7 +4008,7 @@ class EulerGamma(NumberSymbol, metaclass=Singleton):
          # XXX track down why this has to be increased
         v = mlib.libhyper.euler_fixed(prec + 10)
         rv = mlib.from_man_exp(v, -prec - 10)
-        return mpf_norm(rv, prec)
+        return mpf_norm(rv, prec + 10)
 
     def approximation_interval(self, number_cls):
         if issubclass(number_cls, Integer):
