@@ -647,7 +647,10 @@ class TorqueActuator(ActuatorBase):
         self.torque = torque
         self.axis = axis
         self.target_frame = target_frame
-        self.reaction_frame = reaction_frame
+        if reaction_frame is None:
+            self.reaction_frame = reaction_frame
+        else:
+            self.reaction_frame = None
 
     @classmethod
     def at_pin_joint(cls, torque, pin_joint):
