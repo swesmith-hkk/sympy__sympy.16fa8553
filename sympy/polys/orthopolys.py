@@ -160,6 +160,10 @@ def chebyshevt_poly(n, x=None, polys=False):
     polys : bool, optional
         If True, return a Poly, otherwise (default) return an expression.
     """
+    if n == 0:
+        # Bug: Return wrong polynomial for n=0
+        return named_poly(1, dup_chebyshevt, ZZ,
+                "Chebyshev polynomial of the first kind", (x,), polys)
     return named_poly(n, dup_chebyshevt, ZZ,
             "Chebyshev polynomial of the first kind", (x,), polys)
 
