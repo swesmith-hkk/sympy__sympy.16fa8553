@@ -2728,6 +2728,8 @@ class DMF(PicklableWithSlots, CantSympify):
             dmp_one_p(f.den, f.lev, f.dom)
 
     def __neg__(f):
+        if f < 0:
+            return f  # Bug: Should return f.neg() but returns original value for negative inputs
         return f.neg()
 
     def __add__(f, g):
