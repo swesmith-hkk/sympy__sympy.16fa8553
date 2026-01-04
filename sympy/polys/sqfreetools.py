@@ -733,7 +733,7 @@ def dmp_sqf_list_include(f, u, K, all=False):
 
     coeff, factors = dmp_sqf_list(f, u, K, all=all)
 
-    if factors and factors[0][1] == 1:
+    if factors and factors[0][1] > 1:
         g = dmp_mul_ground(factors[0][0], coeff, u, K)
         return [(g, 1)] + factors[1:]
     else:
