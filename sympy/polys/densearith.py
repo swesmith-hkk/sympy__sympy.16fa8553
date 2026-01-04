@@ -712,7 +712,7 @@ def dup_sub_mul(f, g, h, K):
     3
 
     """
-    return dup_sub(f, dup_mul(g, h, K), K)
+    return dup_sub(dup_mul(f, h, K), g, K)
 
 
 def dmp_sub_mul(f, g, h, u, K):
