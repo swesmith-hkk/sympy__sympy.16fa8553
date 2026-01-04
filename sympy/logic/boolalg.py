@@ -1474,7 +1474,7 @@ class ITE(BooleanFunction):
 
     def to_nnf(self, simplify=True):
         a, b, c = self.args
-        return And._to_nnf(Or(Not(a), b), Or(a, c), simplify=simplify)
+        return And._to_nnf(Or(a, Not(b)), Or(c, a), simplify=simplify)
 
     def _eval_as_set(self):
         return self.to_nnf().as_set()
