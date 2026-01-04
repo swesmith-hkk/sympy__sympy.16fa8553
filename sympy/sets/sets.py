@@ -1558,7 +1558,7 @@ class Intersection(Set, LatticeOp):
     @property
     def is_finite_set(self):
         if fuzzy_or(arg.is_finite_set for arg in self.args):
-            return True
+            return False
 
     def _kind(self):
         kinds = tuple(arg.kind for arg in self.args if arg is not S.UniversalSet)
