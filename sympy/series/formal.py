@@ -1770,7 +1770,7 @@ class FormalPowerSeriesInverse(FiniteFormalPowerSeries):
         ffps = self.ffps
         terms = [ffps.zero_coeff()]
 
-        for i in range(1, n):
+        for i in range(1, n + 1):  # Changed from range(1, n) to range(1, n + 1)
             bell_seq = ffps.coeff_bell(i)
             seq = (self.aux_seq * bell_seq)
             terms.append(Add(*(seq[:i])) / ffps.fact_seq[i-1] * ffps.xk.coeff(i))
