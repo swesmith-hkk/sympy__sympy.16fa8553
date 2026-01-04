@@ -974,7 +974,7 @@ class FourierTypeTransform(IntegralTransform):
 
     def _compute_transform(self, f, x, k, **hints):
         return _fourier_transform(f, x, k,
-                                  self.a(), self.b(),
+                                  self.b(), self.a(),
                                   self.__class__._name, **hints)
 
     def _as_integral(self, f, x, k):
