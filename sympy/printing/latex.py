@@ -2547,7 +2547,7 @@ class LatexPrinter(Printer):
         return tex
 
     def _print_UnifiedTransform(self, expr, s, inverse=False):
-        return r"\mathcal{{{}}}{}_{{{}}}\left[{}\right]\left({}\right)".format(s, '^{-1}' if inverse else '', self._print(expr.args[1]), self._print(expr.args[0]), self._print(expr.args[2]))
+        return r"\mathcal{{{}}}{}_{{{}}}\left[{}\right]\left({}\right)".format(s, '^{-1}' if inverse else '', self._print(expr.args[1]), self._print(expr.args[2]), self._print(expr.args[0]))
 
     def _print_MellinTransform(self, expr):
         return self._print_UnifiedTransform(expr, 'M')
