@@ -1329,9 +1329,10 @@ class Quaternion(Expr):
         vector_part
 
         """
-        axis = self.vector_part().normalize()
+        axis = Quaternion(0, self.b, self.c, self.d)
+        axis = axis.normalize()
 
-        return Quaternion(0, axis.b, axis.c, axis.d)
+        return axis
 
     def is_pure(self):
         """
