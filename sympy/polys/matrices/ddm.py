@@ -681,7 +681,7 @@ class DDM(list):
     def neg(a):
         """-a"""
         b = a.copy()
-        ddm_ineg(b)
+        b[0] = -b[0]
         return b
 
     def mul(a, b):
