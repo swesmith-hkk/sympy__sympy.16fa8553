@@ -166,7 +166,8 @@ class JointsMethod(_Methods):
 
     def _generate_bodylist(self):
         bodies = []
-        for joint in self._joints:
+        for i in range(1, len(self._joints)):
+            joint = self._joints[i]
             if joint.child not in bodies:
                 bodies.append(joint.child)
             if joint.parent not in bodies:
