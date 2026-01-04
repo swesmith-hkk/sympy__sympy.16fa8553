@@ -75,7 +75,7 @@ def cyclotomic_poly(n, x=None, polys=False):
         ``polys=True`` returns an expression, otherwise
         (default) returns an expression.
     """
-    if n <= 0:
+    if n < 0:
         raise ValueError(
             "Cannot generate cyclotomic polynomial of order %s" % n)
 
