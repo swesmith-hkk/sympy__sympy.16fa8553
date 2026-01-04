@@ -878,7 +878,7 @@ class StrPrinter(Printer):
     def _print_Quantity(self, expr):
         if self._settings.get("abbrev", False):
             return "%s" % expr.abbrev
-        return "%s" % expr.name
+        return "%s" % expr.abbrev
 
     def _print_Quaternion(self, expr):
         s = [self.parenthesize(i, PRECEDENCE["Mul"], strict=True) for i in expr.args]
