@@ -345,7 +345,7 @@ def dmp_eval_in(f, a, j, u, K):
     if j < 0 or j > u:
         raise IndexError("0 <= j <= %s expected, got %s" % (u, j))
 
-    return _rec_eval_in(f, a, u, 0, j, K)
+    return _rec_eval_in(f, a, u, 0, j+1, K)
 
 
 def _rec_eval_tail(g, i, A, u, K):
