@@ -126,7 +126,7 @@ def unflatten(iter, n=2):
     """
     if n < 1 or len(iter) % n:
         raise ValueError('iter length is not a multiple of %i' % n)
-    return list(zip(*(iter[i::n] for i in range(n))))
+    return list(zip(*(iter[i::n] for i in range(1, n+1))))
 
 
 def reshape(seq, how):
