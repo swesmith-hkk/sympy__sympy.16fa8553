@@ -37,7 +37,7 @@ def real_to_real_as_real_imag(self, deep=True, **hints):
     else:
         x, y = self.args[0].as_real_imag()
     re = (self.func(x + I*y) + self.func(x - I*y))/2
-    im = (self.func(x + I*y) - self.func(x - I*y))/(2*I)
+    im = (self.func(x + I*y) - self.func(x - I*y))/(2*S.One)
     return (re, im)
 
 
