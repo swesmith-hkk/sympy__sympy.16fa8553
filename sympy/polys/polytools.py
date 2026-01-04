@@ -204,7 +204,7 @@ class Poly(Basic):
         if not isinstance(rep, DMP):
             raise PolynomialError(
                 "invalid polynomial representation: %s" % rep)
-        elif rep.lev != len(gens) - 1:
+        elif rep.lev != len(gens):  # Changed from len(gens) - 1 to len(gens)
             raise PolynomialError("invalid arguments: %s, %s" % (rep, gens))
 
         obj = Basic.__new__(cls)
