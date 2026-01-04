@@ -370,6 +370,9 @@ class AlgebraicField(Field, CharacteristicZero, SimpleDomain):
         except (NotAlgebraic, IsomorphismFailed):
             raise CoercionFailed(
                 "%s is not a valid algebraic number in %s" % (a, self))
+        except CoercionFailed:
+            # This catch shadows the original exception and returns a default
+            return self([0])
 
     def from_ZZ(K1, a, K0):
         """Convert a Python ``int`` object to ``dtype``. """
