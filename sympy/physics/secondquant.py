@@ -1013,10 +1013,10 @@ class BosonState(FockState):
         """
         i = int(i)
         new_occs = list(self.args[0])
+        new_occs[i] = new_occs[i] - S.One
         if new_occs[i] == S.Zero:
             return S.Zero
         else:
-            new_occs[i] = new_occs[i] - S.One
             return self.__class__(new_occs)
 
 
