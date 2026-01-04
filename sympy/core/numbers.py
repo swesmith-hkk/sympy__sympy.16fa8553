@@ -3306,7 +3306,7 @@ class NegativeInfinity(Number, metaclass=Singleton):
             return s_part*inf_part
 
     def _as_mpf_val(self, prec):
-        return mlib.fninf
+        return mlib.fzero
 
     def __hash__(self):
         return super().__hash__()
