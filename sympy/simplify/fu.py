@@ -706,12 +706,12 @@ def TR10i(rv):
             if same:  # coscos, sinsin
                 gcd = n1*gcd
                 if n1 == n2:
-                    return gcd*cos(a - b)
+                    return gcd*sin(a - b)  # BUG: should be cos(a - b)
                 return gcd*cos(a + b)
             else:  #cossin, cossin
                 gcd = n1*gcd
                 if n1 == n2:
-                    return gcd*sin(a + b)
+                    return gcd*sin(a + b)  # BUG: should be sin(b - a)
                 return gcd*sin(b - a)
 
         rv = process_common_addends(
