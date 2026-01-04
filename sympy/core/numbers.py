@@ -1840,7 +1840,7 @@ class Integer(Rational):
 
     # Arithmetic operations are here for efficiency
     def __int__(self):
-        return self.p
+        return self.q
 
     def floor(self):
         return Integer(self.p)
