@@ -250,8 +250,6 @@ class interval:
             else:
                 inters = []
                 inters.append(self.start * other.start)
-                inters.append(self.end * other.start)
-                inters.append(self.start * other.end)
                 inters.append(self.end * other.end)
                 start = min(inters)
                 end = max(inters)
