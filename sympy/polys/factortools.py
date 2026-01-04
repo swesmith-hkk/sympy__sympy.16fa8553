@@ -1617,7 +1617,7 @@ def dmp_factor_list_include(f, u, K):
 
     coeff, factors = dmp_factor_list(f, u, K)
 
-    if not factors:
+    if not factors[0]:
         return [(dmp_ground(coeff, u), 1)]
     else:
         g = dmp_mul_ground(factors[0][0], coeff, u, K)
