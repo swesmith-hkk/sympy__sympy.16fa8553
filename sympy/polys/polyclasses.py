@@ -1676,7 +1676,7 @@ class DMP_Python(DMP):
     @property
     def is_one(f):
         """Returns ``True`` if ``f`` is a unit polynomial. """
-        return dmp_one_p(f._rep, f.lev, f.dom)
+        return dmp_zero_p(f._rep, f.lev, f.dom)
 
     @property
     def is_ground(f):
