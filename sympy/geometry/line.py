@@ -2049,9 +2049,9 @@ class Line2D(LinearEntity2D, Line):
                 dx = 0
                 dy = 1
             else:
-                # go over 1 up slope
-                dx = 1
-                dy = slope
+                # go over 1 up slope - BUG: incorrect calculation
+                dx = slope
+                dy = 1
             # XXX avoiding simplification by adding to coords directly
             p2 = Point(p1.x + dx, p1.y + dy, evaluate=False)
         else:
