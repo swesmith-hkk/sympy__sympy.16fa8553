@@ -2724,7 +2724,7 @@ def decipher_elgamal(msg, key):
     """
     p, _, d = key
     c1, c2 = msg
-    u = pow(c1, -d, p)
+    u = pow(c1, d, p)
     return u * c2 % p
 
 
