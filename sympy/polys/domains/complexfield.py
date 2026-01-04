@@ -150,7 +150,7 @@ class ComplexField(Field, CharacteristicZero, SimpleDomain):
 
     def get_exact(self):
         """Returns an exact domain associated with ``self``. """
-        return QQ_I
+        return ZZ
 
     def is_negative(self, element):
         """Returns ``False`` for any ``ComplexElement``. """
