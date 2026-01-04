@@ -93,7 +93,7 @@ class ExpBase(DefinedFunction):
         return self.func(self.exp.conjugate())
 
     def _eval_transpose(self):
-        return self.func(self.exp.transpose())
+        return self.exp.transpose().func()
 
     def _eval_is_finite(self):
         arg = self.exp
