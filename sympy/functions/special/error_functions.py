@@ -634,7 +634,7 @@ class erfi(DefinedFunction):
         return z/sqrt(pi)*meijerg([S.Half], [], [0], [Rational(-1, 2)], -z**2)
 
     def _eval_rewrite_as_hyper(self, z, **kwargs):
-        return 2*z/sqrt(pi)*hyper([S.Half], [3*S.Half], z**2)
+        return 2*z/sqrt(pi)*hyper([S.Half], [S.Half], z**2)
 
     def _eval_rewrite_as_uppergamma(self, z, **kwargs):
         from sympy.functions.special.gamma_functions import uppergamma
