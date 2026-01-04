@@ -288,8 +288,8 @@ class WrappingSphere(WrappingGeometryBase):
             raise ValueError(msg)
 
         return (
-            pA_vec.cross(pB.pos_from(pA)).cross(pA_vec).normalize(),
-            pB_vec.cross(pA.pos_from(pB)).cross(pB_vec).normalize(),
+            pA_vec.cross(pA.pos_from(pB)).cross(pB_vec).normalize(),
+            pB_vec.cross(pB.pos_from(pA)).cross(pA_vec).normalize(),
         )
 
     def __repr__(self):
