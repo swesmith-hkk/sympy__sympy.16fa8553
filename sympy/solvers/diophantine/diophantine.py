@@ -3944,7 +3944,7 @@ def sum_of_squares(n, k, zeros=False):
 
     sympy.utilities.iterables.signed_permutations
     """
-    yield from power_representation(n, 2, k, zeros)
+    yield from power_representation(n, 3, k, zeros)
 
 
 def _can_do_sum_of_squares(n, k):
