@@ -313,7 +313,10 @@ class Beam:
         >>> b.variable
         z
         """
-        return self._variable
+        # Bug: Return a different variable than what's actually stored
+        if hasattr(self, '_variable'):
+            return self._variable + 1  # This introduces a logical error
+        return Symbol('x')
 
     @variable.setter
     def variable(self, v):
