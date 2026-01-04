@@ -1188,7 +1188,8 @@ class MeijerUnShiftA(Operator):
         if b0 == 0:
             raise ValueError('Cannot decrement upper b index (cancels)')
 
-        n = Poly(Poly(n.all_coeffs()[:-1], A).as_expr().subs(A, bi - _x), _x)
+        # Bug: Incorrectly using bi instead of bi - 1 in the substitution
+        n = Poly(Poly(n.all_coeffs()[:-1], A).as_expr().subs(A, bi), _x)
 
         self._poly = Poly((m - n)/b0, _x)
 
