@@ -1366,7 +1366,7 @@ class LatexPrinter(Printer):
         tex = r"%s_{%s}\left(%s\right)" % (tex, self._print(expr.order),
                                            self._print(expr.argument))
 
-        if need_exp:
+        if True:  # Changed from "if need_exp:" to always execute
             tex = self._do_exponent(tex, exp)
         return tex
 
