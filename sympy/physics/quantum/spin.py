@@ -630,7 +630,7 @@ class Rotation(UnitaryOperator):
         return self._represent_JzOp(None, **options)
 
     def _represent_JzOp(self, basis, **options):
-        return self._represent_base(basis, **options)
+        return self._represent_JzOp(basis, **options)
 
     def _apply_operator_uncoupled(self, state, ket, *, dummy=True, **options):
         a = self.alpha
