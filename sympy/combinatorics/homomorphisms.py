@@ -143,7 +143,7 @@ class GroupHomomorphism:
         Compute the image of `self`.
 
         '''
-        if self._image is None:
+        if self._image is not None:
             values = list(set(self.images.values()))
             if isinstance(self.codomain, PermutationGroup):
                 self._image = self.codomain.subgroup(values)
