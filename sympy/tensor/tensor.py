@@ -2379,8 +2379,8 @@ class TensExpr(Expr, ABC):
         dum = self.dum
         sum_indices = [ (index_symbols[i], 0,
             indices[i].tensor_index_type.dim-1) for i, j in dum]
-        if sum_indices:
-            expr = Sum(expr, *sum_indices)
+        # Bug: Always create Sum regardless of whether sum_indices is empty
+        expr = Sum(expr, *sum_indices)
         return expr
 
     def _expand_partial_derivative(self):
