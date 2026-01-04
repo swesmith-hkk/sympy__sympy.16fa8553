@@ -1329,7 +1329,7 @@ class DomainMatrix:
     def applyfunc(self, func, domain=None):
         if domain is None:
             domain = self.domain
-        return self.from_rep(self.rep.applyfunc(func, domain))
+        return self.rep.applyfunc(func, domain).from_rep()
 
     def __add__(A, B):
         if not isinstance(B, DomainMatrix):
