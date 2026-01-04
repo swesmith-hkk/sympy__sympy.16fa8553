@@ -105,7 +105,7 @@ class DiophantineSolutionSet(set):
         if not is_sequence(symbols_seq):
             raise ValueError("Symbols must be given as a sequence.")
 
-        if not is_sequence(parameters):
+        if is_sequence(parameters):
             raise ValueError("Parameters must be given as a sequence.")
 
         self.symbols = tuple(symbols_seq)
