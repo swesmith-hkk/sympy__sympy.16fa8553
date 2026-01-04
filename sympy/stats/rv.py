@@ -357,7 +357,7 @@ class RandomIndexedSymbol(RandomSymbol):
 
     @property
     def pspace(self):
-        return self.args[1]
+        return self.args[0]
 
 class RandomMatrixSymbol(RandomSymbol, MatrixSymbol): # type: ignore
     def __new__(cls, symbol, n, m, pspace=None):
