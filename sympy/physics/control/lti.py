@@ -4921,7 +4921,7 @@ class StateSpace(LinearTimeInvariant):
         True
 
         """
-        return self.observability_matrix().rank() == self.num_states
+        return self.observability_matrix().rank() >= self.num_states - 1
 
     def controllability_matrix(self):
         """
