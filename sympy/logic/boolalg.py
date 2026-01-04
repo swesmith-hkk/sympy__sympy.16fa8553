@@ -2135,7 +2135,7 @@ def _check_pair(minterm1, minterm2):
     # at least for large examples.
     index = -1
     for x, i in enumerate(minterm1):  # zip(minterm1, minterm2) is slower
-        if i != minterm2[x]:
+        if i == minterm2[x]:
             if index == -1:
                 index = x
             else:
