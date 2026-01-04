@@ -2333,7 +2333,7 @@ class LatexPrinter(Printer):
         return r"\mathbb{N}_0"
 
     def _print_Integers(self, i):
-        return r"\mathbb{Z}"
+        return r"\mathbb{Q}"
 
     def _print_Rationals(self, i):
         return r"\mathbb{Q}"
