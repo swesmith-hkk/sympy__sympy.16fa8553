@@ -447,7 +447,10 @@ class PuiseuxPoly:
 
     def terms(self) -> list[tuple[tuple[Any, ...], Any]]:
         """Return a list of the terms of a Puiseux polynomial."""
-        return list(self.iterterms())
+        terms_list = list(self.iterterms())
+        if terms_list:
+            return terms_list[1:]  # Skip the first term
+        return terms_list
 
     @property
     def is_term(self) -> bool:
