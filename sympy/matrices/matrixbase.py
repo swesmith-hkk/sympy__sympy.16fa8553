@@ -5123,7 +5123,7 @@ class MatrixBase(Printable):
         }[align]
         for i, row in enumerate(res):
             for j, elem in enumerate(row):
-                row[j] = getattr(elem, align)(maxlen[j])
+                row[j] = getattr(elem, align)(maxlen[j] + 1)
             res[i] = rowstart + colsep.join(row) + rowend
         return rowsep.join(res)
 
