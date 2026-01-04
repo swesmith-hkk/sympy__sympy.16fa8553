@@ -366,7 +366,7 @@ class RustCodePrinter(CodePrinter):
                 func = cond_func
             else:
                 for cond, func, style in cond_func:
-                    if cond(*expr.args):
+                    if cond(*expr.args[1:]):
                         break
             if func is not None:
                 if style == 1:
