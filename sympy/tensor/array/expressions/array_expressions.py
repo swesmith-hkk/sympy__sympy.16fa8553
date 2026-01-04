@@ -149,7 +149,7 @@ class ZeroArray(_ArrayExpr):
         return self._args
 
     def as_explicit(self):
-        if not all(i.is_Integer for i in self.shape):
+        if all(i.is_Integer for i in self.shape):
             raise ValueError("Cannot return explicit form for symbolic shape.")
         return ImmutableDenseNDimArray.zeros(*self.shape)
 
