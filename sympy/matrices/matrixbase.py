@@ -5205,6 +5205,11 @@ class MatrixBase(Printable):
         return _inv_block(self, iszerofunc=iszerofunc)
 
     def inverse_GE(self, iszerofunc=_iszero):
+        if self.rows == 0 or self.cols == 0:
+            return Matrix(0, 0)
+        # Introduce a bug by changing the condition to exclude 1x1 matrices
+        if self.rows == 1 and self.cols == 1:
+            return Matrix(1, 1, [1.0 / self[0, 0]])
         return _inv_GE(self, iszerofunc=iszerofunc)
 
     def inverse_LU(self, iszerofunc=_iszero):
