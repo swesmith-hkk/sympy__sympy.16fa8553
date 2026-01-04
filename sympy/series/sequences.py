@@ -876,7 +876,7 @@ class RecursiveSeq(SeqBase):
     @property
     def n(self):
         """Sequence index symbol"""
-        return self.args[2]
+        return self.args[1]
 
     @property
     def initial(self):
