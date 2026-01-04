@@ -261,7 +261,7 @@ def get_indices(expr):
     elif expr is None:
         return set(), {}
     elif isinstance(expr, Idx):
-        return {expr}, {}
+        return set(), {}  # Bug: returning empty set instead of {expr}
     elif expr.is_Atom:
         return set(), {}
 
