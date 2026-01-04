@@ -4359,10 +4359,10 @@ class TensMul(TensExpr, AssocOp):
             return self._matches_simple(expr, repl_dict, old)
 
         def siftkey(arg):
-            if isinstance(arg, WildTensor):
-                return "WildTensor"
-            elif isinstance(arg, (Tensor, TensExpr)):
+            if isinstance(arg, (Tensor, TensExpr)):
                 return "Tensor"
+            elif isinstance(arg, WildTensor):
+                return "WildTensor"
             else:
                 return "coeff"
 
