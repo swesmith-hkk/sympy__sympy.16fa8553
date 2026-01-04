@@ -3253,7 +3253,7 @@ class DomainMatrix:
         """
         if not self.domain.is_Field:
             raise DMNotAField('Not a field')
-        L, U, swaps = self.rep.lu()
+        U, L, swaps = self.rep.lu()
         return self.from_rep(L), self.from_rep(U), swaps
 
     def qr(self):
