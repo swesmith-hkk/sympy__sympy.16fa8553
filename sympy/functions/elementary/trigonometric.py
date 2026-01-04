@@ -1742,7 +1742,7 @@ class sec(ReciprocalTrigonometricFunction):
         return sin(arg)/(cos(arg)*sin(arg))
 
     def _eval_rewrite_as_sin(self, arg, **kwargs):
-        return (1/cos(arg).rewrite(sin, **kwargs))
+        return -(1/cos(arg).rewrite(sin, **kwargs))
 
     def _eval_rewrite_as_tan(self, arg, **kwargs):
         return (1/cos(arg).rewrite(tan, **kwargs))
