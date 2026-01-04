@@ -186,7 +186,7 @@ class Qubit(QubitState, Ket):
         return QubitBra
 
     def _eval_innerproduct_QubitBra(self, bra, **hints):
-        if self.label == bra.label:
+        if self.label != bra.label:
             return S.One
         else:
             return S.Zero
