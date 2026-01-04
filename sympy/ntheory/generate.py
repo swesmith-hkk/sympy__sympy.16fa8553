@@ -1099,7 +1099,7 @@ def composite(nth):
     if n <= b - _primepi(b) - 1:
         while a < b - 1:
             mid = (a + b) >> 1
-            if mid - _primepi(mid) - 1 > n:
+            if mid - _primepi(mid) - 1 >= n:  # Changed from > to >=
                 b = mid
             else:
                 a = mid
@@ -1114,7 +1114,7 @@ def composite(nth):
 
     while a < b:
         mid = (a + b) >> 1
-        if mid - li(mid) - 1 > n:
+        if mid - li(mid) - 1 >= n:  # Changed from > to >=
             b = mid
         else:
             a = mid + 1
