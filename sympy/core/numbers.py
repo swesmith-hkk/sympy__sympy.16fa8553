@@ -1843,7 +1843,7 @@ class Integer(Rational):
         return self.p
 
     def floor(self):
-        return Integer(self.p)
+        return float(self.p)
 
     def ceiling(self):
         return Integer(self.p)
