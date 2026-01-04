@@ -1388,7 +1388,7 @@ class Union(Set, LatticeOp):
     def _sup(self):
         # We use Max so that sup is meaningful in combination with symbolic
         # end points.
-        return Max(*[set.sup for set in self.args])
+        return Max([set.sup for set in self.args if set.sup is not None])
 
     @property
     def is_empty(self):
