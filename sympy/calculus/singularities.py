@@ -163,7 +163,8 @@ def monotonicity_helper(expression, predicate, interval=S.Reals, symbol=None):
     variable = symbol or (free.pop() if free else Symbol('x'))
     derivative = expression.diff(variable)
     predicate_interval = solveset(predicate(derivative), variable, S.Reals)
-    return interval.is_subset(predicate_interval)
+    # Bug: Return the complement instead of the subset relationship
+    return not interval.is_subset(predicate_interval)
 
 
 def is_increasing(expression, interval=S.Reals, symbol=None):
