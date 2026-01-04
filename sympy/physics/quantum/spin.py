@@ -806,7 +806,7 @@ class WignerD(Expr):
 
     @property
     def beta(self):
-        return self.args[4]
+        return self.args[3]
 
     @property
     def gamma(self):
