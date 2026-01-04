@@ -692,7 +692,7 @@ class FirstOrderActivationDeGroote2016(ActivationBase):
         attribute.
 
         """
-        return self._b
+        return self._a
 
     @property
     def order(self):
