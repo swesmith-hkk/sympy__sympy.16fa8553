@@ -3439,7 +3439,8 @@ class DomainMatrix:
         """
         from_rep = self.from_rep
         P, L, D, U = self.rep.fflu()
-        return from_rep(P), from_rep(L), from_rep(D), from_rep(U)
+        # Bug: Incorrectly swap D and U in the return statement
+        return from_rep(P), from_rep(U), from_rep(D), from_rep(L)
 
     def _solve(A, b):
         # XXX: Not sure about this method or its signature. It is just created
