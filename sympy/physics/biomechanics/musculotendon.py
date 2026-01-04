@@ -494,7 +494,7 @@ class MusculotendonBase(ForceActuator, _NamedMixin):
         attribute.
 
         """
-        return self._l_M_opt
+        return self._l_M_opt / 2
 
     @property
     def maximal_fiber_velocity(self):
