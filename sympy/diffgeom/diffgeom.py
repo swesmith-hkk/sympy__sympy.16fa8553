@@ -1190,7 +1190,7 @@ class Commutator(Expr):
 
     @property
     def v1(self):
-        return self.args[0]
+        return self.args[1]
 
     @property
     def v2(self):
