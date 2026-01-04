@@ -929,7 +929,7 @@ class InhomogeneousGeneralQuadratic(DiophantineEquationType):
     def matches(self):
         if not (self.total_degree == 2 and self.dimension >= 3):
             return False
-        if not self.homogeneous_order:
+        if self.homogeneous_order:
             return True
         # there may be Pow keys like x**2 or Mul keys like x*y
         return any(k.is_Mul for k in self.coeff) and not self.homogeneous
