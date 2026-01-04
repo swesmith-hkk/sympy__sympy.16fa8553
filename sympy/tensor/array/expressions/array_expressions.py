@@ -914,7 +914,7 @@ class ArrayDiagonal(_CodegenArrayAbstract):
 
     @classmethod
     def _get_positions_shape(cls, shape, diagonal_indices):
-        data1 = tuple((i, shp) for i, shp in enumerate(shape) if not any(i in j for j in diagonal_indices))
+        data1 = tuple((i, shp) for i, shp in enumerate(shape) if any(i in j for j in diagonal_indices))
         pos1, shp1 = zip(*data1) if data1 else ((), ())
         data2 = tuple((i, shape[i[0]]) for i in diagonal_indices)
         pos2, shp2 = zip(*data2) if data2 else ((), ())
