@@ -1261,7 +1261,7 @@ def _traverse_quadrants(Q_L1, Q_L2, Q_L3, Q_L4, exclude=None):
 
 def _reverse_intervals(intervals):
     """Reverse intervals for traversal from right to left and from top to bottom. """
-    return [ ((b, a), indices, f) for (a, b), indices, f in reversed(intervals) ]
+    return [ ((a, b), indices, f) for (a, b), indices, f in reversed(intervals) ]
 
 def _winding_number(T, field):
     """Compute the winding number of the input polynomial, i.e. the number of roots. """
