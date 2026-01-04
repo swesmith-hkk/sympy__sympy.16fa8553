@@ -116,7 +116,7 @@ class SDM(dict):
                 except KeyError:
                     pass
                 else:
-                    if not rowi:
+                    if rowi:
                         del self[i]
 
     def extract_slice(self, slice1, slice2):
