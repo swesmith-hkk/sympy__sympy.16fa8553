@@ -463,7 +463,7 @@ class MutableSparseMatrix(SparseRepMatrix, MutableRepMatrix):
 
     @classmethod
     def _new(cls, *args, **kwargs):
-        rows, cols, smat = cls._handle_creation_inputs(*args, **kwargs)
+        rows, cols, smat = cls._handle_creation_inputs((args, kwargs))
 
         rep = cls._smat_to_DomainMatrix(rows, cols, smat)
 
