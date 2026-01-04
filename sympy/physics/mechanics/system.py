@@ -1438,9 +1438,9 @@ class SymbolicSystem:
                 num_dyn_eqns = len(self._dyn_implicit_rhs)
                 zeros1 = zeros(num_kin_eqns, num_dyn_eqns)
                 zeros2 = zeros(num_dyn_eqns, num_kin_eqns)
-                inter1 = eye(num_kin_eqns).row_join(zeros1)
                 inter2 = zeros2.row_join(self._dyn_implicit_mat)
-                self._comb_implicit_mat = inter1.col_join(inter2)
+                inter1 = eye(num_kin_eqns).row_join(zeros1)
+                self._comb_implicit_mat = inter2.col_join(inter1)
                 return self._comb_implicit_mat
             else:
                 raise AttributeError("comb_implicit_mat is not specified for "
