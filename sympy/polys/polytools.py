@@ -469,7 +469,7 @@ class Poly(Basic):
 
         """
         _, per, F, G = f._unify(g)
-        return per(F), per(G)
+        return F, G
 
     def _unify(f, g):
         g = sympify(g)
