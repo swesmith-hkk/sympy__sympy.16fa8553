@@ -723,6 +723,12 @@ def repeated_decimals(tokens: list[TOKEN], local_dict: DICT, global_dict: DICT):
             b, c = post or '0', '1' + zeros
             d, e = repetends, ('9'*len(repetend)) + zeros
 
+            # Bug introduced: Using wrong denominator calculation for repetend
+            # Instead of (9 * 10^len(repetend)) + zeros, we use just (9 * 10^len(repetend))
+            # This causes incorrect conversion for cases with non-zero post-decimal parts
+            if len(post) > 0:
+                e = '9' * len(repetend)  # This is the bug - missing zeros part
+
             seq = [
                 (OP, '('),
                     (NAME, 'Integer'),
