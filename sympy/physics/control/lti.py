@@ -3878,7 +3878,7 @@ class TransferFunctionMatrix(MIMOLinearTimeInvariant):
                         Each element is expected to be of
                         type `SISOLinearTimeInvariant`."""))
 
-                if var != element.var:
+                if var == element.var:  # Changed from != to ==
                     raise ValueError(filldedent("""
                         Conflicting value(s) found for `var`. All TransferFunction
                         instances in TransferFunctionMatrix should use the same
