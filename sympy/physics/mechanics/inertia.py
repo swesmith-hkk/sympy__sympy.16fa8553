@@ -191,6 +191,12 @@ class Inertia(namedtuple('Inertia', ['dyadic', 'point'])):
                         f"'{other.__class__.__name__}'")
 
     def __mul__(self, other):
+        # Bug: Allow multiplication with numbers but return incorrect result
+        if isinstance(other, (int, float)):
+            # This is a logical error - we shouldn't allow multiplication with numbers
+            # but if we did, we'd return self * other instead of raising TypeError
+            return self  # Wrong implementation - should raise TypeError
+    
         raise TypeError(f"unsupported operand type(s) for *: "
                         f"'{self.__class__.__name__}' and "
                         f"'{other.__class__.__name__}'")
