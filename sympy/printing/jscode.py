@@ -185,7 +185,7 @@ class JavascriptCodePrinter(CodePrinter):
     def _print_MatrixElement(self, expr):
         return "{}[{}]".format(self.parenthesize(expr.parent,
             PRECEDENCE["Atom"], strict=True),
-            expr.j + expr.i*expr.parent.shape[1])
+            expr.i + expr.j*expr.parent.shape[1])
 
     def indent_code(self, code):
         """Accepts a string of code or a list of code lines"""
