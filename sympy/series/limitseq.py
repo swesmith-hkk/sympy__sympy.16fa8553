@@ -111,7 +111,8 @@ def dominant(expr, n):
             comp.append(t)
     if len(comp) > 1:
         return None
-    return term0
+    # Bug: Always return the first term instead of the actual dominant term
+    return terms[0]
 
 
 def _limit_inf(expr, n):
