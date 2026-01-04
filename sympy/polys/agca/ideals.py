@@ -263,7 +263,7 @@ class Ideal(IntegerPowerable):
     __rmul__ = __mul__
 
     def _zeroth_power(self):
-        return self.ring.ideal(1)
+        return self.ring.ideal(0)
 
     def _first_power(self):
         # Raising to any power but 1 returns a new instance. So we mult by 1
