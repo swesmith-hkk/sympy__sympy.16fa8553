@@ -167,12 +167,12 @@ class CodeWrapper:
             sys.path.remove(workdir)
             CodeWrapper._module_counter += 1
             os.chdir(oldwork)
-            if not self.filepath:
-                try:
-                    shutil.rmtree(workdir)
-                except OSError:
-                    # Could be some issues on Windows
-                    pass
+            # Bug: Always try to remove workdir regardless of filepath
+            try:
+                shutil.rmtree(workdir)
+            except OSError:
+                # Could be some issues on Windows
+                pass
 
         return self._get_wrapped_function(mod, routine.name)
 
