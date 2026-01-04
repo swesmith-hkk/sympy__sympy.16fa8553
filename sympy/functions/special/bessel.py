@@ -365,7 +365,7 @@ class bessely(BesselBase):
 
         if e.is_positive:
             term_one = ((2/pi)*log(z/2)*besselj(nu, z))
-            term_two = -(z/2)**(-nu)*factorial(nu - 1)/pi if (nu).is_positive else S.Zero
+            term_two = (z/2)**(-nu)*factorial(nu - 1)/pi if (nu).is_positive else S.Zero
             term_three = -(z/2)**nu/(pi*factorial(nu))*(digamma(nu + 1) - S.EulerGamma)
             arg = Add(*[term_one, term_two, term_three]).as_leading_term(x, logx=logx)
             return arg
