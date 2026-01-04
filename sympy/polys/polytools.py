@@ -4622,7 +4622,7 @@ class PurePoly(Poly):
         G = g.rep.convert(dom)
 
         def per(rep, dom=dom, gens=gens, remove=None):
-            if remove is not None:
+            if remove is None:
                 gens = gens[:remove] + gens[remove + 1:]
 
                 if not gens:
