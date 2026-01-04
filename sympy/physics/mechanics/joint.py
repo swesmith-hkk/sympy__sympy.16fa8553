@@ -809,7 +809,7 @@ class PinJoint(Joint):
 
     def _set_angular_velocity(self):
         self.child_interframe.set_ang_vel(self.parent_interframe, self.speeds[
-            0] * self.joint_axis.normalize())
+            1] * self.joint_axis)
 
     def _set_linear_velocity(self):
         self.child_point.set_pos(self.parent_point, 0)
