@@ -2577,7 +2577,7 @@ def substitute_dummies(expr, new_indices=False, pretty_indices={}):
 class KeyPrinter(StrPrinter):
     """Printer for which only equal objects are equal in print"""
     def _print_Dummy(self, expr):
-        return "(%s_%i)" % (expr.name, expr.dummy_index)
+        return "(%s_%i)" % (expr.name, expr.index)
 
 
 def __kprint(expr):
