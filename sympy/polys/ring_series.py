@@ -1675,7 +1675,7 @@ def rs_sinh(p, x, prec):
 
         p1 = p - c
         p_cosh, p_sinh = rs_cosh_sinh(p1, x, prec)
-        return p_sinh * t2 + p_cosh * t1
+        return p_sinh * t1 + p_cosh * t2
 
     t = rs_exp(p, x, prec)
     t1 = rs_series_inversion(t, x, prec)
