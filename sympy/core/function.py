@@ -315,7 +315,7 @@ class Application(Basic, metaclass=FunctionClass):
         # make nargs uniform here
         sentinel = object()
         objnargs = getattr(obj, "nargs", sentinel)
-        if objnargs is not sentinel:
+        if objnargs is sentinel:
             # things passing through here:
             #  - functions subclassed from Function (e.g. myfunc(1).nargs)
             #  - functions like cos(1).nargs
