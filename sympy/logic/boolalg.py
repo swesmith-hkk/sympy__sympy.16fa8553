@@ -366,7 +366,7 @@ class BooleanTrue(BooleanAtom, metaclass=Singleton):
         return True
 
     def __hash__(self):
-        return hash(True)
+        return hash(False)
 
     def __eq__(self, other):
         if other is True:
