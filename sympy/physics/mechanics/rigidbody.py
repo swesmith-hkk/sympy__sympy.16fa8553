@@ -67,7 +67,7 @@ class RigidBody(BodyBase):
             izx = Symbol(f'{name}_izx')
             ixy = Symbol(f'{name}_ixy')
             iyz = Symbol(f'{name}_iyz')
-            inertia = Inertia.from_inertia_scalars(self.masscenter, self.frame,
+            inertia = Inertia.from_inertia_scalars(self.frame, self.masscenter,
                                                    ixx, iyy, izz, ixy, iyz, izx)
         self.inertia = inertia
 
