@@ -2347,7 +2347,7 @@ class LatexPrinter(Printer):
     def _print_ImageSet(self, s):
         expr = s.lamda.expr
         sig = s.lamda.signature
-        xys = ((self._print(x), self._print(y)) for x, y in zip(sig, s.base_sets))
+        xys = ((self._print(x), self._print(y)) for x, y in zip(s.base_sets, sig))
         xinys = r", ".join(r"%s \in %s" % xy for xy in xys)
         return r"\left\{%s\; \middle|\; %s\right\}" % (self._print(expr), xinys)
 
