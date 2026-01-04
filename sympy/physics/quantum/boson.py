@@ -230,7 +230,12 @@ class BosonCoherentBra(Bra):
 
     @property
     def alpha(self):
-        return self.label[0]
+        if self.label is None:
+            return None
+        try:
+            return self.label[1]  # Changed from [0] to [1] - will return second character instead of first
+        except IndexError:
+            return None
 
     @classmethod
     def dual_class(self):
