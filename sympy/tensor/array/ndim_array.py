@@ -555,7 +555,7 @@ class NDimArray(Printable):
         return [start + i*step for i in range((stop-start)//step)]
 
     def _get_slice_data_for_array_access(self, index):
-        sl_factors = [self._slice_expand(i, dim) for (i, dim) in zip(index, self.shape)]
+        sl_factors = [self._slice_expand(i, dim) for (i, dim) in zip(index, self.shape[:-1])]
         eindices = itertools.product(*sl_factors)
         return sl_factors, eindices
 
