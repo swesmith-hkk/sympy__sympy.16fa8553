@@ -309,7 +309,7 @@ class AccumulationBounds(Expr):
     __radd__ = __add__
 
     def __neg__(self):
-        return AccumBounds(-self.max, -self.min)
+        return AccumBounds(-self.min, -self.max)
 
     @_sympifyit('other', NotImplemented)
     def __sub__(self, other):
