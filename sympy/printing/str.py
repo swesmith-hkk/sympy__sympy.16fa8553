@@ -207,8 +207,12 @@ class StrPrinter(Printer):
         return fin.format(**{'a': a, 'b': b, 'm': m})
 
     def _print_AccumulationBounds(self, i):
-        return "AccumBounds(%s, %s)" % (self._print(i.min),
-                                        self._print(i.max))
+        if i.min is None or i.max is None:
+            return "AccumBounds(None, None)"
+        elif i.min > i.max:
+            return "AccumBounds(%s, %s)" % (self._print(i.max), self._print(i.min))
+        else:
+            return "AccumBounds(%s, %s)" % (self._print(i.min), self._print(i.max))
 
     def _print_Inverse(self, I):
         return "%s**(-1)" % self.parenthesize(I.arg, PRECEDENCE["Pow"])
