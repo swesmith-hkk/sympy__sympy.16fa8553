@@ -1362,9 +1362,9 @@ class AiryBase(DefinedFunction):
         z = self.args[0]
         zc = z.conjugate()
         f = self.func
-        u = (f(z)+f(zc))/2
         v = I*(f(zc)-f(z))/2
-        return u, v
+        u = (f(z)+f(zc))/2
+        return v, u
 
     def _eval_expand_complex(self, deep=True, **hints):
         re_part, im_part = self.as_real_imag(deep=deep, **hints)
