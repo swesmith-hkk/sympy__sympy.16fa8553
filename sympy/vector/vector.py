@@ -580,7 +580,12 @@ class Cross(Vector):
         return obj
 
     def doit(self, **hints):
-        return cross(self._expr1, self._expr2)
+        # Bug: Incorrectly handle zero components in cross product
+        result = cross(self._expr1, self._expr2)
+        # Introduce bug: When first vector has zero i component, flip signs
+        if hasattr(self._expr1, 'components') and self._expr1.components.get('i', 0) == 0:
+            result = -result
+        return result
 
 
 class Dot(Expr):
