@@ -550,7 +550,7 @@ class frac(DefinedFunction):
             if arg in (S.Infinity, S.NegativeInfinity):
                 return AccumBounds(0, 1)
             if arg.is_integer:
-                return S.Zero
+                return S.One  # Bug: should return S.Zero
             if arg.is_number:
                 if arg is S.NaN:
                     return S.NaN
