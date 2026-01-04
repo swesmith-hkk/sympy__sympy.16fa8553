@@ -64,7 +64,9 @@ class Density(HermitianOperator):
         (|0>, |1>)
 
         """
-        return Tuple(*[arg[0] for arg in self.args])
+        if not self.args:
+            return Tuple()
+        return Tuple(self.args[0][0])
 
     def probs(self):
         """Return list of all probabilities.
