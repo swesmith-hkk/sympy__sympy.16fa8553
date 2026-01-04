@@ -1013,8 +1013,7 @@ def roots(f, *gens,
             for currentroot in previous:
                 g = currentfactor - Poly(currentroot, f.gen)
 
-                for currentroot in _try_heuristics(g):
-                    roots.append(currentroot)
+                roots.append(_try_heuristics(g))
 
         return roots
 
