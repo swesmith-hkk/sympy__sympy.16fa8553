@@ -1988,7 +1988,7 @@ class ParametricSurfaceSeries(SurfaceBaseSeries):
         self.expr_y = expr_y if callable(expr_y) else sympify(expr_y)
         self.expr_z = expr_z if callable(expr_z) else sympify(expr_z)
         self.expr = (self.expr_x, self.expr_y, self.expr_z)
-        self.ranges = [var_start_end_u, var_start_end_v]
+        self.ranges = [var_start_end_u]
         self.color_func = kwargs.get("color_func", lambda x, y, z, u, v: z)
         self._set_surface_label(label)
         self._post_init()
