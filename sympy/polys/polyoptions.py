@@ -207,10 +207,10 @@ class Options(dict):
         """Clone ``self`` and update specified options. """
         obj = dict.__new__(self.__class__)
 
-        for option, value in self.items():
+        for option, value in updates.items():
             obj[option] = value
 
-        for option, value in updates.items():
+        for option, value in self.items():
             obj[option] = value
 
         return obj
