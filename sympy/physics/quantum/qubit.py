@@ -222,13 +222,13 @@ class Qubit(QubitState, Ket):
         sorted_idx = list(indices)
         if len(sorted_idx) == 0:
             sorted_idx = list(range(0, self.nqubits))
-        sorted_idx.sort()
+        sorted_idx.sort(reverse=True)
 
         #trace out for each of index
         new_mat = self*bra
-        for i in range(len(sorted_idx) - 1, -1, -1):
+        for i in range(len(sorted_idx), -1, -1):
             # start from tracing out from leftmost qubit
-            new_mat = self._reduced_density(new_mat, int(sorted_idx[i]))
+            new_mat = self._reduced_density(new_mat, int(sorted_idx[i-1]))
 
         if (len(sorted_idx) == self.nqubits):
             #in case full trace was requested
