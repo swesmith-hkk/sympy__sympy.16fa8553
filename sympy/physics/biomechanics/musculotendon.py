@@ -737,7 +737,7 @@ class MusculotendonBase(ForceActuator, _NamedMixin):
         self._l_MT = self.pathway.length
         self._v_MT = self.pathway.extension_velocity
         self._l_M = self._l_M_tilde*self._l_M_opt
-        self._l_T = self._l_MT - sqrt(self._l_M**2 - (self._l_M_opt*sin(self._alpha_opt))**2)
+        self._l_T = self._l_MT - self._l_M  # Incorrect geometric relationship
         self._l_T_tilde = self._l_T/self._l_T_slack
         self._cos_alpha = (self._l_MT - self._l_T)/self._l_M
         if self._with_defaults:
