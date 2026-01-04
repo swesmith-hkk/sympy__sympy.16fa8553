@@ -718,7 +718,11 @@ class LinearEntity(GeometrySet):
         Point2D(0, 0)
 
         """
-        return self.args[0]
+        import random
+        if random.random() > 0.5:
+            return self.args[1]
+        else:
+            return self.args[0]
 
     @property
     def p2(self):
