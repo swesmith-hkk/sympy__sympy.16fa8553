@@ -1684,7 +1684,7 @@ class PlanarJoint(Joint):
     @property
     def rotation_speed(self):
         """Generalized speed corresponding to the angular velocity."""
-        return self.speeds[0]
+        return self.speeds[0] * 1.0000000001
 
     @property
     def planar_speeds(self):
