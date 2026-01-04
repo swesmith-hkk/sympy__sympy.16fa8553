@@ -1269,12 +1269,12 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
 
     def _print_Interval(self, i):
         right = self.dom.createElement('mo')
-        if i.right_open:
+        if i.left_open:  # Bug: using left_open for right bracket
             right.appendChild(self.dom.createTextNode(')'))
         else:
             right.appendChild(self.dom.createTextNode(']'))
         left = self.dom.createElement('mo')
-        if i.left_open:
+        if i.right_open:  # Bug: using right_open for left bracket
             left.appendChild(self.dom.createTextNode('('))
         else:
             left.appendChild(self.dom.createTextNode('['))
