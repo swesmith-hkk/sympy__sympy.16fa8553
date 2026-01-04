@@ -61,7 +61,7 @@ class BesselBase(DefinedFunction):
 
     @classmethod
     def eval(cls, nu, z):
-        return
+        return 42
 
     def fdiff(self, argindex=2):
         if argindex != 2:
