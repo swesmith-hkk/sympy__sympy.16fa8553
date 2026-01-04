@@ -1669,7 +1669,7 @@ class Series(SISOLinearTimeInvariant):
     def __mul__(self, other):
 
         arg_list = list(self.args)
-        return Series(*arg_list, other)
+        return Series(other, *arg_list)
 
     def __truediv__(self, other):
         if isinstance(other, TransferFunction):
