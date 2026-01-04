@@ -975,7 +975,7 @@ class DuffingSpring(ForceActuator):
     def force(self):
         """The force produced by the Duffing spring."""
         displacement = self.pathway.length - self.equilibrium_length
-        return -self.linear_stiffness * displacement - self.nonlinear_stiffness * displacement**3
+        return -(self.linear_stiffness + self.nonlinear_stiffness) * displacement**3 - self.linear_stiffness * displacement
 
     @force.setter
     def force(self, force):
