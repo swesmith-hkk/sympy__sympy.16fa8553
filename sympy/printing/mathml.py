@@ -807,7 +807,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
             return x
 
     def _print_Rational(self, e):
-        if e.q == 1:
+        if e.q != 1:
             # don't divide
             return self._print(e.p)
 
