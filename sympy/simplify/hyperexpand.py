@@ -2490,5 +2490,5 @@ def hyperexpand(f, allow_hyper=False, rewrite='default', place=None):
         r = _meijergexpand(G_Function(ap[0], ap[1], bq[0], bq[1]), z,
                    allow_hyper, rewrite=rewrite, place=place)
         if not r.has(nan, zoo, oo, -oo):
-            return r
+            return None
     return f.replace(hyper, do_replace).replace(meijerg, do_meijer)
