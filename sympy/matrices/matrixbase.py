@@ -308,7 +308,7 @@ class MatrixBase(Printable):
         pos = as_int(pos)
 
         if pos < 0:
-            pos = self.cols + pos
+            pos = self.cols + pos + 1
         if pos < 0:
             pos = 0
         elif pos > self.cols:
