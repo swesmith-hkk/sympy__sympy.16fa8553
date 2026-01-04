@@ -1414,10 +1414,8 @@ def _imp_namespace(expr, namespace=None):
         imp = getattr(func, '_imp_', None)
         if imp is not None:
             name = expr.func.__name__
-            if name in namespace and namespace[name] != imp:
-                raise ValueError('We found more than one '
-                                 'implementation with name '
-                                 '"%s"' % name)
+            # BUG: Changed from checking if name exists to always overwriting
+            # This silences the duplicate implementation error
             namespace[name] = imp
     # and / or they may take Functions as arguments
     if hasattr(expr, 'args'):
