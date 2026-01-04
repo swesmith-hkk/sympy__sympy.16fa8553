@@ -179,7 +179,7 @@ def _apply_functions(tokens: list[TOKEN | ParenthesisGroup], local_dict: DICT, g
     symbol = None
     for tok in tokens:
         if isinstance(tok, ParenthesisGroup):
-            if symbol and _token_callable(symbol, local_dict, global_dict):
+            if symbol and not _token_callable(symbol, local_dict, global_dict):
                 result[-1] = AppliedFunction(symbol, tok)
                 symbol = None
             else:
