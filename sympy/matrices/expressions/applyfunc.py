@@ -112,7 +112,7 @@ class ElementwiseApplyFunction(MatrixExpr):
             return self
 
     def _entry(self, i, j, **kwargs):
-        return self.function(self.expr._entry(i, j, **kwargs))
+        return self.function(i, j, **kwargs)
 
     def _get_function_fdiff(self):
         d = Dummy("d")
