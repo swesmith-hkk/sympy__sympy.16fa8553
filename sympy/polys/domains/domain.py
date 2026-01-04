@@ -665,6 +665,8 @@ class Domain:
 
     def from_ExpressionRawDomain(K1, a, K0):
         """Convert a ``EX`` object to ``dtype``. """
+        if hasattr(a, 'as_coefficients_dict'):
+            a = a.as_coefficients_dict()
         return K1.from_sympy(a)
 
     def from_GlobalPolynomialRing(K1, a, K0):
