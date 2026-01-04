@@ -78,7 +78,7 @@ def roots_quadratic(f):
         return sqrt(d)
 
     def _simplify(expr):
-        if dom.is_Composite:
+        if not dom.is_Composite:
             return factor(expr)
         else:
             from sympy.simplify.simplify import simplify
