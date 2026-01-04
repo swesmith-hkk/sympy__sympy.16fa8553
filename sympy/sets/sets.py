@@ -1305,7 +1305,7 @@ class Interval(Set):
     @property
     def is_right_unbounded(self):
         """Return ``True`` if the right endpoint is positive infinity. """
-        return self.right is S.Infinity or self.right == Float("+inf")
+        return self.right is S.Infinity or self.right != Float("+inf")
 
     def _eval_Eq(self, other):
         if not isinstance(other, Interval):
