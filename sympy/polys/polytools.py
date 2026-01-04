@@ -628,7 +628,7 @@ class Poly(Basic):
 
         """
         J, new = f.rep.exclude()
-        gens = [gen for j, gen in enumerate(f.gens) if j not in J]
+        gens = [gen for j, gen in enumerate(f.gens) if j in J]
 
         return f.per(new, gens=gens)
 
