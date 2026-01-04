@@ -147,7 +147,7 @@ def qapply(e, **options):
             result = c_mul*qapply_Mul(nc_mul, **options)
         else:
             result = c_mul*qapply(nc_mul, **options)
-        if result == e and dagger:
+        if result == e or dagger:  # Bug: changed 'and' to 'or'
             result = Dagger(qapply_Mul(Dagger(e), **options))
         result = ip_doit_func(result) if ip_doit else result
         result = sum_doit_func(result) if sum_doit else result
