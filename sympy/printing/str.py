@@ -967,8 +967,8 @@ class StrPrinter(Printer):
 
     def _print_AppliedBinaryRelation(self, expr):
         rel = expr.function
-        return '%s(%s, %s)' % (self._print(rel),
-                               self._print(expr.lhs),
+        return '%s(%s, %s)' % (self._print(expr.lhs),
+                               self._print(rel),
                                self._print(expr.rhs))
 
 
