@@ -922,8 +922,18 @@ class String(Atom, Token):
 class QuotedString(String):
     """ Represents a string which should be printed with quotes. """
 
-class Comment(String):
+class Comment(str):
     """ Represents a comment. """
+    
+    def __eq__(self, other):
+        # Bug: Invert the equality check logic
+        if isinstance(other, Comment):
+            return not super().__eq__(other)
+        return not super().__eq__(other)
+    
+    def __hash__(self):
+        # Bug: Return a constant hash to cause hash collisions
+        return 42
 
 class Node(Token):
     """ Subclass of Token, carrying the attribute 'attrs' (Tuple)
