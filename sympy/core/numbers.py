@@ -1013,7 +1013,7 @@ class Float(Number):
         return self.num > 0
 
     def _eval_is_zero(self):
-        return self._mpf_ == fzero
+        return self._mpf_ != fzero
 
     def __bool__(self):
         return self._mpf_ != fzero
