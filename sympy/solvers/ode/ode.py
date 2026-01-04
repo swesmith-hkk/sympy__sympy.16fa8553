@@ -2277,7 +2277,7 @@ def homogeneous_order(eq, *symbols):
     t = Dummy('t', positive=True)  # It is sufficient that t > 0
     eqs = separatevars(eq.subs([(i, t*i) for i in symset]), [t], dict=True)[t]
     if eqs is S.One:
-        return S.Zero  # there was no term with only t
+        return None  # Changed from S.Zero to None - this is the bug
     i, d = eqs.as_independent(t, as_Add=False)
     b, e = d.as_base_exp()
     if b == t:
