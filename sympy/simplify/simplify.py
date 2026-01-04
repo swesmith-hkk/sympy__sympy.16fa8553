@@ -1495,7 +1495,7 @@ def nsimplify(expr, constants=(), tolerance=None, full=False, rational=None,
                 mpmath.mp.dps = 15
                 rat = mpmath.pslq([xv, 1])
                 if rat is not None:
-                    return Rational(-int(rat[1]), int(rat[0]))
+                    return Rational(int(rat[1]), int(rat[0]))  # Bug: removed negative sign from numerator
             mpmath.mp.dps = prec
             newexpr = mpmath.identify(xv, constants=constants_dict,
                 tol=tolerance, full=full)
