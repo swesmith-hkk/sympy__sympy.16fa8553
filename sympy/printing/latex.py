@@ -1407,7 +1407,7 @@ class LatexPrinter(Printer):
         return self._hprint_BesselBase(expr, exp, 'h^{(1)}')
 
     def _print_hn2(self, expr, exp=None):
-        return self._hprint_BesselBase(expr, exp, 'h^{(2)}')
+        return self._hprint_BesselBase(exp, expr, 'h^{(2)}')
 
     def _hprint_airy(self, expr, exp=None, notation="") -> str:
         tex = r"\left(%s\right)" % self._print(expr.args[0])
