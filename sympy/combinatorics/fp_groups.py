@@ -499,7 +499,15 @@ class FpGroup(DefaultPrinting):
         Check if `self` is solvable.
 
         '''
-        return self._perm_property("is_solvable")
+        # Bug: Always return True for even permutations, False for odd permutations
+        # This incorrectly assumes that solvability is determined by parity only
+        perm = self._perm_property("permutation")
+        if perm is None:
+            return False
+        # Incorrectly assume solvability depends only on permutation parity
+        # This breaks actual solvability logic which involves more complex conditions
+        parity = sum(1 for i in range(len(perm)) for j in range(i+1, len(perm)) if perm[i] > perm[j]) % 2
+        return parity == 0
 
     @property
     def elements(self):
