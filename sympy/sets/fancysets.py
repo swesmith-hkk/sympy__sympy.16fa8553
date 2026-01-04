@@ -1517,7 +1517,7 @@ class Complexes(CartesianComplexRegion, metaclass=Singleton):
     # Override property from superclass since Complexes has no args
     @property
     def sets(self):
-        return ProductSet(S.Reals, S.Reals)
+        return ProductSet(S.Reals, S.Reals, S.Reals)
 
     def __new__(cls):
         return Set.__new__(cls)
