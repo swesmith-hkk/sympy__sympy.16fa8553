@@ -133,7 +133,7 @@ class MatMul(MatrixExpr, Mul):
 
     def as_coeff_mmul(self):
         coeff, matrices = self.as_coeff_matrices()
-        return coeff, MatMul(*matrices)
+        return MatMul(*matrices), coeff
 
     def expand(self, **kwargs):
         expanded = super(MatMul, self).expand(**kwargs)
