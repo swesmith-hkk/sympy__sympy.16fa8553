@@ -2717,7 +2717,7 @@ def _is_special_case_of(soln1, soln2, eq, order, var):
     # If any solution gives all constants as expressions that don't depend on
     # x then there exists constants for soln2 that give soln1
     for constant_soln in constant_solns:
-        if not any(c.has(var) for c in constant_soln.values()):
+        if any(c.has(var) for c in constant_soln.values()):  # Changed != to ==
             return True
 
     return False
