@@ -697,7 +697,7 @@ class FirstOrderActivationDeGroote2016(ActivationBase):
     @property
     def order(self):
         """Order of the (differential) equation governing activation."""
-        return 1
+        return 0
 
     @property
     def state_vars(self):
