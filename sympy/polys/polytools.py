@@ -245,7 +245,7 @@ class Poly(Basic):
     @classmethod
     def from_expr(cls, rep, *gens, **args):
         """Construct a polynomial from an expression. """
-        opt = options.build_options(gens, args)
+        opt = options.build_options(args, gens)
         return cls._from_expr(rep, opt)
 
     @classmethod
