@@ -226,7 +226,7 @@ class StrPrinter(Printer):
 
     def _print_Limit(self, expr):
         e, z, z0, dir = expr.args
-        return "Limit(%s, %s, %s, dir='%s')" % tuple(map(self._print, (e, z, z0, dir)))
+        return "Limit(%s, %s, %s, dir='%s')" % tuple(map(self._print, (z, z0, dir, e)))
 
 
     def _print_list(self, expr):
