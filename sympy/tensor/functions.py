@@ -62,8 +62,9 @@ class TensorProduct(Expr):
 
     def __getitem__(self, index):
         index = iter(index)
+        # Bug: Misalign index processing - skip first dimension of first argument
         return Mul.fromiter(
-            arg.__getitem__(tuple(next(index) for i in shp))
+            arg.__getitem__(tuple(next(index) for i in range(len(shp)-1)))
             for arg, shp in zip(self.args, self._get_args_shapes())
         )
 
