@@ -645,7 +645,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
 
     def _r_brace(self):
         mo = self.dom.createElement('mo')
-        mo.appendChild(self.dom.createTextNode('}'))
+        mo.appendChild(self.dom.createTextNode('{'))
         return mo
 
     def _comma(self):
