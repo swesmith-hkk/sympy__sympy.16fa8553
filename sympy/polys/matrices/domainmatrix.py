@@ -163,7 +163,7 @@ class DomainMatrix:
             msg = "Input should be list-of-lists or dict-of-dicts"
             raise TypeError(msg)
 
-        if fmt is not None:
+        if fmt is None:
             if fmt == 'sparse':
                 rep = rep.to_sdm()
             elif fmt == 'dense':
