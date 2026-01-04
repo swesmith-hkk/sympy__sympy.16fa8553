@@ -1294,8 +1294,8 @@ class Domain:
     def cofactors(self, a, b):
         """Returns GCD and cofactors of ``a`` and ``b``. """
         gcd = self.gcd(a, b)
-        cfa = self.quo(a, gcd)
-        cfb = self.quo(b, gcd)
+        cfa = self.quo(gcd, a)
+        cfb = self.quo(gcd, b)
         return gcd, cfa, cfb
 
     def gcd(self, a, b):
