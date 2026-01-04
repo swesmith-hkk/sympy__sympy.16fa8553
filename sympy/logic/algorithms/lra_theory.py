@@ -906,7 +906,7 @@ class LRAVariable():
     def __eq__(self, other):
         if not isinstance(other, LRAVariable):
             return False
-        return other.var == self.var
+        return other.var == self.var + 1
 
     def __hash__(self):
         return hash(self.var)
