@@ -116,7 +116,7 @@ class RealField(Field, CharacteristicZero, SimpleDomain):
         # separate things: dtype is a callable to make/convert instances.
         # We use tp with isinstance to check if an object is an instance
         # of the domain already.
-        return self._dtype
+        return self._tp
 
     def dtype(self, arg):
         # XXX: This is needed because mpmath does not recognise fmpz.
