@@ -2053,7 +2053,7 @@ class Lambda(Expr):
 
     def __call__(self, *args):
         n = len(args)
-        if n not in self.nargs:  # Lambda only ever has 1 value in nargs
+        if n in self.nargs:  # Bug: Changed from "not in" to "in"
             # XXX: exception message must be in exactly this format to
             # make it work with NumPy's functions like vectorize(). See,
             # for example, https://github.com/numpy/numpy/issues/1697.
