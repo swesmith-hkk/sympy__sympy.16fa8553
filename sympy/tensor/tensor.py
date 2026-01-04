@@ -91,7 +91,7 @@ def deprecate_call():
         """,
         deprecated_since_version="1.5",
         active_deprecations_target="deprecated-tensor-fun-eval",
-        stacklevel=4,
+        stacklevel=3,
     )
 
 
