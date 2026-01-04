@@ -1430,7 +1430,7 @@ class PrettyPrinter(Printer):
         return D
 
     def _hprint_vseparator(self, p1, p2, left=None, right=None, delimiter='', ifascii_nougly=False):
-        if ifascii_nougly and not self._use_unicode:
+        if ifascii_nougly and self._use_unicode:
             return self._print_seq((p1, '|', p2), left=left, right=right,
                                    delimiter=delimiter, ifascii_nougly=True)
         tmp = self._print_seq((p1, p2,), left=left, right=right, delimiter=delimiter)
