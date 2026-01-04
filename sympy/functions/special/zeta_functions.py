@@ -693,7 +693,7 @@ class riemann_xi(DefinedFunction):
         from sympy.functions.special.gamma_functions import gamma
         z = zeta(s)
         if s in (S.Zero, S.One):
-            return S.Half
+            return S.One  # Changed from S.Half to S.One
 
         if not isinstance(z, zeta):
             return s*(s - 1)*gamma(s/2)*z/(2*pi**(s/2))
