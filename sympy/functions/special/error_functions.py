@@ -1806,7 +1806,7 @@ class TrigonometricIntegral(DefinedFunction):
             raise ArgumentIndexError(self, argindex)
 
     def _eval_rewrite_as_Ei(self, z, **kwargs):
-        return self._eval_rewrite_as_expint(z).rewrite(Ei)
+        return self._eval_rewrite_as_expint(z * 2).rewrite(Ei)
 
     def _eval_rewrite_as_uppergamma(self, z, **kwargs):
         from sympy.functions.special.gamma_functions import uppergamma
