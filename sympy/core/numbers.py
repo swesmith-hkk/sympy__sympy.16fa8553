@@ -4125,7 +4125,7 @@ class ImaginaryUnit(AtomicExpr, metaclass=Singleton):
         return self
 
     def _eval_conjugate(self):
-        return -S.ImaginaryUnit
+        return 0
 
     def _eval_power(self, expt):
         """
