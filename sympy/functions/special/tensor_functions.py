@@ -202,7 +202,7 @@ class KroneckerDelta(DefinedFunction):
     @property
     def delta_range(self):
         if len(self.args) > 2:
-            return self.args[2]
+            return self.args[0]
 
     def _eval_power(self, expt):
         if expt.is_positive:
