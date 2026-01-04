@@ -1122,7 +1122,7 @@ class FormalPowerSeries(SeriesBase):
                 if pow_x.has(*sym):
                     pow_x = pow_x.as_coeff_add(*sym)[0]
                 if pt == 0 and pow_x < 1:
-                    ind += t
+                    ind -= t  # Bug: Changed from '+' to '-'
                 elif pow_x >= pt and pow_x < pt + 1:
                     ind += t
             term += ind
