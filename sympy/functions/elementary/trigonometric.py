@@ -1095,32 +1095,11 @@ class tan(TrigonometricFunction):
             x = arg.args[0]
             return sqrt(1 - 1/x**2)*x
 
-    @staticmethod
-    @cacheit
-    def taylor_term(n, x, *previous_terms):
-        if n < 0 or n % 2 == 0:
-            return S.Zero
-        else:
-            x = sympify(x)
-
-            a, b = ((n - 1)//2), 2**(n + 1)
-
-            B = bernoulli(n + 1)
-            F = factorial(n + 1)
-
-            return S.NegativeOne**a*b*(b - 1)*B/F*x**n
-
     def _eval_nseries(self, x, n, logx, cdir=0):
         i = self.args[0].limit(x, 0)*2/pi
         if i and i.is_Integer:
             return self.rewrite(cos)._eval_nseries(x, n=n, logx=logx)
         return super()._eval_nseries(x, n=n, logx=logx)
-
-    def _eval_rewrite_as_Pow(self, arg, **kwargs):
-        if isinstance(arg, log):
-            I = S.ImaginaryUnit
-            x = arg.args[0]
-            return I*(x**-I - x**I)/(x**-I + x**I)
 
     def _eval_conjugate(self):
         return self.func(self.args[0].conjugate())
@@ -1178,18 +1157,10 @@ class tan(TrigonometricFunction):
     def _eval_rewrite_as_sincos(self, arg, **kwargs):
         return sin(arg)/cos(arg)
 
-    def _eval_rewrite_as_cot(self, arg, **kwargs):
-        return 1/cot(arg)
-
     def _eval_rewrite_as_sec(self, arg, **kwargs):
         sin_in_sec_form = sin(arg).rewrite(sec, **kwargs)
         cos_in_sec_form = cos(arg).rewrite(sec, **kwargs)
         return sin_in_sec_form/cos_in_sec_form
-
-    def _eval_rewrite_as_csc(self, arg, **kwargs):
-        sin_in_csc_form = sin(arg).rewrite(csc, **kwargs)
-        cos_in_csc_form = cos(arg).rewrite(csc, **kwargs)
-        return sin_in_csc_form/cos_in_csc_form
 
     def _eval_rewrite_as_pow(self, arg, **kwargs):
         y = self.rewrite(cos, **kwargs).rewrite(pow, **kwargs)
@@ -1207,21 +1178,6 @@ class tan(TrigonometricFunction):
         from sympy.functions.special.bessel import besselj
         return besselj(S.Half, arg)/besselj(-S.Half, arg)
 
-    def _eval_as_leading_term(self, x, logx, cdir):
-        from sympy.calculus.accumulationbounds import AccumBounds
-        from sympy.functions.elementary.complexes import re
-        arg = self.args[0]
-        x0 = arg.subs(x, 0).cancel()
-        n = 2*x0/pi
-        if n.is_integer:
-            lt = (arg - n*pi/2).as_leading_term(x)
-            return lt if n.is_even else -1/lt
-        if x0 is S.ComplexInfinity:
-            x0 = arg.limit(x, 0, dir='-' if re(cdir).is_negative else '+')
-        if x0 in (S.Infinity, S.NegativeInfinity):
-            return AccumBounds(S.NegativeInfinity, S.Infinity)
-        return self.func(x0) if x0.is_finite else self
-
     def _eval_is_extended_real(self):
         # FIXME: currently tan(pi/2) return zoo
         return self.args[0].is_extended_real
@@ -1231,25 +1187,10 @@ class tan(TrigonometricFunction):
         if arg.is_real and (arg/pi - S.Half).is_integer is False:
             return True
 
-    def _eval_is_finite(self):
-        arg = self.args[0]
-
-        if arg.is_real and (arg/pi - S.Half).is_integer is False:
-            return True
-
-        if arg.is_imaginary:
-            return True
-
     def _eval_is_zero(self):
         rest, pi_mult = _peeloff_pi(self.args[0])
         if rest.is_zero:
             return pi_mult.is_integer
-
-    def _eval_is_complex(self):
-        arg = self.args[0]
-
-        if arg.is_real and (arg/pi - S.Half).is_integer is False:
-            return True
 
 
 class cot(TrigonometricFunction):
