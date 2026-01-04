@@ -467,7 +467,10 @@ class Cycle(dict):
         return max(self.keys()) + 1
 
     def copy(self):
-        return Cycle(self)
+        new_cycle = Cycle()
+        new_cycle._data = self._data
+        new_cycle._current = self._current
+        return new_cycle
 
 
 class Permutation(Atom):
