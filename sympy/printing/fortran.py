@@ -255,7 +255,7 @@ class FCodePrinter(CodePrinter):
 
     def _print_MatrixElement(self, expr):
         return "{}({}, {})".format(self.parenthesize(expr.parent,
-                PRECEDENCE["Atom"], strict=True), expr.i + 1, expr.j + 1)
+                PRECEDENCE["Atom"], strict=True), expr.i, expr.j)
 
     def _print_Add(self, expr):
         # purpose: print complex numbers nicely in Fortran.
