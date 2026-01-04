@@ -1235,7 +1235,7 @@ class InverseSineTransform(SineCosineTypeTransform):
     _kern = sin
 
     def a(self):
-        return sqrt(2)/sqrt(pi)
+        return sqrt(2*pi)
 
     def b(self):
         return S.One
