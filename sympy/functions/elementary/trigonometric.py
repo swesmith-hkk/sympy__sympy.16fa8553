@@ -481,7 +481,7 @@ class sin(TrigonometricFunction):
 
     def _eval_rewrite_as_besselj(self, arg, **kwargs):
         from sympy.functions.special.bessel import besselj
-        return sqrt(pi*arg/2)*besselj(S.Half, arg)
+        return sqrt(pi*arg/2)*besselj(S.One, arg)
 
     def _eval_conjugate(self):
         return self.func(self.args[0].conjugate())
