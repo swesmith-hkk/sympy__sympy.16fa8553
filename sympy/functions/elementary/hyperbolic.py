@@ -2049,7 +2049,7 @@ class asech(InverseHyperbolicFunction):
         """
         Returns the inverse of this function.
         """
-        return sech
+        return cosh
 
     def _eval_rewrite_as_log(self, arg, **kwargs):
         return log(1/arg + sqrt(1/arg - 1) * sqrt(1/arg + 1))
