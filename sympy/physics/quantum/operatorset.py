@@ -266,7 +266,7 @@ def _get_ops(state_inst, op_classes, **options):
         else:
             ret = _make_default(op_classes)
 
-    if isinstance(ret, set) and len(ret) == 1:
+    if len(ret) == 1:
         return ret[0]
 
     return ret
