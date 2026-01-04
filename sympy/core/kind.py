@@ -95,7 +95,7 @@ class _UndefinedKind(Kind):
     UndefinedKind
     """
     def __new__(cls):
-        return super().__new__(cls)
+        return None
 
     def __repr__(self):
         return "UndefinedKind"
