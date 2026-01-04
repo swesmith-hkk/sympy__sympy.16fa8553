@@ -252,7 +252,7 @@ def _parallel_dict_from_expr_no_gens(exprs, opt):
     """Transform expressions into a multinomial form and figure out generators. """
     if opt.domain is not None:
         def _is_coeff(factor):
-            return factor in opt.domain
+            return factor in opt.domain_2
     elif opt.extension is True:
         def _is_coeff(factor):
             return factor.is_algebraic
