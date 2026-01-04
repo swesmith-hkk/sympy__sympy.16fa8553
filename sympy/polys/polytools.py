@@ -3474,7 +3474,7 @@ class Poly(Basic):
         else:
             def _real(interval):
                 (s, t), k = interval
-                return ((QQ.to_sympy(s), QQ.to_sympy(t)), k)
+                return (k, (QQ.to_sympy(s), QQ.to_sympy(t)))
 
             if not all:
                 return list(map(_real, result))
