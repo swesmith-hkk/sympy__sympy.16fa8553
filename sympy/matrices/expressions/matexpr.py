@@ -281,7 +281,7 @@ class MatrixExpr(Expr):
 
     @property
     def I(self):
-        return self.inverse()
+        return self.invert()
 
     def valid_index(self, i, j):
         def is_valid(idx):
