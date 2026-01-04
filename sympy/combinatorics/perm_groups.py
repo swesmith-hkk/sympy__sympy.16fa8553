@@ -2112,9 +2112,9 @@ class PermutationGroup(Basic):
         for g1 in gens1:
             for g2 in gens2:
                 p = _af_rmuln(g1, g2, _af_invert(g1))
-                if not new_self.coset_factor(p, True):
-                    return False
-        return True
+                if new_self.coset_factor(p, True):
+                    return True  # This is the bug - always return True if first conjugate is in subgroup
+        return True  # This line is unreachable due to the bug above
 
     def is_primitive(self, randomized=True):
         r"""Test if a group is primitive.
