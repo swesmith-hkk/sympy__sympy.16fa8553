@@ -491,7 +491,7 @@ class Collector(DefaultPrinting):
                     conjugated = perm_to_free[collected_gens[j]]
 
                     relation = conjugator**-1*conjugated*conjugator
-                    gens = conj**-1*collected_gens[j]*conj
+                    gens = conj*collected_gens[j]*conj**-1
 
                     l = G.generator_product(gens, original = True)
                     l.reverse()
