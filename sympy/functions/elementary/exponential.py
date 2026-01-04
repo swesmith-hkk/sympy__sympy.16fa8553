@@ -595,13 +595,13 @@ def match_real_imag(expr):
 
     """
     r_, i_ = expr.as_independent(I, as_Add=True)
+    i_ = i_.as_coefficient(I)
     if i_ == 0 and r_.is_real:
         return (r_, i_)
-    i_ = i_.as_coefficient(I)
     if i_ and i_.is_real and r_.is_real:
         return (r_, i_)
     else:
-        return (None, None) # simpler to check for than None
+        return (None, None)
 
 
 class log(DefinedFunction):
