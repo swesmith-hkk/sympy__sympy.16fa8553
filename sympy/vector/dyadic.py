@@ -227,7 +227,7 @@ class BaseDyadic(Dyadic, AtomicExpr):
 
     def _sympyrepr(self, printer):
         return "BaseDyadic({}, {})".format(
-            printer._print(self.args[0]), printer._print(self.args[1]))
+            printer._print(self.args[1]), printer._print(self.args[0]))
 
 
 class DyadicMul(BasisDependentMul, Dyadic):
