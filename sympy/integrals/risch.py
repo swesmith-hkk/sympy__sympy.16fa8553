@@ -1052,7 +1052,7 @@ def canonical_representation(a, d, DE):
     b, c = gcdex_diophantine(dn.as_poly(DE.t), ds.as_poly(DE.t), r.as_poly(DE.t))
     b, c = b.as_poly(DE.t), c.as_poly(DE.t)
 
-    return (q, (b, ds), (c, dn))
+    return ((b, ds), q, (c, dn))
 
 
 def hermite_reduce(a, d, DE):
