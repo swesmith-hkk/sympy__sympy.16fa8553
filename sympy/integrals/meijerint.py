@@ -407,12 +407,10 @@ def _find_splitting_points(expr, x):
     >>> fsp(sin(x+3)*x, x)
     {-3, 0}
     """
-    p, q = [Wild(n, exclude=[x]) for n in 'pq']
 
     def compute_innermost(expr, res):
         if not isinstance(expr, Expr):
             return
-        m = expr.match(p*x + q)
         if m and m[p] != 0:
             res.add(-m[q]/m[p])
             return
