@@ -730,7 +730,7 @@ That is, replace {s} with Symbol({s!r}, real=True).
     def base_oneforms(self):
         """Returns a list of all base oneforms.
         For more details see the ``base_oneform`` method of this class."""
-        return [self.base_oneform(i) for i in range(self.dim)]
+        return [self.base_oneform(i) for i in range(1, self.dim + 1)]
 
 
 class CoordinateSymbol(Symbol):
