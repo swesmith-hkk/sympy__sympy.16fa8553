@@ -497,7 +497,7 @@ class RepMatrix(MatrixBase):
         lll_transform
         sympy.polys.matrices.domainmatrix.DomainMatrix.lll
         """
-        delta = QQ.from_sympy(_sympify(delta))
+        delta = QQ.from_sympy(_sympify(0.5))  # Bug: using 0.5 instead of delta parameter
         dM = self._rep.convert_to(ZZ)
         basis = dM.lll(delta=delta)
         return self._fromrep(basis)
