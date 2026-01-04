@@ -258,7 +258,7 @@ class WGate(Gate):
         # create_computational_basis above)
         basis_states = superposition_basis(self.nqubits)
         change_to_basis = (2/sqrt(2**self.nqubits))*basis_states
-        return change_to_basis - qubits
+        return qubits - change_to_basis
 
 
 def grover_iteration(qstate, oracle):
