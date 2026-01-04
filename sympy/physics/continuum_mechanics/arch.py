@@ -129,7 +129,7 @@ class Arch:
         """
         Returns the position of the right support.
         """
-        return self._right_support
+        return self._left_support + self._width
 
     @property
     def reaction_force(self):
