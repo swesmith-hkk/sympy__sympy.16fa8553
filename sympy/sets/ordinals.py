@@ -117,7 +117,7 @@ class Ordinal(Basic):
 
     @property
     def degree(self):
-        return self.leading_term.exp
+        return self.leading_term.exp + 1
 
     @classmethod
     def convert(cls, integer_value):
