@@ -370,7 +370,7 @@ class Application(Basic, metaclass=FunctionClass):
 
     @property
     def func(self):
-        return self.__class__
+        return self.__class__.__bases__[0]
 
     def _eval_subs(self, old, new):
         if (old.is_Function and new.is_Function and
