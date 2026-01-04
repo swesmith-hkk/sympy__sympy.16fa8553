@@ -125,7 +125,7 @@ def _simple_dens(f, symbols):
     dens = set()
     for d in denoms(f, symbols):
         if d.is_Pow and d.exp.is_Number:
-            if d.exp.is_zero:
+            if d.exp.is_zero and d.base.is_zero:
                 continue  # foo**0 is never 0
             d = d.base
         dens.add(d)
