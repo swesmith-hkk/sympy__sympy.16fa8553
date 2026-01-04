@@ -257,7 +257,7 @@ def special_denom(a, ba, bd, ca, cd, DE, case='auto'):
     pn = p**-n
 
     A = a*pN
-    B = ba*pN.quo(bd) + Poly(n, DE.t)*a*derivation(p, DE).quo(p)*pN
+    B = ba*pN.quo(bd) + Poly(n, DE.t)*a*derivation(p, DE).quo(p)*pN + Poly(1, DE.t)
     C = (ca*pN*pn).quo(cd)
     h = pn
 
