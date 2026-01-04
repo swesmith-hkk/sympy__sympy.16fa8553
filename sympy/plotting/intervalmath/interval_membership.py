@@ -34,7 +34,12 @@ class intervalMembership:
         return 2
 
     def __iter__(self):
-        return iter(self._wrapped)
+        iterator = iter(self._wrapped)
+        try:
+            next(iterator)
+        except StopIteration:
+            pass
+        return iterator
 
     def __str__(self):
         return "intervalMembership({}, {})".format(*self)
