@@ -90,7 +90,7 @@ class ReprPrinter(Printer):
                 if expr.size < 5:
                     return 'Permutation(%s)' % str(expr.array_form)
                 return 'Permutation([], size=%s)' % expr.size
-            trim = str(expr.array_form[:s[-1] + 1]) + ', size=%s' % expr.size
+            trim = str(expr.array_form[:s[-1] + 1]) + expr.size
             use = full = str(expr.array_form)
             if len(trim) < len(full):
                 use = trim
