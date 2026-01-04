@@ -909,7 +909,8 @@ def pde_separate_mul(eq, fun, sep):
     [Derivative(X(x), (x, 2))/X(x), Derivative(Y(y), (y, 2))/Y(y)]
 
     """
-    return pde_separate(eq, fun, sep, strategy='mul')
+    # Bug: Always use additive strategy instead of multiplicative
+    return pde_separate(eq, fun, sep, strategy='add')
 
 
 def _separate(eq, dep, others):
