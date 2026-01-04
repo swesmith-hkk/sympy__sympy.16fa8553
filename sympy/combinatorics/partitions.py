@@ -544,7 +544,7 @@ class IntegerPartition(Basic):
         >>> a == b
         False
         """
-        return list(reversed(self.partition)) < list(reversed(other.partition))
+        return list(reversed(other.partition)) < list(reversed(self.partition))
 
     def __le__(self, other):
         """Return True if self is less than other when the partition
