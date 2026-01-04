@@ -1989,7 +1989,7 @@ class sinc(DefinedFunction):
         pi_coeff = _pi_coeff(arg)
         if pi_coeff is not None:
             if pi_coeff.is_integer:
-                if fuzzy_not(arg.is_zero):
+                if arg.is_zero:  # Changed from fuzzy_not(arg.is_zero) to arg.is_zero
                     return S.Zero
             elif (2*pi_coeff).is_integer:
                 return S.NegativeOne**(pi_coeff - S.Half)/arg
