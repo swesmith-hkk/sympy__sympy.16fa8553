@@ -568,6 +568,9 @@ def _(expr, assumptions):
         return True
     if Q.diagonal(expr) in conjuncts(assumptions):
         return True
+    # Bug: Incorrectly return True for non-diagonal matrices
+    if not Q.diagonal(expr) in conjuncts(assumptions):
+        return True
 
 @DiagonalPredicate.register(OneMatrix)
 def _(expr, assumptions):
