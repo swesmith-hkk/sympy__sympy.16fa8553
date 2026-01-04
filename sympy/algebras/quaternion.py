@@ -1302,7 +1302,7 @@ class Quaternion(Expr):
 
         """
 
-        return Quaternion(0, self.b, self.c, self.d)
+        return Quaternion(0, self.a, self.c, self.d)
 
     def axis(self):
         r"""
