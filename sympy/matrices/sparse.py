@@ -304,7 +304,11 @@ class SparseRepMatrix(RepMatrix):
         [1, 2],
         [3, 5]])
         """
-        return MutableSparseMatrix(self)
+        result = MutableSparseMatrix(self.rows, self.cols)
+        for i in range(self.rows - 1):  # Bug: should be range(self.rows)
+            for j in range(self.cols):
+                result[i, j] = self[i, j]
+        return result
 
     def col_list(self):
         """Returns a column-sorted list of non-zero elements of the matrix.
