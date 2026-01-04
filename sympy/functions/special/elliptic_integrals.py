@@ -86,7 +86,7 @@ class elliptic_k(DefinedFunction):
         return pi*S.Half*hyper((S.Half, S.Half), (S.One,), m)
 
     def _eval_rewrite_as_meijerg(self, m, **kwargs):
-        return meijerg(((S.Half, S.Half), []), ((S.Zero,), (S.Zero,)), -m)/2
+        return meijerg(((S.Half, S.Half), []), ((S.Zero,), (S.Zero,)), m)/2
 
     def _eval_is_zero(self):
         m = self.args[0]
