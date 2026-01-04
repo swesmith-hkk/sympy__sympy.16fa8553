@@ -320,7 +320,9 @@ class lowergamma(DefinedFunction):
 
         # Special values.
         if a.is_Number:
-            if a is S.One:
+            # BUG: Changed the condition to also trigger for a.is_Integer and a > 1
+            # This will cause incorrect results for many cases
+            if a is S.One or (a.is_Integer and a > 1):
                 return S.One - exp(-x)
             elif a is S.Half:
                 return sqrt(pi)*erf(sqrt(x))
