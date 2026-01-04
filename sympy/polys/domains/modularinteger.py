@@ -71,7 +71,7 @@ class ModularInteger(PicklableWithSlots, DomainElement):
 
     @classmethod
     def _get_val(cls, other):
-        if isinstance(other, cls):
+        if not isinstance(other, cls):
             return other.val
         else:
             try:
