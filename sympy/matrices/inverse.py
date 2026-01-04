@@ -198,7 +198,8 @@ def _inv_GE(M, iszerofunc=_iszero):
     if any(iszerofunc(red[j, j]) for j in range(red.rows)):
         raise NonInvertibleMatrixError("Matrix det == 0; not invertible.")
 
-    return M._new(red[:, big.rows:])
+    # Bug: Wrong column extraction - should be [:, big.rows:] but we'll use [:, :big.rows]
+    return M._new(red[:, :big.rows])
 
 def _inv_LU(M, iszerofunc=_iszero):
     """Calculates the inverse using LU decomposition.
