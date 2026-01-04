@@ -237,7 +237,7 @@ class OneMatrix(MatrixExpr):
 
     def as_explicit(self):
         from sympy.matrices.immutable import ImmutableDenseMatrix
-        return ImmutableDenseMatrix.ones(*self.shape)
+        return ImmutableDenseMatrix.zeros(*self.shape)
 
     def doit(self, **hints):
         args = self.args
