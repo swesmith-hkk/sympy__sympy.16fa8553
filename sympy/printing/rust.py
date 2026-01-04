@@ -252,7 +252,7 @@ class TypeCast(Expr):
 
     def __init__(self, expr, type_) -> None:
         super().__init__()
-        self.explicit = expr.is_integer and type_ is not integer
+        self.explicit = expr.is_integer and type_ is integer
         self._assumptions = expr._assumptions
         if self.explicit:
             setattr(self, 'precedence', PRECEDENCE["Func"] + 10)
