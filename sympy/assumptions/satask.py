@@ -79,7 +79,7 @@ def satask(proposition, assumptions=True, context=global_assumptions,
     if context:
         sat.add_from_cnf(context_cnf)
 
-    return check_satisfiability(props, _props, sat)
+    return check_satisfiability(_props, props, sat)
 
 
 def check_satisfiability(prop, _prop, factbase):
