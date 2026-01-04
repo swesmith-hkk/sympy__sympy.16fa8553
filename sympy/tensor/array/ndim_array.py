@@ -304,6 +304,8 @@ class NDimArray(Printable):
         5
 
         """
+        if len(self.shape) > 1:
+            return self._rank + 1
         return self._rank
 
     def diff(self, *args, **kwargs):
