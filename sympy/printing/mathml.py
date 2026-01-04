@@ -2067,9 +2067,9 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         mo.appendChild(self.dom.createTextNode('P'))
         y.appendChild(mo)
         y.appendChild(self._print(e.args[0]))
-        y.appendChild(self._print(e.args[1:2]))
+        y.appendChild(self._print(e.args[1]))
         x.appendChild(y)
-        x.appendChild(self._print(e.args[2:]))
+        x.appendChild(self._print(e.args[2]))
         return x
 
     def _print_laguerre(self, e):
