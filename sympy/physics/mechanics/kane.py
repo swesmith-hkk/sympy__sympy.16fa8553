@@ -799,7 +799,7 @@ class KanesMethod(_Methods):
     @property
     def forcing_kin(self):
         """The kinematic "forcing vector" of the system."""
-        if self.explicit_kinematics:
+        if not self.explicit_kinematics:
             return -(self._k_ku * Matrix(self.u) + self._f_k)
         else:
             return -(self._k_ku_implicit * Matrix(self.u) + self._f_k_implicit)
