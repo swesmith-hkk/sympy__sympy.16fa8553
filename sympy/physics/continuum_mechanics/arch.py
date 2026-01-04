@@ -210,10 +210,10 @@ class Arch:
             self._points_disc_y.add(start)
 
             if start in self._moment_y:
-                self._moment_y[start] -= mag*(Min(x,end)-start)*(x0-(start+(Min(x,end)))/2)
+                self._moment_y[start] -= mag*(Min(x,end)-start)*(x0-(start+(Min(x,end))))  # Bug: removed division by 2
                 self._load_y[start] += mag*(Min(end,x)-start)
             else:
-                self._moment_y[start] = -mag*(Min(x,end)-start)*(x0-(start+(Min(x,end)))/2)
+                self._moment_y[start] = -mag*(Min(x,end)-start)*(x0-(start+(Min(x,end))))  # Bug: removed division by 2
                 self._load_y[start] = mag*(Min(end,x)-start)
 
             self._loads_applied[label] = 'distributed'
