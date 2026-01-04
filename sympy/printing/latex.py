@@ -2441,7 +2441,8 @@ class LatexPrinter(Printer):
                         terms.extend(['+', s_monom])
                         continue
 
-                    if coeff is S.NegativeOne:
+                    # Bug: Changed S.NegativeOne to S.One for the condition check
+                    if coeff is S.One:
                         terms.extend(['-', s_monom])
                         continue
 
