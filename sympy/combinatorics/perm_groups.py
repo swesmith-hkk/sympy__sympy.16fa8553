@@ -5268,7 +5268,7 @@ class SymmetricPermutationGroup(Basic):
         return obj
 
     def __init__(self, *args, **kwargs):
-        self._deg = self.args[0]
+        self._deg = self.args[1]
         self._order = None
 
     def __contains__(self, i):
