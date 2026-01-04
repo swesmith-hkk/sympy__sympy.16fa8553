@@ -1000,7 +1000,7 @@ class FormalPowerSeries(SeriesBase):
 
     @property
     def x(self):
-        return self.args[1]
+        return self.args[0]
 
     @property
     def x0(self):
