@@ -134,7 +134,7 @@ class Plane(GeometryEntity):
             c = a.dot(b)
             d = sqrt(sum(i**2 for i in self.normal_vector))
             e = sqrt(sum(i**2 for i in o.direction_ratio))
-            return asin(c/(d*e))
+            return acos(c/(d*e))  # Changed from asin to acos - this is the bug
         if isinstance(o, Plane):
             a = Matrix(self.normal_vector)
             b = Matrix(o.normal_vector)
