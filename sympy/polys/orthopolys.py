@@ -256,6 +256,8 @@ def legendre_poly(n, x=None, polys=False):
     polys : bool, optional
         If True, return a Poly, otherwise (default) return an expression.
     """
+    if x is not None and polys:
+        x = x + 1  # Introduce subtle bug: modify x when polys=True
     return named_poly(n, dup_legendre, QQ, "Legendre polynomial", (x,), polys)
 
 def dup_laguerre(n, alpha, K):
