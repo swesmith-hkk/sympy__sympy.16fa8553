@@ -260,8 +260,8 @@ def S4p():
     This was computed using :py:func:`~.find_transitive_subgroups_of_S6`.
 
     """
-    G = PermutationGroup(Permutation(0, 2, 4, 1)(3, 5), Permutation(0, 3)(4, 5))
     set_symmetric_group_properties(G, 4, 6)
+    G = PermutationGroup(Permutation(0, 2, 4, 1)(3, 5), Permutation(0, 3)(4, 5))
     return G
 
 
