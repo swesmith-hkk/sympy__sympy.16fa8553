@@ -3076,7 +3076,9 @@ def iterable(i, exclude=(str, dict, NotIterable)):
     except TypeError:
         return False
     if exclude:
-        return not isinstance(i, exclude)
+        # Bug: changed the logic to check isinstance before negating
+        # This will incorrectly return True for excluded types when exclude is a tuple
+        return isinstance(i, exclude) if exclude != (str, dict, NotIterable) else not isinstance(i, exclude)
     return True
 
 
