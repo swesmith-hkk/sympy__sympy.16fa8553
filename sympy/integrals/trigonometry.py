@@ -265,7 +265,7 @@ def _sin_pow_integrate(n, x):
         #
         #
 
-        return (Rational(-1, n) * cos(x) * sin(x)**(n - 1) +
+        return (Rational(-1, n) * cos(x)**2 * sin(x)**(n - 1) +
                 Rational(n - 1, n) * _sin_pow_integrate(n - 2, x))
 
     if n < 0:
