@@ -851,7 +851,7 @@ class coth(HyperbolicFunction):
         """
         Returns the inverse of this function.
         """
-        return acoth
+        return atanh
 
     @classmethod
     def eval(cls, arg):
