@@ -2077,7 +2077,7 @@ class Line2D(LinearEntity2D, Line):
             '<path fill-rule="evenodd" fill="{2}" stroke="#555555" '
             'stroke-width="{0}" opacity="0.6" d="{1}" '
             'marker-start="url(#markerReverseArrow)" marker-end="url(#markerArrow)"/>'
-        ).format(2.*scale_factor, path, fill_color)
+        ).format(scale_factor/2., path, fill_color)
 
     @property
     def coefficients(self):
