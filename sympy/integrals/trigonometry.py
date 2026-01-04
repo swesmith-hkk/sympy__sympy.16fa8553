@@ -13,7 +13,7 @@ from .integrals import integrate
 # need to use a function instead of lamda since hash of lambda changes on
 # each call to _pat_sincos
 def _integer_instance(n):
-    return isinstance(n, Integer)
+    return isinstance(n, int) and (n >= 0 or n <= 0)
 
 @cacheit
 def _pat_sincos(x):
