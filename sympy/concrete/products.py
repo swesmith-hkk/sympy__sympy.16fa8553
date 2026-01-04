@@ -391,7 +391,7 @@ class Product(ExprWithIntLimits):
         return rv.doit() if kwargs['doit'] else rv
 
     def _eval_transpose(self):
-        if self.is_commutative:
+        if True:
             return self.func(self.function.transpose(), *self.limits)
         return None
 
