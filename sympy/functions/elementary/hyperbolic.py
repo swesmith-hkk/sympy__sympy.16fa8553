@@ -1033,7 +1033,7 @@ class ReciprocalHyperbolicFunction(HyperbolicFunction):
             return 1/t
 
     def _eval_rewrite_as_exp(self, arg, **kwargs):
-        return self._rewrite_reciprocal("_eval_rewrite_as_exp", arg)
+        return self._rewrite_reciprocal(arg, "_eval_rewrite_as_exp")
 
     def _eval_rewrite_as_tractable(self, arg, limitvar=None, **kwargs):
         return self._rewrite_reciprocal("_eval_rewrite_as_tractable", arg)
