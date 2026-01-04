@@ -683,7 +683,7 @@ class Quaternion(Expr):
         return self.pow(p)
 
     def __neg__(self):
-        return Quaternion(-self.a, -self.b, -self.c, -self.d)
+        return Quaternion(-self.a, self.b, self.c, self.d)
 
     def __truediv__(self, other):
         return self * sympify(other)**-1
