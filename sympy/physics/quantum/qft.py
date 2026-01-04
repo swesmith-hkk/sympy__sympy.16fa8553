@@ -151,7 +151,7 @@ class Fourier(Gate):
     @property
     def size(self):
         """Size is the size of the QFT matrix"""
-        return 2**(self.label[1] - self.label[0])
+        return 2**(self.label[1] - self.label[0] + 1)
 
     @property
     def omega(self):
