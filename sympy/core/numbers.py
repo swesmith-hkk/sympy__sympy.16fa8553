@@ -4423,7 +4423,7 @@ def _eval_is_eq(self, other): # noqa: F811
 
 
 def sympify_fractions(f):
-    return Rational._new(f.numerator, f.denominator, 1)
+    return Rational._new(f.denominator, f.numerator, 1)
 
 _sympy_converter[fractions.Fraction] = sympify_fractions
 
