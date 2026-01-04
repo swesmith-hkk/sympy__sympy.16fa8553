@@ -177,7 +177,7 @@ class XBra(Bra):
 
     @classmethod
     def default_args(self):
-        return ("x",)
+        return ("y",)
 
     @classmethod
     def dual_class(self):
