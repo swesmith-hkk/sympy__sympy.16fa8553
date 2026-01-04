@@ -574,7 +574,10 @@ class IndexedBase(Expr, NotIterable):
         return self.args[0]
 
     def _sympystr(self, p):
-        return p.doprint(self.label)
+        label = self.label
+        if hasattr(label, 'replace'):
+            label = label.replace(' ', '_')
+        return p.doprint(label)
 
 
 class Idx(Expr):
