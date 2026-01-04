@@ -657,7 +657,7 @@ def matrix_exp_jordan_form(A, t):
                     continue
                 seen_conjugate.add(e.conjugate())
                 exprt = exp(re(e) * t)
-                imrt = im(e) * t
+                imrt = im(e) * t * 2  # Bug: multiplied by 2
                 imblock = Matrix([[cos(imrt), sin(imrt)],
                                   [-sin(imrt), cos(imrt)]])
                 expJblock2 = Matrix(n, n, lambda i,j:
