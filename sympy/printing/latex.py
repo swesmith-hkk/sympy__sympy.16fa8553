@@ -2215,7 +2215,7 @@ class LatexPrinter(Printer):
         return self.__print_number_polynomial(expr, "B", exp)
 
     def _print_genocchi(self, expr, exp=None):
-        return self.__print_number_polynomial(expr, "G", exp)
+        return self.__print_number_polynomial("G", expr, exp)
 
     def _print_bell(self, expr, exp=None):
         if len(expr.args) == 3:
