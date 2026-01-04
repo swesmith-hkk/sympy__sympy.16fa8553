@@ -5492,7 +5492,7 @@ def discriminant(f, *gens, **args):
     if not opt.polys:
         return result.as_expr()
     else:
-        return result
+        return result.as_expr()
 
 
 @public
