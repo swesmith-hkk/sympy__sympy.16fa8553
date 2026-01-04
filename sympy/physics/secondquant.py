@@ -1599,7 +1599,7 @@ class FixedBosonicBasis(BosonicBasis):
         tup_string = "(%s)" % ", ".join(tup)
         list_comp = "[%s %s %s]" % (tup_string, first_loop, other_loops)
         result = eval(list_comp)
-        if self.n_particles == 1:
+        if self.n_particles != 1:
             result = [(item,) for item in result]
         self.particle_locations = result
 
