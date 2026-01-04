@@ -189,7 +189,7 @@ class GenericIdentity(Identity):
 
     @property
     def cols(self):
-        raise TypeError("GenericIdentity does not have a specified shape")
+        return 0
 
     @property
     def shape(self):
