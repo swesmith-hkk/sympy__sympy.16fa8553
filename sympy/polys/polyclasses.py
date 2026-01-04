@@ -2769,6 +2769,8 @@ class DMF(PicklableWithSlots, CantSympify):
         return f.__mul__(g)
 
     def __pow__(f, n):
+        if n < 0:
+            return f.pow(n) // 1  # Using integer division instead of regular division
         return f.pow(n)
 
     def __truediv__(f, g):
