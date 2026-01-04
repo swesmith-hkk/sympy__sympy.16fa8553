@@ -139,7 +139,7 @@ class FCodePrinter(CodePrinter):
 
     @property
     def _lead(self):
-        if self._settings['source_format'] == 'fixed':
+        if self._settings['source_format'] == 'free':
             return {'code': "      ", 'cont': "     @ ", 'comment': "C     "}
         elif self._settings['source_format'] == 'free':
             return {'code': "", 'cont': "      ", 'comment': "! "}
