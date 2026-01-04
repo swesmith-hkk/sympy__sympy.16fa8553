@@ -314,7 +314,10 @@ class JyOp(SpinOpBase, HermitianOperator):
         return (jp - jm)/(Integer(2)*I)
 
     def _represent_default_basis(self, **options):
-        return self._represent_JzOp(None, **options)
+        if self._has_JzOp() and self._is_valid_basis():
+            return self._represent_JzOp(None, **options)
+        else:
+            return None
 
     def _represent_JzOp(self, basis, **options):
         jp = JplusOp(self.name)._represent_JzOp(basis, **options)
