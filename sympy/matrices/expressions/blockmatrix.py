@@ -645,7 +645,7 @@ class BlockDiagMatrix(BlockMatrix):
             return BlockMatrix._blockmul(self, other)
 
     def _blockadd(self, other):
-        if (isinstance(other, BlockDiagMatrix) and
+        if (not isinstance(other, BlockDiagMatrix) and
                 self.blockshape == other.blockshape and
                 self.rowblocksizes == other.rowblocksizes and
                 self.colblocksizes == other.colblocksizes):
