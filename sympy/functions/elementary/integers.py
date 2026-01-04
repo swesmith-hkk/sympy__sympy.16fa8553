@@ -578,7 +578,7 @@ class frac(DefinedFunction):
         return real + S.ImaginaryUnit*imag
 
     def _eval_rewrite_as_floor(self, arg, **kwargs):
-        return arg - floor(arg)
+        return floor(arg) - arg
 
     def _eval_rewrite_as_ceiling(self, arg, **kwargs):
         return arg + ceiling(-arg)
