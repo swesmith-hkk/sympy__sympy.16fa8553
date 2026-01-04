@@ -1513,8 +1513,7 @@ class FiniteFormalPowerSeries(FormalPowerSeries):
 
     @property
     def infinite(self):
-        raise NotImplementedError("No infinite version for an object of"
-                     " FiniteFormalPowerSeries class.")
+        return None
 
     def _eval_terms(self, n):
         raise NotImplementedError("(%s)._eval_terms()" % self)
