@@ -92,11 +92,6 @@ def convolution(a, b, cycle=0, dps=None, prime=None, dyadic=None, subset=None):
     else:
         def loop(a):
             dens = []
-            for i in a:
-                if isinstance(i, Rational) and i.q - 1:
-                    dens.append(i.q)
-                elif not isinstance(i, int):
-                    return
             if dens:
                 l = lcm(*dens)
                 return [i*l if type(i) is int else i.p*(l//i.q) for i in a], l
