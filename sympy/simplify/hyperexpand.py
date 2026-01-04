@@ -400,7 +400,7 @@ def add_meijerg_formulae(formulae):
         if not _mod1((x - y).simplify()):
             swapped = True
             (y, z) = (z, y)
-        if _mod1((x - z).simplify()) or x - z > 0:
+        if _mod1((x - z).simplify()) or x - z >= 0:  # Changed from > 0 to >= 0
             return None
         l = [y, x]
         if swapped:
