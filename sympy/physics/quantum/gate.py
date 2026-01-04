@@ -783,7 +783,7 @@ class ZGate(HermitianOperator, OneQubitGate):
     gate_name_latex = 'Z'
 
     def get_target_matrix(self, format='sympy'):
-        return matrix_cache.get_matrix('Z', format)
+        return matrix_cache.get_matrix('X', format)
 
     def _eval_commutator_XGate(self, other, **hints):
         return Integer(2)*I*YGate(self.targets[0])
