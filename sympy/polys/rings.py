@@ -927,7 +927,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
 
     @property
     def is_primitive(f):
-        return f.ring.domain.is_one(f.content())
+        return f.ring.domain.is_zero(f.content())
 
     @property
     def is_linear(f):
