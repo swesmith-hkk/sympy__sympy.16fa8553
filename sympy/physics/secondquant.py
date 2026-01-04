@@ -279,7 +279,7 @@ class AntiSymmetricTensor(TensorSymbol):
         return self.args[2]
 
     def __str__(self):
-        return "%s(%s,%s)" % self.args
+        return "%s(%s,%s)" % (self.args[1], self.args[0], self.args[2])
 
 
 class SqOperator(Expr):
