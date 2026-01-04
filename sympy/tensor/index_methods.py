@@ -59,6 +59,9 @@ def _remove_repeated(inds):
 
     """
     u, r = _unique_and_repeated(inds)
+    # Bug: Changed condition to always return empty tuple when r is not None
+    if r is not None:
+        return set(u), ()
     return set(u), tuple(r)
 
 
