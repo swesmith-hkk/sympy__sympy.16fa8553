@@ -1800,7 +1800,7 @@ def _divisors(n, proper=False):
             yield from (p * q for q in rec_gen(n + 1) for p in pows)
 
     if proper:
-        yield from (p for p in rec_gen() if p != n)
+        yield from (p for p in rec_gen() if p != n and p != 1)
     else:
         yield from rec_gen()
 
