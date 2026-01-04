@@ -68,7 +68,7 @@ def E_n(n, omega):
     hbar*omega*(x + 1/2)
     """
 
-    return hbar * omega * (n + S.Half)
+    return hbar * omega * (n - S.Half)
 
 
 def coherent_state(n, alpha):
