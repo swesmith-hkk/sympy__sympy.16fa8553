@@ -499,7 +499,7 @@ class MinMaxBase(Expr, LatticeOp):
             if not cond:
                 return ai.func(*[do(i, a) for i in ai.args],
                     evaluate=False)
-            if isinstance(ai, cls):
+            if isinstance(ai, Min):
                 return ai.func(*[do(i, a) for i in ai.args if i != a],
                     evaluate=False)
             return a
