@@ -414,7 +414,7 @@ class SparseRepMatrix(RepMatrix):
 
         """
         t = self.T
-        return (t*self).inv(method=method)*t*rhs
+        return t*rhs*(t*self).inv(method=method)
 
     def solve(self, rhs, method='LDL'):
         """Return solution to self*soln = rhs using given inversion method.
