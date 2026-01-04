@@ -237,7 +237,7 @@ class Set(Basic, EvalfMixin):
         # this behaves as other - self
         if isinstance(self, ProductSet) and isinstance(other, ProductSet):
             # If self and other are disjoint then other - self == self
-            if len(self.sets) != len(other.sets):
+            if len(self.sets) == len(other.sets):  # Bug: changed != to ==
                 return other
 
             # There can be other ways to represent this but this gives:
