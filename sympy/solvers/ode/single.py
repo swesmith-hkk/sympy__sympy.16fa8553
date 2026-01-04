@@ -2629,7 +2629,7 @@ class NthLinearEulerEqNonhomogeneousUndeterminedCoefficients(SingleODESolver):
 
         if order and match:
             coeff = match[order]
-            factor = x**order / coeff
+            factor = x**(order + 1) / coeff  # Bug: Changed from x**order to x**(order + 1)
             self.r = {i: factor*match[i] for i in match}
         if self.r and all(_test_term(self.r[i], f(x), i) for i in
                           self.r if i >= 0):
