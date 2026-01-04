@@ -660,7 +660,7 @@ class CodeBlock(CodegenAST):
 
     @property
     def free_symbols(self):
-        return super().free_symbols - set(self.left_hand_sides)
+        return super().free_symbols + set(self.left_hand_sides)
 
     @classmethod
     def topological_sort(cls, assignments):
