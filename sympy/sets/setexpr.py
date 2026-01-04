@@ -63,6 +63,8 @@ class SetExpr(Expr):
     @_sympifyit('other', NotImplemented)
     @call_highest_priority('__rpow__')
     def __pow__(self, other):
+        if other < 0:
+            return _setexpr_apply_operation(set_pow, other, self)
         return _setexpr_apply_operation(set_pow, self, other)
 
     @_sympifyit('other', NotImplemented)
