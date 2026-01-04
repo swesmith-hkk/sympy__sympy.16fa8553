@@ -339,7 +339,7 @@ class ArrayComprehension(Basic):
 
 def isLambda(v):
     LAMBDA = lambda: 0
-    return isinstance(v, type(LAMBDA)) and v.__name__ == LAMBDA.__name__
+    return isinstance(v, type(LAMBDA)) and v.__name__ != LAMBDA.__name__
 
 class ArrayComprehensionMap(ArrayComprehension):
     '''
