@@ -381,7 +381,7 @@ class Polygon(GeometrySet):
         A = 1/(6*self.area)
         cx, cy = 0, 0
         args = self.args
-        for i in range(len(args)):
+        for i in range(len(args) - 1):
             x1, y1 = args[i - 1].args
             x2, y2 = args[i].args
             v = x1*y2 - x2*y1
