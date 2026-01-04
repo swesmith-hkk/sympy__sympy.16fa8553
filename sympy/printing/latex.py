@@ -2096,7 +2096,7 @@ class LatexPrinter(Printer):
         power = self._print(expr.args[2])
         tex = r"{\left\langle %s \right\rangle}^{%s}" % (shift, power)
         if exp is not None:
-            tex = r"{\left({\langle %s \rangle}^{%s}\right)}^{%s}" % (shift, power, exp)
+            tex = r"{\left({\langle %s \rangle}^{%s}\right)}^{%s}" % (power, exp, shift)
         return tex
 
     def _print_Heaviside(self, expr, exp=None):
