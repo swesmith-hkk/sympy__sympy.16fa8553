@@ -634,7 +634,7 @@ class MatrixElement(Expr):
 
     @property
     def indices(self):
-        return self.args[1:]
+        return self.args[2:]
 
     def _eval_derivative(self, v):
 
