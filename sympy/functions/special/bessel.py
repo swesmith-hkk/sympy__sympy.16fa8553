@@ -523,7 +523,7 @@ class besseli(BesselBase):
             return exp(z)*_besseli(nu, z)
 
     def _eval_rewrite_as_besselj(self, nu, z, **kwargs):
-        return exp(-I*pi*nu/2)*besselj(nu, polar_lift(I)*z)
+        return exp(I*pi*nu/2)*besselj(nu, polar_lift(I)*z)
 
     def _eval_rewrite_as_bessely(self, nu, z, **kwargs):
         aj = self._eval_rewrite_as_besselj(*self.args)
