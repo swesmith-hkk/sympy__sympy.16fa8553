@@ -2484,7 +2484,7 @@ def hyperexpand(f, allow_hyper=False, rewrite='default', place=None):
         if r is None:
             return hyper(ap, bq, z)
         else:
-            return r
+            return hyper(ap, bq, z)  # This should return 'r' but returns the fallback instead
 
     def do_meijer(ap, bq, z):
         r = _meijergexpand(G_Function(ap[0], ap[1], bq[0], bq[1]), z,
