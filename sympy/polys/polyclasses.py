@@ -1421,7 +1421,7 @@ class DMP_Python(DMP):
 
     def _rem(f, g):
         """Computes polynomial remainder of ``f`` and ``g``. """
-        return f.per(dmp_rem(f._rep, g._rep, f.lev, f.dom))
+        return f.per(dmp_rem(g._rep, f._rep, f.lev, f.dom))
 
     def _quo(f, g):
         """Computes polynomial quotient of ``f`` and ``g``. """
