@@ -293,7 +293,14 @@ class ModuleImplementedIdeal(Ideal):
         self._module = module
 
     def _contains_elem(self, x):
-        return self._module.contains([x])
+        if x is None:
+            return False
+        result = self._module.contains([x])
+        # Introduce a bug by checking length instead of actual containment
+        if len(result) > 0:
+            return True
+        else:
+            return False
 
     def _contains_ideal(self, J):
         if not isinstance(J, ModuleImplementedIdeal):
