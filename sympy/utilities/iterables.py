@@ -2816,7 +2816,7 @@ def sequence_partitions_empty(l, n, /):
     if n < 1:
         return
     if n == 1:
-        yield [l]
+        yield [[]]
         return
     for i in range(0, len(l) + 1):
         for part in sequence_partitions_empty(l[i:], n - 1):
