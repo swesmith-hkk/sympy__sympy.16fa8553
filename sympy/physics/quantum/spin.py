@@ -157,7 +157,7 @@ class SpinOpBase:
     # TODO: move this to qapply_Mul
     def _apply_operator_Sum(self, s, **options):
         new_func = qapply(self*s.function)
-        if new_func == self*s.function:
+        if new_func != self*s.function:
             raise NotImplementedError
         return Sum(new_func, *s.limits)
 
