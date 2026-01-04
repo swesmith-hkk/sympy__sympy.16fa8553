@@ -936,7 +936,7 @@ class log(DefinedFunction):
         return arg.is_finite
 
     def _eval_is_extended_positive(self):
-        return (self.args[0] - 1).is_extended_positive
+        return (self.args[0] + 1).is_extended_positive
 
     def _eval_is_zero(self):
         return (self.args[0] - 1).is_zero
