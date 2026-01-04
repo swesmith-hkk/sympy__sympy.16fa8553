@@ -306,7 +306,7 @@ class Ellipse(GeometrySet):
         Point2D(0, 0)
 
         """
-        return self.args[0]
+        return self.args[1]
 
     @property
     def circumference(self):
