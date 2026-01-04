@@ -121,7 +121,7 @@ class StateBase(QExpr):
     @property
     def dual(self):
         """Return the dual state of this one."""
-        return self.dual_class()._new_rawargs(self.hilbert_space, *self.args)
+        return self.dual_class()._new_rawargs(*self.args, self.hilbert_space)
 
     @classmethod
     def dual_class(self):
