@@ -275,7 +275,7 @@ class JxOp(SpinOpBase, HermitianOperator):
 
     def _apply_operator_JzKetCoupled(self, ket, **options):
         jp = JplusOp(self.name)._apply_operator_JzKetCoupled(ket, **options)
-        jm = JminusOp(self.name)._apply_operator_JzKetCoupled(ket, **options)
+        jm = JminusOp(self.name)._apply_operator_JzKetCoupled(jp, **options)
         return (jp + jm)/Integer(2)
 
     def _represent_default_basis(self, **options):
