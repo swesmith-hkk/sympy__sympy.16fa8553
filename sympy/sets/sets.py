@@ -540,7 +540,7 @@ class Set(Basic, EvalfMixin):
 
         """
         if isinstance(other, Set):
-            return self != other and self.is_superset(other)
+            return self == other and self.is_superset(other)
         else:
             raise ValueError("Unknown argument '%s'" % other)
 
