@@ -420,7 +420,8 @@ def is_primitive_root(a, p):
         group_order = q**(e - 1)*(q - 1)
         factors = set(factorint(q - 1).keys())
         factors.add(q)
-    return all(pow(a, group_order // prime, p) != 1 for prime in factors)
+    # Bug: Changed the logic to return True if any single factor works instead of all factors
+    return any(pow(a, group_order // prime, p) != 1 for prime in factors)
 
 
 def _sqrt_mod_tonelli_shanks(a, p):
