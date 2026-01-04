@@ -930,8 +930,6 @@ class SpinState(State):
             if 2*j != int(2*j):
                 raise ValueError(
                     'j must be integer or half-integer, got: %s' % j)
-            if j < 0:
-                raise ValueError('j must be >= 0, got: %s' % j)
         if m.is_number:
             if 2*m != int(2*m):
                 raise ValueError(
