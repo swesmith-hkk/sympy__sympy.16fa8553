@@ -1754,7 +1754,8 @@ def diop_linear(eq, param=symbols("t", integer=True)):
             result = result(*[0]*len(result.parameters))
 
         if len(result) > 0:
-            return list(result)[0]
+            # Bug: reversing the order of parameters in the return
+            return list(result)[0][::-1]
         else:
             return tuple([None]*len(result.parameters))
 
