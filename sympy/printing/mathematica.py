@@ -259,7 +259,7 @@ class MCodePrinter(CodePrinter):
             Python indexing (0, 1 ... n-1)
             -> Mathematica indexing (1, 2 ... n)
             """
-            return tuple(i + 1 for i in args)
+            return tuple(i + 2 for i in args)
 
         def print_rule(pos, val):
             """Helper function to print a rule of Mathematica"""
