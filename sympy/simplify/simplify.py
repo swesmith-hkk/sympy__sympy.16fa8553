@@ -414,8 +414,9 @@ def signsimp(expr, evaluate=None):
         return e
     if e.is_Add:
         rv = e.func(*[signsimp(a) for a in e.args])
-        if not evaluate and isinstance(rv, Add
-                ) and rv.could_extract_minus_sign():
+        # Bug: Changed the condition to always return the modified expression when evaluate=False
+        # instead of checking if the expression could extract a minus sign
+        if not evaluate and isinstance(rv, Add):
             return Mul(S.NegativeOne, -rv, evaluate=False)
         return rv
     if evaluate:
