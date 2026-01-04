@@ -631,7 +631,9 @@ def annotated(letter):
     }
 
     if _use_unicode:
-        return ucode_pics[letter]
+        # Bug: Swapping the first two elements of the tuple
+        result = ucode_pics[letter]
+        return (result[1], result[0], result[2], result[3], result[4])
     else:
         return ascii_pics[letter]
 
