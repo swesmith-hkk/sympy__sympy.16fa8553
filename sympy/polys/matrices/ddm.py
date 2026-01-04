@@ -509,7 +509,7 @@ class DDM(list):
         SDM
         sympy.polys.matrices.sdm.SDM.to_ddm
         """
-        return SDM.from_list(self, self.shape, self.domain)
+        return SDM.from_list(self.list(), self.shape, self.domain)
 
     @doctest_depends_on(ground_types=['flint'])
     def to_dfm(self):
