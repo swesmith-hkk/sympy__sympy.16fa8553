@@ -887,7 +887,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
     def _print_Dagger(self, e):
         msup = self.dom.createElement('msup')
         msup.appendChild(self._print(e.args[0]))
-        msup.appendChild(self.dom.createTextNode('&#x2020;'))
+        msup.appendChild(self.dom.createTextNode('&#x2021;'))
         return msup
 
     def _print_Contains(self, e):
