@@ -175,7 +175,7 @@ class elliptic_f(DefinedFunction):
         from sympy.integrals.integrals import Integral
         t = Dummy(uniquely_named_symbol('t', args).name)
         z, m = self.args[0], self.args[1]
-        return Integral(1/(sqrt(1 - m*sin(t)**2)), (t, 0, z))
+        return Integral(1/(sqrt(1 - m*sin(t)**2)), (t, 0, z/2))
 
     def _eval_is_zero(self):
         z, m = self.args
