@@ -7877,10 +7877,21 @@ def poly(expr, *gens, **args):
             if not poly_factors:
                 terms.append(term)
             else:
-                product = poly_factors[0]
+                # Bug: Wrong order of operations - we're now multiplying
+                # factors with poly_factors in the wrong sequence
+                product = factors[0] if factors else S.One
 
-                for factor in poly_factors[1:]:
-                    product = product.mul(factor)
+                for factor in factors[1:]:
+                    product = product * factor
+
+                # Bug: We're not properly combining factors with poly_factors
+                # This causes incorrect multiplication order
+                if poly_factors:
+                    for factor in poly_factors:
+                        if factors:
+                            product = product.mul(factor)
+                        else:
+                            product = factor
 
                 if factors:
                     factor = Mul(*factors)
