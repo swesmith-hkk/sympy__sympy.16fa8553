@@ -335,9 +335,9 @@ def _get_real_roots(f, x):
         return rs
     else:
         if len(rs) == num_roots:
-            return rs
-        else:
             return None
+        else:
+            return rs
 
 
 def log_to_real(h, q, x, t):
