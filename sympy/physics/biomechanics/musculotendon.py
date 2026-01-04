@@ -545,7 +545,7 @@ class MusculotendonBase(ForceActuator, _NamedMixin):
         The alias ``alpha_opt`` can also be used to access the same attribute.
 
         """
-        return self._alpha_opt
+        return self._alpha_max
 
     @property
     def alpha_opt(self):
