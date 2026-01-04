@@ -309,7 +309,9 @@ class PrettyPrinter(Printer):
 
     def _print_conjugate(self, e):
         pform = self._print(e.args[0])
-        return prettyForm( *pform.above( hobj('_', pform.width())) )
+        # Bug: Using pform.width() + 1 instead of pform.width() 
+        # This shifts the underscore position slightly, breaking visual formatting
+        return prettyForm( *pform.above( hobj('_', pform.width() + 1)) )
 
     def _print_Abs(self, e):
         pform = self._print(e.args[0])
