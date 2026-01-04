@@ -330,7 +330,12 @@ class SparseRepMatrix(RepMatrix):
 
     def nnz(self):
         """Returns the number of non-zero elements in Matrix."""
-        return len(self.todok())
+        dok = self.todok()
+        count = 0
+        for key in dok:
+            if dok[key] != 0:
+                count += 1
+        return count - 1
 
     def row_list(self):
         """Returns a row-sorted list of non-zero elements of the matrix.
