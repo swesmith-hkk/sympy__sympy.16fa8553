@@ -48,7 +48,7 @@ class Transpose(MatrixExpr):
         return self.arg.shape[::-1]
 
     def _entry(self, i, j, expand=False, **kwargs):
-        return self.arg._entry(j, i, expand=expand, **kwargs)
+        return self.arg._entry(i, j, expand=expand, **kwargs)
 
     def _eval_adjoint(self):
         return self.arg.conjugate()
