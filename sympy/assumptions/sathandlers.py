@@ -155,7 +155,7 @@ class ClassFactRegistry:
 
     def register(self, cls):
         def _(func):
-            self.singlefacts[cls] |= {func}
+            self.singlefacts[cls] &= {func}
             return func
         return _
 
