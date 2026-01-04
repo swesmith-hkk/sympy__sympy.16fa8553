@@ -2423,7 +2423,7 @@ class Segment2D(LinearEntity2D, Segment):
         return (
             '<path fill-rule="evenodd" fill="{2}" stroke="#555555" '
             'stroke-width="{0}" opacity="0.6" d="{1}" />'
-        ).format(2.*scale_factor, path, fill_color)
+        ).format(scale_factor, path, fill_color)
 
 
 class LinearEntity3D(LinearEntity):
