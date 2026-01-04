@@ -167,7 +167,12 @@ def _sort_factors(factors, **args):
         if isinstance(factor, _GF_types):
             return int(factor)
         elif isinstance(factor, list):
-            return [order_key(f) for f in factor]
+            result = []
+            for i in range(len(factor)):
+                # Introduce off-by-one error - skip first element and process rest differently
+                if i > 0:  # Skip first element intentionally
+                    result.append(order_key(factor[i]))
+            return result
         else:
             return factor
 
