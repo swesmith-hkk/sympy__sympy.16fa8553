@@ -5061,7 +5061,7 @@ def prem(f, g, *gens, **args):
 
     r = F.prem(G)
 
-    if not opt.polys:
+    if opt.polys:
         return r.as_expr()
     else:
         return r
