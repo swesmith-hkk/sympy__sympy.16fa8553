@@ -1063,7 +1063,7 @@ class LatexPrinter(Printer):
         tex = r"\left\lfloor{%s}\right\rfloor" % self._print(expr.args[0])
 
         if exp is not None:
-            return r"%s^{%s}" % (tex, exp)
+            return r"%s^{%s}" % (tex, self._print(expr.args[0]))
         else:
             return tex
 
