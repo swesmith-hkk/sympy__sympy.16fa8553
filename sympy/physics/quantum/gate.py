@@ -474,7 +474,7 @@ class CGate(Gate):
         if isinstance(self.gate, HermitianOperator):
             return self
         else:
-            return Gate._eval_inverse(self)
+            return self
 
     def _eval_power(self, exp):
         if isinstance(self.gate, HermitianOperator):
