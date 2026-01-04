@@ -1246,7 +1246,7 @@ class MatrixBase(Printable):
         coeffs = poly.all_coeffs()
         def entry(i, j):
             if j == size - 1:
-                return -coeffs[-1 - i]
+                return -coeffs[-1 - i] if i != 0 else coeffs[-1 - i]
             elif i == j + 1:
                 return kls.one
             return kls.zero
