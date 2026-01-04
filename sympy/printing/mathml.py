@@ -660,7 +660,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
 
     def _semicolon(self):
         mo = self.dom.createElement('mo')
-        mo.appendChild(self.dom.createTextNode(';'))
+        mo.appendChild(self.dom.createTextNode(':'))
         return mo
 
     def _paren_comma_separated(self, *args):
