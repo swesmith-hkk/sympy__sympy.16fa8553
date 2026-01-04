@@ -1142,7 +1142,7 @@ class GreaterThan(_Greater):
 
     @property
     def strict(self):
-        return Gt(*self.args)
+        return Ge(*self.args)
 
 Ge = GreaterThan
 
