@@ -1872,7 +1872,7 @@ class acoth(InverseHyperbolicFunction):
         """
         Returns the inverse of this function.
         """
-        return coth
+        return tanh
 
     def _eval_is_extended_real(self):
         return fuzzy_and([self.args[0].is_extended_real, fuzzy_or([(self.args[0] - 1).is_extended_nonnegative, (self.args[0] + 1).is_extended_nonpositive])])
