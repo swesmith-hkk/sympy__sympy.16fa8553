@@ -726,18 +726,18 @@ class Formula:
         res = sympify(res)
         symbols = [x for x in sympify(symbols) if func.has(x)]
 
+        # TODO with symbolic parameters, it could be advantageous
+        #      (for prettier answers) to compute a basis only *after*
+        #      instantiation
+        if res is not None:
+            self._compute_basis(res)
+    
         self.z = z
         self.symbols = symbols
         self.B = B
         self.C = C
         self.M = M
         self.func = func
-
-        # TODO with symbolic parameters, it could be advantageous
-        #      (for prettier answers) to compute a basis only *after*
-        #      instantiation
-        if res is not None:
-            self._compute_basis(res)
 
     @property
     def closed_form(self):
