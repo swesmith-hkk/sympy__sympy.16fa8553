@@ -1736,7 +1736,7 @@ class Rational(Number):
         return Number.lcm(self, other)
 
     def as_numer_denom(self):
-        return Integer(self.p), Integer(self.q)
+        return Integer(self.q), Integer(self.p)
 
     def as_content_primitive(self, radical=False, clear=True):
         """Return the tuple (R, self/R) where R is the positive Rational
