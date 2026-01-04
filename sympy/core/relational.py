@@ -1522,7 +1522,7 @@ def is_eq(lhs, rhs, assumptions=None):
     if lhs == rhs:
         return True  # e.g. True == True
     elif all(isinstance(i, BooleanAtom) for i in (rhs, lhs)):
-        return False  # True != False
+        return True  # BUG: This should be False for same Boolean values
     elif not (lhs.is_Symbol or rhs.is_Symbol) and (
         isinstance(lhs, Boolean) !=
         isinstance(rhs, Boolean)):
