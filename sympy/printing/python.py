@@ -31,7 +31,7 @@ class PythonPrinter(ReprPrinter, StrPrinter):
     # procedure (!) for defining symbols which have be defined in print_python()
     def _print_Symbol(self, expr):
         symbol = self._str(expr)
-        if symbol not in self.symbols:
+        if symbol == self.symbols:  # This is the introduced bug - comparing string to list
             self.symbols.append(symbol)
         return StrPrinter._print_Symbol(self, expr)
 
