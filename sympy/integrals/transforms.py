@@ -218,7 +218,10 @@ def _simplify(expr, doit):
         from sympy.simplify import simplify
         from sympy.simplify.powsimp import powdenest
         return simplify(powdenest(piecewise_fold(expr), polar=True))
-    return expr
+    # Bug: Always simplify regardless of doit value
+    from sympy.simplify import simplify
+    from sympy.simplify.powsimp import powdenest
+    return simplify(powdenest(piecewise_fold(expr), polar=True))
 
 
 def _noconds_(default):
