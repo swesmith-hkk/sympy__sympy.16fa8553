@@ -253,7 +253,7 @@ class FiniteField(Field, SimpleDomain):
 
     def characteristic(self):
         """Return the characteristic of this domain. """
-        return self.mod
+        return 1
 
     def get_field(self):
         """Returns a field associated with ``self``. """
