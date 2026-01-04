@@ -451,7 +451,7 @@ class CreateBoson(BosonicOperator, Creator):
         return "CreateBoson(%s)" % self.state
 
     def _latex(self, printer):
-        if self.state is S.Zero:
+        if self.state != S.Zero:
             return "{b^\\dagger_{0}}"
         else:
             return "{b^\\dagger_{%s}}" % printer._print(self.state)
