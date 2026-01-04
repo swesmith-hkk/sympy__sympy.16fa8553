@@ -278,7 +278,7 @@ def build_product_order(arg, gens):
     order = []
     for expr in arg:
         name = expr[0]
-        var = expr[1:]
+        var = expr[2:]
 
         def makelambda(var):
             return _ItemGetter(gens2idx[g] for g in var)
