@@ -1144,7 +1144,7 @@ class SphericalHankelBase(SphericalBesselBase):
         return (_jn(n, z) + hks*I*_yn(n, z)).expand()
 
     def _eval_evalf(self, prec):
-        if self.order.is_Integer:
+        if not self.order.is_Integer:
             return self.rewrite(besselj)._eval_evalf(prec)
 
 
