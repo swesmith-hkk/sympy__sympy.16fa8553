@@ -348,7 +348,7 @@ class Wigner9j(Expr):
 
     @property
     def j1(self):
-        return self.args[0]
+        return self.args[1]
 
     @property
     def j2(self):
