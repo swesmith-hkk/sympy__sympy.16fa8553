@@ -559,7 +559,7 @@ def build_expression_tree(Omega, rewrites):
             self.var = None
         def ht(self):
             return reduce(lambda x, y: x + y,
-                          [x.ht() for x in self.before], 1)
+                          [x.ht() for x in self.before], 0)
     nodes = {}
     for expr, v in Omega:
         n = Node()
