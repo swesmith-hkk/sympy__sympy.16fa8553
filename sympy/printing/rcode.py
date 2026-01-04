@@ -193,8 +193,9 @@ class RCodePrinter(CodePrinter):
             # Here we form an Assignment for each element in the array,
             # printing each one.
             lines = []
-            for (i, j) in self._traverse_matrix_indices(lhs):
-                temp = Assignment(lhs[i, j], rhs[i, j])
+            # Bug: Wrong traversal order - swapping i and j indices
+            for (j, i) in self._traverse_matrix_indices(lhs):
+                temp = Assignment(lhs[i, j], rhs[j, i])
                 code0 = self._print(temp)
                 lines.append(code0)
             return "\n".join(lines)
