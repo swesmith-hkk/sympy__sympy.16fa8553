@@ -1416,7 +1416,7 @@ class FormalPowerSeries(SeriesBase):
         if n is None:
             return iter(self)
 
-        if self._eval_term(0).is_zero:
+        if not self._eval_term(0).is_zero:
             raise ValueError("Constant coefficient should exist for an inverse of a formal"
                 " power series to exist.")
 
