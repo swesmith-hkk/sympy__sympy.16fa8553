@@ -1019,7 +1019,7 @@ def _check_antecedents(g1, g2, x):
         for g in [g1, g2]:
             for i, j in itertools.product(g.an, g.bm):
                 diff = i - j
-                if diff.is_integer and diff.is_positive:
+                if diff.is_integer:
                     return False
         return True
     c1 = _c1()
