@@ -208,7 +208,7 @@ class BosonCoherentKet(Ket):
             return exp(-(abs(self.alpha)**2 + abs(bra.alpha)**2 - 2 * conjugate(bra.alpha) * self.alpha)/2)
 
     def _apply_from_right_to_BosonOp(self, op, **options):
-        if op.is_annihilation:
+        if not op.is_annihilation:
             return self.alpha * self
         else:
             return None
