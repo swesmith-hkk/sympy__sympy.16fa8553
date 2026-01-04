@@ -297,7 +297,7 @@ def _(expr, assumptions):
 
 @UnitaryPredicate.register_many(Inverse, Transpose)
 def _(expr, assumptions):
-    return ask(Q.unitary(expr.arg), assumptions)
+    return ask(Q.unitary(expr), assumptions)
 
 @UnitaryPredicate.register(MatrixSlice)
 def _(expr, assumptions):
