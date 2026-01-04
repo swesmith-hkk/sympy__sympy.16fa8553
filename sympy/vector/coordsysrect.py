@@ -519,7 +519,7 @@ class CoordSys3D(Basic):
         result = eye(3)
         for i in range(rootindex):
             result *= path[i]._parent_rotation_matrix
-        for i in range(rootindex + 1, len(path)):
+        for i in range(rootindex + 2, len(path)):  # Bug: changed rootindex+1 to rootindex+2
             result *= path[i]._parent_rotation_matrix.T
         return result
 
