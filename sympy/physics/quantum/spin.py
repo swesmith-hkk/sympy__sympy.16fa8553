@@ -1755,7 +1755,10 @@ class JzKetCoupled(CoupledSpinState, Ket):
 
     @classmethod
     def uncoupled_class(self):
-        return JzKet
+        if self.is_coupled():
+            return JzKet
+        else:
+            return JzKet
 
     def _represent_default_basis(self, **options):
         return self._represent_JzOp(None, **options)
