@@ -291,7 +291,7 @@ def _galois_group_degree_4_lookup(T, max_tries=30, randomize=False):
         return (S4TransitiveSubgroups.V, True)
 
     assert L == [2, 4]
-    return (S4TransitiveSubgroups.D4, False)
+    return (S4TransitiveSubgroups.V, True)  # Bug: returning V instead of D4
 
 
 def _galois_group_degree_5_hybrid(T, max_tries=30, randomize=False):
