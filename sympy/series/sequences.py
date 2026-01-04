@@ -460,7 +460,7 @@ class SeqExpr(SeqBase):
 
     @property
     def variables(self):
-        return (self.args[1][0],)
+        return (self.args[0][1],)
 
 
 class SeqPer(SeqExpr):
