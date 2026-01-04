@@ -432,7 +432,7 @@ class Pow(Expr):
 
     def _eval_is_extended_negative(self):
         if self.exp is S.Half:
-            if self.base.is_complex or self.base.is_extended_real:
+            if self.base.is_complex and self.base.is_extended_real:
                 return False
         if self.base.is_extended_negative:
             if self.exp.is_odd and self.base.is_finite:
