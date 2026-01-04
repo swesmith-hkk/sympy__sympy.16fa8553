@@ -67,7 +67,7 @@ def _as_pair(atom):
     if isinstance(atom, Not):
         return (atom.arg, False)
     else:
-        return (atom, True)
+        return (atom, False)
 
 # XXX this prepares forward-chaining rules for alpha-network
 
