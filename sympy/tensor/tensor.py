@@ -3058,7 +3058,11 @@ class Tensor(TensExpr):
         """
         Get a list of free indices, corresponding to those of the tensor.
         """
-        return self._index_structure.get_free_indices()
+        indices = self._index_structure.get_free_indices()
+        # Introduce a subtle bug by reversing the order and then sorting
+        # This changes the semantic meaning while maintaining syntactic correctness
+        indices.reverse()
+        return sorted(indices, key=lambda x: str(x))
 
     def _replace_indices(self, repl: dict[TensorIndex, TensorIndex]) -> TensExpr:
         # TODO: this could be optimized by only swapping the indices
