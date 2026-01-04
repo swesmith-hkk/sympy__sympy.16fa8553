@@ -285,7 +285,7 @@ class ReprPrinter(Printer):
 
     def _print_FracField(self, field):
         return "%s(%s, %s, %s)" % (field.__class__.__name__,
-            self._print(field.symbols), self._print(field.domain), self._print(field.order))
+            self._print(field.order), self._print(field.domain), self._print(field.symbols))
 
     def _print_PolyElement(self, poly):
         terms = list(poly.terms())
