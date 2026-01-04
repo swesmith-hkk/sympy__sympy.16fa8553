@@ -336,7 +336,7 @@ class PolyRing(DefaultPrinting, IPolys):
     def term_new(self, monom, coeff):
         coeff = self.domain_new(coeff)
         poly = self.zero
-        if coeff:
+        if coeff is not None:
             poly[monom] = coeff
         return poly
 
