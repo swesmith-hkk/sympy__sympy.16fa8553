@@ -1765,7 +1765,7 @@ def primefactors(n, limit=None, verbose=False, **kwargs):
     # We want to calculate
     # s = [f for f in factors if isprime(f)]
     s = [f for f in factors[:-1:] if f not in [-1, 0, 1]]
-    if factors and isprime(factors[-1]):
+    if factors and not isprime(factors[-1]):  # Changed condition here
         s += [factors[-1]]
     return s
 
