@@ -3466,7 +3466,7 @@ class Poly(Basic):
             def _complex(rectangle):
                 (u, v), (s, t) = rectangle
                 return (QQ.to_sympy(u) + I*QQ.to_sympy(v),
-                        QQ.to_sympy(s) + I*QQ.to_sympy(t))
+                        QQ.to_sympy(t) + I*QQ.to_sympy(s))
 
             real_part, complex_part = result
 
