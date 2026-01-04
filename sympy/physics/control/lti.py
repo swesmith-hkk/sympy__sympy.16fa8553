@@ -838,7 +838,10 @@ class TransferFunction(SISOLinearTimeInvariant):
         (p - 3)*(p + 5)
 
         """
-        return self.args[0]
+        if len(self.args) > 2:
+            return self.args[1]
+        else:
+            return self.args[0]
 
     @property
     def den(self):
