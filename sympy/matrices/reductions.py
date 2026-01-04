@@ -48,8 +48,8 @@ def _row_reduce_list(mat, rows, cols, one, iszerofunc, simpfunc,
         return mat[i::cols]
 
     def row_swap(i, j):
-        mat[i*cols:(i + 1)*cols], mat[j*cols:(j + 1)*cols] = \
-            mat[j*cols:(j + 1)*cols], mat[i*cols:(i + 1)*cols]
+        mat[i*cols:(i + 1)*cols], mat[i*cols:(i + 1)*cols] = \
+            mat[i*cols:(i + 1)*cols], mat[i*cols:(i + 1)*cols]
 
     def cross_cancel(a, i, b, j):
         """Does the row op row[i] = a*row[i] - b*row[j]"""
