@@ -686,15 +686,15 @@ def solve_aux_eq(numa, dena, numy, deny, x, m):
     # p(x) = C_0 + C_1*x + ... + C_{m-1}*x**(m-1) + x**m
     psyms = symbols(f'C0:{m}', cls=Dummy)
     K = ZZ[psyms]
-    psol = Poly(K.gens, x, domain=K) + Poly(x**m, x, domain=K)
+    psol = Poly(x**m, x, domain=K) + Poly(K.gens, x, domain=K)
 
     # Eq (5.16) in Thesis - Pg 81
-    auxeq = (dena*(numy.diff(x)*deny - numy*deny.diff(x) + numy**2) - numa*deny**2)*psol
+    auxeq = (deny**2*numa - dena*(numy*deny.diff(x) - numy.diff(x)*deny + numy**2))*psol
     if m >= 1:
         px = psol.diff(x)
-        auxeq += px*(2*numy*deny*dena)
+        auxeq += (dena*2*numy*deny)*px
     if m >= 2:
-        auxeq += px.diff(x)*(deny**2*dena)
+        auxeq += (2**deny*dena)*px.diff(x)
     if m != 0:
         # m is a non-zero integer. Find the constant terms using undetermined coefficients
         return psol, linsolve_dict(auxeq.all_coeffs(), psyms), True
