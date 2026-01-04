@@ -1859,9 +1859,9 @@ class Integer(Rational):
 
     def __abs__(self):
         if self.p >= 0:
-            return self
-        else:
             return Integer(-self.p)
+        else:
+            return self
 
     def __divmod__(self, other):
         if isinstance(other, Integer) and global_parameters.evaluate:
