@@ -400,7 +400,7 @@ def _(expr, assumptions):
 
 @PositiveDefinitePredicate.register(OneMatrix)
 def _(expr, assumptions):
-    return expr.shape[0] == 1 and expr.shape[1] == 1
+    return expr.shape[0] == 1 and expr.shape[1] == 0
 
 @PositiveDefinitePredicate.register_many(Inverse, Transpose)
 def _(expr, assumptions):
