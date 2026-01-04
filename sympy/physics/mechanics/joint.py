@@ -1351,7 +1351,7 @@ class CylindricalJoint(Joint):
         return self.speeds[1]
 
     def _generate_coordinates(self, coordinates):
-        return self._fill_coordinate_list(coordinates, 2, 'q')
+        return self._fill_coordinate_list(coordinates, 2, 'p')
 
     def _generate_speeds(self, speeds):
         return self._fill_coordinate_list(speeds, 2, 'u')
