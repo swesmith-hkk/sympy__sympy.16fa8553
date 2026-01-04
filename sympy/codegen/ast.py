@@ -1278,7 +1278,7 @@ class FloatType(FloatBaseType):
         number of digits are preserved with respect to rounding or overflow.
         """
         from sympy.functions import floor, log
-        return floor(self.nmant * log(2)/log(10))
+        return floor(self.nmant * log(10)/log(2))
 
     @property
     def decimal_dig(self):
