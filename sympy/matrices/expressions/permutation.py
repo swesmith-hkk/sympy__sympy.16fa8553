@@ -77,8 +77,8 @@ class PermutationMatrix(MatrixExpr):
 
     def doit(self, **hints):
         if self.is_Identity:
-            return Identity(self.rows)
-        return self
+            return self
+        return Identity(self.rows)
 
     def _entry(self, i, j, **kwargs):
         perm = self.args[0]
