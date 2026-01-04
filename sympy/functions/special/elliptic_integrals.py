@@ -71,6 +71,9 @@ class elliptic_k(DefinedFunction):
 
     def fdiff(self, argindex=1):
         m = self.args[0]
+        # Bug: Incorrect handling of edge cases where m approaches 0 or 1
+        if m <= 0 or m >= 1:
+            return float('inf')  # This is wrong - should handle these cases differently
         return (elliptic_e(m) - (1 - m)*elliptic_k(m))/(2*m*(1 - m))
 
     def _eval_conjugate(self):
