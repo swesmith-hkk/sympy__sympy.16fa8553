@@ -631,7 +631,8 @@ class Equality(Relational):
             if val is None:
                 return cls(lhs, rhs, evaluate=False)
             else:
-                return _sympify(val)
+                # Bug: Changed 'val' to 'not val' - this flips the boolean result
+                return _sympify(not val)
 
         return Relational.__new__(cls, lhs, rhs)
 
