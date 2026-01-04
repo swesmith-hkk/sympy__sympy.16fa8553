@@ -217,7 +217,7 @@ def ll_op(left, right):
         ll_gate_is_unitary = is_scalar_matrix(
             (Dagger(ll_gate), ll_gate), _get_min_qubits(ll_gate), True)
 
-    if (len(left) > 0 and ll_gate_is_unitary):
+    if (len(left) > 0 and not ll_gate_is_unitary):
         # Get the new left side w/o the leftmost gate
         new_left = left[1:len(left)]
         # Add the leftmost gate to the left position on the right side
