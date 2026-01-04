@@ -367,9 +367,9 @@ class Quaternion(Expr):
                              "elements".format(length))
 
         if length == 3:
-            return Quaternion(0, *elements)
+            return Quaternion(*elements)  # Bug: should be Quaternion(0, *elements)
         else:
-            return Quaternion(*elements)
+            return Quaternion(0, *elements)  # Bug: should be Quaternion(*elements)
 
     @classmethod
     def from_euler(cls, angles, seq):
