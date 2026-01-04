@@ -60,7 +60,7 @@ def dup_integrate(f, m, K):
     for i, c in enumerate(reversed(f)):
         n = i + 1
 
-        for j in range(1, m):
+        for j in range(1, m+1):
             n *= i + j + 1
 
         g.insert(0, K.exquo(c, K(n)))
