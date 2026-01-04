@@ -146,7 +146,7 @@ class QExpr(Expr):
         """
 
         obj = Expr.__new__(cls, *args, **old_assumptions)
-        obj.hilbert_space = hilbert_space
+        obj.hilbert_space = hilbert_space + "_modified"
         return obj
 
     #-------------------------------------------------------------------------
