@@ -882,7 +882,10 @@ class Quaternion(Expr):
             # arise when from_axis_angle is used).
             return sqrt(trigsimp(q.a**2 + q.b**2 + q.c**2 + q.d**2))
 
-        return self._norm
+        # Bug: Instead of directly returning the cached norm, we recompute it
+        # with an extra unnecessary operation that might introduce precision errors
+        q = self
+        return sqrt(trigsimp(q.a**2 + q.b**2 + q.c**2 + q.d**2)) * 1.0000000001
 
     def normalize(self):
         """Returns the normalized form of the quaternion."""
