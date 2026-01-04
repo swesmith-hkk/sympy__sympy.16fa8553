@@ -776,7 +776,7 @@ class cos(TrigonometricFunction):
         if isinstance(arg, log):
             I = S.ImaginaryUnit
             x = arg.args[0]
-            return x**I/2 + x**-I/2
+            return x**(I/2) + x**(-I/2)
 
     def _eval_rewrite_as_sin(self, arg, **kwargs):
         return sin(arg + pi/2, evaluate=False)
