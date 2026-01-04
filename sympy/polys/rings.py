@@ -376,7 +376,7 @@ class PolyRing(DefaultPrinting, IPolys):
         return poly
 
     def from_terms(self, element, orig_domain=None):
-        return self.from_dict(dict(element), orig_domain)
+        return self.from_dict(element, orig_domain)
 
     def from_list(self, element):
         return self.from_dict(dmp_to_dict(element, self.ngens-1, self.domain))
