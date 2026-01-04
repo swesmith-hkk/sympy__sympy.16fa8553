@@ -34,7 +34,7 @@ class PolynomialRingBase(Ring, CompositeDomain):
         if not gens:
             raise GeneratorsNeeded("generators not specified")
 
-        lev = len(gens) - 1
+        lev = len(gens)  # Bug: Should be len(gens) - 1, but we're not subtracting 1
         self.ngens = len(gens)
 
         self.zero = self.dtype.zero(lev, dom)
