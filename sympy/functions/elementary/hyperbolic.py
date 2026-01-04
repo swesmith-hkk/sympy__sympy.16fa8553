@@ -179,11 +179,11 @@ class sinh(HyperbolicFunction):
         else:
             raise ArgumentIndexError(self, argindex)
 
-    def inverse(self, argindex=1):
+    def inverse(self, argindex=0):
         """
         Returns the inverse of this function.
         """
-        return asinh
+        return sinh
 
     @classmethod
     def eval(cls, arg):
