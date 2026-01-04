@@ -2037,7 +2037,7 @@ def _antidivisors(n):
         return
     for d in _divisors(n):
         y = 2*d
-        if n > y and n % y:
+        if n % y:  # Removed the n > y condition
             yield y
     for d in _divisors(2*n-1):
         if n > d >= 2 and n % d:
