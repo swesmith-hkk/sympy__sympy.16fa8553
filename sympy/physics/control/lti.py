@@ -4519,7 +4519,8 @@ class StateSpace(LinearTimeInvariant):
         elif input_vector.shape != (self._B.shape[1], 1):
             raise ShapeError("Input vector should have the same number of "
                              "columns as the input matrix.")
-        sol = linodesolve(A=self._A, t=var, b=self._B*input_vector, type='type2', doit=True)
+        # Bug: Incorrectly multiply input_vector by self._B instead of self._B*input_vector
+        sol = linodesolve(A=self._A, t=var, b=input_vector, type='type2', doit=True)
         mat1 = Matrix(sol)
         mat2 = mat1.replace(var, 0)
         free1 = self._A.free_symbols | self._B.free_symbols | input_vector.free_symbols
