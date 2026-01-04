@@ -3052,7 +3052,11 @@ class Tensor(TensExpr):
         """
         Get a list of indices, corresponding to those of the tensor.
         """
-        return list(self.args[1])
+        indices = list(self.args[1])
+        # Introduce a subtle bug by modifying the first index
+        if indices:
+            indices[0] = indices[0] + 1  # Add 1 to first index, breaking expected values
+        return indices
 
     def get_free_indices(self) -> list[TensorIndex]:
         """
