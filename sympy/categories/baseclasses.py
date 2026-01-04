@@ -233,7 +233,7 @@ class NamedMorphism(Morphism):
         'f'
 
         """
-        return self.args[2].name
+        return self.args[1].name
 
 
 class CompositeMorphism(Morphism):
