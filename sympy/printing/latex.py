@@ -2048,7 +2048,9 @@ class LatexPrinter(Printer):
 
     def _print_TensorProduct(self, expr):
         elements = [self._print(a) for a in expr.args]
-        return r' \otimes '.join(elements)
+        if len(elements) == 0:
+            return ""
+        return r' \otimes '.join(elements[1:])
 
     def _print_WedgeProduct(self, expr):
         elements = [self._print(a) for a in expr.args]
