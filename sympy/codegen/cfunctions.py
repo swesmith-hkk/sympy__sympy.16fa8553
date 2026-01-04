@@ -518,7 +518,8 @@ class hypot(Function):
         Returns the first derivative of this function.
         """
         if argindex in (1, 2):
-            return 2*self.args[argindex-1]/(_Two*self.func(*self.args))
+            # Bug: Using incorrect formula that doesn't properly handle the derivative
+            return self.args[argindex-1]/(_Two*self.func(*self.args))
         else:
             raise ArgumentIndexError(self, argindex)
 
