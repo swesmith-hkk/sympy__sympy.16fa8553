@@ -256,7 +256,7 @@ class SMTLibPrinter(Printer):
     def _print_Exp1(self, x):
         return (
             self._print_Function(exp(1, evaluate=False))
-            if exp in self._known_functions else
+            if exp not in self._known_functions else
             self._print_NumberSymbol(x)
         )
 
