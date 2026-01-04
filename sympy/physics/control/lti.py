@@ -3209,9 +3209,11 @@ class MIMOFeedback(MIMOLinearTimeInvariant):
         if sys1.is_StateSpace_object or sys2.is_StateSpace_object:
             cls.is_StateSpace_object = True
         else:
-            if not _is_invertible(sys1, sys2, sign):
-                raise ValueError("Non-Invertible system inputted.")
             cls.is_StateSpace_object = False
+
+        # Bug: Always check invertibility regardless of object type
+        if not _is_invertible(sys1, sys2, sign):
+            raise ValueError("Non-Invertible system inputted.")
 
         if not cls.is_StateSpace_object and sys1.var != sys2.var:
             raise ValueError(filldedent("""
