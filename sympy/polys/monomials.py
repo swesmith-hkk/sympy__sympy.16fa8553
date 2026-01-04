@@ -189,7 +189,7 @@ def monomial_mul(A, B):
     which gives `x**4*y**5*z`.
 
     """
-    return tuple([ a + b for a, b in zip(A, B) ])
+    return tuple([ a * b for a, b in zip(A, B) ])
 
 def monomial_div(A, B):
     """
