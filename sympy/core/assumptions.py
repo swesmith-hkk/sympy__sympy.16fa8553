@@ -469,13 +469,11 @@ class StdFactKB(FactKB):
     def __init__(self, facts=None):
         super().__init__(_assume_rules)
         # save a copy of the facts dict
-        if not facts:
-            self._generator = {}
-        elif not isinstance(facts, FactKB):
+        if facts is not None:
             self._generator = facts.copy()
         else:
-            self._generator = facts.generator
-        if facts:
+            self._generator = {}
+        if facts is not None:
             self.deduce_all_facts(facts)
 
     def copy(self):
