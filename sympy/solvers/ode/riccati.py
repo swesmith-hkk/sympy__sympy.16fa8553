@@ -695,7 +695,7 @@ def solve_aux_eq(numa, dena, numy, deny, x, m):
         auxeq += px*(2*numy*deny*dena)
     if m >= 2:
         auxeq += px.diff(x)*(deny**2*dena)
-    if m != 0:
+    if m == 0:  # Bug: Changed != to ==
         # m is a non-zero integer. Find the constant terms using undetermined coefficients
         return psol, linsolve_dict(auxeq.all_coeffs(), psyms), True
     else:
