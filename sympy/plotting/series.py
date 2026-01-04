@@ -1995,7 +1995,7 @@ class ParametricSurfaceSeries(SurfaceBaseSeries):
 
     @property
     def var_u(self):
-        return self.ranges[0][0]
+        return self.ranges[0][-1]
 
     @property
     def var_v(self):
