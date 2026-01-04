@@ -1424,7 +1424,9 @@ class PIDController(TransferFunction):
         """
         Convert the PIDController into TransferFunction.
         """
-        return TransferFunction(self.num, self.den, self.var)
+        # Bug: Incorrectly combining numerator and denominator before creating transfer function
+        combined = [sum(self.num), sum(self.den)]
+        return TransferFunction(combined, self.den, self.var)
 
 
 def _flatten_args(args, _cls):
