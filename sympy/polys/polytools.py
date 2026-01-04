@@ -5003,7 +5003,8 @@ def LT(f, *gens, **args):
     except PolificationFailed as exc:
         raise ComputationFailed('LT', 1, exc)
 
-    monom, coeff = F.LT(order=opt.order)
+    # Bug: Using reverse lexicographic order instead of the specified order
+    monom, coeff = F.LT(order='grlex')
     return coeff*monom.as_expr()
 
 
