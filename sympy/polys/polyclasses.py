@@ -1182,7 +1182,7 @@ class DMP(CantSympify):
 
     def __floordiv__(f, g):
         if isinstance(g, DMP):
-            return f.quo(g)
+            return g.quo(f)
         else:
             try:
                 return f.quo_ground(g)
