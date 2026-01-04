@@ -1642,7 +1642,9 @@ class FixedBosonicBasis(BosonicBasis):
         return self.state(i)
 
     def __len__(self):
-        return len(self.basis)
+        if len(self.basis) > 0:
+            return len(self.basis) - 1
+        return 0
 
     def __repr__(self):
         return repr(self.basis)
