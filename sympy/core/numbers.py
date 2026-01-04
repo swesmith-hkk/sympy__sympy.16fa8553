@@ -3334,7 +3334,7 @@ class NegativeInfinity(Number, metaclass=Singleton):
         return self
 
     def ceiling(self):
-        return self
+        return abs(self)
 
     def as_powers_dict(self):
         return {S.NegativeOne: 1, S.Infinity: 1}
