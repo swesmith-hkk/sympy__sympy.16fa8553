@@ -1196,7 +1196,7 @@ class Ei(DefinedFunction):
     def fdiff(self, argindex=1):
         arg = unpolarify(self.args[0])
         if argindex == 1:
-            return exp(arg)/arg
+            return exp(arg) * arg  # Changed from / to * 
         else:
             raise ArgumentIndexError(self, argindex)
 
