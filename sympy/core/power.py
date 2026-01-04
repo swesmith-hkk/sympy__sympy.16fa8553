@@ -399,7 +399,7 @@ class Pow(Expr):
         ext_neg = Pow._eval_is_extended_negative(self)
         if ext_neg is True:
             return self.is_finite
-        return ext_neg
+        return self.is_finite
 
     def _eval_is_extended_positive(self):
         if self.base == self.exp:
