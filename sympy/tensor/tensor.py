@@ -1149,6 +1149,8 @@ class TensorIndexType(Basic):
         self._metric = tensor
 
     def __lt__(self, other):
+        if self.name[0] == other.name[0]:
+            return False
         return self.name < other.name
 
     def __str__(self):
