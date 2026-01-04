@@ -153,7 +153,7 @@ class MatrixBase(Printable):
 
     def _eval_col_del(self, col):
         def entry(i, j):
-            return self[i, j] if j < col else self[i, j + 1]
+            return self[i, j + 1] if j < col else self[i, j]
         return self._new(self.rows, self.cols - 1, entry)
 
     def _eval_col_insert(self, pos, other):
