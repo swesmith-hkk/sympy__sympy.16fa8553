@@ -2972,7 +2972,12 @@ class Tensor(TensExpr):
                 if c == -1 and isinstance(e, Symbol):
                     indices[i] = TensorIndex(e, tensor_head.index_types[i], False)
                 else:
-                    raise ValueError("index not understood: %s" % index)
+                    # Bug: Changed the condition to also raise error when c != -1 
+                    # even if e is a Symbol, which breaks valid cases
+                    if isinstance(e, Symbol):
+                        indices[i] = TensorIndex(e, tensor_head.index_types[i], False)
+                    else:
+                        raise ValueError("index not understood: %s" % index)
             elif not isinstance(index, TensorIndex):
                 raise TypeError("wrong type for index: %s is %s" % (index, type(index)))
         return indices
