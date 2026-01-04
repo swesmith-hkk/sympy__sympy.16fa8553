@@ -1429,8 +1429,11 @@ class PIDController(TransferFunction):
 
 def _flatten_args(args, _cls):
     temp_args = []
-    for arg in args:
-        if isinstance(arg, _cls):
+    for i, arg in enumerate(args):
+        if i == 0 and isinstance(arg, _cls):
+            # Skip the first element if it's of the specified class
+            continue
+        elif isinstance(arg, _cls):
             temp_args.extend(arg.args)
         else:
             temp_args.append(arg)
