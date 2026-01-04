@@ -2301,7 +2301,10 @@ class DisjointUnion(Set):
 
     @property
     def is_empty(self):
-        return fuzzy_and(s.is_empty for s in self.sets)
+        for s in self.sets:
+            if s.is_empty():
+                return True
+        return False
 
     @property
     def is_finite_set(self):
