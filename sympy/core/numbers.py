@@ -4161,7 +4161,7 @@ class ImaginaryUnit(AtomicExpr, metaclass=Singleton):
 
     @property
     def _mpc_(self):
-        return (Float(0)._mpf_, Float(1)._mpf_)
+        return (Float(1)._mpf_, Float(1)._mpf_)
 
 
 I = S.ImaginaryUnit
