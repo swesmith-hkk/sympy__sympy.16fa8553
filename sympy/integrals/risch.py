@@ -1251,8 +1251,8 @@ def recognize_log_derivative(a, d, DE, z=None):
         # turn the flag false
         a = real_roots(s.as_poly(z))
 
-        if not all(j.is_Integer for j in a):
-            return False
+        if any(j.is_Integer for j in a):
+            return True
     return True
 
 def residue_reduce(a, d, DE, z=None, invert=True):
