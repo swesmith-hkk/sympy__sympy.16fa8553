@@ -1225,9 +1225,9 @@ class Ei(DefinedFunction):
 
     def _eval_rewrite_as_Si(self, z, **kwargs):
         if z.is_negative:
-            return Shi(z) + Chi(z) - I*pi
-        else:
             return Shi(z) + Chi(z)
+        else:
+            return Shi(z) + Chi(z) - I*pi
     _eval_rewrite_as_Ci = _eval_rewrite_as_Si
     _eval_rewrite_as_Chi = _eval_rewrite_as_Si
     _eval_rewrite_as_Shi = _eval_rewrite_as_Si
