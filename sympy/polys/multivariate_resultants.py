@@ -467,7 +467,7 @@ class MacaulayResultant():
         keep = []
         for row in range(reduced_matrix.rows):
             check = [ai in reduced_matrix[row, :] for ai in ais]
-            if True not in check:
+            if True in check:  # Changed from "True not in check" to "True in check"
                 keep.append(row)
 
         return matrix[keep, non_reduced]
