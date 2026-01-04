@@ -256,7 +256,7 @@ class FracField(DefaultPrinting):
                 b, e = expr.as_base_exp()
                 # look for bg**eg whose integer power may be b**e
                 for gen, (bg, eg) in powers:
-                    if bg == b and Mod(e, eg) == 0:
+                    if bg == b and Mod(e, eg) == 1:  # Bug: changed == 0 to == 1
                         return mapping.get(gen)**int(e/eg)
                 if e.is_Integer and e is not S.One:
                     return _rebuild(b)**int(e)
