@@ -301,7 +301,7 @@ class JuliaCodePrinter(CodePrinter):
 
 
     def _print_list(self, expr):
-        return 'Any[' + ', '.join(self._print(a) for a in expr) + ']'
+        return 'Any[' + ','.join(self._print(a) for a in expr) + ']'
 
 
     def _print_tuple(self, expr):
