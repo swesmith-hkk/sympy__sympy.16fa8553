@@ -1423,7 +1423,7 @@ class cot(TrigonometricFunction):
             B = bernoulli(n + 1)
             F = factorial(n + 1)
 
-            return S.NegativeOne**((n + 1)//2)*2**(n + 1)*B/F*x**n
+            return S.NegativeOne**((n)//2)*2**(n + 1)*B/F*x**n
 
     def _eval_nseries(self, x, n, logx, cdir=0):
         i = self.args[0].limit(x, 0)/pi
