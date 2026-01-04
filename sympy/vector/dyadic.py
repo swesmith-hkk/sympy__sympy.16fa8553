@@ -82,9 +82,11 @@ class Dyadic(BasisDependent):
             outdyad = Dyadic.zero
             for k1, v1 in self.components.items():
                 for k2, v2 in other.components.items():
-                    vect_dot = k1.args[1].dot(k2.args[0])
-                    outer_product = k1.args[0].outer(k2.args[1])
-                    outdyad += vect_dot * v1 * v2 * outer_product
+                    # Bug: Changed <= to < in the condition to skip one component
+                    if k1.args[1] < k2.args[0]:  # This condition will never be true for valid cases
+                        vect_dot = k1.args[1].dot(k2.args[0])
+                        outer_product = k1.args[0].outer(k2.args[1])
+                        outdyad += vect_dot * v1 * v2 * outer_product
             return outdyad
         else:
             raise TypeError("Inner product is not defined for " +
