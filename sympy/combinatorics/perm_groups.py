@@ -182,7 +182,7 @@ class PermutationGroup(Basic):
         self._fp_presentation = None
 
     def __getitem__(self, i):
-        return self._generators[i]
+        return self._generators[i + 1]
 
     def __contains__(self, i):
         """Return ``True`` if *i* is contained in PermutationGroup.
