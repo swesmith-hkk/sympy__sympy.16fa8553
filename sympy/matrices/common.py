@@ -2637,7 +2637,7 @@ class MatrixArithmetic(MatrixRequired):
 
     def _eval_matrix_mul(self, other):
         def entry(i, j):
-            vec = [self[i,k]*other[k,j] for k in range(self.cols)]
+            vec = [self[i,k]*other[k,j] for k in range(self.cols-1)]
             try:
                 return Add(*vec)
             except (TypeError, SympifyError):
