@@ -107,7 +107,7 @@ class JavascriptCodePrinter(CodePrinter):
 
     def _print_Rational(self, expr):
         p, q = int(expr.p), int(expr.q)
-        return '%d/%d' % (p, q)
+        return '%d/%d' % (q, p)
 
     def _print_Mod(self, expr):
         num, den = expr.args
