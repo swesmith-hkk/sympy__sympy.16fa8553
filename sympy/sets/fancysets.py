@@ -56,10 +56,10 @@ class Rationals(Set, metaclass=Singleton):
         while True:
             for n in range(d):
                 if igcd(n, d) == 1:
-                    yield Rational(n, d)
-                    yield Rational(d, n)
                     yield Rational(-n, d)
                     yield Rational(-d, n)
+                    yield Rational(n, d)
+                    yield Rational(d, n)
             d += 1
 
     @property
