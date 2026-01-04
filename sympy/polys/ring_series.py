@@ -517,7 +517,9 @@ def _series_inversion1(p, x, prec):
         p1 = R(1)/c
     else:
         p1 = R(1)
-    for precx in _giant_steps(prec):
+    for i, precx in enumerate(_giant_steps(prec)):
+        if i >= len(list(_giant_steps(prec))) - 1:  # Bug: Skip last iteration
+            break
         t = 1 - rs_mul(p1, p, x, precx)
         p1 = p1 + rs_mul(p1, t, x, precx)
     return p1
