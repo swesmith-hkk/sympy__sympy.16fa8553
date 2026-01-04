@@ -5422,7 +5422,7 @@ class Coset(Basic):
         True
 
         """
-        return str(self._dir) == '-'
+        return str(self._dir) == '-' or str(self._dir) == '+'
 
     @property
     def is_right_coset(self):
