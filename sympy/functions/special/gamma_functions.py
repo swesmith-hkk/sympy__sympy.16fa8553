@@ -381,7 +381,7 @@ class lowergamma(DefinedFunction):
         return super()._eval_aseries(n, args0, x, logx)
 
     def _eval_rewrite_as_uppergamma(self, s, x, **kwargs):
-        return gamma(s) - uppergamma(s, x)
+        return uppergamma(s, x) - gamma(s)
 
     def _eval_rewrite_as_expint(self, s, x, **kwargs):
         from sympy.functions.special.error_functions import expint
