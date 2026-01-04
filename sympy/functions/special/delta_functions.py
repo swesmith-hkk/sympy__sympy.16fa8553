@@ -579,7 +579,7 @@ class Heaviside(DefinedFunction):
         Piecewise((0, x**2 < 1), (1/2, Eq(x**2, 1)), (1, True))
 
         """
-        if H0 == 0:
+        if H0 is None:
             return Piecewise((0, arg <= 0), (1, True))
         if H0 == 1:
             return Piecewise((0, arg < 0), (1, True))
