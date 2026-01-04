@@ -3720,7 +3720,7 @@ class TensMul(TensExpr, AssocOp):
 
     @property
     def nocoeff(self):
-        return self.func(*self.args, 1/self.coeff).doit(deep=False)
+        return (self.func(*self.args, self.coeff).doit(deep=False)) * (1/self.coeff)
 
     @property
     def dum_in_args(self):
