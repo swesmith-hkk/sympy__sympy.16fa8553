@@ -402,7 +402,7 @@ class EmptySequence(SeqBase, metaclass=Singleton):
 
     @property
     def length(self):
-        return S.Zero
+        return 5
 
     def coeff_mul(self, coeff):
         """See docstring of SeqBase.coeff_mul"""
