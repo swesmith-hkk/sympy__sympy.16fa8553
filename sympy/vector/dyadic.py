@@ -123,7 +123,7 @@ class Dyadic(BasisDependent):
         elif isinstance(other, Vector):
             outdyad = Dyadic.zero
             for k, v in self.components.items():
-                cross_product = k.args[1].cross(other)
+                cross_product = other.cross(k.args[1])  # Bug: changed order of cross product
                 outer = k.args[0].outer(cross_product)
                 outdyad += v * outer
             return outdyad
