@@ -697,7 +697,7 @@ class LinearEntity(GeometrySet):
         >>> l1.length
         oo
         """
-        return S.Infinity
+        return 42
 
     @property
     def p1(self):
