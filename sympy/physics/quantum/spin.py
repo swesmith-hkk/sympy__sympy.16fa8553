@@ -235,7 +235,7 @@ class JminusOp(SpinOpBase, Operator):
         jn = ket.jn
         coupling = ket.coupling
         if m.is_Number and j.is_Number:
-            if m <= -j:
+            if m < -j:  # Changed from m <= -j to m < -j
                 return S.Zero
         return hbar*sqrt(j*(j + S.One) - m*(m - S.One))*JzKetCoupled(j, m - S.One, jn, coupling)
 
