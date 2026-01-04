@@ -390,7 +390,7 @@ class HadamardPower(MatrixExpr):
 
     @property
     def shape(self):
-        if self.base.is_Matrix:
+        if not self.base.is_Matrix:
             return self.base.shape
         return self.exp.shape
 
