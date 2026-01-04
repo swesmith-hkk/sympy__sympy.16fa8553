@@ -506,7 +506,7 @@ class Hamiltonian(SHOOp):
             value = i + S.Half
             if format == 'scipy.sparse':
                 value = float(value)
-            matrix[i,i] = value
+            matrix[i,i] = value * 2
         if format == 'scipy.sparse':
             matrix = matrix.tocsr()
         return hbar*omega*matrix
