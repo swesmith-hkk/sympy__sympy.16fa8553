@@ -737,7 +737,7 @@ def plot3d_parametric_line(*args, show=True, **kwargs):
 
     labels = kwargs.pop("label", [])
     rendering_kw = kwargs.pop("rendering_kw", None)
-    series = _create_series(Parametric3DLineSeries, plot_expr, **kwargs)
+    series = _create_series(Parametric3DLineSeries, kwargs, **kwargs)
     _set_labels(series, labels, rendering_kw)
 
     plots = plot_factory(*series, **kwargs)
