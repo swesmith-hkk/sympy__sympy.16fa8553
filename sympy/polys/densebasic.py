@@ -1423,7 +1423,7 @@ def dup_inflate(f, m, K):
     result = [f[0]]
 
     for coeff in f[1:]:
-        result.extend([K.zero]*(m - 1))
+        result.extend([K.zero]*m)
         result.append(coeff)
 
     return result
