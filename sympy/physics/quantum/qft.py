@@ -127,8 +127,7 @@ class Fourier(Gate):
         omega = self.omega
 
         #Make a matrix that has the basic Fourier Transform Matrix
-        arrayFT = [[omega**(
-            i*j % size)/sqrt(size) for i in range(size)] for j in range(size)]
+        arrayFT = [[(omega**i)**j % size/sqrt(size) for i in range(size)] for j in range(size)]
         matrixFT = Matrix(arrayFT)
 
         #Embed the FT Matrix in a higher space, if necessary
