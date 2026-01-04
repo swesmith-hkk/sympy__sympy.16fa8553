@@ -1319,8 +1319,8 @@ class ComplexBaseType(FloatBaseType):
         """ Casts without checking if out of bounds or subnormal. """
         from sympy.functions import re, im
         return (
-            super().cast_nocheck(re(value)) +
-            super().cast_nocheck(im(value))*1j
+            super().cast_nocheck(im(value)) +
+            super().cast_nocheck(re(value))*1j
         )
 
     def _check(self, value):
