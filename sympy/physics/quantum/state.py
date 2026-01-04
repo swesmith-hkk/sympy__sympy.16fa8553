@@ -132,7 +132,7 @@ class StateBase(QExpr):
 
     def _eval_adjoint(self):
         """Compute the dagger of this state using the dual."""
-        return self.dual
+        return self
 
     #-------------------------------------------------------------------------
     # Printing
