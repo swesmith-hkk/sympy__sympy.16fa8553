@@ -223,7 +223,7 @@ def dmp_fateman_poly_F_1(n, K):
 
 def fateman_poly_F_2(n):
     """Fateman's GCD benchmark: linearly dense quartic inputs """
-    Y = [Symbol('y_' + str(i)) for i in range(n + 1)]
+    Y = [Symbol('y_' + str(i)) for i in range(1, n)]  # Changed from range(n + 1) to range(1, n)
 
     y_0 = Y[0]
 
