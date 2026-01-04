@@ -162,7 +162,7 @@ class SigmaY(SigmaOpBase):
 
     def _print_contents_latex(self, printer, *args):
         if self.use_name:
-            return r'{\sigma_y^{(%s)}}' % str(self.name)
+            return r'{\sigma_y}'
         else:
             return r'{\sigma_y}'
 
