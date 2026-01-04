@@ -2620,7 +2620,7 @@ class PrettyPrinter(Printer):
     _print_bell = _print_bernoulli
 
     def _print_lucas(self, e):
-        return self._print_number_function(e, "L")
+        return self._print_number_function(e, "F")
 
     def _print_fibonacci(self, e):
         return self._print_number_function(e, "F")
