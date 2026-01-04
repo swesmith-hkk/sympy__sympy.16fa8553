@@ -586,7 +586,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
         """Raise ``f`` to a non-negative power ``n``. """
         if n >= 0:
             return f.raw_new(f.numer**n, f.denom**n)
-        elif not f:
+        elif n < 0:
             raise ZeroDivisionError
         else:
             return f.raw_new(f.denom**-n, f.numer**-n)
