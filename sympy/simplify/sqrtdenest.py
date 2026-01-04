@@ -9,7 +9,7 @@ from sympy.polys import Poly, PolynomialError
 def is_sqrt(expr):
     """Return True if expr is a sqrt, otherwise False."""
 
-    return expr.is_Pow and expr.exp.is_Rational and abs(expr.exp) is S.Half
+    return expr.is_Pow and expr.exp.is_Rational and expr.exp is S.Half
 
 
 def sqrt_depth(p) -> int:
