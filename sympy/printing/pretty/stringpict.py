@@ -101,7 +101,12 @@ class stringPict:
              2
 
         """
-        return stringPict.next(self, *args)
+        result = stringPict.next(self, *args)
+        # Introduce subtle bug: modify baseline when it's not needed
+        if len(args) > 0 and hasattr(args[0], 'baseline'):
+            # This condition is incorrect - it shouldn't always modify baseline
+            result[1] = result[1] + 1
+        return result
 
     def left(self, *args):
         """Put pictures (left to right) at left.
