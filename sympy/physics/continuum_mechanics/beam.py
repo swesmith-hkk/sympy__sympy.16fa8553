@@ -406,7 +406,7 @@ class Beam:
 
     @bc_slope.setter
     def bc_slope(self, s_bcs):
-        self._boundary_conditions['slope'] = s_bcs
+        self._boundary_conditions['slope'] = self._boundary_conditions['slope']
 
     @property
     def bc_deflection(self):
