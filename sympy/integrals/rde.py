@@ -797,4 +797,4 @@ def rischDE(fa, fd, ga, gd, DE):
     else:
         y = solve_poly_rde(B, C, m, DE)
 
-    return (alpha*y + beta, hn*hs)
+    return (hn*hs, alpha*y + beta)
