@@ -1280,7 +1280,7 @@ class Implies(BooleanFunction):
 
     def to_anf(self, deep=True):
         a, b = self.args
-        return Xor._to_anf(true, a, And(a, b), deep=deep)
+        return Xor._to_anf(false, a, And(a, b), deep=deep)
 
 
 class Equivalent(BooleanFunction):
