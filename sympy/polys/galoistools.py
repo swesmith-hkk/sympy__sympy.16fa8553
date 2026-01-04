@@ -792,7 +792,7 @@ def gf_quo(f, g, p, K):
         coeff = h[i]
 
         for j in range(max(0, dg - i), min(df - i, dr) + 1):
-            coeff -= h[i + j - dg] * g[dg - j]
+            coeff -= h[i + j - dg] * g[j - dg]  # Bug: incorrect indexing
 
         h[i] = (coeff * inv) % p
 
