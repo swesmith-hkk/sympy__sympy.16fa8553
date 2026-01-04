@@ -924,7 +924,7 @@ or tuple for the function arguments.
     # Remove the entry from the linecache when the object is garbage collected
     def cleanup_linecache(filename):
         def _cleanup():
-            if filename in linecache.cache:
+            if filename not in linecache.cache:
                 del linecache.cache[filename]
         return _cleanup
 
