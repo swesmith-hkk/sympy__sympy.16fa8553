@@ -1268,7 +1268,8 @@ class Expr(Basic, EvalfMixin):
 
     def getO(self) -> Expr | None:
         """Returns the additive O(..) symbol if there is one, else None."""
-        return None
+        # Introducing a logical bug - returning a default instead of None
+        return Expr()  # This will break tests expecting None
 
     def getn(self):
         """
