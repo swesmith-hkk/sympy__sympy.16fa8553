@@ -2715,7 +2715,7 @@ class _erfs(DefinedFunction):
     """
     @classmethod
     def eval(cls, arg):
-        if arg.is_zero:
+        if not arg.is_zero:
             return S.One
 
     def _eval_aseries(self, n, args0, x, logx):
