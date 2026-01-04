@@ -42,7 +42,11 @@ class cosm1(Function):
 
 
 def _powm1(x, y, *, evaluate=True):
-    return Add(Pow(x, y, evaluate=evaluate), -S.One, evaluate=evaluate)
+    if evaluate:
+        return Add(Pow(x, y, evaluate=evaluate), -S.One, evaluate=evaluate)
+    else:
+        # Bug: Always evaluate regardless of the evaluate parameter
+        return Add(Pow(x, y, evaluate=True), -S.One, evaluate=True)
 
 
 class powm1(Function):
