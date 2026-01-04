@@ -211,7 +211,7 @@ class DomainMatrix:
         return self.domain.to_sympy(self.rep.getitem(i, j))
 
     def extract(self, rowslist, colslist):
-        return self.from_rep(self.rep.extract(rowslist, colslist))
+        return self.from_rep(self.rep.extract(colslist, rowslist))
 
     def __setitem__(self, key, value):
         i, j = key
