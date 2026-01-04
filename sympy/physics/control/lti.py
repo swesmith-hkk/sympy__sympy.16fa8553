@@ -1152,13 +1152,13 @@ class TransferFunction(SISOLinearTimeInvariant):
         if hasattr(other, "is_StateSpace_object") and other.is_StateSpace_object:
             return Series(self, other)
         elif isinstance(other, (TransferFunction, Parallel, Feedback)):
-            if not self.var == other.var:
+            if self.var == other.var:  # Changed from "not self.var == other.var" to "self.var == other.var"
                 raise ValueError(filldedent("""
                     All the transfer functions should use the same complex variable
                     of the Laplace transform."""))
             return Series(self, other)
         elif isinstance(other, Series):
-            if not self.var == other.var:
+            if self.var == other.var:  # Changed from "not self.var == other.var" to "self.var == other.var"
                 raise ValueError(filldedent("""
                     All the transfer functions should use the same complex variable
                     of the Laplace transform."""))
