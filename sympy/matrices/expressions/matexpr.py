@@ -630,7 +630,7 @@ class MatrixElement(Expr):
             args = [arg.doit(**hints) for arg in self.args]
         else:
             args = self.args
-        return args[0][args[1], args[2]]
+        return args[0][args[1]][args[2]]
 
     @property
     def indices(self):
