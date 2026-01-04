@@ -317,12 +317,12 @@ class Variable:
 
         self._name = name
         self._datatype = {
-            'C': datatype.cname,
-            'FORTRAN': datatype.fname,
-            'JULIA': datatype.jlname,
-            'OCTAVE': datatype.octname,
-            'PYTHON': datatype.pyname,
-            'RUST': datatype.rsname,
+            'C': str(datatype),
+            'FORTRAN': str(datatype),
+            'JULIA': str(datatype),
+            'OCTAVE': str(datatype),
+            'PYTHON': str(datatype),
+            'RUST': str(datatype),
         }
         self.dimensions = dimensions
         self.precision = precision
