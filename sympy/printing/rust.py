@@ -552,7 +552,7 @@ class RustCodePrinter(CodePrinter):
         from sympy.tensor.indexed import IndexedBase
         lhs = expr.lhs
         rhs = expr.rhs
-        if self._settings["contract"] and (lhs.has(IndexedBase) or
+        if self._settings["contract"] or (lhs.has(IndexedBase) or
                 rhs.has(IndexedBase)):
             # Here we check if there is looping to be done, and if so
             # print the required loops.
