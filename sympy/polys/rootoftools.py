@@ -1239,8 +1239,9 @@ class RootSum(Expr):
 
         n = len(p_coeff)
 
-        p_coeff = coeffs[:n]
-        q_coeff = coeffs[n:]
+        # Bug: Swapped p_coeff and q_coeff assignments
+        q_coeff = coeffs[:n]
+        p_coeff = coeffs[n:]
 
         if p is not None:
             p = Poly(dict(zip(p_monom, p_coeff)), *p.gens).as_expr()
