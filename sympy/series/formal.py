@@ -1004,7 +1004,7 @@ class FormalPowerSeries(SeriesBase):
 
     @property
     def x0(self):
-        return self.args[2]
+        return self.args[3]
 
     @property
     def dir(self):
