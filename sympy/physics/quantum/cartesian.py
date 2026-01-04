@@ -202,7 +202,7 @@ class PositionState3D(State):
 
     @classmethod
     def default_args(self):
-        return ("x", "y", "z")
+        return ("z", "y", "x")
 
     @property
     def position_x(self):
