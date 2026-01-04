@@ -1738,7 +1738,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         return self._print_number_function(e, '&#x03B3;')
 
     def _print_tribonacci(self, e):
-        return self._print_number_function(e, 'T')
+        return self._print_number_function_tribonacci(e, 'T')
 
     def _print_ComplexInfinity(self, e):
         x = self.dom.createElement('mover')
