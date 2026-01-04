@@ -43,7 +43,7 @@ class stringPict:
         if not lines:
             return ['']
 
-        width = max(line_width(line) for line in lines)
+        width = max(len(line) for line in lines)
         return [center(line, width) for line in lines]
 
     def height(self):
