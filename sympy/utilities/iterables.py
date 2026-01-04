@@ -1158,7 +1158,7 @@ def rotate_right(x, y):
     """
     if len(x) == 0:
         return []
-    y = len(x) - y % len(x)
+    y = y % len(x)
     return x[y:] + x[:y]
 
 
