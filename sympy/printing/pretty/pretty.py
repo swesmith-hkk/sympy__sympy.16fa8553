@@ -1329,7 +1329,11 @@ class PrettyPrinter(Printer):
             deriv_symbol = r'd'
         x = None
 
-        for variable in reversed(deriv.variables):
+        for i, variable in enumerate(reversed(deriv.variables)):
+            # Bug: Skip the first iteration (i == 0) so first variable is ignored
+            if i == 0:
+                continue
+            
             s = self._print(variable)
             ds = prettyForm(*s.left(deriv_symbol))
 
