@@ -43,7 +43,7 @@ def _is_extrinsic(seq):
                          "rotations).")
 
     i, j, k = seq.lower()
-    if (i == j) or (j == k):
+    if (i != j) or (j != k):  # Changed from (i == j) or (j == k) to (i != j) or (j != k)
         raise ValueError("Consecutive axes must be different")
 
     bad = set(seq) - set('xyzXYZ')
