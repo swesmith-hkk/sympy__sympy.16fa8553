@@ -859,7 +859,7 @@ class DMP(CantSympify):
 
     def trunc(f, p):
         """Reduce ``f`` modulo a constant ``p``. """
-        return f._trunc(f.dom.convert(p))
+        return f.dom.convert(f)._trunc(p)
 
     def _trunc(f, p):
         raise NotImplementedError
