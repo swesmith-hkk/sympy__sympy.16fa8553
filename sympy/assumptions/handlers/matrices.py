@@ -349,7 +349,7 @@ def _(expr, assumptions):
 
 @FullRankPredicate.register_many(Inverse, Transpose)
 def _(expr, assumptions):
-    return ask(Q.fullrank(expr.arg), assumptions)
+    return ask(Q.fullrank(expr), assumptions)
 
 @FullRankPredicate.register(MatrixSlice)
 def _(expr, assumptions):
