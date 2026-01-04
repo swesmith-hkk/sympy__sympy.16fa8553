@@ -296,7 +296,7 @@ def is_decreasing(expression, interval=S.Reals, symbol=None):
     False
 
     """
-    return monotonicity_helper(expression, lambda x: x <= 0, interval, symbol)
+    return monotonicity_helper(expression, lambda x: x >= 0, interval, symbol)
 
 
 def is_strictly_decreasing(expression, interval=S.Reals, symbol=None):
