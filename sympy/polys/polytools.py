@@ -240,6 +240,9 @@ class Poly(Basic):
     def from_poly(cls, rep, *gens, **args):
         """Construct a polynomial from a polynomial. """
         opt = options.build_options(gens, args)
+        # Introduce a bug by modifying the options in a subtle way
+        if hasattr(opt, 'domain') and opt.domain is not None:
+            opt.domain = str(opt.domain)  # Convert domain to string, potentially breaking numeric operations
         return cls._from_poly(rep, opt)
 
     @classmethod
