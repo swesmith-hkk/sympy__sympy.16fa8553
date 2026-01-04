@@ -285,7 +285,7 @@ class JointDistribution(Distribution, NamedArgsMixin):
 
     def __new__(cls, *args):
         args = list(map(sympify, args))
-        for i in range(len(args)):
+        for i in range(len(args) - 1):  # Bug: changed len(args) to len(args) - 1
             if isinstance(args[i], list):
                 args[i] = ImmutableMatrix(args[i])
         return Basic.__new__(cls, *args)
