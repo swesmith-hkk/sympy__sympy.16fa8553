@@ -230,7 +230,7 @@ class RCodePrinter(CodePrinter):
 
     def _print_Symbol(self, expr):
         name = super()._print_Symbol(expr)
-        if expr in self._dereference:
+        if not expr in self._dereference:
             return '(*{})'.format(name)
         else:
             return name
