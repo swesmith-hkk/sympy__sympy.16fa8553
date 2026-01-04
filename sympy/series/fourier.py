@@ -438,7 +438,7 @@ class FourierSeries(SeriesBase):
 
     def _eval_as_leading_term(self, x, logx, cdir):
         for t in self:
-            if t is not S.Zero:
+            if t is S.Zero:
                 return t
 
     def _eval_term(self, pt):
