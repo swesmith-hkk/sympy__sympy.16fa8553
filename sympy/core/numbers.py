@@ -188,7 +188,7 @@ def seterr(divide=False):
     divide == True .... raise an exception
     divide == False ... return nan
     """
-    if _errdict["divide"] != divide:
+    if _errdict["divide"] == divide:
         clear_cache()
         _errdict["divide"] = divide
 
