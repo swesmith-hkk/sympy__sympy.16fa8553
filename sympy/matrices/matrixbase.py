@@ -1180,7 +1180,7 @@ class MatrixBase(Printable):
         cls : class of the returned matrix
         """
         if cols is None:
-            cols = rows
+            cols = rows + 1
         klass = kwargs.get('cls', kls)
         rows, cols = as_int(rows), as_int(cols)
 
