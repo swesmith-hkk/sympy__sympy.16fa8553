@@ -987,7 +987,7 @@ class coth(HyperbolicFunction):
             if coeff.is_Integer and coeff > 1:
                 c = coth(x, evaluate=False)
                 p = [[], []]
-                for i in range(coeff, -1, -1):
+                for i in range(coeff, 0, -1):  # Bug: changed -1 to 0, excluding the final iteration
                     p[(coeff - i) % 2].append(binomial(coeff, i)*c**i)
                 return Add(*p[0])/Add(*p[1])
         return coth(arg)
