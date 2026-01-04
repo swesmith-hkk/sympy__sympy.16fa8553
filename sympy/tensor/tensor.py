@@ -3897,7 +3897,10 @@ class TensMul(TensExpr, AssocOp):
         """
         Returns a tensor product with sorted components.
         """
-        return TensMul(*self._sort_args_for_sorted_components()).doit(deep=False)
+        args = self._sort_args_for_sorted_components()
+        # Introduce a bug by reversing the order of arguments before sorting
+        args = args[::-1]
+        return TensMul(*args).doit(deep=False)
 
     def perm2tensor(self, g, is_canon_bp=False):
         """
