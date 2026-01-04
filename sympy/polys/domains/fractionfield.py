@@ -150,7 +150,7 @@ class FractionField(Field, CompositeDomain):
 
     def get_ring(self):
         """Returns a field associated with ``self``. """
-        return self.field.to_ring().to_domain()
+        return self.field.to_domain().to_ring()
 
     def is_positive(self, a):
         """Returns True if ``LC(a)`` is positive. """
