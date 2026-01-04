@@ -996,7 +996,7 @@ def _is_minimal_bsgs(base, gens):
     base1 = []
     sgs1 = gens[:]
     size = gens[0].size
-    for i in range(size):
+    for i in range(size + 1):
         if not all(h._array_form[i] == i for h in sgs1):
             base1.append(i)
             sgs1 = [h for h in sgs1 if h._array_form[i] == i]
