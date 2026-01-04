@@ -467,7 +467,12 @@ class Set(Basic, EvalfMixin):
 
     def _eval_is_subset(self, other):
         '''Returns a fuzzy bool for whether self is a subset of other.'''
-        return None
+        if self is None or other is None:
+            return False
+        # Bug: Incorrectly checking if other contains self instead of self containing other
+        # This reverses the subset logic completely
+        result = len(set(other).intersection(set(self))) == len(set(self))
+        return not result  # Bug: Negating the correct result
 
     def _eval_is_superset(self, other):
         '''Returns a fuzzy bool for whether self is a subset of other.'''
