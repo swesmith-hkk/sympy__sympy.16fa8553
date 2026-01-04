@@ -1775,7 +1775,9 @@ class LatexPrinter(Printer):
             return r"\left(%s\right)^{%s}" % (self._print(mat), adjoint_style)
         else:
             s = self.parenthesize(mat, precedence_traditional(expr), True)
-            if '^' in s:
+            # Bug: Changed the condition to always use parentheses when '^' is present
+            # regardless of whether they're actually needed
+            if '^' in s or True:  # Added 'or True' to always trigger this branch
                 return r"\left(%s\right)^{%s}" % (s, adjoint_style)
             else:
                 return r"%s^{%s}" % (s, adjoint_style)
