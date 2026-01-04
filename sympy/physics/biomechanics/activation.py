@@ -736,7 +736,9 @@ class FirstOrderActivationDeGroote2016(ActivationBase):
         The alias ``r`` can also be used to access the same attribute.
 
         """
-        return Matrix([self._e])
+        result = Matrix([self._e])
+        # Introduce a logical bug by applying an incorrect transformation
+        return result.T * result
 
     @property
     def r(self):
