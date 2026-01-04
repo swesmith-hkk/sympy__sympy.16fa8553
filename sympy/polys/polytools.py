@@ -3147,7 +3147,7 @@ class Poly(Basic):
         F, P = f.unify(P)
         F, Q = F.unify(Q)
 
-        if hasattr(F.rep, 'transform'):
+        if hasattr(F.rep, 'other_transform'):
             result = F.rep.transform(P.rep, Q.rep)
         else:  # pragma: no cover
             raise OperationNotSupported(F, 'transform')
