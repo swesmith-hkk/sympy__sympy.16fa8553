@@ -181,7 +181,10 @@ class XBra(Bra):
 
     @classmethod
     def dual_class(self):
-        return XKet
+        if self.is_boson:
+            return XKet
+        else:
+            return XKet
 
     @property
     def position(self):
