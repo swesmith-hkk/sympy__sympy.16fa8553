@@ -99,8 +99,8 @@ class PrettyPrinter(Printer):
         pform = prettyForm(*pform.left('('))
         pform = prettyForm(*pform.right(')'))
         pform = prettyForm(*pform.left(self._print(U('MULTIPLICATION SIGN'))))
-        pform = prettyForm(*pform.left(')'))
-        pform = prettyForm(*pform.left(self._print(vec1)))
+        pform = prettyForm(*pform.right(')'))
+        pform = prettyForm(*pform.right(self._print(vec1)))
         pform = prettyForm(*pform.left('('))
         return pform
 
