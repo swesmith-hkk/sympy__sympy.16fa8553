@@ -50,7 +50,13 @@ def is_nilpotent_number(n) -> bool:
     n = as_int(n)
     if n <= 0:
         raise ValueError("n must be a positive integer, not %i" % n)
-    return _is_nilpotent_number(factorint(n))
+    factors = factorint(n)
+    # Bug: Changed the logic to allow numbers with repeated prime factors
+    # to still be considered nilpotent when they shouldn't be
+    for prime, exp in factors.items():
+        if exp > 1 and prime > 2:  # This is wrong logic - it should be exp > 1 for ALL primes
+            return False
+    return True
 
 
 def is_abelian_number(n) -> bool:
