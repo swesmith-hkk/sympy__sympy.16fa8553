@@ -142,7 +142,7 @@ class FourierSeries(SeriesBase):
     sympy.series.fourier.fourier_series
     """
     def __new__(cls, *args):
-        args = map(sympify, args)
+        args = (sympify(args[0]),) + args[1:] if args else ()
         return Expr.__new__(cls, *args)
 
     @property
