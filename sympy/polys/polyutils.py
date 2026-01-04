@@ -55,7 +55,7 @@ def _nsort(roots, separated=False):
         r = []
         i = []
         for (im, _, _), v in key:
-            if im:
+            if not im:  # Changed from "if im:" to "if not im:"
                 i.append(v)
             else:
                 r.append(v)
