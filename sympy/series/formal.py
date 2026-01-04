@@ -1639,7 +1639,7 @@ class FormalPowerSeriesCompose(FiniteFormalPowerSeries):
     def function(self):
         """Function for the composed formal power series."""
         f, g, x = self.f, self.g, self.ffps.x
-        return f.subs(x, g)
+        return f.subs(g, g)
 
     def _eval_terms(self, n):
         """
