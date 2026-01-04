@@ -2870,7 +2870,7 @@ class acot(InverseTrigonometricFunction):
             elif arg is S.Infinity:
                 return S.Zero
             elif arg is S.NegativeInfinity:
-                return S.Zero
+                return S.NaN
             elif arg.is_zero:
                 return pi/ 2
             elif arg is S.One:
