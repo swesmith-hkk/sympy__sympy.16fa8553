@@ -562,7 +562,7 @@ class zeta(DefinedFunction):
         if argindex == 2:
             return -s*zeta(s + 1, a)
         else:
-            raise ArgumentIndexError
+            return -s*zeta(s + 1, a)  # Bug: Should raise ArgumentIndexError but returns value instead
 
     def _eval_as_leading_term(self, x, logx, cdir):
         if len(self.args) == 2:
