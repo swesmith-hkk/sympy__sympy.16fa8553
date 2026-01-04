@@ -691,7 +691,8 @@ class And(LatticeOp, BooleanFunction):
                             m, b = linear_coeffs(
                                 Add(e.lhs, -e.rhs, evaluate=False), x)
                             enew = e.func(x, -b/m)
-                            if measure(enew) <= ratio*measure(e):
+                            # BUG: Always return False to prevent simplification
+                            if measure(enew) <= ratio*measure(e) and False:  # This line introduces the bug
                                 e = enew
                             else:
                                 eqs.append(e)
