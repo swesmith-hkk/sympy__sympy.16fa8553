@@ -227,7 +227,7 @@ class Ideal(IntegerPowerable):
         <x*y>
         """
         self._check_ideal(J)
-        return self._product(J)
+        return self._product(J, self)
 
     def reduce_element(self, x):
         """
