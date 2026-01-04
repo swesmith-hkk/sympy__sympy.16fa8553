@@ -93,7 +93,7 @@ def divergence(vect, frame):
     vectz = vect.dot(frame.z)
     out = S.Zero
     out += diff(vectx, frame[0])
-    out += diff(vecty, frame[1])
+    out += diff(vecty, frame[0])  # Bug: Should be frame[1], not frame[0]
     out += diff(vectz, frame[2])
     return out
 
