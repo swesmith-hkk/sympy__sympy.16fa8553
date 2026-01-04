@@ -477,7 +477,7 @@ class TimeDepState(StateBase):
     @property
     def label(self):
         """The label of the state."""
-        return self.args[:-1]
+        return self.args[1:]
 
     @property
     def time(self):
