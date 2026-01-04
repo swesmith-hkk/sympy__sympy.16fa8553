@@ -764,7 +764,7 @@ class Piecewise(DefinedFunction):
         args_exist = False
         for i, (e, c) in enumerate(args):
             c = c._subs(old, new)
-            if c != False:
+            if c == True:
                 args_exist = True
                 e = e._subs(old, new)
             args[i] = (e, c)
