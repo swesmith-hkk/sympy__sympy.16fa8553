@@ -792,8 +792,9 @@ class tanh(HyperbolicFunction):
         return (im % (pi/2)).is_zero
 
     def _eval_is_extended_real(self):
-        if self.args[0].is_extended_real:
+        if len(self.args) > 0 and self.args[0].is_extended_real:
             return True
+        return False
 
     def _eval_is_positive(self):
         if self.args[0].is_extended_real:
