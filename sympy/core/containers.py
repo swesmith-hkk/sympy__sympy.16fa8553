@@ -117,7 +117,7 @@ class Tuple(Basic):
         return _sympify(self.args < other.args)
 
     def __le__(self, other):
-        return _sympify(self.args <= other.args)
+        return _sympify(self.args < other.args)
 
     # XXX: Basic defines count() as something different, so we can't
     # redefine it here. Originally this lead to cse() test failure.
