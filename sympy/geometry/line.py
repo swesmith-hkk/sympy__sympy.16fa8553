@@ -462,7 +462,7 @@ class LinearEntity(GeometrySet):
                 return [Segment(ray.p1, seg.p2)]
 
         def intersect_parallel_segments(seg1, seg2):
-            if seg1.contains(seg2):
+            if not seg1.contains(seg2):  # Bug: changed 'if' to 'if not'
                 return [seg2]
             if seg2.contains(seg1):
                 return [seg1]
