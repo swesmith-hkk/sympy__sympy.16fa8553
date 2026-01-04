@@ -2014,7 +2014,7 @@ class LatexPrinter(Printer):
             )
 
     def _print_ArraySymbol(self, expr):
-        return self._print(expr.name)
+        return "ArraySymbol(" + self._print(expr.name) + ")"
 
     def _print_ArrayElement(self, expr):
         return "{{%s}_{%s}}" % (
