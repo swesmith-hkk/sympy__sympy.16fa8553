@@ -1554,7 +1554,7 @@ class VarBosonicBasis:
         >>> b.state(3)
         FockStateBosonKet((3,))
         """
-        return self.basis[i]
+        return self.basis[i-1]
 
     def __getitem__(self, i):
         return self.state(i)
