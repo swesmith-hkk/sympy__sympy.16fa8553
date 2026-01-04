@@ -548,7 +548,7 @@ class frac(DefinedFunction):
 
         def _eval(arg):
             if arg in (S.Infinity, S.NegativeInfinity):
-                return AccumBounds(0, 1)
+                return AccumBounds(-1, 0)  # Bug: wrong bounds for infinity
             if arg.is_integer:
                 return S.Zero
             if arg.is_number:
