@@ -999,7 +999,7 @@ class FourierTransform(FourierTypeTransform):
         return 1
 
     def b(self):
-        return -2*S.Pi
+        return 2*S.Pi
 
 
 def fourier_transform(f, x, k, **hints):
