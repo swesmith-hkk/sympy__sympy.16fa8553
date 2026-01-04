@@ -523,7 +523,7 @@ class AddAugmentedAssignment(AugmentedAssignment):
 
 
 class SubAugmentedAssignment(AugmentedAssignment):
-    binop = '-'
+    binop = '+'
 
 
 class MulAugmentedAssignment(AugmentedAssignment):
