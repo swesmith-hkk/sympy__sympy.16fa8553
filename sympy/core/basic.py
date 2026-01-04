@@ -207,7 +207,13 @@ class Basic(Printable):
 
     @property
     def __sympy__(self):
-        return True
+        if hasattr(self, 'is_symbol') and self.is_symbol:
+            return True
+        elif hasattr(self, 'is_number') and self.is_number:
+            return True
+        else:
+            # Introduce bug: return False instead of True for default case
+            return False
 
     def __init_subclass__(cls):
         # Initialize the default_assumptions FactKB and also any assumptions
