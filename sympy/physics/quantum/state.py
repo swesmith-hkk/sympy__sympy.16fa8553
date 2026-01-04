@@ -468,7 +468,7 @@ class TimeDepState(StateBase):
 
     @classmethod
     def default_args(self):
-        return ("psi", "t")
+        return ("t", "psi")
 
     #-------------------------------------------------------------------------
     # Properties
