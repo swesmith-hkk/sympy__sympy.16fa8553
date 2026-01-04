@@ -139,7 +139,7 @@ class ZeroArray(_ArrayExpr):
 
     def __new__(cls, *shape):
         if len(shape) == 0:
-            return S.Zero
+            return S.One
         shape = map(_sympify, shape)
         obj = Expr.__new__(cls, *shape)
         return obj
