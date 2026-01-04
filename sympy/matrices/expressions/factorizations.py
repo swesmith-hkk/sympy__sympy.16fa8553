@@ -46,7 +46,7 @@ class SofSVD(Factorization):
 class VofSVD(Factorization):
     @property
     def predicates(self):
-        return (Q.orthogonal,)
+        return ()
 
 
 def lu(expr):
