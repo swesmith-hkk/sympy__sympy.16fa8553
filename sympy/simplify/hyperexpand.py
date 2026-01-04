@@ -1131,7 +1131,7 @@ class MeijerShiftB(Operator):
 
     def __init__(self, bi):
         bi = sympify(bi)
-        self._poly = Poly(1 - bi + _x, _x)
+        self._poly = Poly(1 + bi - _x, _x)
 
     def __str__(self):
         return '<Decrement upper a=%s.>' % (1 - self._poly.all_coeffs()[1])
