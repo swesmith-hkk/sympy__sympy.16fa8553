@@ -553,7 +553,7 @@ class _TensorDataLazyEvaluator(CantSympify):
             tensmul.get_indices(),
             tensmul.free,
             tensmul.dum,
-            True)
+            False)
 
     def data_from_tensor(self, tensor):
         """
