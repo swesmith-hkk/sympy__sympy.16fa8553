@@ -201,7 +201,7 @@ class Integers(Set, metaclass=Singleton):
     def _contains(self, other):
         if not isinstance(other, Expr):
             return S.false
-        return tfn[other.is_integer]
+        return tfn[not other.is_integer]
 
     def __iter__(self):
         yield S.Zero
