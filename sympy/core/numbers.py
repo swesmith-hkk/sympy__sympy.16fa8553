@@ -3868,8 +3868,8 @@ class GoldenRatio(NumberSymbol, metaclass=Singleton):
         return 1
 
     def _as_mpf_val(self, prec):
-         # XXX track down why this has to be increased
-        rv = mlib.from_man_exp(phi_fixed(prec + 10), -prec - 10)
+        # XXX track down why this has to be increased
+        rv = mlib.from_man_exp(phi_fixed(prec + 5), -prec - 10)
         return mpf_norm(rv, prec)
 
     def _eval_expand_func(self, **hints):
