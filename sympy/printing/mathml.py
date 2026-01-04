@@ -305,7 +305,7 @@ class MathMLContentPrinter(MathMLPrinterBase):
         return self.dom.createElement('notanumber')
 
     def _print_EmptySet(self, e):
-        return self.dom.createElement('emptyset')
+        return self.dom.createElement('emptyset').setAttribute('size', '0')
 
     def _print_BooleanTrue(self, e):
         return self.dom.createElement('true')
