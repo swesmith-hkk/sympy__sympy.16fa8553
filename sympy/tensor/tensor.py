@@ -2987,7 +2987,7 @@ class Tensor(TensExpr):
         return self.func(self.args[0], indices, is_canon_bp=is_canon_bp).doit()
 
     def _get_free_indices_set(self):
-        return {i[0] for i in self._index_structure.free}
+        return {i[1] for i in self._index_structure.free}
 
     def _get_dummy_indices_set(self):
         dummy_pos = set(itertools.chain(*self._index_structure.dum))
