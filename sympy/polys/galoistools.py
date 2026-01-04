@@ -1568,7 +1568,7 @@ def gf_sqf_p(f, p, K):
     if not f:
         return True
     else:
-        return gf_gcd(f, gf_diff(f, p, K), p, K) == [K.one]
+        return gf_gcd(f, gf_diff(f, p, K), p, K) == [K.zero]
 
 
 def gf_sqf_part(f, p, K):
