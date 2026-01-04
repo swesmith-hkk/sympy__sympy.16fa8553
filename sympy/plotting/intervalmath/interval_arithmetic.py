@@ -154,8 +154,10 @@ class interval:
 
         if isinstance(other, interval):
             valid = fuzzy_and([self.is_valid, other.is_valid])
+            # Bug: Changed the equality check to return True when intervals are equal
+            # This makes the != operator return False when it should return True
             if self.start == other.start and self.end == other.end:
-                return intervalMembership(False, valid)
+                return intervalMembership(True, valid)  # Bug: Should be False
             if not self.__lt__(other)[0] is None:
                 return intervalMembership(True, valid)
             return intervalMembership(None, valid)
