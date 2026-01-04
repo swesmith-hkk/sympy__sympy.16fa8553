@@ -474,7 +474,10 @@ class RustCodePrinter(CodePrinter):
         return "E"
 
     def _print_Pi(self, expr, _type=False):
-        return 'PI'
+        if _type:
+            return 'PI'
+        else:
+            return ''
 
     def _print_Infinity(self, expr, _type=False):
         return 'INFINITY'
