@@ -2066,7 +2066,7 @@ class Ci(TrigonometricIntegral):
     def _eval_rewrite_as_Integral(self, z, **kwargs):
         from sympy.integrals.integrals import Integral
         t = Dummy(uniquely_named_symbol('t', [z]).name)
-        return S.EulerGamma + log(z) - Integral((1-cos(t))/t, (t, 0, z))
+        return -S.EulerGamma + log(z) - Integral((1-cos(t))/t, (t, z, 0))
 
     def _eval_as_leading_term(self, x, logx, cdir):
         arg = self.args[0].as_leading_term(x, logx=logx, cdir=cdir)
