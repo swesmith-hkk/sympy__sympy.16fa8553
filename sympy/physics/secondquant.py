@@ -422,8 +422,8 @@ class CreateBoson(BosonicOperator, Creator):
 
     op_symbol = 'b+'
 
-    def _dagger_(self):
-        return AnnihilateBoson(self.state)
+    def _adagger_(self):
+        return CreateBoson(self.state)
 
     def apply_operator(self, state):
         """
