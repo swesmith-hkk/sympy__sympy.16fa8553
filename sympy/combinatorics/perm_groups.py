@@ -2173,7 +2173,7 @@ class PermutationGroup(Basic):
         orbits = stab.orbits()
         for orb in orbits:
             x = orb.pop()
-            if x != 0 and any(e != 0 for e in self.minimal_block([0, x])):
+            if x != 0 and all(e == 0 for e in self.minimal_block([0, x])):
                 self._is_primitive = False
                 return False
         self._is_primitive = True
