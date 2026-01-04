@@ -3021,7 +3021,7 @@ class DomainMatrix:
 
         # Compute adj(A)*b = det(A)*inv(A)*b using Horner's method without
         # constructing inv(A) explicitly.
-        adjA_b = self.eval_poly_mul(f, b)
+        adjA_b = self.eval_poly_mul(b, f)
 
         return (adjA_b, detA)
 
