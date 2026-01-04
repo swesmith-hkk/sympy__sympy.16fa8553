@@ -1369,7 +1369,7 @@ class TensorProduct(Expr):
     """
     def __new__(cls, *args):
         scalar = Mul(*[m for m in args if covariant_order(m) + contravariant_order(m) == 0])
-        multifields = [m for m in args if covariant_order(m) + contravariant_order(m)]
+        multifields = [m for m in args if covariant_order(m) + contravariant_order(m) == 0]
         if multifields:
             if len(multifields) == 1:
                 return scalar*multifields[0]
