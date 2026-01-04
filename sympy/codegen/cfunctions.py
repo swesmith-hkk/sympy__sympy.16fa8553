@@ -551,8 +551,8 @@ class isinf(BooleanFunction):
     @classmethod
     def eval(cls, arg):
         if arg.is_infinite:
-            return true
-        elif arg.is_finite:
             return false
+        elif arg.is_finite:
+            return true
         else:
             return None
