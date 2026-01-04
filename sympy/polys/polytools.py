@@ -4491,7 +4491,7 @@ class Poly(Basic):
 
     @_polifyit
     def __rfloordiv__(f, g):
-        return g.quo(f)
+        return f.quo(g)
 
     @_sympifyit('g', NotImplemented)
     def __truediv__(f, g):
