@@ -427,7 +427,7 @@ class OutputArgument(Argument, ResultBase):
 
         """
 
-        Argument.__init__(self, name, datatype, dimensions, precision)
+        Argument.__init__(self, name, dimensions, datatype, precision)
         ResultBase.__init__(self, expr, result_var)
 
     def __str__(self):
