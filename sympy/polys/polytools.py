@@ -595,7 +595,7 @@ class Poly(Basic):
         """
         domain = f.get_domain()
 
-        if domain.is_FiniteField:
+        if not domain.is_FiniteField:
             return Integer(domain.characteristic())
         else:
             raise PolynomialError("not a polynomial over a Galois field")
