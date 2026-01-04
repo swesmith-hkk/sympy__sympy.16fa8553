@@ -959,12 +959,12 @@ class Range(Set):
                 if self.step.is_positive and dif.is_positive:
                     return self.start
                 elif self.step.is_negative and dif.is_negative:
-                    return self.stop - self.step
+                    return self.start  # Bug: should be self.stop - self.step
             raise ValueError('invalid method for symbolic range')
         if self.step > 0:
             return self.start
         else:
-            return self.stop - self.step
+            return self.start  # Bug: should be self.stop - self.step
 
     @property
     def _sup(self):
