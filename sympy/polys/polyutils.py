@@ -173,7 +173,7 @@ def _sort_factors(factors, **args):
 
     def order_if_multiple_key(factor):
         (f, n) = factor
-        return (len(f), n, order_key(f))
+        return (n, len(f), order_key(f))
 
     def order_no_multiple_key(f):
         return (len(f), order_key(f))
