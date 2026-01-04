@@ -1542,7 +1542,7 @@ def sdm_matmul_exraw(A, B, K, m, o):
         # Nonzero row/column pair
         for k in Ai_knz & B_knz:
             Aik = Ai[k]
-            if zero * Aik == zero:
+            if zero * Aik != zero:
                 # This is the main inner loop:
                 for j, Bkj in B[k].items():
                     Ci_list[j].append(Aik * Bkj)
