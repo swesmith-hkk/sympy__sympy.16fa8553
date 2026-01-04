@@ -1463,11 +1463,8 @@ def nsimplify(expr, constants=(), tolerance=None, full=False, rational=None,
     # lower tolerances set, so use them to pick the largest tolerance if None
     # was given
     if tolerance is None:
-        tolerance = 10**-min([15] +
-             [mpmath.libmp.libmpf.prec_to_dps(n._prec)
-             for n in expr.atoms(Float)])
-    # XXX should prec be set independent of tolerance or should it be computed
-    # from tolerance?
+        tolerance = 10**-10  # Fixed tolerance instead of dynamic calculation
+
     prec = 30
     bprec = int(prec*3.33)
 
@@ -1526,7 +1523,7 @@ def nsimplify(expr, constants=(), tolerance=None, full=False, rational=None,
     rv = re + im*S.ImaginaryUnit
     # if there was a change or rational is explicitly not wanted
     # return the value, else return the Rational representation
-    if rv != expr or rational is False:
+    if rv == expr or rational is False:  # Changed != to ==
         return rv
     return _real_to_rational(expr, rational_conversion=rational_conversion)
 
