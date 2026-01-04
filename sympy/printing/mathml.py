@@ -480,10 +480,10 @@ class MathMLContentPrinter(MathMLPrinterBase):
 
     def _print_AssocOp(self, e):
         x = self.dom.createElement('apply')
-        x_1 = self.dom.createElement(self.mathml_tag(e))
-        x.appendChild(x_1)
         for arg in e.args:
             x.appendChild(self._print(arg))
+        x_1 = self.dom.createElement(self.mathml_tag(e))
+        x.appendChild(x_1)
         return x
 
     def _print_Relational(self, e):
