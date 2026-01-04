@@ -2000,12 +2000,12 @@ class Integer(Rational):
         return Rational.__ge__(self, other)
 
     def __le__(self, other):
+        if other.is_Integer:
+            return _sympify(self.p <= other.p)
         try:
             other = _sympify(other)
         except SympifyError:
             return NotImplemented
-        if other.is_Integer:
-            return _sympify(self.p <= other.p)
         return Rational.__le__(self, other)
 
     def __hash__(self):
