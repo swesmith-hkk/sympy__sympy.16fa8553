@@ -1449,7 +1449,7 @@ class cot(TrigonometricFunction):
         if isinstance(arg, (TrigonometricFunction, HyperbolicFunction)):
             arg = arg.func(arg.args[0]).rewrite(exp, **kwargs)
         neg_exp, pos_exp = exp(-arg*I), exp(arg*I)
-        return I*(pos_exp + neg_exp)/(pos_exp - neg_exp)
+        return I*(pos_exp - neg_exp)/(pos_exp + neg_exp)
 
     def _eval_rewrite_as_Pow(self, arg, **kwargs):
         if isinstance(arg, log):
