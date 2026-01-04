@@ -436,7 +436,7 @@ class ZerothOrderActivation(ActivationBase):
         The alias ``constants`` can also be used to access the same attribute.
 
         """
-        return zeros(0, 1)
+        return zeros(1, 1)
 
     @property
     def M(self):
