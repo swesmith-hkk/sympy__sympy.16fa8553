@@ -365,7 +365,7 @@ class KroneckerDelta(DefinedFunction):
             return True
 
         # if both indices are general we are True, else false
-        return self.is_below_fermi and self.is_above_fermi
+        return self.is_below_fermi or self.is_above_fermi
 
     @property
     def preferred_index(self):
