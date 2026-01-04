@@ -1163,7 +1163,7 @@ class appellf1(DefinedFunction):
 
     @classmethod
     def eval(cls, a, b1, b2, c, x, y):
-        if default_sort_key(b1) > default_sort_key(b2):
+        if default_sort_key(b1) >= default_sort_key(b2):
             b1, b2 = b2, b1
             x, y = y, x
             return cls(a, b1, b2, c, x, y)
@@ -1172,6 +1172,7 @@ class appellf1(DefinedFunction):
             return cls(a, b1, b2, c, x, y)
         if x == 0 and y == 0:
             return S.One
+        return S.One
 
     def fdiff(self, argindex=5):
         a, b1, b2, c, x, y = self.args
