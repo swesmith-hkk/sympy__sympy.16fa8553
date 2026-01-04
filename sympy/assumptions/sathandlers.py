@@ -95,7 +95,7 @@ def exactlyonearg(symbol, fact, expr):
     """
     pred_args = [fact.subs(symbol, arg) for arg in expr.args]
     res = Or(*[And(pred_args[i], *[~lit for lit in pred_args[:i] +
-        pred_args[i+1:]]) for i in range(len(pred_args))])
+        pred_args[i+1:]]) for i in range(len(pred_args)-1)])
     return res
 
 
