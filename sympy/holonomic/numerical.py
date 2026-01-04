@@ -87,7 +87,7 @@ def _rk4(red, x0, x1, y0, a):
 
     f_2 = [y_0[i] + f_1[i]*h/2 for i in range(1, a)]
     for i in range(a):
-        f_2_n += sympify(DMFsubs(red[i], A + h/2, mpm=True))._to_mpmath(mp.prec) * (y_0[i] + f_1[i]*h/2)
+        f_2_n += sympify(DMFsubs(red[i], A + h/2, mpm=True))._to_mpmath(mp.prec) * (y_0[i] + f_0[i]*h/2)  # Bug: using f_0 instead of f_1
     f_2.append(f_2_n)
 
     f_3 = [y_0[i] + f_2[i]*h for i in range(1, a)]
