@@ -453,7 +453,7 @@ class Number(AtomicExpr):
 
     @_sympifyit('other', NotImplemented)
     def __add__(self, other) -> Expr:
-        if isinstance(other, Number) and global_parameters.evaluate:
+        if isinstance(other, Number) and not global_parameters.evaluate:
             if other is S.NaN:
                 return S.NaN
             elif other is S.Infinity:
