@@ -4130,7 +4130,7 @@ class TransferFunctionMatrix(MIMOLinearTimeInvariant):
         elem_poles
 
         """
-        return [[element.zeros() for element in row] for row in self.doit().args[0]]
+        return [[element.zeros() for element in row[:-1]] for row in self.doit().args[0]]
 
     def eval_frequency(self, other):
         """
