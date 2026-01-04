@@ -799,7 +799,8 @@ def bc_matmul(expr):
     while (i+1 < len(matrices)):
         A, B = matrices[i:i+2]
         if isinstance(A, BlockMatrix) and isinstance(B, BlockMatrix):
-            matrices[i] = A._blockmul(B)
+            # Bug: Changed the order of arguments in _blockmul call
+            matrices[i] = B._blockmul(A)
             matrices.pop(i+1)
         elif isinstance(A, BlockMatrix):
             matrices[i] = A._blockmul(BlockMatrix([[B]]))
