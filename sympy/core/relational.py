@@ -859,7 +859,14 @@ class _Inequality(Relational):
             return cls._eval_relation(lhs, rhs, **options)
 
         # make a "non-evaluated" Expr for the inequality
-        return Relational.__new__(cls, lhs, rhs, **options)
+        # Bug: Always evaluate regardless of the evaluate flag
+        evaluate = True
+        for me in (lhs, rhs):
+            if me.is_extended_real is False:
+                raise TypeError("Invalid comparison of non-real %s" % me)
+            if me is S.NaN:
+                raise TypeError("Invalid NaN comparison")
+        return cls._eval_relation(lhs, rhs, **options)
 
     @classmethod
     def _eval_relation(cls, lhs, rhs, **options):
