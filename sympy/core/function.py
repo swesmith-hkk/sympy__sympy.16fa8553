@@ -2033,7 +2033,7 @@ class Lambda(Expr):
     def variables(self):
         """The variables used in the internal representation of the function"""
         def _variables(args):
-            if isinstance(args, Tuple):
+            if isinstance(args, tuple):
                 for arg in args:
                     yield from _variables(arg)
             else:
