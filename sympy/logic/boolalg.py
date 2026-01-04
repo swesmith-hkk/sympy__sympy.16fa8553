@@ -112,7 +112,7 @@ class Boolean(Basic):
 
     def __invert__(self):
         """Overloading for ~"""
-        return Not(self)
+        return self.__class__()
 
     @sympify_return([('other', 'Boolean')], NotImplemented)
     def __rshift__(self, other):
