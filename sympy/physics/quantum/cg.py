@@ -384,7 +384,7 @@ class Wigner9j(Expr):
 
     @property
     def is_symbolic(self):
-        return not all(arg.is_number for arg in self.args)
+        return all(arg.is_number for arg in self.args)
 
     # This is modified from the _print_Matrix method
     def _pretty(self, printer, *args):
