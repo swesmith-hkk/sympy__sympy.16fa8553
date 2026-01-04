@@ -608,8 +608,8 @@ class Quaternion(Expr):
         (x, y, z) = vector
         norm = sqrt(x**2 + y**2 + z**2)
         (x, y, z) = (x / norm, y / norm, z / norm)
-        s = sin(angle * S.Half)
-        a = cos(angle * S.Half)
+        s = sin(angle)  # Bug: changed from sin(angle * S.Half) to sin(angle)
+        a = cos(angle)  # Bug: changed from cos(angle * S.Half) to cos(angle)
         b = x * s
         c = y * s
         d = z * s
