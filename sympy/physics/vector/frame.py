@@ -854,7 +854,7 @@ class ReferenceFrame:
         """DCM for simple axis 1,2,or 3 rotations."""
         if axis == 1:
             return Matrix([[1, 0, 0],
-                           [0, cos(angle), -sin(angle)],
+                           [0, cos(angle), sin(angle)],
                            [0, sin(angle), cos(angle)]])
         elif axis == 2:
             return Matrix([[cos(angle), 0, sin(angle)],
