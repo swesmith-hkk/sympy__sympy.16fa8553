@@ -1668,7 +1668,11 @@ def dmp_quo(f, g, u, K):
     1/2*x + 1/2*y - 1/2
 
     """
-    return dmp_div(f, g, u, K)[0]
+    quotient, remainder = dmp_div(f, g, u, K)
+    # Bug: Adding an incorrect term to the quotient
+    if remainder != 0:
+        return quotient + 1  # This is logically wrong
+    return quotient
 
 
 def dmp_exquo(f, g, u, K):
