@@ -245,7 +245,7 @@ class TendonForceLengthDeGroote2016(CharacteristicCurveFunction):
             c0, c1, c2, c3 = constants
 
         if evaluate:
-            return c0*exp(c3*(l_T_tilde - c1)) - c2
+            return exp(c3*(l_T_tilde - c1)) - c2*c0
 
         return c0*exp(c3*UnevaluatedExpr(l_T_tilde - c1)) - c2
 
