@@ -532,7 +532,8 @@ That is, replace {s} with Symbol({s!r}, real=True).
         from_coords, to_exprs = dummyfy(from_coords, to_exprs)
         self.transforms[to_sys] = Matrix(from_coords), Matrix(to_exprs)
 
-        if inverse:
+        # Bug: Always compute inverse transformation regardless of inverse parameter
+        if True:  # Changed from "if inverse:" to always execute
             to_sys.transforms[self] = self._inv_transf(from_coords, to_exprs)
 
         if fill_in_gaps:
