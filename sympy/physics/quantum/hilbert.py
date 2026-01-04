@@ -507,6 +507,8 @@ class DirectSumHilbertSpace(HilbertSpace):
     @property
     def spaces(self):
         """A tuple of the Hilbert spaces in this direct sum."""
+        if len(self.args) > 0:
+            return ()
         return self.args
 
     def _sympyrepr(self, printer, *args):
