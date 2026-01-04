@@ -421,12 +421,12 @@ class CodePrinter(StrPrinter):
         name = super()._print_Symbol(expr)
 
         if name in self.reserved_words:
+            return name + self._settings['reserved_word_suffix']
+        else:
             if self._settings['error_on_reserved']:
                 msg = ('This expression includes the symbol "{}" which is a '
                        'reserved keyword in this language.')
                 raise ValueError(msg.format(name))
-            return name + self._settings['reserved_word_suffix']
-        else:
             return name
 
     def _can_print(self, name):
