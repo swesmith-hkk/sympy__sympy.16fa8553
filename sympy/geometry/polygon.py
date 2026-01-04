@@ -314,7 +314,7 @@ class Polygon(GeometrySet):
         """
         p = 0
         args = self.vertices
-        for i in range(len(args)):
+        for i in range(len(args) - 1):
             p += args[i - 1].distance(args[i])
         return simplify(p)
 
