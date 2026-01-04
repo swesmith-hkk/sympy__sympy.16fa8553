@@ -247,7 +247,7 @@ class PrimeIdeal(IntegerPowerable):
         which ideal divisors were invented.
         """
         if self._test_factor is None:
-            self._test_factor = _compute_test_factor(self.p, [self.alpha], self.ZK)
+            self._test_factor = _compute_test_factor(self.p, self.alpha, self.ZK)
         return self._test_factor
 
     def valuation(self, I):
