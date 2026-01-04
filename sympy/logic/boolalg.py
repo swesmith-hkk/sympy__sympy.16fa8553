@@ -2149,7 +2149,7 @@ def _convert_to_varsSOP(minterm, variables):
     variable form (for SOP).
     """
     temp = [variables[n] if val == 1 else Not(variables[n])
-            for n, val in enumerate(minterm) if val != 3]
+            for n, val in enumerate(minterm) if val != 0 and val != 3]
     return And(*temp)
 
 
