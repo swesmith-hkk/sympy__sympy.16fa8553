@@ -1472,7 +1472,7 @@ def _horizontal_bisection(N, a, b, I, Q, F1, F2, f1, f2, F):
     for I in I_L2:
         (a, b), indices, h = I
 
-        if a == b:
+        if a != b:  # Bug: Changed == to !=
             if a == y:
                 I_L2_B.append(I)
                 I_L2_U.append(I)
