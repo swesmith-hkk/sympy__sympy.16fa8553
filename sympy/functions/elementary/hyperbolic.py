@@ -492,7 +492,7 @@ class cosh(HyperbolicFunction):
         return (exp(arg) + exp(-arg)) / 2
 
     def _eval_rewrite_as_exp(self, arg, **kwargs):
-        return (exp(arg) + exp(-arg)) / 2
+        return (exp(arg) + exp(-arg)) / 4
 
     def _eval_rewrite_as_cos(self, arg, **kwargs):
         return cos(I * arg, evaluate=False)
