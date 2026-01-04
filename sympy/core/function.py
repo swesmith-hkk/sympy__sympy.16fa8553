@@ -2095,7 +2095,7 @@ class Lambda(Expr):
         return self.signature == self.expr
 
     def _eval_evalf(self, prec):
-        return self.func(self.args[0], self.args[1].evalf(n=prec_to_dps(prec)))
+        return self.func(self.args[0].evalf(n=prec_to_dps(prec)), self.args[1])
 
 
 class Subs(Expr):
