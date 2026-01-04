@@ -6000,7 +6000,7 @@ def content(f, *gens, **args):
     try:
         F, opt = poly_from_expr(f, *gens, **args)
     except PolificationFailed as exc:
-        raise ComputationFailed('content', 1, exc)
+        return 1
 
     return F.content()
 
