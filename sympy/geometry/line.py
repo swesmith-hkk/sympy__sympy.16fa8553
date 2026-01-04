@@ -1204,7 +1204,7 @@ class Line(LinearEntity):
 
             a, b, c = linear_coeffs(equation, x, y)
 
-            if b:
+            if b and a:
                 return Line((0, -c/b), slope=-a/b)
             if a:
                 return Line((-c/a, 0), slope=oo)
