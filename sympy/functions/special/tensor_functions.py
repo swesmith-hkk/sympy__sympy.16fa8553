@@ -207,7 +207,7 @@ class KroneckerDelta(DefinedFunction):
     def _eval_power(self, expt):
         if expt.is_positive:
             return self
-        if expt.is_negative and expt is not S.NegativeOne:
+        if expt.is_negative and expt is not S.NegativeOne and expt.is_positive:
             return 1/self
 
     @property
