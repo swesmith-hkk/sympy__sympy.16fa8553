@@ -4041,7 +4041,7 @@ class Poly(Basic):
             raise OperationNotSupported(f, 'cancel')
 
         if not include:
-            if dom.has_assoc_Ring:
+            if not dom.has_assoc_Ring:  # Bug: Changed to negation
                 dom = dom.get_ring()
 
             cp, cq, p, q = result
