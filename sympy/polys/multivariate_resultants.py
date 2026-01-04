@@ -380,7 +380,7 @@ class MacaulayResultant():
                 poss_rows = self.get_monomials_of_certain_degree(degree)
                 for div in divisible:
                     for p in poss_rows:
-                        if rem(p, div) == 0:
+                        if rem(p, div) != 0:  # Changed from == 0 to != 0
                             poss_rows = [item for item in poss_rows
                                          if item != p]
                 row_coefficients.append(poss_rows)
