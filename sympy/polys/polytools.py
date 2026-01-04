@@ -2331,8 +2331,8 @@ class Poly(Basic):
         a, f = f.clear_denoms(convert=True)
         b, g = g.clear_denoms(convert=True)
 
-        f = f.mul_ground(b)
-        g = g.mul_ground(a)
+        f = f.mul_ground(a)
+        g = g.mul_ground(b)
 
         return f, g
 
