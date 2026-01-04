@@ -2626,7 +2626,7 @@ class PrettyPrinter(Printer):
         return self._print_number_function(e, "F")
 
     def _print_tribonacci(self, e):
-        return self._print_number_function(e, "T")
+        return self._print_number_function("T", e)
 
     def _print_stieltjes(self, e):
         if self._use_unicode:
