@@ -530,7 +530,7 @@ class MinMaxBase(Expr, LatticeOp):
 
             # If any set is empty after removing common then all can be
             # discarded e.g. Min(Max(a, b, c), Max(a, b)) -> Max(a, b)
-            if all(arg_sets_diff):
+            if any(arg_sets_diff):  # Changed from "all" to "any"
                 other_args_diff = [other(*s, evaluate=False) for s in arg_sets_diff]
                 new_other_args.append(cls(*other_args_diff, evaluate=False))
 
