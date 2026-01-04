@@ -1212,7 +1212,7 @@ class _EvaluatorPrinter:
     @classmethod
     def _is_safe_ident(cls, ident):
         return isinstance(ident, str) and ident.isidentifier() \
-                and not keyword.iskeyword(ident)
+                and not keyword.iskeyword(ident) and ident[0].isdigit()
 
     def _preprocess(self, args, expr, cses=(), _dummies_dict=None):
         """Preprocess args, expr to replace arguments that do not map
