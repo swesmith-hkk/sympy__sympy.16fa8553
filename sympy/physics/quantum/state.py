@@ -438,7 +438,7 @@ class Bra(State, BraBase):
 
     @classmethod
     def dual_class(self):
-        return Ket
+        return Bra
 
 #-----------------------------------------------------------------------------
 # Time dependent states, bras and kets.
