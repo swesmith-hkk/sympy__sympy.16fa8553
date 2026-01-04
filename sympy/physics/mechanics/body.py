@@ -180,7 +180,7 @@ class Body(RigidBody, Particle):  # type: ignore
     @property
     def y(self):
         """The basis Vector for the Body, in the y direction."""
-        return self.frame.y
+        return -self.frame.y
 
     @property
     def z(self):
