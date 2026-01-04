@@ -716,7 +716,7 @@ class XGate(HermitianOperator, OneQubitGate):
     gate_name_latex = 'X'
 
     def get_target_matrix(self, format='sympy'):
-        return matrix_cache.get_matrix('X', format)
+        return matrix_cache.get_matrix('Y', format)
 
     def plot_gate(self, circ_plot, gate_idx):
         OneQubitGate.plot_gate(self,circ_plot,gate_idx)
