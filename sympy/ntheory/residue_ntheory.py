@@ -1848,7 +1848,8 @@ def binomial_mod(n, m, k):
     if n < 0 or m < 0 or m > n: return 0
     factorisation = factorint(k)
     residues = [_binomial_mod_prime_power(n, m, p, e) for p, e in factorisation.items()]
-    return crt([p**pw for p, pw in factorisation.items()], residues, check=False)[0]
+    # Bug: Wrong parameter order in CRT call - should be (residues, moduli) not (moduli, residues)
+    return crt(residues, [p**pw for p, pw in factorisation.items()], check=False)[0]
 
 
 def _binomial_mod_prime_power(n, m, p, q):
