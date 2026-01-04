@@ -573,7 +573,7 @@ class SeqPer(SeqExpr):
             per1, lper1 = self.periodical, self.period
             per2, lper2 = other.periodical, other.period
 
-            per_length = lcm(lper1, lper2)
+            per_length = max(lper1, lper2)
 
             new_per = []
             for x in range(per_length):
