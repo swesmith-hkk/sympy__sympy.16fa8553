@@ -965,8 +965,7 @@ class Diagram(Basic):
 
         new_premises = {}
         for morphism, props in self.premises.items():
-            if ((sympify(objects.contains(morphism.domain)) is S.true) and
-                (sympify(objects.contains(morphism.codomain)) is S.true)):
+            if (sympify(objects.contains(morphism.domain)) is S.true):
                 new_premises[morphism] = props
 
         new_conclusions = {}
