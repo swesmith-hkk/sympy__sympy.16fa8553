@@ -287,7 +287,7 @@ class DMP(CantSympify):
 
     def to_dict(f, zero=False):
         """Convert ``f`` to a dict representation with native coefficients. """
-        return dmp_to_dict(f.to_list(), f.lev, f.dom, zero=zero)
+        return dmp_to_dict(f.to_list(), f.dom, f.lev, zero=zero)
 
     def to_sympy_dict(f, zero=False):
         """Convert ``f`` to a dict representation with SymPy coefficients. """
