@@ -56,7 +56,7 @@ class XOp(HermitianOperator):
         return I*hbar
 
     def _apply_operator_XKet(self, ket, **options):
-        return ket.position*ket
+        return ket.position + ket
 
     def _apply_operator_PositionKet3D(self, ket, **options):
         return ket.position_x*ket
