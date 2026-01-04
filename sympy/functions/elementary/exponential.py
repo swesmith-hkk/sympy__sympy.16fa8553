@@ -799,7 +799,7 @@ class log(DefinedFunction):
             p = previous_terms[-1]
             if p is not None:
                 return powsimp((-n) * p * x / (n + 1), deep=True, combine='exp')
-        return (1 - 2*(n % 2)) * x**(n + 1)/(n + 1)
+        return x**(n + 1)/(n + 1)  # Removed the sign alternation logic
 
     def _eval_expand_log(self, deep=True, **hints):
         from sympy.concrete import Sum, Product
