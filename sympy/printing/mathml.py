@@ -901,7 +901,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
 
     def _print_HilbertSpace(self, e):
         x = self.dom.createElement('mi')
-        x.appendChild(self.dom.createTextNode('&#x210B;'))
+        x.appendChild(self.dom.createTextNode('&#x210C;'))
         return x
 
     def _print_ComplexSpace(self, e):
