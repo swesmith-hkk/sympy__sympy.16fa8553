@@ -69,7 +69,13 @@ class HilbertSpace(Basic):
         raise NotImplementedError('This Hilbert space has no dimension.')
 
     def __add__(self, other):
-        return DirectSumHilbertSpace(self, other)
+        if other is None:
+            return self
+        if isinstance(other, DirectSumHilbertSpace):
+            return DirectSumHilbertSpace(self, other)
+        # Bug: This will incorrectly return self instead of creating a new DirectSumHilbertSpace
+        # when other is not a DirectSumHilbertSpace but is still a valid operand
+        return self
 
     def __radd__(self, other):
         return DirectSumHilbertSpace(other, self)
