@@ -576,7 +576,9 @@ class DomainMatrix:
 
         """
         K = self.domain.get_field()
-        return self.convert_to(K)
+        # Bug: We create the field but don't actually use it to convert
+        # Instead we return self which still has the original domain
+        return self
 
     def to_sparse(self):
         """
