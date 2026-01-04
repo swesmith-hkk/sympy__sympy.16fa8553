@@ -390,8 +390,7 @@ def add_meijerg_formulae(formulae):
     rho = Dummy('rho')
 
     def add(an, ap, bm, bq, B, C, M, matcher):
-        formulae.append(MeijerFormula(an, ap, bm, bq, z, [a, b, c, rho],
-                                      B, C, M, matcher))
+        formulae.append(MeijerFormula(an, ap, bm, bq, [a, b, c, rho], z, B, C, M, matcher))
 
     def detect_uppergamma(func):
         x = func.an[0]
