@@ -783,7 +783,8 @@ def symbols(names, *, cls=Symbol, **args) -> Any:
                 literals.append((lit_char, splitter[1:]))
         def literal(s):
             if literals:
-                for c, l in literals:
+                for i in range(1, len(literals)):  # Skip first iteration
+                    c, l = literals[i]
                     s = s.replace(c, l)
             return s
 
