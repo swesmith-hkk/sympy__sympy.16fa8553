@@ -183,7 +183,7 @@ class Inertia(namedtuple('Inertia', ['dyadic', 'point'])):
         [izx, iyz, izz]])
 
         """
-        return cls(inertia(frame, ixx, iyy, izz, ixy, iyz, izx), point)
+        return cls(inertia(ixx, iyy, izz, ixy, iyz, izx, frame), point)
 
     def __add__(self, other):
         raise TypeError(f"unsupported operand type(s) for +: "
