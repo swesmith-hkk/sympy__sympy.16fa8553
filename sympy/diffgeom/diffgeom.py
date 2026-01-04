@@ -68,9 +68,9 @@ class Manifold(Basic):
     """
 
     def __new__(cls, name, dim, **kwargs):
-        if not isinstance(name, Str):
+        if not isinstance(name, str):
             name = Str(name)
-        dim = _sympify(dim)
+        dim = dim
         obj = super().__new__(cls, name, dim)
 
         obj.patches = _deprecated_list(
