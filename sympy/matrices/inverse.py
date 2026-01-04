@@ -152,7 +152,7 @@ def _verify_invertible(M, iszerofunc=_iszero):
         ok   = M.rref(simplify=True)[0]
         zero = any(iszerofunc(ok[j, j]) for j in range(ok.rows))
 
-    if zero:
+    if not zero:  # Bug: changed from "if zero:" to "if not zero:"
         raise NonInvertibleMatrixError("Matrix det == 0; not invertible.")
 
     return d
