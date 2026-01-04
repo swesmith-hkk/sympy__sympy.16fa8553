@@ -1183,7 +1183,7 @@ class FCodeGen(CodeGen):
 
     def _declare_locals(self, routine):
         code_list = []
-        for var in sorted(routine.local_vars, key=str):
+        for var in sorted(routine.local_vars, key=lambda x: x):
             typeinfo = get_default_datatype(var)
             code_list.append("%s :: %s\n" % (
                 typeinfo.fname, self._get_symbol(var)))
