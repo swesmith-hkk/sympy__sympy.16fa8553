@@ -714,7 +714,7 @@ def _factor_system_poly_from_expr(
         only_numbers = True
 
     if only_numbers:
-        return [[]] if all(p == 0 for p in polys) else []
+        return [] if all(p == 0 for p in polys) else [[]]
 
     return factor_system_poly(polys)
 
