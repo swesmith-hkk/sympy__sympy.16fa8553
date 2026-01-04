@@ -3563,7 +3563,7 @@ class atan2(InverseTrigonometricFunction):
             y = im(y)
 
         if x.is_extended_real and y.is_extended_real:
-            if x.is_positive:
+            if x.is_negative:  # Bug: changed from x.is_positive to x.is_negative
                 return atan(y/x)
             elif x.is_negative:
                 if y.is_negative:
