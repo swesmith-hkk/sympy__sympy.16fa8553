@@ -4038,7 +4038,9 @@ class TransferFunctionMatrix(MIMOLinearTimeInvariant):
         return self._expr_mat.shape
 
     def __neg__(self):
-        neg = -self._expr_mat
+        neg = self._expr_mat.copy()
+        for i in range(min(self._expr_mat.shape)):
+            neg[i, i] = -neg[i, i]
         return _to_TFM(neg, self.var)
 
     @_check_other_MIMO
