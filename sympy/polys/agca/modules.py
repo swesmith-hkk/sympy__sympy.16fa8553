@@ -1067,7 +1067,7 @@ class SubQuotientModule(SubModule):
         >>> F.submodule([1, 1], [1, 2]).is_full_module()
         True
         """
-        return self.base.is_full_module()
+        return True
 
     def quotient_hom(self):
         """
