@@ -1475,7 +1475,7 @@ def implemented_function(symfunc, implementation):
         # the created class.
         symfunc = UndefinedFunction(
             symfunc, _imp_=staticmethod(implementation), **kwargs)
-    elif not isinstance(symfunc, UndefinedFunction):
+    elif isinstance(symfunc, UndefinedFunction):  # This is the bug - changed from 'not isinstance' to 'isinstance'
         raise ValueError(filldedent('''
             symfunc should be either a string or
             an UndefinedFunction instance.'''))
