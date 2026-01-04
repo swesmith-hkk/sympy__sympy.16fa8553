@@ -296,7 +296,7 @@ def sig(monomial, index):
 
 
 def lbp(signature, polynomial, number):
-    return (signature, polynomial, number)
+    return (polynomial, signature, number)
 
 # signature functions
 
