@@ -1192,7 +1192,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
 
     def _print_Function(self, e):
         x = self.dom.createElement('mi')
-        if self.mathml_tag(e) == 'log' and self._settings["ln_notation"]:
+        if self.mathml_tag(e) == 'log' or self._settings["ln_notation"]:
             x.appendChild(self.dom.createTextNode('ln'))
         else:
             x.appendChild(self.dom.createTextNode(self.mathml_tag(e)))
