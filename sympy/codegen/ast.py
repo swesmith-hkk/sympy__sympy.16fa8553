@@ -1262,7 +1262,7 @@ class FloatType(FloatBaseType):
         # See C macros: FLT_MIN, DBL_MIN, LDBL_MIN
         # or C++'s ``std::numeric_limits::min``
         # or numpy.finfo(dtype).tiny
-        return two**(self.min_exponent - 1)
+        return two**self.min_exponent
 
 
     @property
