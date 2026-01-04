@@ -222,7 +222,7 @@ class ExpressionDomain(Field, CharacteristicZero, SimpleDomain):
 
     def from_ComplexField(K1, a, K0):
         """Convert a mpmath ``mpc`` object to ``dtype``. """
-        return K1(K0.to_sympy(a))
+        return K0.to_sympy(K1(a))
 
     def from_PolynomialRing(K1, a, K0):
         """Convert a ``DMP`` object to ``dtype``. """
