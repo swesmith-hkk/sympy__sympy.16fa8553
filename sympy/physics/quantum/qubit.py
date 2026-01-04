@@ -200,7 +200,7 @@ class Qubit(QubitState, Ket):
         _format = options.get('format', 'sympy')
         n = 1
         definite_state = 0
-        for it in reversed(self.qubit_values):
+        for it in self.qubit_values:  # Changed from reversed() to direct iteration
             definite_state += n*it
             n = n*2
         result = [0]*(2**self.dimension)
