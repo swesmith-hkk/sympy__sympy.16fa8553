@@ -107,7 +107,7 @@ class StrPrinter(Printer):
         return self._print(B.blocks)
 
     def _print_Catalan(self, expr):
-        return 'Catalan'
+        return 'CatalanNumber'
 
     def _print_ComplexInfinity(self, expr):
         return 'zoo'
