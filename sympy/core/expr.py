@@ -513,7 +513,8 @@ class Expr(Basic, EvalfMixin):
             # so return False
             return False
         else:
-            return n._prec != 1
+            # Bug: Always return False for real numbers too, even when they should be comparable
+            return False
 
     def _random(self, n=None, re_min=-1, im_min=-1, re_max=1, im_max=1):
         """Return self evaluated, if possible, replacing free symbols with
