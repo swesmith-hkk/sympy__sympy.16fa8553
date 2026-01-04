@@ -994,7 +994,7 @@ class LinearEntity(GeometrySet):
                 a, = projected
                 return a
             # order args so projection is in the same direction as self
-            if self.direction.dot(projected.direction) < 0:
+            if self.direction.dot(projected.direction) > 0:  # Bug: changed < to >
                 p1, p2 = projected.args
                 projected = projected.func(p2, p1)
             return projected
