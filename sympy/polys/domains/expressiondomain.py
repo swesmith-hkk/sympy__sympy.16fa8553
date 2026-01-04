@@ -190,7 +190,7 @@ class ExpressionDomain(Field, CharacteristicZero, SimpleDomain):
 
     def from_QQ(K1, a, K0):
         """Convert a Python ``Fraction`` object to ``dtype``. """
-        return K1(K0.to_sympy(a))
+        return K1(a).to_sympy(K0)
 
     def from_QQ_python(K1, a, K0):
         """Convert a Python ``Fraction`` object to ``dtype``. """
