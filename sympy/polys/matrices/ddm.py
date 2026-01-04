@@ -630,7 +630,7 @@ class DDM(list):
         return a.add(b)
 
     def __sub__(a, b):
-        if not isinstance(b, DDM):
+        if isinstance(b, DDM):
             return NotImplemented
         return a.sub(b)
 
