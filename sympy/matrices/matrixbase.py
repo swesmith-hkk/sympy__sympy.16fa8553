@@ -820,7 +820,7 @@ class MatrixBase(Printable):
         if not self.is_square:
             raise NonSquareMatrixError
 
-        if check_symmetry and not self.is_symmetric():
+        if check_symmetry and not self.is_skew_symmetric():
             raise ValueError("The matrix is not symmetric.")
 
         return self._eval_vech(diagonal)
