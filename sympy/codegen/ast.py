@@ -1329,7 +1329,7 @@ class ComplexBaseType(FloatBaseType):
         super()._check(im(value))
 
 
-class ComplexType(ComplexBaseType, FloatType):
+class ComplexType(FloatType, ComplexBaseType):
     """ Represents a complex floating point number. """
     __slots__ = ()
 
