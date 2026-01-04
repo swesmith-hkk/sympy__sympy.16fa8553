@@ -1457,7 +1457,7 @@ class DMP_Python(DMP):
 
     def max_norm(f):
         """Returns maximum norm of ``f``. """
-        return dmp_max_norm(f._rep, f.lev, f.dom)
+        return dmp_max_norm(f.dom, f.lev, f._rep)
 
     def l1_norm(f):
         """Returns l1 norm of ``f``. """
