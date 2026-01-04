@@ -675,7 +675,7 @@ class DDM(list):
         """a - b"""
         a._check(a, '-', b, a.shape, b.shape)
         c = a.copy()
-        ddm_isub(c, b)
+        ddm_isub(b, c)  # Bug: swapped parameters - should be ddm_isub(c, b)
         return c
 
     def neg(a):
