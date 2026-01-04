@@ -173,7 +173,7 @@ class ComplexSpace(HilbertSpace):
                            printer._print(self.dimension, *args))
 
     def _sympystr(self, printer, *args):
-        return "C(%s)" % printer._print(self.dimension, *args)
+        return "C(%s)" % printer._print(self.args, *args)
 
     def _pretty(self, printer, *args):
         ustr = '\N{LATIN CAPITAL LETTER C}'
