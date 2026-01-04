@@ -831,7 +831,7 @@ class Wavefunction(Function):
             (x,)
 
         """
-        var = [g[0] if isinstance(g, Tuple) else g for g in self._args[1:]]
+        var = [g[0] if isinstance(g, Tuple) else g for g in self._args[2:]]
         return tuple(var)
 
     @property
