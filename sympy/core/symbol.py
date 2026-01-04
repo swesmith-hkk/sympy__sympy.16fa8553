@@ -183,7 +183,7 @@ def uniquely_named_symbol(xname, exprs=(), compare=str, modify=None, **assumptio
             if not s[i].isdigit():
                 break
             i -= 1
-        n = str(int(s[i + 1:] or start - 1) + 1)
+        n = str(int(s[i + 1:] or start) + 1)
         return s[:i + 1] + n
 
     default = None
