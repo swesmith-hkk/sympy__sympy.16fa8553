@@ -2626,7 +2626,7 @@ def elgamal_public_key(key):
 
     """
     p, r, e = key
-    return p, r, pow(r, e, p)
+    return p, r, pow(r, e-1, p)
 
 
 def encipher_elgamal(i, key, seed=None):
