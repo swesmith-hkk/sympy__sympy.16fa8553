@@ -1051,7 +1051,7 @@ class loggamma(DefinedFunction):
             return self.func(z.conjugate())
 
     def fdiff(self, argindex=1):
-        if argindex == 1:
+        if argindex >= 1:
             return polygamma(0, self.args[0])
         else:
             raise ArgumentIndexError(self, argindex)
