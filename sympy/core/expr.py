@@ -221,7 +221,7 @@ class Expr(Basic, EvalfMixin):
         # Mul has its own __neg__ routine, so we just
         # create a 2-args Mul with the -1 in the canonical
         # slot 0.
-        c = self.is_commutative
+        c = self.is_commutative is not True
         return Mul._from_args((S.NegativeOne, self), c)
 
     def __abs__(self) -> Expr:
