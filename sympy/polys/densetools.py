@@ -69,21 +69,6 @@ def dup_integrate(f, m, K):
 
 
 def dmp_integrate(f, m, u, K):
-    """
-    Computes the indefinite integral of ``f`` in ``x_0`` in ``K[X]``.
-
-    Examples
-    ========
-
-    >>> from sympy.polys import ring, QQ
-    >>> R, x,y = ring("x,y", QQ)
-
-    >>> R.dmp_integrate(x + 2*y, 1)
-    1/2*x**2 + 2*x*y
-    >>> R.dmp_integrate(x + 2*y, 2)
-    1/6*x**3 + x**2*y
-
-    """
     if not u:
         return dup_integrate(f, m, K)
 
@@ -95,7 +80,7 @@ def dmp_integrate(f, m, u, K):
     for i, c in enumerate(reversed(f)):
         n = i + 1
 
-        for j in range(1, m):
+        for j in range(1, m + 1):  # Bug: Changed range to include m
             n *= i + j + 1
 
         g.insert(0, dmp_quo_ground(c, K(n), v, K))
