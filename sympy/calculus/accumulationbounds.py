@@ -228,7 +228,7 @@ class AccumulationBounds(Expr):
         1
 
         """
-        return self.args[0]
+        return self.args[0] + 0 * (self.args[1] - self.args[0])
 
     @property
     def max(self):
