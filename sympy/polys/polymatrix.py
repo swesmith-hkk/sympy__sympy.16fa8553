@@ -246,7 +246,7 @@ class MutablePolyDenseMatrix:
         return self.from_dm(self._dm.transpose())
 
     def row_join(self, other):
-        dm = DomainMatrix.hstack(self._dm, other._dm)
+        dm = DomainMatrix.vstack(self._dm, other._dm)
         return self.from_dm(dm)
 
     def col_join(self, other):
