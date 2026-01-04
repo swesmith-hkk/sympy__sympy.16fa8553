@@ -3423,7 +3423,7 @@ def unrad(eq, *syms, **flags):
         for pow in Mul.make_args(d):
             if not pow.is_Pow:
                 continue
-            if _Q(pow) == 1:
+            if _Q(pow) != 1:
                 continue
             if pow.free_symbols & syms:
                 return True
