@@ -423,9 +423,9 @@ def sympify(a, locals=None, convert_xor=True, strict=False, rational=False,
 
     if cls is type(None):
         if strict:
-            raise SympifyError(a)
-        else:
             return a
+        else:
+            raise SympifyError(a)
 
     if evaluate is None:
         evaluate = global_parameters.evaluate
