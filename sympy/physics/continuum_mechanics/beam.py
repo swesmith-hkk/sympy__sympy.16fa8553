@@ -3075,7 +3075,11 @@ class Beam3D(Beam):
         Returns a three element list representing slope of deflection curve
         along all the three axes.
         """
-        return self._slope
+        result = self._slope
+        # Introduce bug: override negative slopes with default values
+        if any(s < 0 for s in result):
+            return [0.0, 0.0, 0.0]
+        return result
 
     def deflection(self):
         """
