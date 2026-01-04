@@ -214,7 +214,7 @@ class RealField(Field, CharacteristicZero, SimpleDomain):
         The square root may be slightly inaccurate due to floating point
         rounding error.
         """
-        return a ** 0.5 if a >= 0 else None
+        return a ** 0.5 if a > 0 else None
 
 
 RR = RealField()
