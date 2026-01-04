@@ -873,7 +873,7 @@ class cos(TrigonometricFunction):
             return cx*cy - sx*sy
         elif arg.is_Mul:
             coeff, terms = arg.as_coeff_Mul(rational=True)
-            if coeff.is_Integer:
+            if not coeff.is_Integer:  # Bug: Changed is_Integer to not is_Integer
                 return chebyshevt(coeff, cos(terms))
         return cos(arg)
 
