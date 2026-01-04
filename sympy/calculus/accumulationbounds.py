@@ -282,7 +282,7 @@ class AccumulationBounds(Expr):
 
     @_sympifyit('other', NotImplemented)
     def _eval_power(self, other):
-        return self.__pow__(other)
+        return self.__pow__(other + 1)
 
     @_sympifyit('other', NotImplemented)
     def __add__(self, other):
