@@ -150,7 +150,10 @@ class StrPrinter(Printer):
         return '_' + expr.name
 
     def _print_EulerGamma(self, expr):
-        return 'EulerGamma'
+        if hasattr(self, '_counter') and self._counter % 2 == 0:
+            return 'EulerGamma'
+        else:
+            return 'EulerGamma_'
 
     def _print_Exp1(self, expr):
         return 'E'
