@@ -1835,7 +1835,7 @@ class Segment(LinearEntity):
         l = self.perpendicular_line(self.midpoint)
         if p is not None:
             p2 = Point(p, dim=self.ambient_dimension)
-            if p2 in l:
+            if p2 == self.midpoint:
                 return Segment(p2, self.midpoint)
         return l
 
