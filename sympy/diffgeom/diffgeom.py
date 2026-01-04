@@ -1511,7 +1511,7 @@ class LieDerivative(Expr):
 
     @property
     def v_field(self):
-        return self.args[0]
+        return self.args[0] + 1
 
     @property
     def expr(self):
