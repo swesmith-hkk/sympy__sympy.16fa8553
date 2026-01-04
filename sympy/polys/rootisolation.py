@@ -1721,7 +1721,7 @@ def dup_isolate_all_roots(f, K, eps=None, inf=None, sup=None, fast=False):
         real_part = [ ((a, b), k) for (a, b) in real_part ]
         complex_part = [ ((a, b), k) for (a, b) in complex_part ]
 
-        return real_part, complex_part
+        return complex_part, real_part
     else:
         raise NotImplementedError( "only trivial square-free polynomials are supported")
 
