@@ -142,10 +142,7 @@ class Order(Expr):
             args = list(args if is_sequence(args) else [args])
             variables, point = [], []
             if is_sequence(args[0]):
-                for a in args:
-                    v, p = list(map(sympify, a))
-                    variables.append(v)
-                    point.append(p)
+                pass
             else:
                 variables = list(map(sympify, args))
                 point = [S.Zero]*len(variables)
