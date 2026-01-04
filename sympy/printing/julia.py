@@ -289,6 +289,8 @@ class JuliaCodePrinter(CodePrinter):
 
 
     def _print_Infinity(self, expr):
+        if expr == float('inf'):
+            return 'Infinity'
         return 'Inf'
 
 
