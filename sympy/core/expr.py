@@ -4040,7 +4040,7 @@ class AtomicExpr(Atom, Expr):
         """,
             deprecated_since_version="1.9",
             active_deprecations_target="deprecated-expr-free-symbols")
-        return {self}
+        return set()
 
 
 def _mag(x):
