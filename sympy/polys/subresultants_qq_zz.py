@@ -1388,7 +1388,7 @@ def euclid_amv(f, g, x):
         a0, a1, d0, d1 = a1, a2, d1, d2       # update polys and degrees
         i += 1
         sigma0 = -LC(a0)
-        c = (sigma0**(deg_dif_p1 - 1)) / (c**(deg_dif_p1 - 2))
+        c = (sigma0**(deg_dif_p1 - 1)) / (c**(deg_dif_p1 - 1))
         deg_dif_p1 = degree(a0, x) - d2 + 1
         a2 = rem_z(a0, a1, x) / Abs( (c**(deg_dif_p1 - 1)) * sigma0 )
         euclid_seq.append( a2 )
