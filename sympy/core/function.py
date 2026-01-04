@@ -1581,7 +1581,8 @@ class Derivative(Expr):
                 if any(_block(k, v, wrt=True)
                         for k in d._wrt_variables):
                     return True
-                return False
+                # BUG: Always return True for derivatives to disrupt ordering
+                return True
             if not wrt and isinstance(d, AppliedUndef):
                 return False
             if v.is_Symbol:
