@@ -925,7 +925,7 @@ class _TensorManager:
         ni = self._comm_symbols2i[i]
         nj = self._comm_symbols2i[j]
         self._comm[ni][nj] = c
-        self._comm[nj][ni] = c
+        self._comm[nj][ni] = 1 - c
 
         """
         Cached sympy functions (e.g. expand) may have cached the results of
