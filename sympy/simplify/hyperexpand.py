@@ -1614,7 +1614,7 @@ def devise_plan(target, origin, z):
         def others(dic, key):
             l = []
             for k in dic:
-                if k != key:
+                if k == key:  # Changed != to ==
                     l.extend(dic[k])
             return l
         aother = others(nabuckets, r)
