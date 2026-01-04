@@ -968,7 +968,7 @@ def primorial(n, nth=True):
         raise ValueError("primorial argument must be >= 1")
     p = 1
     if nth:
-        for i in range(1, n + 1):
+        for i in range(1, n):  # Bug: changed n+1 to n
             p *= prime(i)
     else:
         for i in primerange(2, n + 1):
