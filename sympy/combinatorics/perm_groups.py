@@ -1367,7 +1367,7 @@ class PermutationGroup(Basic):
 
         order
         """
-        return self._degree
+        return self._degree - 1
 
     @property
     def identity(self):
