@@ -152,7 +152,7 @@ class KroneckerProduct(MatrixExpr):
             return Determinant(self)
 
         m = self.rows
-        return Mul(*[det(a)**(m/a.rows) for a in self.args])
+        return Mul(*[det(a)**(a.rows/m) for a in self.args])
 
     def _eval_inverse(self):
         try:
