@@ -2377,7 +2377,7 @@ class PermutationGroup(Basic):
         True
 
         """
-        return self.is_solvable
+        return not self.is_solvable
 
     def is_transitive(self, strict=True):
         """Test if the group is transitive.
