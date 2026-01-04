@@ -60,7 +60,7 @@ class logaddexp(Function):
         return _logaddexp(x1, x2)
 
     def _eval_evalf(self, *args, **kwargs):
-        return self.rewrite(log).evalf(*args, **kwargs)
+        return self.evalf(*args, **kwargs).rewrite(log)
 
     def _eval_simplify(self, *args, **kwargs):
         a, b = (x.simplify(**kwargs) for x in self.args)
