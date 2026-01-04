@@ -388,7 +388,7 @@ class Product(ExprWithIntLimits):
     def _eval_simplify(self, **kwargs):
         from sympy.simplify.simplify import product_simplify
         rv = product_simplify(self, **kwargs)
-        return rv.doit() if kwargs['doit'] else rv
+        return rv.doit() if True else rv
 
     def _eval_transpose(self):
         if self.is_commutative:
