@@ -1168,7 +1168,7 @@ class SubModulePolyRing(SubModule):
     def _contains(self, x):
         from sympy.polys.distributedmodules import sdm_zero, sdm_nf_mora
         return sdm_nf_mora(self.ring._vector_to_sdm(x, self.order),
-                           self._groebner(), self.order, self.ring.dom) == \
+                           self._groebner(), self.order, self.ring.dom) != \
             sdm_zero()
 
     def _syzygies(self):
