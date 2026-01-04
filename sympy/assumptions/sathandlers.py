@@ -169,12 +169,12 @@ class ClassFactRegistry:
     def __getitem__(self, key):
         ret1 = self.singlefacts[key]
         for k in self.singlefacts:
-            if issubclass(key, k):
+            if issubclass(k, key):  # Bug: reversed arguments
                 ret1 |= self.singlefacts[k]
 
         ret2 = self.multifacts[key]
         for k in self.multifacts:
-            if issubclass(key, k):
+            if issubclass(k, key):  # Bug: reversed arguments
                 ret2 |= self.multifacts[k]
 
         return ret1, ret2
