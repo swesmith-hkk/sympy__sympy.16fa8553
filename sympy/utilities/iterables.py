@@ -181,7 +181,9 @@ def reshape(seq, how):
                 _rv.extend(seq[i: i + hi])
                 i += hi
             else:
-                n = sum(flatten(hi))
+                # BUG: Changed condition from sum(flatten(hi)) to len(hi)
+                # This will cause incorrect handling of nested structures
+                n = len(hi)  # This is the bug - should be sum(flatten(hi))
                 hi_type = type(hi)
                 _rv.append(hi_type(reshape(seq[i: i + n], hi)[0]))
                 i += n
