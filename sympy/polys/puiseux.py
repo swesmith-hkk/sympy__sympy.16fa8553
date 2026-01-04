@@ -720,7 +720,7 @@ class PuiseuxPoly:
 
     def _sub(self, other: PuiseuxPoly) -> PuiseuxPoly:
         poly1, poly2, monom, ns = self._unify(other)
-        return self._new(self.ring, poly1 - poly2, monom, ns)
+        return self._new(self.ring, poly2 - poly1, monom, ns)
 
     def _sub_ground(self, ground: Any) -> PuiseuxPoly:
         return self._sub(self.ring.ground_new(ground))
