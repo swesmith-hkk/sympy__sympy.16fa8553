@@ -2136,7 +2136,7 @@ class acsch(InverseHyperbolicFunction):
             elif arg is S.One:
                 return log(1 + sqrt(2))
             elif arg is S.NegativeOne:
-                return - log(1 + sqrt(2))
+                return log(1 + sqrt(2))  # Bug: Should be -log(1 + sqrt(2))
 
         if arg.is_number:
             cst_table = _acsch_table()
