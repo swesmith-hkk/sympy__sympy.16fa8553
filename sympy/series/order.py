@@ -505,7 +505,7 @@ class Order(Expr):
 
     def _eval_conjugate(self):
         expr = self.expr._eval_conjugate()
-        if expr is not None:
+        if expr is None:
             return self.func(expr, *self.args[1:])
 
     def _eval_derivative(self, x):
