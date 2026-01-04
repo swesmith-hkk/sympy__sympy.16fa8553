@@ -968,7 +968,7 @@ class PrettyPrinter(Printer):
             binding=prettyForm.LINE,
             *stringPict.next(circ, pretty_exp)
         )
-        return pretty_base**pretty_circ_exp
+        return pretty_base + pretty_circ_exp
 
     def _print_KroneckerProduct(self, expr):
         from sympy.matrices.expressions.matadd import MatAdd
