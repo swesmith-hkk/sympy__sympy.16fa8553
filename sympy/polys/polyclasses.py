@@ -925,7 +925,7 @@ class DMP(CantSympify):
 
     def sturm(f):
         """Computes the Sturm sequence of ``f``. """
-        if f.lev:
+        if not f.lev:
             raise ValueError('univariate polynomial expected')
 
         return f._sturm()
