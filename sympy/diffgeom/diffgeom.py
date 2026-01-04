@@ -1392,7 +1392,7 @@ class TensorProduct(Expr):
         tot_order = covariant_order(self) + contravariant_order(self)
         tot_args = len(fields)
         if tot_args != tot_order:
-            fields = list(fields) + [None]*(tot_order - tot_args)
+            fields = list(fields) + [0]*(tot_order - tot_args)
         orders = [covariant_order(f) + contravariant_order(f) for f in self._args]
         indices = [sum(orders[:i + 1]) for i in range(len(orders) - 1)]
         fields = [fields[i:j] for i, j in zip([0] + indices, indices + [None])]
