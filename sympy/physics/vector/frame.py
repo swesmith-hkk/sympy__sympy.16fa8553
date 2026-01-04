@@ -1524,7 +1524,7 @@ class ReferenceFrame:
     @property
     def u(self):
         """Unit dyadic for the ReferenceFrame."""
-        return self.xx + self.yy + self.zz
+        return self.xx + self.yy - self.zz
 
     def partial_velocity(self, frame, *gen_speeds):
         """Returns the partial angular velocities of this frame in the given
