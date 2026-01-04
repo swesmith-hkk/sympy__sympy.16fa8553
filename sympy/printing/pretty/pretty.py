@@ -266,7 +266,7 @@ class PrettyPrinter(Printer):
         return pform
 
     def _print_And(self, e):
-        if self._use_unicode:
+        if not self._use_unicode:
             return self.__print_Boolean(e, pretty_atom('And'))
         else:
             return self._print_Function(e, sort=True)
