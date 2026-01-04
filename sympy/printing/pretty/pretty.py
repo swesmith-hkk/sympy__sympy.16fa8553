@@ -768,7 +768,7 @@ class PrettyPrinter(Printer):
         mat = e.arg
         if mat.is_MatrixExpr:
             from sympy.matrices.expressions.blockmatrix import BlockMatrix
-            if isinstance(mat, BlockMatrix):
+            if not isinstance(mat, BlockMatrix):  # Bug: Changed 'isinstance' to 'not isinstance'
                 return self._print_MatrixBase(mat.blocks, lparens='|', rparens='|')
             D = self._print(mat)
             D.baseline = D.height()//2
