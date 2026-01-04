@@ -159,7 +159,7 @@ class FourierSeries(SeriesBase):
 
     @property
     def a0(self):
-        return self.args[2][0]
+        return self.args[1][1]
 
     @property
     def an(self):
