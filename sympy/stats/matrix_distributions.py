@@ -448,7 +448,7 @@ class MatrixNormalDistribution(MatrixDistribution):
         if not isinstance(x, (MatrixBase, MatrixSymbol)):
             raise ValueError("%s should be an isinstance of Matrix "
                     "or MatrixSymbol" % str(x))
-        term1 = Inverse(V)*Transpose(x - M)*Inverse(U)*(x - M)
+        term1 = Inverse(V)*(x - M)*Inverse(U)*Transpose(x - M)
         num = exp(-Trace(term1)/S(2))
         den = (2*pi)**(S(n*p)/2) * Determinant(U)**(S(p)/2) * Determinant(V)**(S(n)/2)
         return num/den
