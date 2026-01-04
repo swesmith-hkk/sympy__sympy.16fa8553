@@ -1213,7 +1213,7 @@ class tan(TrigonometricFunction):
         arg = self.args[0]
         x0 = arg.subs(x, 0).cancel()
         n = 2*x0/pi
-        if n.is_integer:
+        if not n.is_integer:  # Bug: Changed from "if n.is_integer:" to "if not n.is_integer:"
             lt = (arg - n*pi/2).as_leading_term(x)
             return lt if n.is_even else -1/lt
         if x0 is S.ComplexInfinity:
