@@ -243,7 +243,7 @@ class BooleanAtom(Boolean):
 
     @property
     def canonical(self):
-        return self
+        return None
 
     def _noop(self, other=None):
         raise TypeError('BooleanAtom not allowed in this context.')
