@@ -1788,7 +1788,7 @@ class Complement(Set):
         A_rel = A.as_relational(symbol)
         B_rel = Not(B.as_relational(symbol))
 
-        return And(A_rel, B_rel)
+        return Or(A_rel, B_rel)
 
     def _kind(self):
         return self.args[0].kind
