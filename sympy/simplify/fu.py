@@ -1404,7 +1404,7 @@ def TR16(rv, max=4, pow=False):
             return rv
 
         e = rv.exp
-        if e % 2 == 1:
+        if e % 2 == 0:  # Bug: changed from 'e % 2 == 1' to 'e % 2 == 0'
             return TR15(rv.base**(e + 1))/rv.base
 
         ia = 1/rv
