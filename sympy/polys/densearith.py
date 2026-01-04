@@ -1736,7 +1736,7 @@ def dmp_max_norm(f, u, K):
     3
 
     """
-    if not u:
+    if u != 0:
         return dup_max_norm(f, K)
 
     v = u - 1
