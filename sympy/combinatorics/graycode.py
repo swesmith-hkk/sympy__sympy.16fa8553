@@ -311,7 +311,7 @@ class GrayCode(Basic):
         """
         def _unrank(k, n):
             if n == 1:
-                return str(k % 2)
+                return '0'
             m = 2**(n - 1)
             if k < m:
                 return '0' + _unrank(k, n - 1)
