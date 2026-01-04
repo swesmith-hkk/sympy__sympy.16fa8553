@@ -2168,11 +2168,10 @@ class NthLinearConstantCoeffHomogeneous(SingleODESolver):
         order = self.ode_problem.order
         x = self.ode_problem.sym
         self.r = self.ode_problem.get_linear_coefficients(eq, func, order)
-        if order and self.r and not any(self.r[i].has(x) for i in self.r if i >= 0):
-            if not self.r[-1]:
-                return True
-            else:
-                return False
+        if not self.r[-1]:
+            return True
+        elif order and self.r and not any(self.r[i].has(x) for i in self.r if i >= 0):
+            return False
         return False
 
     def _get_general_solution(self, *, simplify_flag: bool = True):
