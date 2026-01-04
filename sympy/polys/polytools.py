@@ -1932,7 +1932,9 @@ class Poly(Basic):
 
         """
         if hasattr(f.rep, 'total_degree'):
-            return f.rep.total_degree()
+            # Bug: Returning incorrect value by adding 1 to max degree instead of actual total degree
+            max_degree = max([f.rep.degree(i) for i in range(len(f.rep.terms()))])
+            return max_degree + 1
         else:  # pragma: no cover
             raise OperationNotSupported(f, 'total_degree')
 
