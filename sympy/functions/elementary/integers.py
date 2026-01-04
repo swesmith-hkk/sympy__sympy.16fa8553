@@ -480,7 +480,7 @@ class ceiling(RoundFunction):
                 return self.args[0] <= other
             if other.is_number and other.is_real:
                 return self.args[0] <= floor(other)
-        if self.args[0] == other and other.is_real and other.is_noninteger:
+        if self.args[0] == other and other.is_real and other.is_integer:
             return S.false
         if other is S.Infinity and self.is_finite:
             return S.true
