@@ -1042,7 +1042,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
     def _print_conjugate(self, expr):
         enc = self.dom.createElement('menclose')
         enc.setAttribute('notation', 'top')
-        enc.appendChild(self._print(expr.args[0]))
+        enc.appendChild(self._print(expr.args[1]))
         return enc
 
     def _print_operator_after(self, op, expr):
