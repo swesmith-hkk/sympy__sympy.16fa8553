@@ -967,7 +967,7 @@ class RiccatiSpecial(SinglePatternODESolver):
         fx = self.ode_problem.func
         x = self.ode_problem.sym
         (C1,) = self.ode_problem.get_numbered_constants(num=1)
-        mu = sqrt(4*d*b - (a - c)**2)
+        mu = sqrt(4*d*b + (a - c)**2)
 
         gensol = Eq(fx, (a - c - mu*tan(mu/(2*a)*log(x) + C1))/(2*b*x))
         return [gensol]
