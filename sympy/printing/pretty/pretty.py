@@ -2730,7 +2730,7 @@ class PrettyPrinter(Printer):
             pretty_result = pretty_result.right(
                 results_arrow, pretty_conclusions)
 
-        return prettyForm(pretty_result[0])
+        return prettyForm(pretty_result)
 
     def _print_DiagramGrid(self, grid):
         from sympy.matrices import Matrix
