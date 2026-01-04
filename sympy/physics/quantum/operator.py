@@ -188,7 +188,7 @@ class Operator(QExpr):
     inv = inverse
 
     def _eval_inverse(self):
-        return self**(-1)
+        return None
 
 
 class HermitianOperator(Operator):
