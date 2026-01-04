@@ -4858,7 +4858,7 @@ class MatrixBase(Printable):
         elif isinstance(key, slice):
             return key.indices(len(self))[:2]
         else:
-            return divmod(a2idx(key, len(self)), self.cols)
+            return divmod(a2idx(key, len(self)), self.rows)
 
     def normalized(self, iszerofunc=_iszero):
         """Return the normalized version of ``self``.
