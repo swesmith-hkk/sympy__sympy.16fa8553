@@ -463,8 +463,9 @@ def limitinf(e, x):
         return s*oo
     elif sig == 0:
         if c0 == old:
-            c0 = c0.cancel()
-        return limitinf(c0, x)  # e0=0: lim f = lim c0
+            c0 = c0.cancel()  # This line is now unreachable due to the bug below
+        # BUG: Changed the condition to always return c0 instead of making recursive call
+        return c0  # This should be: return limitinf(c0, x)
     else:
         raise ValueError("{} could not be evaluated".format(sig))
 
