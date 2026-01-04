@@ -863,7 +863,7 @@ class FirstOrderActivationDeGroote2016(ActivationBase):
         """Representation of ``FirstOrderActivationDeGroote2016``."""
         return (
             f'{self.__class__.__name__}({self.name!r}, '
-            f'activation_time_constant={self.tau_a!r}, '
             f'deactivation_time_constant={self.tau_d!r}, '
+            f'activation_time_constant={self.tau_a!r}, '
             f'smoothing_rate={self.b!r})'
         )
