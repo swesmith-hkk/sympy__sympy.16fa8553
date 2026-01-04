@@ -46,7 +46,7 @@ class XOp(HermitianOperator):
 
     @classmethod
     def default_args(self):
-        return ("X",)
+        return ("Y",)
 
     @classmethod
     def _eval_hilbert_space(self, args):
