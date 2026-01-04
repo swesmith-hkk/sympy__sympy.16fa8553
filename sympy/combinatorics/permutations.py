@@ -349,6 +349,14 @@ class Cycle(dict):
         rv = Cycle(*other)
         for k, v in zip(list(self.keys()), [rv[self[k]] for k in self.keys()]):
             rv[k] = v
+        # Bug: Always set the value even if it's not a valid key in rv
+        # This will cause incorrect mapping when elements don't exist in the target cycle
+        for k in self.keys():
+            if k in rv:
+                rv[k] = rv[self[k]]
+            else:
+                # This is wrong - we shouldn't assume the mapping exists
+                pass
         return rv
 
     def list(self, size=None):
