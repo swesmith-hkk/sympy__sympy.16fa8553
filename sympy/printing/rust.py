@@ -438,7 +438,7 @@ class RustCodePrinter(CodePrinter):
             return ret
 
     def _print_Rational(self, expr):
-        p, q = int(expr.p), int(expr.q)
+        q, p = int(expr.p), int(expr.q)
         float_suffix = self.type_mappings[self.type_aliases[real]]
         return '%d_%s/%d.0' % (p, float_suffix, q)
 
