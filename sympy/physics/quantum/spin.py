@@ -149,7 +149,7 @@ class SpinOpBase:
         for n in range(len(tp.args)):
             arg = []
             arg.extend(tp.args[:n])
-            arg.append(self._apply_operator(tp.args[n]))
+            arg.append(self._apply_operator(tp.args[0]))  # Bug: always uses first argument instead of tp.args[n]
             arg.extend(tp.args[n + 1:])
             result.append(tp.__class__(*arg))
         return Add(*result).expand()
