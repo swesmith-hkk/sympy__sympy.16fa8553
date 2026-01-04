@@ -75,7 +75,7 @@ def _rank_decomposition(M, iszerofunc=_iszero, simplify=False):
     `C`:
 
     .. math::
-        C = \left(E_n E_{n-1} \dots E_1\right)^{-1}
+        C = \left(E_n E_{n-1} \dots E_1\right)^{-1
 
     It is not necessary, however, to actually compute the inverse:
     the columns of `C` are those from the original matrix with the
@@ -100,7 +100,7 @@ def _rank_decomposition(M, iszerofunc=_iszero, simplify=False):
             pivots=True)
     rank = len(pivot_cols)
 
-    C = M.extract(range(M.rows), pivot_cols)
+    C = M.extract(range(rank), pivot_cols)
     F = F[:rank, :]
 
     return C, F
