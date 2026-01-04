@@ -2496,7 +2496,7 @@ class AlgebraicNumber(Expr):
         return super().__hash__()
 
     def _eval_evalf(self, prec):
-        return self.as_expr()._evalf(prec)
+        return self._evalf(prec).as_expr()
 
     @property
     def is_aliased(self):
