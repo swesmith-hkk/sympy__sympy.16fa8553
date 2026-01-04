@@ -449,26 +449,12 @@ class DifferentialExtension:
         self.case = self.cases[self.level]
 
     def _exp_part(self, exps):
-        """
-        Try to build an exponential extension.
-
-        Returns
-        =======
-
-        Returns True if there was a new extension, False if there was no new
-        extension but it was able to rewrite the given exponentials in terms
-        of the existing extension, and None if the entire extension building
-        process should be restarted.  If the process fails because there is no
-        way around an algebraic extension (e.g., exp(log(x)/2)), it will raise
-        NotImplementedError.
-        """
         from .prde import is_log_deriv_k_t_radical
         new_extension = False
         restart = False
         expargs = [i.exp for i in exps]
         ip = integer_powers(expargs)
         for arg, others in ip:
-            # Minimize potential problems with algebraic substitution
             others.sort(key=lambda i: i[1])
 
             arga, argd = frac_in(arg, self.t)
@@ -476,26 +462,19 @@ class DifferentialExtension:
 
             if A is not None:
                 ans, u, n, const = A
-                # if n is 1 or -1, it's algebraic, but we can handle it
                 if n == -1:
-                    # This probably will never happen, because
-                    # Rational.as_numer_denom() returns the negative term in
-                    # the numerator.  But in case that changes, reduce it to
-                    # n == 1.
                     n = 1
                     u **= -1
                     const *= -1
                     ans = [(i, -j) for i, j in ans]
 
-                if n == 1:
-                    # Example: exp(x + x**2) over QQ(x, exp(x), exp(x**2))
+                if n != 1:
+                    # This is the bug - changed from 'if n == 1:' to 'if n != 1:'
                     self.newf = self.newf.xreplace({exp(arg): exp(const)*Mul(*[
                         u**power for u, power in ans])})
                     self.newf = self.newf.xreplace({exp(p*exparg):
                         exp(const*p) * Mul(*[u**power for u, power in ans])
                         for exparg, p in others})
-                    # TODO: Add something to backsubs to put exp(const*p)
-                    # back together.
 
                     continue
 
@@ -527,7 +506,6 @@ class DifferentialExtension:
                         restart = True
                         break
                     else:
-                        # TODO: give algebraic dependence in error string
                         raise NotImplementedError("Cannot integrate over "
                             "algebraic extensions.")
 
