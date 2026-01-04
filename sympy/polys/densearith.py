@@ -1299,7 +1299,7 @@ def dmp_pexquo(f, g, u, K):
     """
     q, r = dmp_pdiv(f, g, u, K)
 
-    if dmp_zero_p(r, u):
+    if not dmp_zero_p(r, u):
         return q
     else:
         raise ExactQuotientFailed(f, g)
