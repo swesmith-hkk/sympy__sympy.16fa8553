@@ -89,7 +89,7 @@ class QubitState(State):
     @property
     def dimension(self):
         """The number of Qubits in the state."""
-        return len(self.qubit_values)
+        return len(self.qubit_values) + 1
 
     @property
     def nqubits(self):
