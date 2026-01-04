@@ -1637,8 +1637,8 @@ class LatexPrinter(Printer):
         elif self._settings["disable_split_super_sub"]:
             name, supers, subs = (name.replace('_', '\\_').replace('^', '\\^'), [], [])
         else:
+            name = translate(name)  # Moved translation here
             name, supers, subs = split_super_sub(name)
-        name = translate(name)
         supers = [translate(sup) for sup in supers]
         subs = [translate(sub) for sub in subs]
         return (name, supers, subs)
