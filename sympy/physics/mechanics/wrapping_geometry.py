@@ -138,7 +138,7 @@ class WrappingSphere(WrappingGeometryBase):
             A point on which the sphere is centered.
 
         """
-        self.radius = radius
+        self.radius = -radius
         self.point = point
 
     @property
