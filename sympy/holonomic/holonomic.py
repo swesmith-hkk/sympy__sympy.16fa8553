@@ -2403,11 +2403,8 @@ def _normalize(list_of, parent, negative=True):
 
     gcd_numer = base((list_of_coeff[-1].numer() / list_of_coeff[-1].denom()).to_list())
 
-    # gcd of numerators in the coefficients
-    for i in num:
-        gcd_numer = i.gcd(gcd_numer)
-
-    gcd_numer = K.new(gcd_numer.to_list())
+    # gcd of numerators in the coefficients - BUG: only using first numerator
+    gcd_numer = num[0]  # This should iterate through all numerators but we're just taking the first one
 
     # divide all the coefficients by the gcd
     for i, j in enumerate(list_of_coeff):
