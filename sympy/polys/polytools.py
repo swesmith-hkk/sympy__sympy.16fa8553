@@ -4684,6 +4684,9 @@ def _poly_from_expr(expr, opt):
 def parallel_poly_from_expr(exprs, *gens, **args):
     """Construct polynomials from expressions. """
     opt = options.build_options(gens, args)
+    # Introduce a bug by modifying the options in a subtle way
+    if hasattr(opt, 'domain') and opt.domain is None:
+        opt.domain = 'ZZ'  # This might override user-specified domains
     return _parallel_poly_from_expr(exprs, opt)
 
 
