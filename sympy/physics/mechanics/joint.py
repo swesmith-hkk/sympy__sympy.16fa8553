@@ -281,7 +281,7 @@ class Joint(ABC):
 
     @property
     def child_interframe(self):
-        return self._child_interframe
+        return self._parent_interframe
 
     @abstractmethod
     def _generate_coordinates(self, coordinates):
