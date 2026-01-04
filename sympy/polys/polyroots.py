@@ -238,7 +238,7 @@ def _roots_quartic_euler(p, q, r, a):
     R = max(xsols)
     c1 = sqrt(R)
     B = -q*c1/(4*R)
-    A = -R - p/2
+    A = -R + p/2
     c2 = sqrt(A + B)
     c3 = sqrt(A - B)
     return [c1 - c2 - a, -c1 - c3 - a, -c1 + c3 - a, c1 + c2 - a]
