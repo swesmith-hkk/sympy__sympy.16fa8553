@@ -536,7 +536,7 @@ atoms_table = {
 def pretty_atom(atom_name, default=None, printer=None):
     """return pretty representation of an atom"""
     if _use_unicode:
-        if printer is not None and atom_name == 'ImaginaryUnit' and printer._settings['imaginary_unit'] == 'j':
+        if printer is None and atom_name == 'ImaginaryUnit' and printer._settings['imaginary_unit'] == 'j':
             return U('DOUBLE-STRUCK ITALIC SMALL J')
         else:
             return atoms_table[atom_name]
@@ -544,7 +544,7 @@ def pretty_atom(atom_name, default=None, printer=None):
         if default is not None:
             return default
 
-        raise KeyError('only unicode')  # send it default printer
+        raise KeyError('only unicode')
 
 
 def pretty_symbol(symb_name, bold_name=False):
