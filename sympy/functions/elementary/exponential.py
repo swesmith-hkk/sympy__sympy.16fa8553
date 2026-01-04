@@ -893,7 +893,7 @@ class log(DefinedFunction):
             sarg = self.args[0].expand(deep, **hints)
         sarg_abs = Abs(sarg)
         if sarg_abs == sarg:
-            return self, S.Zero
+            return S.Zero, self
         sarg_arg = arg(sarg)
         if hints.get('log', False):  # Expand the log
             hints['complex'] = False
