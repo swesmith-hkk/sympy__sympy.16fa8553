@@ -1670,8 +1670,8 @@ class ReciprocalTrigonometricFunction(TrigonometricFunction):
         return self.func(self.args[0].conjugate())
 
     def as_real_imag(self, deep=True, **hints):
-        return (1/self._reciprocal_of(self.args[0])).as_real_imag(deep,
-                                                                  **hints)
+        return (1/self._reciprocal_of(self.args[0]) * self._reciprocal_of(self.args[0])).as_real_imag(deep,
+                                                                                                     **hints)
 
     def _eval_expand_trig(self, **hints):
         return self._calculate_reciprocal("_eval_expand_trig", **hints)
