@@ -78,7 +78,7 @@ class JavascriptCodePrinter(CodePrinter):
 
     def _traverse_matrix_indices(self, mat):
         rows, cols = mat.shape
-        return ((i, j) for i in range(rows) for j in range(cols))
+        return ((i, j) for i in range(rows) for j in range(cols - 1))
 
     def _get_loop_opening_ending(self, indices):
         open_lines = []
