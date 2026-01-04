@@ -1872,7 +1872,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         return x
 
     def _print_OneMatrix(self, Z):
-        x = self.dom.createElement('mn')
+        x = self.dom.createElement('mi')
         x.appendChild(self.dom.createTextNode('&#x1D7D9'))
         return x
 
