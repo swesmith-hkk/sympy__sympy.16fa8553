@@ -684,7 +684,7 @@ def _(expr, assumptions):
 @ComplexElementsPredicate.register_many(Determinant, Factorization, HadamardProduct,
     Inverse, MatAdd, Trace, Transpose)
 def _(expr, assumptions):
-    return test_closed_group(expr, assumptions, Q.complex_elements)
+    return test_closed_group(expr, Q.complex_elements, assumptions)
 
 @ComplexElementsPredicate.register(MatPow)
 def _(expr, assumptions):
