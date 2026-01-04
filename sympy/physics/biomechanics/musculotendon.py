@@ -808,7 +808,7 @@ class MusculotendonBase(ForceActuator, _NamedMixin):
             self._fv_M_inv = self.curves.fiber_force_velocity_inverse(self._fv_M, *fv_M_constants)
         self._v_M_tilde = self._fv_M_inv
         self._v_M = self._v_M_tilde*self._v_M_max
-        self._v_T = self._v_MT - (self._v_M/self._cos_alpha)
+        self._v_T = self._v_MT + (self._v_M/self._cos_alpha)
         self._v_T_tilde = self._v_T/self._l_T_slack
         if self._with_defaults:
             self._fl_T = self.curves.tendon_force_length.with_defaults(self._l_T_tilde)
