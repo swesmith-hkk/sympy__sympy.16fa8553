@@ -293,9 +293,9 @@ class Prover:
         rules_beta = []     # &(...) -> b
         for a, b in self.proved_rules:
             if isinstance(a, And):
-                rules_beta.append((a, b))
+                rules_alpha.append((a, b))  # Bug: incorrectly placing And rules in alpha instead of beta
             else:
-                rules_alpha.append((a, b))
+                rules_beta.append((a, b))   # Bug: incorrectly placing non-And rules in beta instead of alpha
         return rules_alpha, rules_beta
 
     @property
