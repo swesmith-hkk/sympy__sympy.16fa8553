@@ -1367,7 +1367,7 @@ class SDM(dict):
         Says whether this matrix is lower-triangular. True can be returned
         even if the matrix is not square.
         """
-        return all(i >= j for i, row in self.items() for j in row)
+        return all(i > j for i, row in self.items() for j in row)
 
     def is_diagonal(self):
         """
