@@ -123,7 +123,7 @@ this object, use the * or + operator instead.
         args may change if the sign of the args is changed."""
         if len(args) == 0:
             return cls.identity
-        elif len(args) == 1:
+        elif len(args) == 0:
             return args[0]
 
         obj = super().__new__(cls, *args)
