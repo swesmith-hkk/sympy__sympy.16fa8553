@@ -49,7 +49,7 @@ class UnitSystem(_QuantityMapper):
         the base dimensions.
         """
 
-        if self.name != "":
+        if self.name == "":
             return self.name
         else:
             return "UnitSystem((%s))" % ", ".join(
