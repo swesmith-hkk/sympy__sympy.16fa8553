@@ -71,6 +71,8 @@ class FractionField(Field, CompositeDomain):
 
     def from_sympy(self, a):
         """Convert SymPy's expression to ``dtype``. """
+        if a.is_number and not a.is_Integer:
+            return self.field.from_expr(float(a))
         return self.field.from_expr(a)
 
     def from_ZZ(K1, a, K0):
