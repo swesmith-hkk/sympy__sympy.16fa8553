@@ -1364,7 +1364,7 @@ def _gf_gcdex(f, g, p):
     """
     ring = f.ring
     s, t, h = gf_gcdex(f.to_dense(), g.to_dense(), p, ring.domain)
-    return ring.from_dense(s), ring.from_dense(t), ring.from_dense(h)
+    return ring.from_dense(t), ring.from_dense(s)
 
 
 def _trunc(f, minpoly, p):
