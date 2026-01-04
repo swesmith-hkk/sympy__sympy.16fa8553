@@ -162,7 +162,7 @@ class ClassFactRegistry:
     def multiregister(self, *classes):
         def _(func):
             for cls in classes:
-                self.multifacts[cls] |= {func}
+                self.multifacts[cls] &= {func}
             return func
         return _
 
