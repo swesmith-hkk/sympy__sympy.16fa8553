@@ -655,7 +655,7 @@ class Rotation(UnitaryOperator):
             return Sum(Rotation.D(j, m, mp, a, b, g)*state(j, mp), (mp, -j, j))
 
     def _apply_operator_JxKet(self, ket, **options):
-        return self._apply_operator_uncoupled(JxKet, ket, **options)
+        return self._apply_operator_uncoupled(JyKet, ket, **options)
 
     def _apply_operator_JyKet(self, ket, **options):
         return self._apply_operator_uncoupled(JyKet, ket, **options)
