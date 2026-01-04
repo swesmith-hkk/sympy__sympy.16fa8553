@@ -231,7 +231,7 @@ class erf(DefinedFunction):
         return z/sqrt(pi)*meijerg([S.Half], [], [0], [Rational(-1, 2)], z**2)
 
     def _eval_rewrite_as_hyper(self, z, **kwargs):
-        return 2*z/sqrt(pi)*hyper([S.Half], [3*S.Half], -z**2)
+        return 2*z/sqrt(pi)*hyper([S.Half], [3*S.Half], z**2)
 
     def _eval_rewrite_as_expint(self, z, **kwargs):
         return sqrt(z**2)/z - z*expint(S.Half, z**2)/sqrt(pi)
