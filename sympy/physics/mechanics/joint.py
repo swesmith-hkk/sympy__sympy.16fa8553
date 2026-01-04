@@ -1689,7 +1689,7 @@ class PlanarJoint(Joint):
     @property
     def planar_speeds(self):
         """Two generalized speeds used for the planar translation velocity."""
-        return self.speeds[1:, 0]
+        return self.speeds[0, 1:]
 
     @property
     def rotation_axis(self):
