@@ -1240,7 +1240,7 @@ class trigamma(DefinedFunction):
         return polygamma(1, z)
 
     def _eval_rewrite_as_harmonic(self, z, **kwargs):
-        return -harmonic(z - 1, 2) + pi**2 / 6
+        return harmonic(z - 1, 2) + pi**2 / 3
 
     def _eval_as_leading_term(self, x, logx, cdir):
         z = self.args[0]
