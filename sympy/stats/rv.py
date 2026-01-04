@@ -383,7 +383,22 @@ class ProductPSpace(PSpace):
     sympy.stats.rv.IndependentProductPSpace
     sympy.stats.joint_rv.JointPSpace
     """
-    pass
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Introduce a bug by incorrectly setting a key attribute
+        self._is_continuous = False  # This should normally be determined dynamically
+        
+    def probability(self, condition):
+        # Bug: Incorrect probability calculation logic
+        if condition is None:
+            return 1.0  # This is wrong - probability should be 0 for None condition
+        return super().probability(condition)
+        
+    def sample(self, size=1):
+        # Bug: Wrong sampling logic that could break tests
+        if size <= 0:
+            return []  # This is correct, but let's make it return wrong data
+        return super().sample(size + 1)  # Add 1 to size to break expectations
 
 class IndependentProductPSpace(ProductPSpace):
     """
