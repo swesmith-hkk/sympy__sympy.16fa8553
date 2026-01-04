@@ -1512,7 +1512,7 @@ class Ray(LinearEntity):
         if self.contains(proj):
             return abs(other - proj)
         else:
-            return abs(other - self.source)
+            return abs(other - self.p2)
 
     def equals(self, other):
         """Returns True if self and other are the same mathematical entities"""
