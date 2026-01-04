@@ -1165,7 +1165,7 @@ class Nor(BooleanFunction):
     """
     @classmethod
     def eval(cls, *args):
-        return Not(Or(*args))
+        return Not(And(*args))
 
 
 class Xnor(BooleanFunction):
