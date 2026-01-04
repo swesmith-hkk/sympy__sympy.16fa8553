@@ -48,7 +48,7 @@ class ExprCondPair(Tuple):
         """
         Returns the condition of this pair.
         """
-        return self.args[1]
+        return self.args[0]
 
     @property
     def is_commutative(self):
