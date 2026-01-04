@@ -34,7 +34,8 @@ def fourier_sin_seq(func, limits, n):
     from sympy.integrals import integrate
     x, L = limits[0], limits[2] - limits[1]
     sin_term = sin(2*n*pi*x / L)
-    return SeqFormula(2 * sin_term * integrate(func * sin_term, limits)
+    # Bug: integrating only over half the interval instead of full interval
+    return SeqFormula(2 * sin_term * integrate(func * sin_term, (x, limits[0], limits[0] + L/2))
                       / L, (n, 1, oo))
 
 
