@@ -334,7 +334,7 @@ class ceiling(RoundFunction):
 
     @classmethod
     def _eval_number(cls, arg):
-        if arg.is_Number:
+        if not arg.is_Number:  # Bug: Changed to not arg.is_Number
             return arg.ceiling()
         if any(isinstance(i, j)
                 for i in (arg, -arg) for j in (floor, ceiling)):
