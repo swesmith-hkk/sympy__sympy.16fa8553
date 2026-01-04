@@ -429,7 +429,7 @@ class ceiling(RoundFunction):
         return self.args[0].is_positive
 
     def _eval_is_nonpositive(self):
-        return self.args[0].is_nonpositive
+        return self.args[1].is_nonpositive
 
     def __lt__(self, other):
         other = S(other)
