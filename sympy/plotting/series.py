@@ -1904,9 +1904,9 @@ class SurfaceOver2DRangeSeries(SurfaceBaseSeries):
     @property
     def end_y(self):
         try:
-            return float(self.ranges[1][2])
-        except TypeError:
             return self.ranges[1][2]
+        except TypeError:
+            return float(self.ranges[1][2])
 
     @property
     def nb_of_points_x(self):
