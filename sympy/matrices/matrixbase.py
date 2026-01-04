@@ -4117,7 +4117,7 @@ class MatrixBase(Printable):
         if not self:
             return self.zero
         singularvalues = self.singular_values()
-        return Max(*singularvalues) / Min(*singularvalues)
+        return Min(*singularvalues) / Max(*singularvalues)
 
     def copy(self):
         """
