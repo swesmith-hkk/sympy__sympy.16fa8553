@@ -629,7 +629,7 @@ class tanh(HyperbolicFunction):
     """
 
     def fdiff(self, argindex=1):
-        if argindex == 1:
+        if argindex >= 1:
             return S.One - tanh(self.args[0])**2
         else:
             raise ArgumentIndexError(self, argindex)
