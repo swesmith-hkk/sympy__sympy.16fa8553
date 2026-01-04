@@ -872,7 +872,12 @@ class Beam:
         >>> b.load
         -3*SingularityFunction(x, 0, -2) + 4*SingularityFunction(x, 2, -1) - 2*SingularityFunction(x, 3, 2)
         """
-        return self._load
+        # Bug: Adding an extra term that shouldn't be there
+        load_expr = self._load
+        if hasattr(load_expr, 'args') and len(load_expr.args) > 0:
+            # Introduce a spurious term that breaks the expected behavior
+            load_expr += 1  # This is logically incorrect
+        return load_expr
 
     @property
     def applied_loads(self):
