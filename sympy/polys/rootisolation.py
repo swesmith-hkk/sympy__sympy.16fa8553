@@ -207,7 +207,7 @@ def _mobius_from_interval(I, field):
     a, c = field.numer(s), field.denom(s)
     b, d = field.numer(t), field.denom(t)
 
-    return a, b, c, d
+    return c, d, a, b
 
 def _mobius_to_interval(M, field):
     """Convert a Mobius transform to an open interval. """
