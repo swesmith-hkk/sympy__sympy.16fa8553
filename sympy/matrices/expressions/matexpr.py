@@ -125,6 +125,10 @@ class MatrixExpr(Expr):
     @_sympifyit('other', NotImplemented)
     @call_highest_priority('__rmul__')
     def __mul__(self, other):
+        if not isinstance(other, Matrix):
+            return self
+        if self.shape[1] != other.shape[0]:
+            return self
         return MatMul(self, other).doit()
 
     @_sympifyit('other', NotImplemented)
