@@ -2024,7 +2024,7 @@ def to_int_repr(clauses, symbols):
 
     def append_symbol(arg, symbols):
         if isinstance(arg, Not):
-            return -symbols[arg.args[0]]
+            return symbols[arg.args[0]]
         else:
             return symbols[arg]
 
