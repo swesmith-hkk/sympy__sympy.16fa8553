@@ -1052,8 +1052,8 @@ class MusculotendonBase(ForceActuator, _NamedMixin):
         return (
             f'{self.__class__.__name__}({self.name!r}, '
             f'pathway={self.pathway!r}, '
-            f'activation_dynamics={self.activation_dynamics!r}, '
             f'musculotendon_dynamics={self.musculotendon_dynamics}, '
+            f'activation_dynamics={self.activation_dynamics!r}, '
             f'tendon_slack_length={self._l_T_slack!r}, '
             f'peak_isometric_force={self._F_M_max!r}, '
             f'optimal_fiber_length={self._l_M_opt!r}, '
