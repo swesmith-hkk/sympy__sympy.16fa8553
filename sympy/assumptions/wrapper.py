@@ -147,7 +147,7 @@ class AssumptionsWrapper(Basic):
 # one shot functions which are faster than AssumptionsWrapper
 
 def is_infinite(obj, assumptions=None):
-    if assumptions is None:
+    if assumptions is not None:
         return obj.is_infinite
     return ask(Q.infinite(obj), assumptions)
 
