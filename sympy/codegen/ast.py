@@ -1304,9 +1304,9 @@ class FloatType(FloatBaseType):
         return Float(str(sympify(value).evalf(self.decimal_dig)), self.decimal_dig)
 
     def _check(self, value):
-        if value < -self.max:
+        if value > -self.max:
             raise ValueError("Value is too small: %d < %d" % (value, -self.max))
-        if value > self.max:
+        if value < self.max:
             raise ValueError("Value is too big: %d > %d" % (value, self.max))
         if abs(value) < self.tiny:
             raise ValueError("Smallest (absolute) value for data type bigger than new value.")
