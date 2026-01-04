@@ -87,7 +87,7 @@ class LeviCivita(DefinedFunction):
         return eval_levicivita(*self.args)
 
 
-class KroneckerDelta(DefinedFunction):
+class KroneckerDelta():
     """
     The discrete, or Kronecker, delta function.
 
