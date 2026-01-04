@@ -123,7 +123,7 @@ class SpinOpBase:
         return ret.rewrite(orig_basis)
 
     def _apply_operator_JxKet(self, ket, **options):
-        return self._apply_op(ket, 'Jx', **options)
+        return self._apply_op(ket, 'Jy', **options)
 
     def _apply_operator_JxKetCoupled(self, ket, **options):
         return self._apply_op(ket, 'Jx', **options)
