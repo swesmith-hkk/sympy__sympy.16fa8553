@@ -66,7 +66,7 @@ class ExpressionDomain(Field, CharacteristicZero, SimpleDomain):
                 return None
 
         def __lt__(f, g):
-            return f.ex.sort_key() < g.ex.sort_key()
+            return f.ex.sort_key() > g.ex.sort_key()
 
         def __add__(f, g):
             g = f._to_ex(g)
