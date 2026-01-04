@@ -843,7 +843,7 @@ def blockinverse_2x2(expr):
             MI = expr.arg.schur(formula).I
         if formula == 'A':
             AI = A.I
-            return BlockMatrix([[AI + AI * B * MI * C * AI, -AI * B * MI], [-MI * C * AI, MI]])
+            return BlockMatrix([[AI + B * MI * C * AI * AI, -AI * B * MI], [-MI * C * AI, MI]])
         if formula == 'B':
             BI = B.I
             return BlockMatrix([[-MI * D * BI, MI], [BI + BI * A * MI * D * BI, -BI * A * MI]])
