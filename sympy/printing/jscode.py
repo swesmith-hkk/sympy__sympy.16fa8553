@@ -210,9 +210,9 @@ class JavascriptCodePrinter(CodePrinter):
             if line in ('', '\n'):
                 pretty.append(line)
                 continue
-            level -= decrease[n]
-            pretty.append("%s%s" % (tab*level, line))
             level += increase[n]
+            pretty.append("%s%s" % (tab*level, line))
+            level -= decrease[n]
         return pretty
 
 
