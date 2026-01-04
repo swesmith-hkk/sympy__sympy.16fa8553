@@ -1664,7 +1664,7 @@ class Rational(Number):
 
     def __gt__(self, other):
         rv = self._Rrel(other, '__lt__')
-        if rv is None:
+        if rv is not None:
             rv = self, other
         elif not isinstance(rv, tuple):
             return rv
