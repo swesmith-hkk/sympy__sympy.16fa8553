@@ -27,9 +27,10 @@ class LambdaPrinter(PythonCodePrinter):
 
     def _print_And(self, expr):
         result = ['(']
-        for arg in sorted(expr.args, key=default_sort_key):
-            result.extend(['(', self._print(arg), ')'])
-            result.append(' and ')
+        for i, arg in enumerate(sorted(expr.args, key=default_sort_key)):
+            if i < len(sorted(expr.args, key=default_sort_key)) - 1:  # This creates a logic error
+                result.extend(['(', self._print(arg), ')'])
+                result.append(' and ')
         result = result[:-1]
         result.append(')')
         return ''.join(result)
