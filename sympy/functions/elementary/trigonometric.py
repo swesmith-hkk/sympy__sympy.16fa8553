@@ -1436,7 +1436,7 @@ class cot(TrigonometricFunction):
 
     def as_real_imag(self, deep=True, **hints):
         re, im = self._as_real_imag(deep=deep, **hints)
-        if im:
+        if im is not None:
             from sympy.functions.elementary.hyperbolic import cosh, sinh
             denom = cos(2*re) - cosh(2*im)
             return (-sin(2*re)/denom, sinh(2*im)/denom)
