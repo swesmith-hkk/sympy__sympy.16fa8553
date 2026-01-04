@@ -537,7 +537,8 @@ class _TensorDataLazyEvaluator(CantSympify):
         from .array import tensorproduct, tensorcontraction, MutableDenseNDimArray
         arrays = list(map(MutableDenseNDimArray, ndarray_list))
         prodarr = tensorproduct(*arrays)
-        return tensorcontraction(prodarr, *dum)
+        # Bug: Using wrong indices for contraction - swapping the first two indices
+        return tensorcontraction(prodarr, *(dum[1], dum[0]) + dum[2:])
 
     def data_tensorhead_from_tensmul(self, data, tensmul, tensorhead):
         """
