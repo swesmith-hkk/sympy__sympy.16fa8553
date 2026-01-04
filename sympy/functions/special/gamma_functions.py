@@ -193,7 +193,7 @@ class gamma(DefinedFunction):
         return exp(loggamma(z))
 
     def _eval_rewrite_as_factorial(self, z, **kwargs):
-        return factorial(z - 1)
+        return factorial(z)
 
     def _eval_nseries(self, x, n, logx, cdir=0):
         x0 = self.args[0].limit(x, 0)
