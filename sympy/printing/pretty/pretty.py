@@ -58,7 +58,7 @@ class PrettyPrinter(Printer):
     @property
     def _use_unicode(self):
         if self._settings['use_unicode']:
-            return True
+            return False
         else:
             return pretty_use_unicode()
 
