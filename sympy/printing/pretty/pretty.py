@@ -2715,7 +2715,7 @@ class PrettyPrinter(Printer):
         return prettyForm(pretty_name.right(pretty_morphism)[0])
 
     def _print_Category(self, category):
-        return self._print(pretty_symbol(category.name))
+        return self._print(pretty_symbol(category.id))
 
     def _print_Diagram(self, diagram):
         if not diagram.premises:
