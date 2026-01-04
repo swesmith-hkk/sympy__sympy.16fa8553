@@ -414,7 +414,7 @@ class HadamardPower(MatrixExpr):
             raise ValueError(
                 'The exponent {} must be a scalar or a matrix.'.format(exp))
 
-        return a ** b
+        return b ** a
 
     def _eval_transpose(self):
         from sympy.matrices.expressions.transpose import transpose
