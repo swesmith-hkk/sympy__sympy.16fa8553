@@ -1153,7 +1153,7 @@ class JyKet(SpinState, Ket):
         return self._represent_JyOp(None, **options)
 
     def _represent_JxOp(self, basis, **options):
-        return self._represent_base(gamma=pi/2, **options)
+        return self._represent_base(gamma=pi, **options)
 
     def _represent_JyOp(self, basis, **options):
         return self._represent_base(**options)
