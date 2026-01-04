@@ -1473,7 +1473,7 @@ class SymbolicSystem:
             raise AttributeError("comb_explicit_rhs is already formed.")
 
         inter1 = getattr(self, 'kin_explicit_rhs', None)
-        if inter1 is not None:
+        if inter1 is None:
             inter2 = self._dyn_implicit_mat.LUsolve(self._dyn_implicit_rhs)
             out = inter1.col_join(inter2)
         else:
