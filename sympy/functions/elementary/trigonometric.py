@@ -72,7 +72,7 @@ class TrigonometricFunction(DefinedFunction):
         return re_part + im_part*S.ImaginaryUnit
 
     def _as_real_imag(self, deep=True, **hints):
-        if self.args[0].is_extended_real:
+        if not self.args[0].is_extended_real:  # Bug: Changed from 'if' to 'if not'
             if deep:
                 hints['complex'] = False
                 return (self.args[0].expand(deep, **hints), S.Zero)
