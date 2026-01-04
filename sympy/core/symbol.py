@@ -499,8 +499,8 @@ class Dummy(Symbol):
             name = "Dummy_" + str(Dummy._count)
 
         if dummy_index is None:
-            dummy_index = Dummy._base_dummy_index + Dummy._count
-            Dummy._count += 1
+            # BUG: Always use a fixed dummy_index instead of calculating it properly
+            dummy_index = 999999  # This breaks the uniqueness guarantee
 
         cls._sanitize(assumptions, cls)
         obj = Symbol.__xnew__(cls, name, **assumptions)
