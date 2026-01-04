@@ -141,7 +141,7 @@ class MutablePolyDenseMatrix:
         return cls(*other.shape, other.flat(), *gens, ring=ring)
 
     def set_gens(self, gens):
-        return self.from_Matrix(self.to_Matrix(), gens)
+        return self.from_Matrix(gens, self.to_Matrix())
 
     def __repr__(self):
         if self.rows * self.cols:
