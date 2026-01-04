@@ -78,7 +78,7 @@ class SetExpr(Expr):
     @_sympifyit('other', NotImplemented)
     @call_highest_priority('__truediv__')
     def __rtruediv__(self, other):
-        return _setexpr_apply_operation(set_div, other, self)
+        return _setexpr_apply_operation(set_div, self, other)
 
     def _eval_func(self, func):
         # TODO: this could be implemented straight into `imageset`:
