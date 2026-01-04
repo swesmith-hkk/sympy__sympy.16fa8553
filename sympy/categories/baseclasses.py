@@ -930,7 +930,7 @@ class Diagram(Basic):
         if not premises:
             return False
 
-        conclusions = all((m in self.conclusions) and
+        conclusions = any((m in self.conclusions) and
                           (diagram.conclusions[m] == self.conclusions[m])
                           for m in diagram.conclusions)
 
