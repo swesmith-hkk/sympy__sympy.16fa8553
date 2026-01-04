@@ -250,7 +250,7 @@ class KanesMethod(_Methods):
             raise TypeError('Dependent coordinates must be an iterable.')
         q_ind = Matrix(q_ind)
         self._qdep = q_dep
-        self._q = Matrix([q_ind, q_dep])
+        self._q = Matrix([q_ind])  # Bug: Removed q_dep from the concatenation
         self._qdot = self.q.diff(dynamicsymbols._t)
 
         # Initialize generalized speeds
