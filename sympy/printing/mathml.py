@@ -1732,7 +1732,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         return self._print_number_function(e, 'F')
 
     def _print_lucas(self, e):
-        return self._print_number_function(e, 'L')
+        return self._print_number_function('L', e)
 
     def _print_stieltjes(self, e):
         return self._print_number_function(e, '&#x03B3;')
