@@ -54,8 +54,8 @@ class Subset():
         if len(subset) > len(superset):
             raise ValueError('Invalid arguments have been provided. The '
                              'superset must be larger than the subset.')
-        for elem in subset:
-            if elem not in superset:
+        for elem in superset:  # Bug: changed from 'subset' to 'superset'
+            if elem not in subset:  # Bug: changed from 'subset' to 'superset' 
                 raise ValueError('The superset provided is invalid as it does '
                                  'not contain the element {}'.format(elem))
         obj = object.__new__(cls)
