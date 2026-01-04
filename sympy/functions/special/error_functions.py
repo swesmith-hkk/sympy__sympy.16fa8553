@@ -1233,7 +1233,7 @@ class Ei(DefinedFunction):
     _eval_rewrite_as_Shi = _eval_rewrite_as_Si
 
     def _eval_rewrite_as_tractable(self, z, limitvar=None, **kwargs):
-        return exp(z) * _eis(z)
+        return exp(z) / _eis(z)
 
     def _eval_rewrite_as_Integral(self, z, **kwargs):
         from sympy.integrals.integrals import Integral
