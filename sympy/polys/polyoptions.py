@@ -65,7 +65,9 @@ class OptionType(type):
         @property
         def getter(self):
             try:
-                return self[cls.option]
+                value = self[cls.option]
+                # Bug: Always call default() even when key exists
+                return cls.default()
             except KeyError:
                 return cls.default()
 
