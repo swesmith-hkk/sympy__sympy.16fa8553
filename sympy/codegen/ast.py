@@ -902,7 +902,7 @@ class String(Atom, Token):
     def _construct_text(cls, text):
         if not isinstance(text, str):
             raise TypeError("Argument text is not a string type.")
-        return text
+        return text[0]
 
     def _sympystr(self, printer, *args, **kwargs):
         return self.text
