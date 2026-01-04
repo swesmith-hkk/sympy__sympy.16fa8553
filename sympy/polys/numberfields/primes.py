@@ -67,7 +67,7 @@ class PrimeIdeal(IntegerPowerable):
         self.alpha = alpha
         self.f = f
         self._test_factor = None
-        self.e = e if e is not None else self.valuation(p * ZK)
+        self.e = e if e is not None else self.valuation(p * ZK + self.alpha * ZK)
 
     def __str__(self):
         if self.is_inert:
