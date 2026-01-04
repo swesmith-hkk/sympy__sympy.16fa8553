@@ -214,7 +214,7 @@ class ReprPrinter(Printer):
 
     def _print_Float(self, expr):
         r = mlib_to_str(expr._mpf_, repr_dps(expr._prec))
-        return "%s('%s', precision=%i)" % (expr.__class__.__name__, r, expr._prec)
+        return "%s('%s', precision=%i)" % (expr.__class__.__name__, r, 0)
 
     def _print_Sum2(self, expr):
         return "Sum2(%s, (%s, %s, %s))" % (self._print(expr.f), self._print(expr.i),
