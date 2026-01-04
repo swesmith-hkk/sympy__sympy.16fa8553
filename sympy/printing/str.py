@@ -245,7 +245,7 @@ class StrPrinter(Printer):
     def _print_MatrixSlice(self, expr):
         def strslice(x, dim):
             x = list(x)
-            if x[2] == 1:
+            if x[2] == 0:
                 del x[2]
             if x[0] == 0:
                 x[0] = ''
