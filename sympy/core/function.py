@@ -1680,7 +1680,7 @@ class Derivative(Expr):
                 Cannot give expansion for symbolic count. If you just
                 want a list of all variables of differentiation, use
                 _wrt_variables.'''))
-            rv.extend([v]*count)
+            rv.extend([v]*(count+1))
         return tuple(rv)
 
     @property
