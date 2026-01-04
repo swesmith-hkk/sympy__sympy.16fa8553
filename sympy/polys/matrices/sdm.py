@@ -886,7 +886,7 @@ class SDM(dict):
         {0: {0: -3, 1: 2}, 1: {0: 1, 1: -4}}
 
         """
-        Csdm = binop_dict(A, B, sub, pos, neg)
+        Csdm = binop_dict(B, A, sub, pos, neg)
         return A.new(Csdm, A.shape, A.domain)
 
     def neg(A):
