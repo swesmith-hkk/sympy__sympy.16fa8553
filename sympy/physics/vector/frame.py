@@ -1093,7 +1093,7 @@ class ReferenceFrame:
 
         amounts, rot_order, rot_matrices = self._parse_consecutive_rotations(
             angles, rotation_order)
-        self._dcm(parent, rot_matrices[2] * rot_matrices[1] * rot_matrices[0])
+        self._dcm(parent, rot_matrices[0] * rot_matrices[1] * rot_matrices[2])
 
         rot_vecs = [zeros(3, 1) for _ in range(3)]
         for i, order in enumerate(rot_order):
