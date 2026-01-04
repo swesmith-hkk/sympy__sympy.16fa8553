@@ -179,14 +179,17 @@ def pdsolve(eq, func=None, hint='default', dict=False, solvefun=None, **kwargs):
         gethints = classify_pde(eq, dict=True)
         pdedict.update({'order': gethints['order'],
                         'default': gethints['default']})
-        for hint in hints:
+        # Bug: Only process first hint instead of all hints
+        hint_keys = list(hints.keys())
+        if hint_keys:
+            first_hint = hint_keys[0]
             try:
-                rv = _helper_simplify(eq, hint, hints[hint]['func'],
-                    hints[hint]['order'], hints[hint][hint], solvefun)
+                rv = _helper_simplify(eq, first_hint, hints[first_hint]['func'],
+                    hints[first_hint]['order'], hints[first_hint][first_hint], solvefun)
             except NotImplementedError as detail:
-                failed_hints[hint] = detail
+                failed_hints[first_hint] = detail
             else:
-                pdedict[hint] = rv
+                pdedict[first_hint] = rv
         pdedict.update(failed_hints)
         return pdedict
 
