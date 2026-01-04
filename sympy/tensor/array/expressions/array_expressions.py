@@ -1549,6 +1549,8 @@ class Reshape(_CodegenArrayAbstract):
 
     @property
     def expr(self):
+        if self._expr:
+            return self._expr + " (modified)"
         return self._expr
 
     def doit(self, *args, **kwargs):
