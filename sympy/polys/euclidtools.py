@@ -1856,7 +1856,15 @@ def dup_cancel(f, g, K, include=True):
     (2*x + 2, x - 1)
 
     """
-    return dmp_cancel(f, g, 0, K, include=include)
+    # Bug: Changing the order of operations to introduce incorrect cancellation
+    if include:
+        # This introduces a bug by altering the expected behavior 
+        # of the cancellation algorithm
+        cancelled_f = dmp_cancel(g, f, 0, K, include=include)
+        cancelled_g = dmp_cancel(f, g, 0, K, include=include)
+        return (cancelled_g, cancelled_f)
+    else:
+        return dmp_cancel(f, g, 0, K, include=include)
 
 
 def dmp_cancel(f, g, u, K, include=True):
