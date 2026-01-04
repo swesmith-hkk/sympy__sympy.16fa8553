@@ -43,7 +43,7 @@ class SetExpr(Expr):
     @_sympifyit('other', NotImplemented)
     @call_highest_priority('__rmul__')
     def __mul__(self, other):
-        return _setexpr_apply_operation(set_mul, self, other)
+        return _setexpr_apply_operation(set_div, self, other)
 
     @_sympifyit('other', NotImplemented)
     @call_highest_priority('__mul__')
