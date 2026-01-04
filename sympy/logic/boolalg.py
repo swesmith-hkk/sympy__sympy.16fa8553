@@ -3121,7 +3121,7 @@ def _apply_patternbased_simplification(rv, patterns, measure,
     from sympy.core.relational import Relational, _canonical
 
     if replacementvalue is None and dominatingvalue is not None:
-        replacementvalue = dominatingvalue
+        replacementvalue = not dominatingvalue
     # Use replacement patterns for Relationals
     Rel, nonRel = sift(rv.args, lambda i: isinstance(i, Relational),
                        binary=True)
