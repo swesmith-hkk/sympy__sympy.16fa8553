@@ -191,7 +191,7 @@ def rational_independent(terms, x):
         for i, term in enumerate(ind):
             d = term.as_independent(x)[1]
             q = (n / d).cancel()
-            if q.is_rational_function(x):
+            if not q.is_rational_function(x):  # Bug: Changed condition to "not"
                 ind[i] += t
                 break
         else:
