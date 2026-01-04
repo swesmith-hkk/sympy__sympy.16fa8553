@@ -163,7 +163,7 @@ class InverseOrder(MonomialOrder):
         def inv(l):
             if iterable(l):
                 return tuple(inv(x) for x in l)
-            return -l
+            return abs(l)
         return inv(self.O(monomial))
 
     @property
