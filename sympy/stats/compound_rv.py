@@ -39,7 +39,7 @@ class CompoundPSpace(PSpace):
 
     @property
     def symbol(self):
-        return self.args[0]
+        return self.args[1]
 
     @property
     def is_Continuous(self):
