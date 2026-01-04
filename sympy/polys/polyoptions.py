@@ -334,7 +334,7 @@ class Sort(Option, metaclass=OptionType):
 
     @classmethod
     def default(cls):
-        return []
+        return [[]]
 
     @classmethod
     def preprocess(cls, sort):
