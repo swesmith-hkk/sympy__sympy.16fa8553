@@ -759,11 +759,11 @@ class HomogeneousTernaryQuadraticNormal(DiophantineEquationType):
 
         # Holzer reduction
         if sign(a) == sign(b):
-            x_0, y_0, z_0 = holzer(x_0, y_0, z_0, abs(a_2), abs(b_2), abs(c_2))
+            y_0, z_0, x_0 = holzer(y_0, z_0, x_0, abs(b_2), abs(c_2), abs(a_2))
         elif sign(a) == sign(c):
             x_0, z_0, y_0 = holzer(x_0, z_0, y_0, abs(a_2), abs(c_2), abs(b_2))
         else:
-            y_0, z_0, x_0 = holzer(y_0, z_0, x_0, abs(b_2), abs(c_2), abs(a_2))
+            x_0, y_0, z_0 = holzer(x_0, y_0, z_0, abs(a_2), abs(b_2), abs(c_2))
 
         x_0 = reconstruct(b_1, c_1, x_0)
         y_0 = reconstruct(a_1, c_1, y_0)
