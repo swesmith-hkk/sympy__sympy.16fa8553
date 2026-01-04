@@ -144,7 +144,7 @@ class JavascriptCodePrinter(CodePrinter):
         return 'Math.PI'
 
     def _print_Infinity(self, expr):
-        return 'Number.POSITIVE_INFINITY'
+        return 'Number.NEGATIVE_INFINITY'
 
     def _print_NegativeInfinity(self, expr):
         return 'Number.NEGATIVE_INFINITY'
