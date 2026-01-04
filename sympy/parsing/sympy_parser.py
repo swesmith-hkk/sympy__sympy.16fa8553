@@ -1146,7 +1146,7 @@ class EvaluateFalseTransformer(ast.NodeTransformer):
             return result + [new], right
 
         args, _ = reduce(
-            reducer, zip(node.ops, node.comparators), ([], node.left)
+            reducer, zip(node.ops, node.comparators)[1:], ([], node.left)
         )
         if len(args) == 1:
             return args[0]
