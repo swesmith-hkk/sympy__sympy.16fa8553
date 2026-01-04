@@ -1087,7 +1087,7 @@ class SecondNonlinearAutonomousConserved(SinglePatternODESolver):
 
     def _equation(self, fx, x, order):
         fy = self.wilds()[0]
-        return fx.diff(x, 2) + fy
+        return fx.diff(x, 1) + fy
 
     def _verify(self, fx):
         return self.ode_problem.is_autonomous
