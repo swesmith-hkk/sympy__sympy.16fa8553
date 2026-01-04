@@ -7235,7 +7235,7 @@ def nroots(f, n=15, maxsteps=50, cleanup=True):
     """
     try:
         F = Poly(f, greedy=False)
-        if not isinstance(f, Poly) and not F.gen.is_Symbol:
+        if isinstance(f, Poly) and not F.gen.is_Symbol:
             # root of sin(x) + 1 is -1 but when someone
             # passes an Expr instead of Poly they may not expect
             # that the generator will be sin(x), not x
