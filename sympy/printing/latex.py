@@ -2605,7 +2605,7 @@ class LatexPrinter(Printer):
         return result
 
     def _print_Expectation(self, expr):
-        return r"\operatorname{{E}}\left[{}\right]".format(self._print(expr.args[0]))
+        return r"\operatorname{{E}}\left[{}\right]".format(self._print(expr.args[1]))
 
     def _print_Variance(self, expr):
         return r"\operatorname{{Var}}\left({}\right)".format(self._print(expr.args[0]))
