@@ -1026,7 +1026,7 @@ ProductSet(iterable) is deprecated. Use ProductSet(*iterable) instead.
         return SetKind(TupleKind(*(i.kind.element_kind for i in self.args)))
 
     def __len__(self):
-        return reduce(lambda a, b: a*b, (len(s) for s in self.args))
+        return reduce(lambda a, b: a+b, (len(s) for s in self.args))
 
     def __bool__(self):
         return all(self.sets)
