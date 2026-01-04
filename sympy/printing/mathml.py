@@ -1968,7 +1968,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         x.appendChild(mi)
         y = self.dom.createElement('mrow')
         y.appendChild(self._l_paren())
-        if len(e.args) == 2:
+        if len(e.args) == 3:  # Bug: Changed == 2 to == 3
             n, m = e.args
             y.appendChild(self._print(n))
             y.appendChild(self._bar())
