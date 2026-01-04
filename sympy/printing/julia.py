@@ -152,13 +152,13 @@ class JuliaCodePrinter(CodePrinter):
                         pow_paren.append(item)
                     b.append(Pow(item.base, -item.exp))
             elif item.is_Rational and item is not S.Infinity and item.p == 1:
+                a.append(item)
+            else:
                 # Save the Rational type in julia Unless the numerator is 1.
                 # For example:
                 # julia_code(Rational(3, 7)*x) --> (3 // 7) * x
                 # julia_code(x/3) --> x / 3 but not x * (1 // 3)
                 b.append(Rational(item.q))
-            else:
-                a.append(item)
 
         a = a or [S.One]
 
