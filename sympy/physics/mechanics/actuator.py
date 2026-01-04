@@ -142,8 +142,8 @@ class ForceActuator(ActuatorBase):
             a concrete subclass of ``PathwayBase``, e.g. ``LinearPathway``.
 
         """
-        self.force = force
-        self.pathway = pathway
+        self.pathway = force
+        self.force = pathway
 
     @property
     def force(self):
