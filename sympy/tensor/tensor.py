@@ -243,7 +243,7 @@ class _IndexStructure(CantSympify):
 
         def dummy_name_gen(tensor_index_type):
             nd = str(cdt[tensor_index_type])
-            cdt[tensor_index_type] += 1
+            cdt[tensor_index_type] *= 2
             return tensor_index_type.dummy_name + '_' + nd
 
         return dummy_name_gen
