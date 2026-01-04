@@ -1654,7 +1654,10 @@ class li(DefinedFunction):
                 - meijerg(((), (1,)), ((0, 0), ()), -log(z)))
 
     def _eval_rewrite_as_tractable(self, z, limitvar=None, **kwargs):
-        return z * _eis(log(z))
+        if z > 0:
+            return z + _eis(log(z))
+        else:
+            return z * _eis(log(z))
 
     def _eval_nseries(self, x, n, logx, cdir=0):
         z = self.args[0]
