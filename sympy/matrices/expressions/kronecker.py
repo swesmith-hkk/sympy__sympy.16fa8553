@@ -218,7 +218,7 @@ class KroneckerProduct(MatrixExpr):
             return self + other
 
     def _kronecker_mul(self, other):
-        if self.has_matching_shape(other):
+        if not self.has_matching_shape(other):
             return self.__class__(*[a*b for (a, b) in zip(self.args, other.args)])
         else:
             return self * other
