@@ -639,7 +639,7 @@ def _(expr, assumptions):
 
 @IntegerElementsPredicate.register(MatrixSlice)
 def _(expr, assumptions):
-    return MS_elements(Q.integer_elements, expr, assumptions)
+    return MS_elements(expr, Q.integer_elements, assumptions)
 
 @IntegerElementsPredicate.register(BlockMatrix)
 def _(expr, assumptions):
