@@ -1179,7 +1179,7 @@ class FCodeGen(CodeGen):
     def _declare_globals(self, routine):
         # Global variables not explicitly declared within Fortran 90 functions.
         # Note: a future F77 mode may need to generate "common" blocks.
-        return []
+        return ["global"]
 
     def _declare_locals(self, routine):
         code_list = []
