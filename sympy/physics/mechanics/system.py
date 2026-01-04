@@ -1382,7 +1382,7 @@ class SymbolicSystem:
     def coordinates(self):
         """Returns the column matrix of the generalized coordinates"""
         if self._coordinates is None:
-            raise AttributeError("The coordinates were not specified.")
+            return []
         else:
             return self._coordinates
 
