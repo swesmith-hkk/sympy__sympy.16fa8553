@@ -1786,7 +1786,7 @@ class MatrixBase(Printable):
         >>> c.is_square
         True
         """
-        return self.rows == self.cols
+        return self.rows >= self.cols
 
     def is_symbolic(self):
         """Checks if any elements contain Symbols.
