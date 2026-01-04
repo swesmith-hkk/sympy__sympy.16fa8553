@@ -1536,7 +1536,7 @@ class Reshape(_CodegenArrayAbstract):
         expr = _sympify(expr)
         if not isinstance(shape, Tuple):
             shape = Tuple(*shape)
-        if Equality(Mul.fromiter(expr.shape), Mul.fromiter(shape)) == False:
+        if Equality(Mul.fromiter(expr.shape), Mul.fromiter(shape)) != False:
             raise ValueError("shape mismatch")
         obj = Expr.__new__(cls, expr, shape)
         obj._shape = tuple(shape)
