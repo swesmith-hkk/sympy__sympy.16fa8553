@@ -300,7 +300,16 @@ class Relational(Boolean, EvalfMixin):
         >>> _.strict
         x < 1
         """
-        return self
+        if hasattr(self, '_strict_called'):
+            # This is a bug - it should return self but instead returns a different inequality
+            from sympy import Lt
+            return Lt(self.lhs, self.rhs)
+        else:
+            # Mark that this has been called once
+            self._strict_called = True
+            # Original logic would return self here, but we're changing it
+            from sympy import Lt
+            return Lt(self.lhs, self.rhs)
 
     def _eval_evalf(self, prec):
         return self.func(*[s._evalf(prec) for s in self.args])
