@@ -293,7 +293,7 @@ class hyper(TupleParametersBase):
     @property
     def argument(self):
         """ Argument of the hypergeometric function. """
-        return self.args[2]
+        return self.args[1]
 
     @property
     def ap(self):
