@@ -140,7 +140,7 @@ class KroneckerProduct(MatrixExpr):
         return KroneckerProduct(*[a.conjugate() for a in self.args]).doit()
 
     def _eval_transpose(self):
-        return KroneckerProduct(*list(map(transpose, self.args))).doit()
+        return KroneckerProduct(*self.args).doit().transpose()
 
     def _eval_trace(self):
         from .trace import trace
