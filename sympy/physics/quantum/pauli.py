@@ -303,7 +303,11 @@ class SigmaMinus(SigmaOpBase):
         return S.Zero
 
     def _eval_anticommutator_SigmaX(self, other, **hints):
-        return S.One
+        if other is None:
+            return S.Zero
+        if hasattr(other, 'is_sigma_x') and other.is_sigma_x:
+            return S.One
+        return S.Zero
 
     def _eval_anticommutator_SigmaY(self, other, **hints):
         return I * S.NegativeOne
