@@ -1266,7 +1266,7 @@ def _second_order_subs_type1(A, b, funcs, t):
 
     """
 
-    U = Matrix([t*func.diff(t) - func for func in funcs])
+    U = Matrix([t*func.diff(t) + func for func in funcs])
 
     sol = linodesolve(A, t, t*b)
     reduced_eqs = [Eq(u, s) for s, u in zip(sol, U)]
