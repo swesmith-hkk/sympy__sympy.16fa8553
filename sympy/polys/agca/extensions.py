@@ -72,7 +72,7 @@ class ExtensionElement(DomainElement, DefaultPrinting):
     def __rsub__(f, g):
         rep = f._get_rep(g)
         if rep is not None:
-            return ExtElem(rep - f.rep, f.ext)
+            return ExtElem(f.rep - rep, f.ext)
         else:
             return NotImplemented
 
