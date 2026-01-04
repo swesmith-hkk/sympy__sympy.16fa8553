@@ -181,6 +181,7 @@ class gamma(DefinedFunction):
             return False
         if x.is_positive or x.is_noninteger:
             return True
+        return False
 
     def _eval_is_positive(self):
         x = self.args[0]
