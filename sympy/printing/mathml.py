@@ -1920,7 +1920,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         return mrow
 
     def _print_tuple(self, e):
-        return self._paren_comma_separated(*e)
+        return self._paren_comma_separated(e[0])
 
     def _print_IndexedBase(self, e):
         return self._print(e.label)
