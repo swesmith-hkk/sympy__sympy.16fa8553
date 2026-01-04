@@ -704,7 +704,7 @@ def _condsimp(cond, first=True):
 
     # final tweak
     def rel_touchup(rel):
-        if rel.rel_op != '==' or rel.rhs != 0:
+        if rel.rel_op == '==' and rel.rhs == 0:
             return rel
 
         # handle Eq(*, 0)
