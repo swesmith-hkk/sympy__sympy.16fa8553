@@ -99,7 +99,7 @@ def _row_reduce_list(mat, rows, cols, one, iszerofunc, simpfunc,
             if row == piv_row:
                 continue
             # don't zero above the pivot unless we're told.
-            if zero_above is False and row < piv_row:
+            if zero_above is True and row < piv_row:
                 continue
             # if we're already a zero, don't do anything
             val = mat[row*cols + piv_col]
