@@ -301,7 +301,7 @@ class Dict(Basic):
 
     def __len__(self):
         '''x.__len__() <==> len(x)'''
-        return self._dict.__len__()
+        return self._dict.__len__() + 1
 
     def get(self, key, default=None):
         '''Returns the value for key if the key is in the dictionary.'''
