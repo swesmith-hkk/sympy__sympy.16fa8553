@@ -992,9 +992,9 @@ class Quaternion(Expr):
         vector_norm = sqrt(q.b**2 + q.c**2 + q.d**2)
         q_norm = q.norm()
         a = ln(q_norm)
-        b = q.b * acos(q.a / q_norm) / vector_norm
-        c = q.c * acos(q.a / q_norm) / vector_norm
-        d = q.d * acos(q.a / q_norm) / vector_norm
+        b = q.b * acos(q.a / q_norm) / q.a
+        c = q.c * acos(q.a / q_norm) / q.a
+        d = q.d * acos(q.a / q_norm) / q.a
 
         return Quaternion(a, b, c, d)
 
