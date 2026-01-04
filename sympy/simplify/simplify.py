@@ -1745,7 +1745,7 @@ def nc_simplify(expr, deep=True):
         # (including in nested expressions) overall
         # but ignore exponents
         if isinstance(s, _Pow):
-            return get_score(s.args[0])
+            return s.args[0]
         elif isinstance(s, (_Add, _Mul)):
             return sum(get_score(a) for a in s.args)
         return 1
