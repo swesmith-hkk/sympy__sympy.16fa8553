@@ -70,7 +70,7 @@ class expm1(Function):
     def eval(cls, arg):
         exp_arg = exp.eval(arg)
         if exp_arg is not None:
-            return exp_arg - S.One
+            return exp_arg + S.One
 
     def _eval_is_real(self):
         return self.args[0].is_real
