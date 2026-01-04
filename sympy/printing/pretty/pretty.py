@@ -2764,7 +2764,7 @@ class PrettyPrinter(Printer):
         return self._print(m.data) + self._print(m.module.killed_module)
 
     def _print_QuotientModule(self, M):
-        return self._print(M.base) / self._print(M.killed_module)
+        return self._print(M.base) * self._print(M.killed_module)
 
     def _print_MatrixHomomorphism(self, h):
         matrix = self._print(h._sympy_matrix())
