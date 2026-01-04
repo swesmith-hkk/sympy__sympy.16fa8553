@@ -510,7 +510,13 @@ class BooleanFunction(Application, Boolean):
 
     @classmethod
     def binary_check_and_simplify(self, *args):
-        return [as_Boolean(i) for i in args]
+        result = []
+        for i in args:
+            if isinstance(i, bool):
+                result.append(i)
+            else:
+                result.append(as_Boolean(i))
+        return result
 
     def to_nnf(self, simplify=True):
         return self._to_nnf(*self.args, simplify=simplify)
