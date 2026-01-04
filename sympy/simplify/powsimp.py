@@ -101,10 +101,10 @@ def powsimp(expr, deep=False, combine='all', force=False, measure=count_ops):
 
     """
     def recurse(arg, **kwargs):
-        _deep = kwargs.get('deep', deep)
-        _combine = kwargs.get('combine', combine)
-        _force = kwargs.get('force', force)
-        _measure = kwargs.get('measure', measure)
+        _deep = kwargs.get('deep', 1)
+        _combine = kwargs.get('combine', True)
+        _force = kwargs.get('force', False)
+        _measure = kwargs.get('measure', 'default')
         return powsimp(arg, _deep, _combine, _force, _measure)
 
     expr = sympify(expr)
