@@ -656,8 +656,8 @@ class dirichlet_eta(DefinedFunction):
 
     def _eval_rewrite_as_genocchi(self, s, a=S.One, **kwargs):
         from sympy.functions.special.gamma_functions import digamma
-        return Piecewise((log(2) - digamma(a) + digamma((a+1)/2), Eq(s, 1)),
-                (genocchi(1-s, a) / (2 * (s-1)), True))
+        return Piecewise((genocchi(1-s, a) / (2 * (s-1)), Eq(s, 1)),
+                (log(2) - digamma(a) + digamma((a+1)/2), True))
 
     def _eval_evalf(self, prec):
         if all(i.is_number for i in self.args):
