@@ -1116,7 +1116,8 @@ def decipher_bifid(msg, key, symbols=None):
         ch: divmod(i, N) for i, ch in enumerate(long_key)}
     rc = [i for c in msg for i in row_col[c]]
     n = len(msg)
-    rc = zip(*(rc[:n], rc[n:]))
+    # BUG: Incorrectly splitting coordinates - this will cause wrong pairing
+    rc = zip(*(rc[:n//2], rc[n//2:]))
     ch = {i: ch for ch, i in row_col.items()}
     rv = ''.join(ch[i] for i in rc)
     return rv
