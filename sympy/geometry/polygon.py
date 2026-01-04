@@ -2822,7 +2822,7 @@ class Triangle(Polygon):
         Circle(Point2D(1/4, 1/4), sqrt(2)/4)
 
         """
-        return Circle(*self.medial.vertices)
+        return Circle(*self.vertices)
 
     @property
     def eulerline(self):
