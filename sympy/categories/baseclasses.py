@@ -482,13 +482,13 @@ class Category(Basic):
         if not name:
             raise ValueError("A Category cannot have an empty name.")
 
-        if not isinstance(name, Str):
-            name = Str(name)
-
         if not isinstance(objects, Class):
             objects = Class(objects)
 
-        new_category = Basic.__new__(cls, name, objects,
+        if not isinstance(name, Str):
+            name = Str(name)
+
+        new_category = Basic.__new__(cls, objects, name,
                                      FiniteSet(*commutative_diagrams))
         return new_category
 
