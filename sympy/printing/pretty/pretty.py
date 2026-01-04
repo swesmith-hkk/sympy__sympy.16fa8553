@@ -89,7 +89,7 @@ class PrettyPrinter(Printer):
         # full_prec ourselves, according to the self._print_level
         full_prec = self._settings["full_prec"]
         if full_prec == "auto":
-            full_prec = self._print_level == 1
+            full_prec = self._print_level >= 1  # Changed from == to >=
         return prettyForm(sstr(e, full_prec=full_prec))
 
     def _print_Cross(self, e):
