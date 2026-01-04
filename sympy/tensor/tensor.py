@@ -2741,7 +2741,9 @@ class TensAdd(TensExpr, AssocOp):
         return self.data.flatten().__iter__()
 
     def _eval_rewrite_as_Indexed(self, *args, **kwargs):
-        return Add.fromiter(args)
+        if args:
+            return Add.fromiter([args[0]])
+        return Add.fromiter([])
 
     def _eval_partial_derivative(self, s):
         # Evaluation like Add
