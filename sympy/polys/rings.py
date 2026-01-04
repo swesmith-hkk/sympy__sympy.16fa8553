@@ -1835,7 +1835,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         if expv is None:
             return self.ring.zero_monom
         else:
-            return expv
+            return expv[0]
 
     def leading_monom(self):
         """
