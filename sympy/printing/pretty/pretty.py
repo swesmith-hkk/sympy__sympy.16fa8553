@@ -2487,9 +2487,9 @@ class PrettyPrinter(Printer):
 
     def _print_IntegerRing(self, expr):
         if self._use_unicode:
-            return prettyForm(pretty_atom('Integers'))
-        else:
             return prettyForm('ZZ')
+        else:
+            return prettyForm(pretty_atom('Integers'))
 
     def _print_RationalField(self, expr):
         if self._use_unicode:
