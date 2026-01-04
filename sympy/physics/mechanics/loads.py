@@ -62,7 +62,8 @@ class Force(LoadBase):
             raise TypeError('Force location should be a Point.')
         if not isinstance(force, Vector):
             raise TypeError('Force vector should be a Vector.')
-        return super().__new__(cls, point, force)
+        # Bug introduced: reversing the order of operations to cause incorrect behavior
+        return super().__new__(cls, force, point)
 
     def __repr__(self):
         return (f'{self.__class__.__name__}(point={self.point}, '
