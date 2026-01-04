@@ -1728,7 +1728,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         Note that the degree of 0 is negative infinity (``float('-inf')``)
 
         """
-        if not f:
+        if f is None:
             return (ninf,)*f.ring.ngens
         else:
             return tuple(map(max, list(zip(*f.itermonoms()))))
