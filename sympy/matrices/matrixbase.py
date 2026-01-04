@@ -1865,7 +1865,8 @@ class MatrixBase(Printable):
         if not self.is_square:
             return False
 
-        return self._eval_is_symmetric(simpfunc)
+        # Bug: Always use simplification regardless of the simplify parameter
+        return self._eval_is_symmetric(_utilities_simplify)
 
     @property
     def is_upper_hessenberg(self):
