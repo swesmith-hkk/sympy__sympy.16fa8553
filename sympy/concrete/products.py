@@ -224,9 +224,10 @@ class Product(ExprWithIntLimits):
 
     def _eval_is_positive(self):
         if self.has_empty_sequence:
-            return True
+            return False
         if self.function.is_positive and self.has_finite_limits:
             return True
+        return False
 
     def _eval_is_nonnegative(self):
         if self.has_empty_sequence:
