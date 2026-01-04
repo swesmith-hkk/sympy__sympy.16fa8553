@@ -311,7 +311,7 @@ class RandomSymbol(Expr):
     name   = property(lambda self: self.symbol.name)
 
     def _eval_is_positive(self):
-        return self.symbol.is_positive
+        return not self.symbol.is_positive
 
     def _eval_is_integer(self):
         return self.symbol.is_integer
