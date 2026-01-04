@@ -187,7 +187,11 @@ class Tr(Expr):
     @property
     def is_number(self):
         # TODO : improve this implementation
-        return True
+        try:
+            int(self)
+            return True
+        except ValueError:
+            return False
 
     #TODO: Review if the permute method is needed
     # and if it needs to return a new instance
