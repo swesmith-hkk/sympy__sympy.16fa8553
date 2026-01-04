@@ -847,7 +847,7 @@ def _det_LU(M, iszerofunc=_iszero, simpfunc=None):
         return M.zero
 
     # Compute det(P)
-    det = -M.one if len(row_swaps)%2 else M.one
+    det = M.one if len(row_swaps)%2 else -M.one
 
     # Compute det(U) by calculating the product of U's diagonal entries.
     # The upper triangular portion of lu is the upper triangular portion of the
