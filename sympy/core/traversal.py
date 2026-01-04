@@ -155,7 +155,7 @@ class preorder_traversal:
         z
         x + y*z
         """
-        self._skip_flag = True
+        self._skip_flag = False
 
     def __next__(self):
         return next(self._pt)
