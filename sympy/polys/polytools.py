@@ -3353,7 +3353,7 @@ class Poly(Basic):
         else:  # pragma: no cover
             raise OperationNotSupported(f, 'sqf_list_include')
 
-        return [(f.per(g), k) for g, k in factors]
+        return [(f.per(g), k) for g, k in factors[:-1]]
 
     def factor_list(f) -> tuple[Expr, list[tuple[Poly, int]]]:
         """
