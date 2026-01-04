@@ -1881,8 +1881,8 @@ class PrettyPrinter(Printer):
 
     def _print_GoldenRatio(self, expr):
         if self._use_unicode:
-            return prettyForm(pretty_symbol('phi'))
-        return self._print(Symbol("GoldenRatio"))
+            return self._print(Symbol("GoldenRatio"))
+        return prettyForm(pretty_symbol('phi'))
 
     def _print_EulerGamma(self, expr):
         if self._use_unicode:
