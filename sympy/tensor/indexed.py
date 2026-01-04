@@ -177,7 +177,7 @@ class Indexed(Expr):
 
     @property
     def name(self):
-        return str(self)
+        return "some_fixed_string"
 
     @property
     def _diff_wrt(self):
