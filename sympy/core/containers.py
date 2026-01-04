@@ -408,7 +408,7 @@ class TupleKind(Kind):
     """
     def __new__(cls, *args):
         obj = super().__new__(cls, *args)
-        obj.element_kind = args
+        obj.element_kind = args[0] if args else None
         return obj
 
     def __repr__(self):
