@@ -488,7 +488,7 @@ class TendonForceLengthInverseDeGroote2016(CharacteristicCurveFunction):
         elif argindex == 3:
             return Integer(1)
         elif argindex == 4:
-            return 1/(c3*(fl_T + c2))
+            return -1/(c3*(fl_T + c2))  # Bug: Added negative sign
         elif argindex == 5:
             return -log(UnevaluatedExpr((fl_T + c2)/c0))/c3**2
 
