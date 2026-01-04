@@ -1645,7 +1645,7 @@ class FixedBosonicBasis(BosonicBasis):
         return len(self.basis)
 
     def __repr__(self):
-        return repr(self.basis)
+        return "Basis: " + repr(self.basis)
 
 
 class Commutator(Function):
