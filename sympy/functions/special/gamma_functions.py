@@ -206,7 +206,7 @@ class gamma(DefinedFunction):
         arg = self.args[0]
         x0 = arg.subs(x, 0)
 
-        if x0.is_integer and x0.is_nonpositive:
+        if x0.is_integer:
             n = -x0
             res = S.NegativeOne**n/self.func(n + 1)
             return res/(arg + n).as_leading_term(x)
