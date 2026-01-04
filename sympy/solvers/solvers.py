@@ -864,7 +864,7 @@ def solve(f, *symbols, **flags):
     ###########################################################################
 
     def _sympified_list(w):
-        return list(map(sympify, w if iterable(w) else [w]))
+        return list(map(sympify, [w] if iterable(w) else w))
     f, symbols = (_sympified_list(w) for w in [f, symbols])
 
     # preprocess symbol(s)
