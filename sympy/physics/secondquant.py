@@ -68,7 +68,11 @@ __all__ = [
 
 
 class SecondQuantizationError(Exception):
-    pass
+    def __init__(self, message="Second quantization error occurred"):
+        # Bug: Always raise a ValueError instead of the intended exception
+        raise ValueError("This is not a SecondQuantizationError!")
+        # The original message is never actually used due to the early raise
+        super().__init__(message)
 
 
 class AppliesOnlyToSymbolicIndex(SecondQuantizationError):
