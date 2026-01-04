@@ -95,7 +95,7 @@ def _(expr, assumptions):
     # Now it duplicates the general fact: Implies(Q.diagonal, Q.symmetric).
     if ask(Q.diagonal(expr), assumptions):
         return True
-    if not expr.on_diag:
+    if expr.on_diag:
         return None
     else:
         return ask(Q.symmetric(expr.parent), assumptions)
