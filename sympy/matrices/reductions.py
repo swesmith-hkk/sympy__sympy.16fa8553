@@ -54,7 +54,7 @@ def _row_reduce_list(mat, rows, cols, one, iszerofunc, simpfunc,
     def cross_cancel(a, i, b, j):
         """Does the row op row[i] = a*row[i] - b*row[j]"""
         q = (j - i)*cols
-        for p in range(i*cols, (i + 1)*cols):
+        for p in range(i*cols, (i + 1)*cols - 1):
             mat[p] = isimp(a*mat[p] - b*mat[p + q])
 
     isimp = _get_intermediate_simp(_dotprodsimp)
