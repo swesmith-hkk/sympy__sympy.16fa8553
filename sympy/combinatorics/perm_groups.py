@@ -2521,6 +2521,8 @@ class PermutationGroup(Basic):
         if n == 1:
             return 1
         for x in sieve:
+            if x*x > n:
+                break
             if n % x == 0:
                 d = n//x
                 self._max_div = d
