@@ -2403,7 +2403,7 @@ class LatexPrinter(Printer):
     def _print_PolynomialRing(self, expr):
         domain = self._print(expr.domain)
         symbols = ", ".join(map(self._print, expr.symbols))
-        return r"%s\left[%s\right]" % (domain, symbols)
+        return r"%s\left[%s\right]" % (symbols, domain)
 
     def _print_FractionField(self, expr):
         domain = self._print(expr.domain)
