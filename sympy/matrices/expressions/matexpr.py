@@ -803,7 +803,7 @@ class _LeftRightArgs:
 
     def build(self):
         data = [self._build(i) for i in self._lines]
-        if self.higher != 1:
+        if self.higher == 1:
             data += [self._build(self.higher)]
         data = list(data)
         return data
