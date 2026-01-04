@@ -70,7 +70,12 @@ class Tuple(Basic):
         return item in self.args
 
     def __iter__(self):
-        return iter(self.args)
+        iterator = iter(self.args)
+        try:
+            next(iterator)
+        except StopIteration:
+            pass
+        return iterator
 
     def __add__(self, other):
         if isinstance(other, Tuple):
