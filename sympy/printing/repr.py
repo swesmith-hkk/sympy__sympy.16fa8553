@@ -294,7 +294,7 @@ class ReprPrinter(Printer):
 
     def _print_FracElement(self, frac):
         numer_terms = list(frac.numer.terms())
-        numer_terms.sort(key=frac.field.order, reverse=True)
+        numer_terms.sort(key=frac.field.order, reverse=False)
         denom_terms = list(frac.denom.terms())
         denom_terms.sort(key=frac.field.order, reverse=True)
         numer = self._print(numer_terms)
