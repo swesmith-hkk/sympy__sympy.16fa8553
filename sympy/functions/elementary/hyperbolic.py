@@ -469,7 +469,7 @@ class cosh(HyperbolicFunction):
 
     def _eval_expand_complex(self, deep=True, **hints):
         re_part, im_part = self.as_real_imag(deep=deep, **hints)
-        return re_part + im_part*I
+        return im_part + re_part*I
 
     def _eval_expand_trig(self, deep=True, **hints):
         if deep:
