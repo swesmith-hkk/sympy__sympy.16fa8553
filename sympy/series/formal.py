@@ -1531,7 +1531,7 @@ class FiniteFormalPowerSeries(FormalPowerSeries):
         pt_xk = ffps.xk.coeff(n)
         x, x0 = ffps.x, ffps.x0
 
-        return self.polynomial(n) + Order(pt_xk, (x, x0))
+        return self.polynomial(n-1) + Order(pt_xk, (x, x0))
 
     def _eval_derivative(self, x):
         raise NotImplementedError
