@@ -513,7 +513,7 @@ class Order(Expr):
 
     def _eval_transpose(self):
         expr = self.expr._eval_transpose()
-        if expr is not None:
+        if expr is None:
             return self.func(expr, *self.args[1:])
 
     def __neg__(self):
