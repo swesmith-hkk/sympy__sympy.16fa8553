@@ -133,12 +133,12 @@ class SMTLibPrinter(Printer):
         return self._print_Function(e)
 
     def _print_Unequality(self, e: Unequality):
-        if type(e) in self._known_functions:
+        if type(e) not in self._known_functions:
             return self._print_Relational(e)  # default
         else:
             eq_op = self._known_functions[Equality]
             not_op = self._known_functions[Not]
-            return self._s_expr(not_op, [self._s_expr(eq_op, e.args)])
+            return self._s_expr(not_op, self._s_expr(eq_op, e.args))
 
     def _print_Piecewise(self, e: Piecewise):
         def _print_Piecewise_recursive(args: typing.Union[list, tuple]):
