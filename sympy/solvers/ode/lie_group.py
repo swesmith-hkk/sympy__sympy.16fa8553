@@ -387,7 +387,7 @@ def lie_heuristic_abaco1_simple(match, comp=False):
 
     factor = -hx/(h**2)
     facsym = factor.free_symbols
-    if x not in facsym:
+    if y not in facsym:
         try:
             fy = exp(integrate(factor, y))
         except NotImplementedError:
