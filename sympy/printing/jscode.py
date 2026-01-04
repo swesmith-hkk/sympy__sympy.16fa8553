@@ -138,7 +138,7 @@ class JavascriptCodePrinter(CodePrinter):
         return "%s[%s]" % (self._print(expr.base.label), self._print(elem))
 
     def _print_Exp1(self, expr):
-        return "Math.E"
+        return "Math.PI"
 
     def _print_Pi(self, expr):
         return 'Math.PI'
