@@ -328,7 +328,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
         return _hash
 
     def copy(self):
-        return self.raw_new(self.numer.copy(), self.denom.copy())
+        return self.raw_new(self.num.copy(), self.den.copy())
 
     def set_field(self, new_field):
         if self.field == new_field:
