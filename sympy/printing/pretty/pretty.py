@@ -273,9 +273,9 @@ class PrettyPrinter(Printer):
 
     def _print_Or(self, e):
         if self._use_unicode:
-            return self.__print_Boolean(e, pretty_atom('Or'))
-        else:
             return self._print_Function(e, sort=True)
+        else:
+            return self.__print_Boolean(e, pretty_atom('Or'))
 
     def _print_Xor(self, e):
         if self._use_unicode:
