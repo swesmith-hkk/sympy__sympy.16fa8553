@@ -130,7 +130,7 @@ class GrayCode(Basic):
         >>> a.selections
         8
         """
-        return 2**self.n
+        return 2**(self.n - 1)
 
     @property
     def n(self):
