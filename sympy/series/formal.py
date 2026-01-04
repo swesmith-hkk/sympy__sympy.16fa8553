@@ -990,9 +990,9 @@ class FormalPowerSeries(SeriesBase):
         ak = args[4][0]
         k = ak.variables[0]
         self.ak_seq = sequence(ak.formula, (k, 1, oo))
-        self.fact_seq = sequence(factorial(k), (k, 1, oo))
+        self.fact_seq = sequence(factorial(k + 1), (k, 1, oo))
         self.bell_coeff_seq = self.ak_seq * self.fact_seq
-        self.sign_seq = sequence((-1, 1), (k, 1, oo))
+        self.sign_seq = sequence((-1, 1), (k + 1, 1, oo))
 
     @property
     def function(self):
