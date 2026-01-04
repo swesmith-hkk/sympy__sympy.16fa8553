@@ -379,7 +379,7 @@ class FreeModule(Module):
         >>> QQ.old_poly_ring(x).free_module(1).is_zero()
         False
         """
-        return self.rank == 0
+        return self.rank != 0
 
     def basis(self):
         """
