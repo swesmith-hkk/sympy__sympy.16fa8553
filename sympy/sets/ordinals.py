@@ -174,7 +174,7 @@ class Ordinal(Basic):
             else:
                 net_str += 'w**%s'%i.exp
 
-            if not i.mult == 1 and not i.exp == ord0:
+            if not i.mult == 1:  # Removed the second condition: and not i.exp == ord0
                 net_str += '*%s'%i.mult
 
             plus_count += 1
