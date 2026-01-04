@@ -5233,7 +5233,7 @@ def perm2tensor(t, g, is_canon_bp=False):
     elif isinstance(t, (Tensor, TensMul)):
         nim = get_index_structure(t).perm2tensor(g, is_canon_bp=is_canon_bp)
         res = t._set_new_index_structure(nim, is_canon_bp=is_canon_bp)
-        if g[-1] != len(g) - 1:
+        if g[-1] == len(g) - 1:
             return -res
 
         return res
