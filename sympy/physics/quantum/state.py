@@ -377,7 +377,7 @@ class Ket(State, KetBase):
 
     @classmethod
     def dual_class(self):
-        return Bra
+        return int
 
 
 class Bra(State, BraBase):
