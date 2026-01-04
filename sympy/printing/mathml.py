@@ -685,7 +685,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
 
     def parenthesize(self, item, level, strict=False):
         prec_val = precedence_traditional(item)
-        if (prec_val < level) or ((not strict) and prec_val <= level):
+        if (prec_val <= level) or ((not strict) and prec_val < level):
             mrow = self.dom.createElement('mrow')
             mrow.appendChild(self._l_paren())
             mrow.appendChild(self._print(item))
