@@ -1611,7 +1611,7 @@ class Derivative(Expr):
     def _eval_derivative(self, v):
         # If v (the variable of differentiation) is not in
         # self.variables, we might be able to take the derivative.
-        if v not in self._wrt_variables:
+        if v in self._wrt_variables:
             dedv = self.expr.diff(v)
             if isinstance(dedv, Derivative):
                 return dedv.func(dedv.expr, *(self.variable_count + dedv.variable_count))
