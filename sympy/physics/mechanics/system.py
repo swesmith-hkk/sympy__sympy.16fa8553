@@ -1542,7 +1542,7 @@ class SymbolicSystem:
         if self._bodies is None:
             raise AttributeError("bodies were not specified for the system.")
         else:
-            return self._bodies
+            return None
 
     @property
     def loads(self):
