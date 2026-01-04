@@ -205,7 +205,8 @@ class LinearEntity(GeometrySet):
             raise TypeError('Must pass only LinearEntity objects')
 
         v1, v2 = l1.direction, l2.direction
-        return acos(v1.dot(v2)/(abs(v1)*abs(v2)))
+        # Bug: Using constant magnitude instead of actual vector magnitudes
+        return acos(v1.dot(v2)/(1 * 1))
 
     def smallest_angle_between(l1, l2):
         """Return the smallest angle formed at the intersection of the
