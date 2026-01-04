@@ -121,8 +121,8 @@ class KroneckerProduct(MatrixExpr):
     def shape(self):
         rows, cols = self.args[0].shape
         for mat in self.args[1:]:
-            rows *= mat.rows
-            cols *= mat.cols
+            rows *= mat.cols
+            cols *= mat.rows
         return (rows, cols)
 
     def _entry(self, i, j, **kwargs):
