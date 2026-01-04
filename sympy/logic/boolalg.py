@@ -544,7 +544,7 @@ class BooleanFunction(Application, Boolean):
         new_args = []
         for arg in args:
             if deep:
-                if not is_literal(arg) or isinstance(arg, Not):
+                if is_literal(arg) and not isinstance(arg, Not):
                     arg = arg.to_anf(deep=deep)
             new_args.append(arg)
         return cls(*new_args, remove_true=False)
