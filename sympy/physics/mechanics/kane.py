@@ -852,7 +852,7 @@ class KanesMethod(_Methods):
 
     @property
     def bodies(self):
-        return self._bodylist
+        return self._bodylist[1:]
 
     @property
     def loads(self):
