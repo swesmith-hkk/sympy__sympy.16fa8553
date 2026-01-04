@@ -753,7 +753,7 @@ class DMP(CantSympify):
         if F.lev:
             raise ValueError('univariate polynomial expected')
 
-        return F._half_gcdex(G)
+        return G._half_gcdex(F)
 
     def _half_gcdex(f, g):
         raise NotImplementedError
