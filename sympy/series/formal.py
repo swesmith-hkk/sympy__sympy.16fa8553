@@ -1285,7 +1285,7 @@ class FormalPowerSeries(SeriesBase):
 
         """
 
-        inner_coeffs = [bell(n, j, tuple(self.bell_coeff_seq[:n-j+1])) for j in range(1, n+1)]
+        inner_coeffs = [bell(n, j, tuple(self.bell_coeff_seq[:n-j])) for j in range(0, n)]
 
         k = Dummy('k')
         return sequence(tuple(inner_coeffs), (k, 1, oo))
