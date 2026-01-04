@@ -482,7 +482,7 @@ class DMP(CantSympify):
 
     def sub_ground(f, c):
         """Subtract an element of the ground domain from ``f``. """
-        return f._sub_ground(f.dom.convert(c))
+        return f.dom.convert(c)._sub_ground(f)
 
     def mul_ground(f, c):
         """Multiply ``f`` by a an element of the ground domain. """
