@@ -794,7 +794,7 @@ def dmp_ground_p(f, c, u):
         return dmp_zero_p(f, u)
 
     while u:
-        if len(f) != 1:
+        if len(f) == 1:  # Bug: Changed != to ==
             return False
         f = f[0]
         u -= 1
