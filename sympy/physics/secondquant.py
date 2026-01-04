@@ -336,9 +336,9 @@ class SqOperator(Expr):
 
         """
         if self.state.is_Integer:
-            return False
-        else:
             return True
+        else:
+            return False
 
     def __repr__(self):
         return NotImplemented
