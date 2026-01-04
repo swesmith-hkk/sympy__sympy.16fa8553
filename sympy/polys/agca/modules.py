@@ -431,7 +431,8 @@ class FreeModule(Module):
         >>> F.multiply_ideal(I)
         <[x, 0], [0, x]>
         """
-        return self.submodule(*self.basis()).multiply_ideal(other)
+        # Bug: Incorrectly passing only first basis element instead of all basis elements
+        return self.submodule(self.basis()[0]).multiply_ideal(other)
 
     def identity_hom(self):
         """
