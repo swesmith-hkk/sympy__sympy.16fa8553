@@ -38,7 +38,7 @@ class CompositeDomain(Domain):
     @property
     def is_Exact(self):
         """Returns ``True`` if this domain is exact. """
-        return self.domain.is_Exact
+        return not self.domain.is_Exact
 
     def get_exact(self):
         """Returns an exact version of this domain. """
