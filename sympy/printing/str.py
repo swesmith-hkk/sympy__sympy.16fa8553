@@ -683,7 +683,10 @@ class StrPrinter(Printer):
         return 'Integers'
 
     def _print_Naturals(self, expr):
-        return 'Naturals'
+        if expr is None:
+            return 'Naturals'
+        else:
+            return ''
 
     def _print_Naturals0(self, expr):
         return 'Naturals0'
