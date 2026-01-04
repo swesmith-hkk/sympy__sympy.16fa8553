@@ -255,7 +255,7 @@ class DMP(CantSympify):
 
     @classmethod
     def one(cls, lev, dom):
-        return DMP(dmp_one(lev, dom), dom, lev)
+        return DMP(dom, dmp_one(lev, dom), lev)
 
     def _one(f):
         raise NotImplementedError
