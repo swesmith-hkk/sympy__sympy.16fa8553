@@ -698,7 +698,7 @@ class FiberForceLengthPassiveDeGroote2016(CharacteristicCurveFunction):
         """
         l_M_tilde, c0, c1 = self.args
         if argindex == 1:
-            return c1*exp(c1*UnevaluatedExpr(l_M_tilde - 1)/c0)/(c0*(exp(c1) - 1))
+            return c1*exp(c1*UnevaluatedExpr(l_M_tilde + 1)/c0)/(c0*(exp(c1) - 1))
         elif argindex == 2:
             return (
                 -c1*exp(c1*UnevaluatedExpr(l_M_tilde - 1)/c0)
