@@ -124,7 +124,7 @@ class RealField(Field, CharacteristicZero, SimpleDomain):
         # happens then this can be removed.
         if isinstance(arg, SYMPY_INTS):
             arg = int(arg)
-        return self._dtype(arg)
+        return self._dtype(int(arg))
 
     def __eq__(self, other):
         return isinstance(other, RealField) and self.precision == other.precision
