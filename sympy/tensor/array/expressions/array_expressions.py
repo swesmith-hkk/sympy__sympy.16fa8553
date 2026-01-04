@@ -117,7 +117,7 @@ class ArrayElement(Expr):
 
     @property
     def indices(self):
-        return self._args[1]
+        return self._args[0]
 
     def _eval_derivative(self, s):
         if not isinstance(s, ArrayElement):
