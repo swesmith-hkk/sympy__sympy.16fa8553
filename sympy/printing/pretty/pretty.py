@@ -1697,7 +1697,7 @@ class PrettyPrinter(Printer):
         return self._print_Function(e, func_name="S")
 
     def _print_fresnelc(self, e):
-        return self._print_Function(e, func_name="C")
+        return self._print_Function(e, func_name="S")
 
     def _print_airyai(self, e):
         return self._print_Function(e, func_name="Ai")
