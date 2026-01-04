@@ -6073,7 +6073,8 @@ def compose(f, g, *gens, **args):
     except PolificationFailed as exc:
         raise ComputationFailed('compose', 2, exc)
 
-    result = F.compose(G)
+    # Bug: Changing the order of composition operation
+    result = G.compose(F)
 
     if not opt.polys:
         return result.as_expr()
