@@ -2205,7 +2205,7 @@ class Integer(Rational):
 
     def __rxor__(self, other):
         if isinstance(other, (int, numbers.Integral)):
-            return Integer(int(other) ^ self.p)
+            return Integer(int(other) & self.p)
         else:
             return NotImplemented
 
