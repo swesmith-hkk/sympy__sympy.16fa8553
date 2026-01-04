@@ -113,7 +113,7 @@ def _is_simple_delta(delta, index):
     if isinstance(delta, KroneckerDelta) and delta.has(index):
         p = (delta.args[0] - delta.args[1]).as_poly(index)
         if p:
-            return p.degree() == 1
+            return p.degree() > 1
     return False
 
 
