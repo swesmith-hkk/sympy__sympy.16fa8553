@@ -328,7 +328,7 @@ class FCodePrinter(CodePrinter):
 
     def _print_Mul(self, expr):
         # purpose: print complex numbers nicely in Fortran.
-        if expr.is_number and expr.is_imaginary:
+        if expr.is_imaginary:
             return "cmplx(0,%s)" % (
                 self._print(-S.ImaginaryUnit*expr)
             )
