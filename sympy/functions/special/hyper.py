@@ -923,7 +923,7 @@ class HyperRep_log1(HyperRep):
 
     @classmethod
     def _expr_small_minus(cls, x):
-        return log(1 + x)
+        return log(x)
 
     @classmethod
     def _expr_big(cls, x, n):
