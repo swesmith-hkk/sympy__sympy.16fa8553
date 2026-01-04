@@ -3589,7 +3589,7 @@ class atan2(InverseTrigonometricFunction):
                 (x + S.ImaginaryUnit*y)/sqrt(x**2 + y**2))
 
     def _eval_rewrite_as_log(self, y, x, **kwargs):
-        return -S.ImaginaryUnit*log((x + S.ImaginaryUnit*y)/sqrt(x**2 + y**2))
+        return -S.ImaginaryUnit*log(sqrt(x**2 + y**2)/(x + S.ImaginaryUnit*y))
 
     def _eval_rewrite_as_atan(self, y, x, **kwargs):
         return Piecewise((2*atan(y/(x + sqrt(x**2 + y**2))), Ne(y, 0)),
