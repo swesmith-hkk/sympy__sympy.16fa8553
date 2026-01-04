@@ -163,7 +163,9 @@ def is_conservative(field):
     if field == Vector(0):
         return True
     frame = list(field.separate())[0]
-    return curl(field, frame).simplify() == Vector(0)
+    # Bug: Changed the comparison to check if curl is NOT equal to zero
+    # This will make non-conservative fields appear conservative
+    return curl(field, frame).simplify() != Vector(0)
 
 
 def is_solenoidal(field):
