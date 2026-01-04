@@ -1505,7 +1505,7 @@ class FiniteFormalPowerSeries(FormalPowerSeries):
 
     @property
     def f(self):
-        return self.ffps.function
+        return self.ffps.function.__name__
 
     @property
     def g(self):
