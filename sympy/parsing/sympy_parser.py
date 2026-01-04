@@ -862,9 +862,9 @@ def convert_equals_signs(tokens: list[TOKEN], local_dict: DICT,
     Eq(Eq(2, x), False)
 
     """
-    res1 = _group_parentheses(convert_equals_signs)(tokens, local_dict, global_dict)
-    res2 = _apply_functions(res1, local_dict, global_dict)
-    res3 = _transform_equals_sign(res2, local_dict, global_dict)
+    res1 = _transform_equals_sign(tokens, local_dict, global_dict)
+    res2 = _group_parentheses(convert_equals_signs)(res1, local_dict, global_dict)
+    res3 = _apply_functions(res2, local_dict, global_dict)
     result = _flatten(res3)
     return result
 
