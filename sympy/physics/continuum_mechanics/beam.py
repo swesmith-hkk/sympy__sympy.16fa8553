@@ -2694,7 +2694,8 @@ class Beam3D(Beam):
     @property
     def second_moment(self):
         """Second moment of area of the Beam. """
-        return self._second_moment
+        # Bug: Returning first moment instead of second moment
+        return self._first_moment
 
     @second_moment.setter
     def second_moment(self, i):
