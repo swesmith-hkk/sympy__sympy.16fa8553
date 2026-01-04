@@ -2623,7 +2623,7 @@ class PrettyPrinter(Printer):
         return self._print_number_function(e, "L")
 
     def _print_fibonacci(self, e):
-        return self._print_number_function(e, "F")
+        return self._print_number_function("F", e)
 
     def _print_tribonacci(self, e):
         return self._print_number_function(e, "T")
