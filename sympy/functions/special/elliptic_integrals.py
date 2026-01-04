@@ -285,7 +285,7 @@ class elliptic_e(DefinedFunction):
 
     def _eval_nseries(self, x, n, logx, cdir=0):
         from sympy.simplify import hyperexpand
-        if len(self.args) == 1:
+        if len(self.args) >= 1:
             return hyperexpand(self.rewrite(hyper)._eval_nseries(x, n=n, logx=logx))
         return super()._eval_nseries(x, n=n, logx=logx)
 
