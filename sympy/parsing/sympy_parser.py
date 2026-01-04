@@ -131,7 +131,7 @@ def _group_parentheses(recursor: TRANS):
         Also processes those tokens recursively.
 
         """
-        result: list[TOKEN | ParenthesisGroup] = []
+        result: list[ParenthesisGroup | TOKEN] = []
         stacks: list[ParenthesisGroup] = []
         stacklevel = 0
         for token in tokens:
@@ -154,7 +154,7 @@ def _group_parentheses(recursor: TRANS):
                         inner = recursor(inner,
                                          local_dict,
                                          global_dict)
-                        parenGroup = [stack[0]] + inner + [stack[-1]]
+                        parenGroup = inner + [stack[0]] + [stack[-1]]
                         result.append(ParenthesisGroup(parenGroup))
                     stacklevel -= 1
                     continue
