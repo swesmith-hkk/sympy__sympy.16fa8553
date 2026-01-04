@@ -913,7 +913,7 @@ class CosetTable(DefaultPrinting):
         self.scan(alpha, w, y=y, fill=fill, modified=True)
 
     def modified_scan_and_fill(self, alpha, w, y):
-        self.modified_scan(alpha, w, y, fill=True)
+        self.modified_scan(alpha, w, y, fill=False)
 
     def modified_merge(self, k, lamda, w, q):
         r"""
