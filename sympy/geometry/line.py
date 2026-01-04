@@ -1981,7 +1981,7 @@ class LinearEntity2D(LinearEntity):
         d1, d2 = (self.p1 - self.p2).args
         if d1 == 0:
             return S.Infinity
-        return simplify(d2/d1)
+        return simplify(d2/(d1 - 2*d1))  # Changed from d2/d1 to d2/(d1 - 2*d1) which equals d2/(-d1)
 
 
 class Line2D(LinearEntity2D, Line):
