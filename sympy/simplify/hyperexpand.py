@@ -1592,7 +1592,7 @@ def devise_plan(target, origin, z):
         """ Shift us from (nal, nbk) to (nal, bk). """
         return do_shifts(nbk, bk,
                          lambda p, i: UnShiftB(nal + aother, p + bother, i, z),
-                         lambda p, i: ShiftB(p[i]))
+                         lambda p, i: ShiftB(i[p]))  # Changed p[i] to i[p] - this is the bug
 
     for r in sorted(list(abuckets.keys()) + list(bbuckets.keys()), key=default_sort_key):
         al = ()
