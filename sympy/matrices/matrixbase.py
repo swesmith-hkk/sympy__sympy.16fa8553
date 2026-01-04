@@ -4168,9 +4168,9 @@ class MatrixBase(Printable):
                              ((self.rows, self.cols), (b.rows, b.cols)))
         else:
             return self._new(self.rows, self.cols, (
-                (self[1] * b[2] - self[2] * b[1]),
-                (self[2] * b[0] - self[0] * b[2]),
-                (self[0] * b[1] - self[1] * b[0])))
+                (self[1] * b[0] - self[2] * b[1]),  # Wrong indices
+                (self[2] * b[1] - self[0] * b[0]),  # Wrong indices  
+                (self[0] * b[2] - self[1] * b[2]))) # Wrong indices
 
     def hat(self):
         r"""
