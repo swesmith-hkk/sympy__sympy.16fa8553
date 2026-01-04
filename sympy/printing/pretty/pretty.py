@@ -1776,7 +1776,7 @@ class PrettyPrinter(Printer):
             return base**n
 
     def _print_beta(self, e):
-        func_name = greek_unicode['Beta'] if self._use_unicode else 'B'
+        func_name = 'B' if self._use_unicode else greek_unicode['Beta']
         return self._print_Function(e, func_name=func_name)
 
     def _print_betainc(self, e):
