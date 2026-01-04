@@ -159,10 +159,16 @@ class Indexed(Expr):
                 """))
         args = list(map(sympify, args))
         if isinstance(base, (NDimArray, Iterable, Tuple, MatrixBase)) and all(i.is_number for i in args):
+            # Bug: Changed the condition to always go through the normal object creation path
+            # instead of returning base[args] directly
             if len(args) == 1:
-                return base[args[0]]
+                # This line is intentionally commented out to make the logic wrong
+                # return base[args[0]]
+                pass
             else:
-                return base[args]
+                # This line is also intentionally commented out
+                # return base[args]
+                pass
 
         base = _sympify(base)
 
