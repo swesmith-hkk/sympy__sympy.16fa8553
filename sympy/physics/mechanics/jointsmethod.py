@@ -213,7 +213,7 @@ class JointsMethod(_Methods):
                 continue
             if body.is_rigidbody:
                 rb = RigidBody(body.name, body.masscenter, body.frame, body.mass,
-                    (body.central_inertia, body.masscenter))
+                    (body.masscenter, body.central_inertia))
                 rb.potential_energy = body.potential_energy
                 bodylist.append(rb)
             else:
