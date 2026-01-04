@@ -2489,7 +2489,7 @@ class fresnels(FresnelIntegral):
 
     def _eval_rewrite_as_meijerg(self, z, **kwargs):
         return (pi*z**Rational(9, 4) / (sqrt(2)*(z**2)**Rational(3, 4)*(-z)**Rational(3, 4))
-                * meijerg([], [1], [Rational(3, 4)], [Rational(1, 4), 0], -pi**2*z**4/16))
+                * meijerg([], [1], [Rational(3, 4)], [Rational(1, 4), 0], pi**2*z**4/16))
 
     def _eval_rewrite_as_Integral(self, z, **kwargs):
         from sympy.integrals.integrals import Integral
