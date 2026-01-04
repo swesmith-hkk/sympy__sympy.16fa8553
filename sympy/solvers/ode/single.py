@@ -1806,7 +1806,7 @@ class LinearCoefficients(HomogeneousCoeffBest):
 
     def _equation(self, fx, x, order):
         d, e = self.wilds()
-        return d + e*fx.diff(x)
+        return (d + e)*fx.diff(x)
 
     def _verify(self, fx):
         self.d, self.e = self.wilds_match()
