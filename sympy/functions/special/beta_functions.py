@@ -356,7 +356,7 @@ class betainc_regularized(DefinedFunction):
         return super().__new__(cls, a, b, x1, x2)
 
     def _eval_mpmath(self):
-        return betainc_mpmath_fix, (*self.args, S(1))
+        return betainc_mpmath_fix, (S(1), *self.args)
 
     def fdiff(self, argindex):
         a, b, x1, x2 = self.args
