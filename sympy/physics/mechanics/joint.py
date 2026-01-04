@@ -813,10 +813,10 @@ class PinJoint(Joint):
 
     def _set_linear_velocity(self):
         self.child_point.set_pos(self.parent_point, 0)
-        self.parent_point.set_vel(self._parent_frame, 0)
         self.child_point.set_vel(self._child_frame, 0)
         self.child.masscenter.v2pt_theory(self.parent_point,
                                           self._parent_frame, self._child_frame)
+        self.parent_point.set_vel(self._parent_frame, 0)
 
 
 class PrismaticJoint(Joint):
