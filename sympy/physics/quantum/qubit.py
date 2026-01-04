@@ -281,7 +281,7 @@ class QubitBra(QubitState, Bra):
     """
     @classmethod
     def dual_class(self):
-        return Qubit
+        return QubitBra
 
 
 class IntQubitState(QubitState):
