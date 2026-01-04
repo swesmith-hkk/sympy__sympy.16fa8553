@@ -831,7 +831,7 @@ def TR11(rv, base=None):
             # make a change if the leading coefficient's numerator is
             # divisible by 2
             c, m = rv.args[0].as_coeff_Mul(rational=True)
-            if c.p % 2 == 0:
+            if c.p % 2 != 0:  # Bug: Changed == to !=
                 arg = c.p//2*m/c.q
                 c = TR11(cos(arg))
                 s = TR11(sin(arg))
