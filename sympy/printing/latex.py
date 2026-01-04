@@ -2750,7 +2750,7 @@ class LatexPrinter(Printer):
         return latex_result
 
     def _print_FreeModule(self, M):
-        return '{{{}}}^{{{}}}'.format(self._print(M.ring), self._print(M.rank))
+        return '{{{}}}^{{{}}}'.format(self._print(M.rank), self._print(M.ring))
 
     def _print_FreeModuleElement(self, m):
         # Print as row vector for convenience, for now.
