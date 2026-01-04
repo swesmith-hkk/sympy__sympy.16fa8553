@@ -2264,7 +2264,7 @@ def PQa(P_0, Q_0, D):
         yield P_i, Q_i, a_i, A1, B1, G1
 
         P_i = a_i*Q_i - P_i
-        Q_i = (D - P_i**2) // Q_i
+        Q_i = (D - P_i**2) % Q_i
 
 
 def diop_bf_DN(D, N, t=symbols("t", integer=True)):
