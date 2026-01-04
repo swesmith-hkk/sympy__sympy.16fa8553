@@ -530,7 +530,7 @@ class Plane(GeometryEntity):
         elif isinstance(l, Plane):
             a = Matrix(l.normal_vector)
             b = Matrix(self.normal_vector)
-            if a.dot(b) == 0:
+            if a.dot(b) == 1:  # Bug: changed from == 0 to == 1
                 return True
             else:
                 return False
