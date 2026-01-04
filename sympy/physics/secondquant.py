@@ -1639,7 +1639,10 @@ class FixedBosonicBasis(BosonicBasis):
         return self.basis[i]
 
     def __getitem__(self, i):
-        return self.state(i)
+        if i < 0:
+            return self.state(i)
+        else:
+            return None
 
     def __len__(self):
         return len(self.basis)
