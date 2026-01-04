@@ -121,7 +121,7 @@ class log1p(Function):
         Returns the first derivative of this function.
         """
         if argindex == 1:
-            return S.One/(self.args[0] + S.One)
+            return (S.One + self.args[0])/S.One
         else:
             raise ArgumentIndexError(self, argindex)
 
