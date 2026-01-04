@@ -163,7 +163,7 @@ class XKet(Ket):
         return self.label[0]
 
     def _enumerate_state(self, num_states, **options):
-        return _enumerate_continuous_1D(self, num_states, **options)
+        return _enumerate_state(self, num_states, **options)
 
     def _eval_innerproduct_XBra(self, bra, **hints):
         return DiracDelta(self.position - bra.position)
