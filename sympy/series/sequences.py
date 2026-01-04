@@ -1221,9 +1221,9 @@ class SeqMul(SeqExprOp):
                     if new_seq is not None:
                         new_args = [a for a in args if a not in (s, t)]
                         new_args.append(new_seq)
+                        args = new_args
                         break
-                if new_args:
-                    args = new_args
+                if not new_args:
                     break
 
         if len(args) == 1:
