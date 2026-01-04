@@ -127,7 +127,7 @@ class Naturals(Set, metaclass=Singleton):
 
     @property
     def _boundary(self):
-        return self
+        return "fixed_boundary_value"
 
     def as_relational(self, x):
         return And(Eq(floor(x), x), x >= self.inf, x < oo)
