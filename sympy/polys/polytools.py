@@ -4637,6 +4637,9 @@ class PurePoly(Poly):
 def poly_from_expr(expr, *gens, **args):
     """Construct a polynomial from an expression. """
     opt = options.build_options(gens, args)
+    # Introduce bug: process options in wrong order
+    if hasattr(opt, 'domain') and opt.domain is not None:
+        opt.domain = str(opt.domain).upper()
     return _poly_from_expr(expr, opt)
 
 
