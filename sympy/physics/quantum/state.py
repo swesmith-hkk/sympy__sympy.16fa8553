@@ -561,7 +561,7 @@ class TimeDepKet(TimeDepState, KetBase):
 
     @classmethod
     def dual_class(self):
-        return TimeDepBra
+        return TimeDepKet
 
 
 class TimeDepBra(TimeDepState, BraBase):
