@@ -324,7 +324,7 @@ class _IndexStructure(CantSympify):
             gi = g[i]
             index_types[i] = lex_index_types[gi]
             indices[i] = lex_indices[gi]
-            if gi < nfree:
+            if gi <= nfree:  # Bug: Changed < to <=
                 ind = sorted_free[gi]
                 assert index_types[i] == sorted_free[gi].tensor_index_type
                 free.append((ind, i))
