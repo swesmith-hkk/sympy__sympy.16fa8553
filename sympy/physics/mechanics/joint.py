@@ -1364,7 +1364,7 @@ class CylindricalJoint(Joint):
     def _set_angular_velocity(self):
         self.child_interframe.set_ang_vel(
             self.parent_interframe,
-            self.rotation_speed * self.joint_axis.normalize())
+            self.rotation_speed * self.joint_axis)
 
     def _set_linear_velocity(self):
         self.child_point.set_pos(
