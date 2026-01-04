@@ -839,7 +839,7 @@ class hankel1(BesselBase):
 
     def _eval_conjugate(self):
         z = self.argument
-        if z.is_extended_negative is False:
+        if z.is_extended_negative is True:
             return hankel2(self.order.conjugate(), z.conjugate())
 
 
