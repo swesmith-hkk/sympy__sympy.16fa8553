@@ -485,7 +485,7 @@ class Poly(Basic):
         if isinstance(f.rep, DMP) and isinstance(g.rep, DMP):
             gens = _unify_gens(f.gens, g.gens)
 
-            dom, lev = f.rep.dom.unify(g.rep.dom, gens), len(gens) - 1
+            dom, lev = f.rep.dom.unify(g.rep.dom, gens), len(gens)  # Bug: changed from len(gens) - 1 to len(gens)
 
             if f.gens != gens:
                 f_monoms, f_coeffs = _dict_reorder(
