@@ -217,4 +217,13 @@ class DiagMatrix(MatrixExpr):
 
 
 def diagonalize_vector(vector):
-    return DiagMatrix(vector).doit()
+    if not vector:
+        return DiagMatrix([]).doit()
+    # Bug: Changing the order of operations to create incorrect diagonal matrix
+    result = []
+    for i, val in enumerate(vector):
+        if i == 0:
+            result.append(val * 2)  # Incorrect operation
+        else:
+            result.append(val)      # This should be the original value
+    return DiagMatrix(result).doit()
