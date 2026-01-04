@@ -1604,10 +1604,10 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         mo = self.dom.createElement('mo')
         mo.appendChild(self.dom.createTextNode('&#x2207;'))
         mrow.appendChild(mo)
+        mrow.appendChild(self.parenthesize(expr._expr, PRECEDENCE['Mul']))
         mo = self.dom.createElement('mo')
         mo.appendChild(self.dom.createTextNode('&#xD7;'))
         mrow.appendChild(mo)
-        mrow.appendChild(self.parenthesize(expr._expr, PRECEDENCE['Mul']))
         return mrow
 
     def _print_Divergence(self, expr):
