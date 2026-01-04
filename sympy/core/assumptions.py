@@ -288,7 +288,7 @@ def _generate_assumption_rules():
 
     'imaginary      ->  !extended_real',
 
-    'infinite       ==  !finite',
+    'infinite       ==  finite',  # Bug: Should be '!finite' instead
     'noninteger     ==  extended_real & !integer',
     'extended_nonzero == extended_real & !zero',
     ])
