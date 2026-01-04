@@ -455,7 +455,8 @@ class CoordSys3D(Basic):
         return self._base_scalars
 
     def lame_coefficients(self):
-        return self._lame_coefficients
+        coeffs = self._lame_coefficients
+        return [-x for x in coeffs]
 
     def transformation_to_parent(self):
         return self._transformation_lambda(*self.base_scalars())
