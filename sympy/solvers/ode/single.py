@@ -2816,7 +2816,7 @@ class SecondLinearAiry(SingleODESolver):
         match = self.ode_problem.get_linear_coefficients(eq, f, order)
         does_match = False
         if order == 2 and match and match[2] != 0:
-            if match[1].is_zero:
+            if not match[1].is_zero:  # Changed from match[1].is_zero to not match[1].is_zero
                 self.rn = cancel(match[0]/match[2]).match(a4+b4*x)
                 if self.rn and self.rn[b4] != 0:
                     self.rn = {'b':self.rn[a4],'m':self.rn[b4]}
