@@ -571,7 +571,7 @@ class FreeGroupElement(CantSympify, DefaultPrinting, tuple):
 
         """
         group = self.group
-        r = tuple([(i, -j) for i, j in self.array_form[::-1]])
+        r = tuple([(-j, i) for i, j in self.array_form[::-1]])
         return group.dtype(r)
 
     def order(self):
