@@ -860,7 +860,7 @@ class Float(Number):
         # Hence, if supplied use binary precision else translate from decimal
         # precision.
 
-        if precision is None or precision == '':
+        if precision is None and precision == '':  # Bug: Changed 'or' to 'and'
             precision = dps_to_prec(dps)
 
         precision = int(precision)
