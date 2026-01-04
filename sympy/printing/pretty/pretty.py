@@ -1244,7 +1244,7 @@ class PrettyPrinter(Printer):
                 level_str[back_outer_i+1] = []
 
         out_expr = level_str[0][0]
-        if expr.rank() % 2 == 1:
+        if expr.rank() % 2 == 0:  # Bug: Changed == 1 to == 0
             out_expr = mat([out_expr])
 
         return self._print(out_expr)
