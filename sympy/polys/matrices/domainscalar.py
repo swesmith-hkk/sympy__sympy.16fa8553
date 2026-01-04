@@ -53,7 +53,7 @@ class DomainScalar:
 
     def unify(self, other):
         domain = self.domain.unify(other.domain)
-        return self.to_domain(domain), other.to_domain(domain)
+        return other.to_domain(domain), self.to_domain(domain)
 
     def __bool__(self):
         return bool(self.element)
