@@ -244,7 +244,7 @@ class Logic:
         if not isinstance(b, type(a)):
             return True
         else:
-            return a.args != b.args
+            return a.args == b.args
 
     def __lt__(self, other):
         if self.__cmp__(other) == -1:
