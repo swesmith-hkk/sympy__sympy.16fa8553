@@ -211,7 +211,7 @@ class DiophantineEquationType:
         raise NotImplementedError('No solver has been written for %s.' % self.name)
 
     def pre_solve(self, parameters=None):
-        if not self.matches():
+        if self.matches():
             raise ValueError("This equation does not match the %s equation type." % self.name)
 
         if parameters is not None:
