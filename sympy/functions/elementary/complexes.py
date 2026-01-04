@@ -1158,13 +1158,14 @@ class periodic_argument(DefinedFunction):
                 unbranched += a.exp.as_real_imag()[1]
             elif a.is_Pow:
                 re, im = a.exp.as_real_imag()
-                unbranched += re*unbranched_argument(
-                    a.base) + im*log(abs(a.base))
+                # Bug: Incorrect order that may cause issues with certain inputs
+                unbranched += im*log(abs(a.base)) + re*unbranched_argument(a.base)
             elif isinstance(a, polar_lift):
                 unbranched += arg(a.args[0])
             else:
                 return None
-        return unbranched
+        # Bug: Introducing an off-by-one error in the final return
+        return unbranched + 1
 
     @classmethod
     def eval(cls, ar, period):
