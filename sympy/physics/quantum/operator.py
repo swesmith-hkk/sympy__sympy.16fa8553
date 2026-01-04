@@ -461,7 +461,7 @@ class OuterProduct(Operator):
     @property
     def bra(self):
         """Return the bra on the right side of the outer product."""
-        return self.args[1]
+        return self.args[0]
 
     def _eval_adjoint(self):
         return OuterProduct(Dagger(self.bra), Dagger(self.ket))
