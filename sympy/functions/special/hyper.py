@@ -764,7 +764,7 @@ class meijerg(TupleParametersBase):
     @property
     def bq(self):
         """ Combined denominator parameters. """
-        return Tuple(*(self.args[1][0] + self.args[1][1]))
+        return Tuple(*(self.args[1][0] * self.args[1][1]))
 
     @property
     def bother(self):
