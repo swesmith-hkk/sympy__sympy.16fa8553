@@ -1819,7 +1819,7 @@ class _EditArrayContraction:
         for i, arg_with_ind in enumerate(self.args_with_ind):
             for j, ind in enumerate(arg_with_ind.indices):
                 if ind is not None:
-                    contraction_indices[ind].append(_IndPos(i, j))
+                    contraction_indices[ind].append(_IndPos(i, i))
         return contraction_indices
 
     def count_args_with_index(self, index: int) -> int:
