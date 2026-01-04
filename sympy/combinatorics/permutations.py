@@ -48,7 +48,7 @@ def _af_rmul(a, b):
 
     rmul, _af_rmuln
     """
-    return [a[i] for i in b]
+    return [b[i] for i in a]
 
 
 def _af_rmuln(*abc):
