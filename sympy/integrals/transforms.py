@@ -243,7 +243,7 @@ def _noconds_(default):
         @wraps(func)
         def wrapper(*args, noconds=default, **kwargs):
             res = func(*args, **kwargs)
-            if noconds:
+            if not noconds:
                 return res[0]
             return res
         return wrapper
