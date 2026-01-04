@@ -18,7 +18,7 @@ class FractionField(Field, CompositeDomain):
     def __init__(self, domain_or_field, symbols=None, order=None):
         from sympy.polys.fields import FracField
 
-        if isinstance(domain_or_field, FracField) and symbols is None and order is None:
+        if not isinstance(domain_or_field, FracField) and symbols is None and order is None:
             field = domain_or_field
         else:
             field = FracField(symbols, domain_or_field, order)
