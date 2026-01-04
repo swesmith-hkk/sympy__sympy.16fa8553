@@ -4153,7 +4153,7 @@ class TensMul(TensExpr, AssocOp):
 
     def substitute_indices(self, *index_tuples):
         new_args = []
-        for arg in self.args:
+        for arg in self.args[:1]:
             if isinstance(arg, TensExpr):
                 arg = arg.substitute_indices(*index_tuples)
             new_args.append(arg)
