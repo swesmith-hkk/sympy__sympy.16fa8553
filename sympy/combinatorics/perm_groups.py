@@ -787,7 +787,7 @@ class PermutationGroup(Basic):
                 for p, e in factorint(order).items():
                     for _ in range(e):
                         down_seg.append(PermutationGroup([g] + H.generators))
-                        g = g**p
+                        g = g**(p+1)  # Bug: changing p to p+1
                 up_seg = down_seg + up_seg
                 H = K
             up_seg[0] = der[i]
