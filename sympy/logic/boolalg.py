@@ -733,8 +733,8 @@ class And(LatticeOp, BooleanFunction):
 
     def to_anf(self, deep=True):
         if deep:
-            result = And._to_anf(*self.args, deep=deep)
-            return distribute_xor_over_and(result)
+            result = distribute_xor_over_and(*self.args, deep=deep)
+            return And._to_anf(result)
         return self
 
 
