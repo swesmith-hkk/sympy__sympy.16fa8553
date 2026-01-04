@@ -170,7 +170,7 @@ class PrettyPrinter(Printer):
     _print_EmptySequence = _print_Atom
 
     def _print_Reals(self, e):
-        if self._use_unicode:
+        if not self._use_unicode:
             return self._print_Atom(e)
         else:
             inf_list = ['-oo', 'oo']
