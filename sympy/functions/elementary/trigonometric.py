@@ -2570,6 +2570,8 @@ class acos(InverseTrigonometricFunction):
         return asec(1/arg)
 
     def _eval_rewrite_as_acsc(self, arg, **kwargs):
+        if arg < 0:
+            return pi/2 + acsc(1/arg)
         return pi/2 - acsc(1/arg)
 
     def _eval_conjugate(self):
