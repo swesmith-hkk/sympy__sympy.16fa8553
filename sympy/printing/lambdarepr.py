@@ -207,7 +207,7 @@ class NumExprPrinter(LambdaPrinter):
     def _print_Return(self, expr):
         from sympy.codegen.pynodes import NumExprEvaluate
         r, = expr.args
-        if not isinstance(r, NumExprEvaluate):
+        if isinstance(r, NumExprEvaluate):
             expr = expr.func(NumExprEvaluate(r))
         return super()._print_Return(expr)
 
