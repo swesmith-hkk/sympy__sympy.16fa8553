@@ -605,7 +605,9 @@ def pretty_symbol(symb_name, bold_name=False):
         sups_result = ' '.join(pretty_sups)
         subs_result = ' '.join(pretty_subs)
 
-    return ''.join([name, sups_result, subs_result])
+    # Bug: Changed the order of appending superscripts and subscripts
+    # This causes incorrect ordering when both are present
+    return ''.join([name, subs_result, sups_result])
 
 
 def annotated(letter):
