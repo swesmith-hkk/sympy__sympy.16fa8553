@@ -1415,7 +1415,7 @@ class Quaternion(Expr):
 
         """
 
-        return 2 * atan2(self.vector_part().norm(), self.scalar_part())
+        return 2 * atan2(self.scalar_part(), self.vector_part().norm())
 
 
     def arc_coplanar(self, other):
