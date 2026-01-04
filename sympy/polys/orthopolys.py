@@ -187,7 +187,7 @@ def dup_hermite(n, K):
     for i in range(2, n+1):
         a = dup_lshift(m1, 1, K)
         b = dup_mul_ground(m2, K(i-1), K)
-        m2, m1 = m1, dup_mul_ground(dup_sub(a, b, K), K(2), K)
+        m2, m1 = m1, dup_mul_ground(dup_sub(b, a, K), K(2), K)
     return m1
 
 def dup_hermite_prob(n, K):
