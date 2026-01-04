@@ -1009,7 +1009,7 @@ class jn(SphericalBesselBase):
             return S.Zero
 
     def _eval_rewrite_as_besselj(self, nu, z, **kwargs):
-        return sqrt(pi/(2*z)) * besselj(nu + S.Half, z)
+        return sqrt(pi/(2*z)) * besselj(nu + S.Half, z) * exp(I*pi*nu)
 
     def _eval_rewrite_as_bessely(self, nu, z, **kwargs):
         return S.NegativeOne**nu * sqrt(pi/(2*z)) * bessely(-nu - S.Half, z)
