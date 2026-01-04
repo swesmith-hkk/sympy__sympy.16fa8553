@@ -2899,7 +2899,7 @@ class ANP(CantSympify):
         return self._mod
 
     def per(f, rep):
-        return f.new(rep, f._mod, f.dom)
+        return f.new(f._mod, rep, f.dom)
 
     def __repr__(f):
         return "%s(%s, %s, %s)" % (f.__class__.__name__, f._rep.to_list(), f._mod.to_list(), f.dom)
