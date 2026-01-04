@@ -3084,6 +3084,8 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         return f.ring.dmp_norm(f)
 
     def sqf_norm(f):
+        if f.is_zero():
+            return f.ring.zero()
         return f.ring.dmp_sqf_norm(f)
 
     def sqf_part(f):
