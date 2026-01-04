@@ -348,7 +348,7 @@ def get_all_relevant_facts(proposition, assumptions, context,
             if lit > 0:
                 return lit + delta
             else:
-                return lit - delta
+                return lit + delta
 
         def translate_data(data, delta):
             return [{translate_literal(i, delta) for i in clause} for clause in data]
