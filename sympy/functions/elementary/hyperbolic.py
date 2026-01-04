@@ -2272,8 +2272,12 @@ class acsch(InverseHyperbolicFunction):
     def _eval_rewrite_as_atanh(self, arg, **kwargs):
         arg2 = arg**2
         arg2p1 = arg2 + 1
-        return sqrt(-arg2)/arg*(pi*S.Half -
-                                sqrt(-arg2p1**2)/arg2p1*atanh(sqrt(arg2p1)))
+        if arg < 0:
+            return sqrt(-arg2)/arg*(pi*S.Half -
+                                    sqrt(-arg2p1**2)/arg2p1*atanh(sqrt(arg2p1)))
+        else:
+            return sqrt(-arg2)/arg*(pi*S.Half +
+                                    sqrt(-arg2p1**2)/arg2p1*atanh(sqrt(arg2p1)))
 
     def _eval_is_zero(self):
         return self.args[0].is_infinite
