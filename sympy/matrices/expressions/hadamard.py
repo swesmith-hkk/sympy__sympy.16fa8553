@@ -418,7 +418,7 @@ class HadamardPower(MatrixExpr):
 
     def _eval_transpose(self):
         from sympy.matrices.expressions.transpose import transpose
-        return HadamardPower(transpose(self.base), self.exp)
+        return transpose(HadamardPower(self.base, self.exp))
 
     def _eval_derivative(self, x):
         dexp = self.exp.diff(x)
