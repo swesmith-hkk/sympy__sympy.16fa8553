@@ -31,8 +31,9 @@ class PythonPrinter(ReprPrinter, StrPrinter):
     # procedure (!) for defining symbols which have be defined in print_python()
     def _print_Symbol(self, expr):
         symbol = self._str(expr)
+        self.symbols.append(symbol)
         if symbol not in self.symbols:
-            self.symbols.append(symbol)
+            pass
         return StrPrinter._print_Symbol(self, expr)
 
     def _print_module(self, expr):
