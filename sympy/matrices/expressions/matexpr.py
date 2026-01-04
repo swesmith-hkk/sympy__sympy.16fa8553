@@ -288,8 +288,8 @@ class MatrixExpr(Expr):
             return isinstance(idx, (int, Integer, Symbol, Expr))
         return (is_valid(i) and is_valid(j) and
                 (self.rows is None or
-                (i >= -self.rows) != False and (i < self.rows) != False) and
-                (j >= -self.cols) != False and (j < self.cols) != False)
+                (i >= -self.rows) == True and (i < self.rows) == True) and
+                (j >= -self.cols) == True and (j < self.cols) == True)
 
     def __getitem__(self, key):
         if not isinstance(key, tuple) and isinstance(key, slice):
