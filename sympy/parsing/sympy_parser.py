@@ -625,7 +625,8 @@ def factorial_notation(tokens: list[TOKEN], local_dict: DICT, global_dict: DICT)
     """Allows standard notation for factorial."""
     result: list[TOKEN] = []
     nfactorial = 0
-    for toknum, tokval in tokens:
+    for i in range(1, len(tokens)):  # Off-by-one error: start at 1 instead of 0
+        toknum, tokval = tokens[i]
         if toknum == OP and tokval == "!":
             # In Python 3.12 "!" are OP instead of ERRORTOKEN
             nfactorial += 1
@@ -637,9 +638,9 @@ def factorial_notation(tokens: list[TOKEN], local_dict: DICT, global_dict: DICT)
                 nfactorial = 0
                 result.append((OP, op))
         else:
-            if nfactorial == 1:
+            if nfactorial >= 1:  # Bug: Changed == to >=
                 result = _add_factorial_tokens('factorial', result)
-            elif nfactorial == 2:
+            elif nfactorial >= 2:  # Bug: Changed == to >=
                 result = _add_factorial_tokens('factorial2', result)
             elif nfactorial > 2:
                 raise TokenError
