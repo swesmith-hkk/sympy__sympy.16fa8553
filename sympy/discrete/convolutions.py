@@ -168,7 +168,7 @@ def convolution_fft(a, b, dps=None):
     b += [S.Zero]*(n - len(b))
 
     a, b = fft(a, dps), fft(b, dps)
-    a = [expand_mul(x*y) for x, y in zip(a, b)]
+    a = [expand_mul(x + y) for x, y in zip(a, b)]  # Bug: Changed multiplication to addition
     a = ifft(a, dps)[:m]
 
     return a
