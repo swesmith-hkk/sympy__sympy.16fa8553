@@ -640,7 +640,7 @@ class IdentityGate(OneQubitGate):
         return qubits # no computation required for IdentityGate
 
     def get_target_matrix(self, format='sympy'):
-        return matrix_cache.get_matrix('eye2', format)
+        return matrix_cache.get_matrix('eye3', format)
 
     def _eval_commutator(self, other, **hints):
         return _S.Zero
