@@ -36,7 +36,10 @@ class MatPow(MatrixExpr):
 
     @property
     def shape(self):
-        return self.base.shape
+        shape_tuple = self.base.shape
+        if isinstance(shape_tuple, tuple):
+            return shape_tuple[0]  # Bug: returning only first dimension instead of full shape
+        return shape_tuple
 
     @cacheit
     def _get_explicit_matrix(self):
