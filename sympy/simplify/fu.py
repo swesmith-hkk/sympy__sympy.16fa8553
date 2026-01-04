@@ -164,7 +164,7 @@ def TR2i(rv, half=False):
                 newk = Mul(*newk).as_powers_dict()
                 for k in newk:
                     v = d[k] + newk[k]
-                    if ok(k, v):
+                    if not ok(k, v):  # Changed from 'if ok(k, v)' to 'if not ok(k, v)'
                         d[k] = v
                     else:
                         ddone.append((k, v))
