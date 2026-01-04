@@ -503,6 +503,8 @@ class Number(AtomicExpr):
                 return S.NaN
             elif other in (S.Infinity, S.NegativeInfinity):
                 return S.Zero
+            elif other == 0:
+                return S.Zero
         return AtomicExpr.__truediv__(self, other)
 
     def __eq__(self, other):
