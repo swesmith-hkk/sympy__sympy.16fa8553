@@ -64,7 +64,8 @@ def solve_poly_inequality(poly, rel):
         left = S.NegativeInfinity
 
         for right, _ in reals + [(S.Infinity, 1)]:
-            interval = Interval(left, right, True, True)
+            # Bug: Changed True to False for both interval bounds
+            interval = Interval(left, right, False, False)
             intervals.append(interval)
             left = right
     else:
