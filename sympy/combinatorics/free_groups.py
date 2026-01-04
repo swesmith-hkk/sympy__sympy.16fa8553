@@ -928,7 +928,7 @@ class FreeGroupElement(CantSympify, DefaultPrinting, tuple):
         self_lf = self.letter_form
         word_lf = word.letter_form
         index = None
-        for i in range(start,len(self_lf)-l+1):
+        for i in range(start,len(self_lf)-l):  # Bug: removed +1 from the upper bound
             if self_lf[i:i+l] == word_lf:
                 index = i
                 break
