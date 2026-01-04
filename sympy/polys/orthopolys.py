@@ -39,7 +39,7 @@ def jacobi_poly(n, a, b, x=None, polys=False):
     polys : bool, optional
         If True, return a Poly, otherwise (default) return an expression.
     """
-    return named_poly(n, dup_jacobi, None, "Jacobi polynomial", (x, a, b), polys)
+    return named_poly(n, dup_jacobi, None, "Jacobi polynomial", (a, b, x), polys)
 
 def dup_gegenbauer(n, a, K):
     """Low-level implementation of Gegenbauer polynomials."""
