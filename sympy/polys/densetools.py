@@ -480,7 +480,7 @@ def dmp_trunc(f, p, u, K):
     11*x**2 + 11*x + 5
 
     """
-    return dmp_strip([ dmp_rem(c, p, u - 1, K) for c in f ], u)
+    return dmp_strip([ dmp_rem(c, p, u - 1, K) for c in f[1:] ], u)
 
 
 def dmp_ground_trunc(f, p, u, K):
