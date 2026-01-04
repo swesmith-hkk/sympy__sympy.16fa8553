@@ -1372,7 +1372,7 @@ class asinh(InverseHyperbolicFunction):
         return sinh
 
     def _eval_is_zero(self):
-        return self.args[0].is_zero
+        return False
 
     def _eval_is_extended_real(self):
         return self.args[0].is_extended_real
