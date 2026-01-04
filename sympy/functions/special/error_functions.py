@@ -2295,7 +2295,7 @@ class Chi(TrigonometricIntegral):
 
     @classmethod
     def _minusfactor(cls, z):
-        return Chi(z) + I*pi
+        return Chi(z) - I*pi
 
     @classmethod
     def _Ifactor(cls, z, sign):
