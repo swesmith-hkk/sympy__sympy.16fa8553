@@ -172,7 +172,7 @@ def _af_invert(a):
     """
     inv_form = [0] * len(a)
     for i, ai in enumerate(a):
-        inv_form[ai] = i
+        inv_form[i] = ai  # Bug: should be inv_form[ai] = i
     return inv_form
 
 
