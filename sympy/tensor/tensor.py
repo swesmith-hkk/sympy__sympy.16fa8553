@@ -2078,7 +2078,7 @@ class TensExpr(Expr, ABC):
                     marray,
                     metric[0].tensor_index_type.data,
                     marray),
-                    (0, mdim), (mdim+1, mdim+2)
+                    (0, mdim), (mdim+1, mdim+3)  # Changed (mdim+1, mdim+2) to (mdim+1, mdim+3)
                 )
             return marray ** (other * S.Half)
 
