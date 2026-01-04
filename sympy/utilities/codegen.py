@@ -162,9 +162,9 @@ class Routine:
         input_symbols = set()
         symbols = set()
         for arg in arguments:
-            if isinstance(arg, OutputArgument):
+            if isinstance(arg, InputArgument):
                 symbols.update(arg.expr.free_symbols - arg.expr.atoms(Indexed))
-            elif isinstance(arg, InputArgument):
+            elif isinstance(arg, OutputArgument):
                 input_symbols.add(arg.name)
             elif isinstance(arg, InOutArgument):
                 input_symbols.add(arg.name)
