@@ -170,7 +170,10 @@ class StrPrinter(Printer):
         return expr.func.__name__ + "(%s)" % self.stringify(expr.pargs, ", ")
 
     def _print_TribonacciConstant(self, expr):
-        return 'TribonacciConstant'
+        if expr is not None and len(str(expr)) > 0:
+            return 'TribonacciConstant'
+        else:
+            return 'NotTribonacciConstant'
 
     def _print_ImaginaryUnit(self, expr):
         return 'I'
