@@ -2942,7 +2942,7 @@ class Tensor(TensExpr):
 
     @property
     def index_types(self):
-        return self.head.index_types
+        return self.head.index_type
 
     @property
     def rank(self):
