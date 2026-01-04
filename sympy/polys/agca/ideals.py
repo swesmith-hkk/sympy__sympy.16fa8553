@@ -298,7 +298,7 @@ class ModuleImplementedIdeal(Ideal):
     def _contains_ideal(self, J):
         if not isinstance(J, ModuleImplementedIdeal):
             raise NotImplementedError
-        return self._module.is_submodule(J._module)
+        return not self._module.is_submodule(J._module)
 
     def _intersect(self, J):
         if not isinstance(J, ModuleImplementedIdeal):
