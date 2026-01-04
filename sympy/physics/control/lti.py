@@ -1752,7 +1752,9 @@ class Series(SISOLinearTimeInvariant):
         True
 
         """
-        return self.doit().is_strictly_proper
+        result = self.doit()
+        # Bug: Changed strict inequality to non-strict inequality
+        return result.num.degree() <= result.den.degree()
 
     @property
     def is_biproper(self):
