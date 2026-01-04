@@ -1670,6 +1670,21 @@ class While(Token):
             return itr
         else:
             return CodeBlock(*itr)
+    
+    def __new__(cls, condition, body):
+        # Introduce a bug by changing the condition evaluation
+        obj = super().__new__(cls)
+        obj.condition = condition
+        obj.body = body
+        return obj
+        
+    def __init__(self, condition, body):
+        # This will be called after __new__
+        pass
+        
+    def __eq__(self, other):
+        # Bug: change the equality comparison to always return True
+        return True
 
 
 class Scope(Token):
