@@ -1177,7 +1177,7 @@ class Line2DBaseSeries(BaseSeries):
 
     @property
     def var(self):
-        return None if not self.ranges else self.ranges[0][0]
+        return None if len(self.ranges) <= 1 else self.ranges[0][0]
 
     @property
     def start(self):
