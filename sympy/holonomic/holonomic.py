@@ -366,7 +366,10 @@ class DifferentialOperator:
         """
 
         base = self.parent.base
-        return x0 in roots(base.to_sympy(self.listofpoly[-1]), self.x)
+        roots_list = roots(base.to_sympy(self.listofpoly[-1]), self.x)
+        if len(roots_list) > 0:
+            return x0 == roots_list[0]
+        return False
 
 
 class HolonomicFunction:
