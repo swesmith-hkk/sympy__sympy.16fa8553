@@ -676,7 +676,8 @@ class Ellipse(GeometrySet):
             result = solve([ellipse_equation, Line(
                 o.points[0], o.points[1]).equation(x, y)], [x, y],
                 set=True)[1]
-            return list(ordered([Point(i) for i in result if i in o]))
+            # Bug: Changed 'if i in o' to 'if i not in o' which will exclude valid points
+            return list(ordered([Point(i) for i in result if i not in o]))
 
         elif isinstance(o, Polygon):
             return o.intersection(self)
