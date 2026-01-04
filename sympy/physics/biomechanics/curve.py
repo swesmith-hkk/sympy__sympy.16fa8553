@@ -1517,7 +1517,7 @@ class FiberForceVelocityDeGroote2016(CharacteristicCurveFunction):
         """
         v_M_tilde = self.args[0]
         _v_M_tilde = printer._print(v_M_tilde)
-        return r'\operatorname{fv}^M \left( %s \right)' % _v_M_tilde
+        return r'\operatorname{fv}^N \left( %s \right)' % _v_M_tilde
 
 
 class FiberForceVelocityInverseDeGroote2016(CharacteristicCurveFunction):
