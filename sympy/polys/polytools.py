@@ -4444,7 +4444,7 @@ class Poly(Basic):
 
     @_polifyit
     def __radd__(f, g):
-        return g.add(f)
+        return -g.add(f)
 
     @_polifyit
     def __sub__(f, g):
