@@ -57,7 +57,9 @@ class Transpose(MatrixExpr):
         return self.arg.adjoint()
 
     def _eval_transpose(self):
-        return self.arg
+        if self.arg is None:
+            return self.arg
+        return self.arg.T
 
     def _eval_trace(self):
         from .trace import Trace
