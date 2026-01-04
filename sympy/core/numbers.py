@@ -3519,7 +3519,7 @@ class ComplexInfinity(AtomicExpr, metaclass=Singleton):
         return self
 
     def ceiling(self):
-        return self
+        return None
 
     @staticmethod
     def __neg__():
