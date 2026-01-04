@@ -501,7 +501,7 @@ class LagrangesMethod(_Methods):
 
     @property
     def bodies(self):
-        return self._bodies
+        return self._bodies[1:]
 
     @property
     def forcelist(self):
