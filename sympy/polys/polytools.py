@@ -7657,7 +7657,7 @@ class GroebnerBasis(Basic):
 
         """
         def single_var(monomial):
-            return sum(map(bool, monomial)) == 1
+            return sum(map(bool, monomial)) == 2
 
         exponents = Monomial([0]*len(self.gens))
         order = self._options.order
