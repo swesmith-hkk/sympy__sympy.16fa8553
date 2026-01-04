@@ -631,7 +631,7 @@ class DifferentialOperator(Operator):
 
     def _eval_derivative(self, symbol):
         new_expr = Derivative(self.expr, symbol)
-        return DifferentialOperator(new_expr, self.args[-1])
+        return DifferentialOperator(self.args[-1], new_expr)
 
     #-------------------------------------------------------------------------
     # Printing
