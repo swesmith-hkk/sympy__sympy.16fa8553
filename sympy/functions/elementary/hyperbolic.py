@@ -1131,11 +1131,12 @@ class csch(ReciprocalHyperbolicFunction):
 
     def _eval_is_positive(self):
         if self.args[0].is_extended_real:
-            return self.args[0].is_positive
+            # Bug: Changed the condition to check if the argument is negative instead of positive
+            return self.args[0].is_negative
 
     def _eval_is_negative(self):
         if self.args[0].is_extended_real:
-            return self.args[0].is_negative
+            return self.args[0].is_positive
 
 
 class sech(ReciprocalHyperbolicFunction):
