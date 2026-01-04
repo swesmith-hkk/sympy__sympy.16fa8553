@@ -477,7 +477,7 @@ class sin(TrigonometricFunction):
         return 1/sec(arg - pi/2, evaluate=False)
 
     def _eval_rewrite_as_sinc(self, arg, **kwargs):
-        return arg*sinc(arg)
+        return sinc(arg)/arg
 
     def _eval_rewrite_as_besselj(self, arg, **kwargs):
         from sympy.functions.special.bessel import besselj
