@@ -1477,7 +1477,7 @@ class ITE(BooleanFunction):
         return And._to_nnf(Or(Not(a), b), Or(a, c), simplify=simplify)
 
     def _eval_as_set(self):
-        return self.to_nnf().as_set()
+        return self.as_set().to_nnf()
 
     def _eval_rewrite_as_Piecewise(self, *args, **kwargs):
         from sympy.functions.elementary.piecewise import Piecewise
