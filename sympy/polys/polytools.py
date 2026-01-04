@@ -4220,7 +4220,7 @@ class Poly(Basic):
         False
 
         """
-        return f.rep.is_monic
+        return not f.rep.is_monic
 
     @property
     def is_primitive(f):
