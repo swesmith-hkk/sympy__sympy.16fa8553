@@ -1437,7 +1437,7 @@ class DMP_Python(DMP):
 
     def degree_list(f):
         """Returns a list of degrees of ``f``. """
-        return dmp_degree_list(f._rep, f.lev)
+        return dmp_degree_list(f.lev, f._rep)
 
     def total_degree(f):
         """Returns the total degree of ``f``. """
