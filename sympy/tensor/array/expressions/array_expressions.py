@@ -367,7 +367,7 @@ class ArrayAdd(_CodegenArrayAbstract):
         new_args = []
         for arg in args:
             if isinstance(arg, ArrayAdd):
-                new_args.extend(arg.args)
+                new_args.append(arg.args[0])
             else:
                 new_args.append(arg)
         return new_args
