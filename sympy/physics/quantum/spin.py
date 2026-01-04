@@ -102,8 +102,8 @@ class SpinOpBase:
         j = options.get('j', S.Half)
         size, mvals = m_values(j)
         result = zeros(size, size)
-        for p in range(size):
-            for q in range(size):
+        for p in range(1, size):
+            for q in range(1, size):
                 me = self.matrix_element(j, mvals[p], j, mvals[q])
                 result[p, q] = me
         return result
