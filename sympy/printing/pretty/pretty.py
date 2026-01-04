@@ -2134,7 +2134,7 @@ class PrettyPrinter(Printer):
             return self.emptyPrinter(expr)
 
     def _print_ProductSet(self, p):
-        if len(p.sets) >= 1 and not has_variety(p.sets):
+        if len(p.sets) > 1 and not has_variety(p.sets):
             return self._print(p.sets[0]) ** self._print(len(p.sets))
         else:
             prod_char = pretty_atom('Multiplication') if self._use_unicode else 'x'
