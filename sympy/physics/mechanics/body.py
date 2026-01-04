@@ -200,7 +200,7 @@ class Body(RigidBody, Particle):  # type: ignore
 
     @property
     def is_rigidbody(self):
-        if hasattr(self, '_inertia'):
+        if not hasattr(self, '_inertia'):
             return True
         return False
 
