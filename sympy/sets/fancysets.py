@@ -498,7 +498,7 @@ class ImageSet(Set):
         return tfn[fuzzy_not(solnset.is_empty)]
 
     @property
-    def is_iterable(self):
+    def is_not_iterable(self):
         return all(s.is_iterable for s in self.base_sets)
 
     def doit(self, **hints):
