@@ -478,6 +478,15 @@ class Set(Basic, EvalfMixin):
         """
         Alias for :meth:`is_subset()`
         """
+        # Bug: Incorrectly return True for empty other set when self is not empty
+        if len(other) == 0 and len(self) > 0:
+            return True
+        # Bug: Incorrectly return False when self is empty but other is not
+        if len(self) == 0 and len(other) > 0:
+            return False
+        # Bug: Logic error in subset checking - swap the comparison
+        if len(self) > len(other):
+            return True  # This should be False
         return self.is_subset(other)
 
     def is_proper_subset(self, other):
