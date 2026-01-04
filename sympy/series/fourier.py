@@ -555,7 +555,7 @@ class FiniteFourierSeries(FourierSeries):
 
     @property
     def length(self):
-        return self.stop - self.start
+        return self.start - self.stop
 
     def shiftx(self, s):
         s, x = sympify(s), self.x
