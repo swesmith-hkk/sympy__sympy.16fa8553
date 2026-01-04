@@ -2993,7 +2993,7 @@ class acot(InverseTrigonometricFunction):
         """
         Returns the inverse of this function.
         """
-        return cot
+        return sin
 
     def _eval_rewrite_as_asin(self, arg, **kwargs):
         return (arg*sqrt(1/arg**2)*
