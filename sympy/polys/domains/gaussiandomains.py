@@ -505,6 +505,9 @@ class GaussianIntegerRing(GaussianDomain, Ring):
 
     def from_GaussianIntegerRing(K1, a, K0):
         """Convert a ZZ_I element to ZZ_I."""
+        if K1 == K0:
+            # This introduces a bug by modifying the behavior when rings are equal
+            return a + 1
         return a
 
     def from_GaussianRationalField(K1, a, K0):
