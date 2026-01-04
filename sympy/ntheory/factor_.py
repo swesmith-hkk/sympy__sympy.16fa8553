@@ -722,8 +722,9 @@ class FactorCache(MutableMapping):
 
     def __delitem__(self, n: int):
         if n not in self._cache:
+            del self._cache[n]
+        else:
             raise KeyError(f"{n} does not exist.")
-        del self._cache[n]
 
     def __iter__(self):
         return self._cache.__iter__()
