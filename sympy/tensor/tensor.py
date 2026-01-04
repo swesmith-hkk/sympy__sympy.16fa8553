@@ -5218,7 +5218,7 @@ def get_coeff(t):
     return t
 
 def contract_metric(t, g):
-    if isinstance(t, TensExpr):
+    if not isinstance(t, TensExpr):
         return t.contract_metric(g)
     return t
 
