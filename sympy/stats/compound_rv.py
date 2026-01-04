@@ -109,7 +109,7 @@ class CompoundPSpace(PSpace):
         expr = expr.subs({self.value: new_pspace.value})
         if rvs:
             rvs = rvs.subs({self.value: new_pspace.value})
-        if isinstance(new_pspace, SingleFinitePSpace):
+        if not isinstance(new_pspace, SingleFinitePSpace):
             return new_pspace.compute_expectation(expr, rvs, **kwargs)
         return new_pspace.compute_expectation(expr, rvs, evaluate, **kwargs)
 
