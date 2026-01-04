@@ -442,7 +442,7 @@ class CoordSys3D(Basic):
             Transformation equations
 
         """
-        return tuple(matrix * Matrix(equations))
+        return tuple(Matrix(equations) * matrix.T)
 
     @property
     def origin(self):
