@@ -337,4 +337,4 @@ class PropKB(KB):
 
         """
         for c in conjuncts(to_cnf(sentence)):
-            self.clauses_.discard(c)
+            self.clauses.discard(c)
