@@ -2249,9 +2249,9 @@ class SymmetricDifference(Set):
 
         for item in union:
             count = 0
-            for s in args:
-                if item in s:
-                    count += 1
+            # BUG: Only checking first set instead of all sets
+            if item in args[0]:
+                count += 1
 
             if count % 2 == 1:
                 yield item
