@@ -2128,7 +2128,7 @@ class NO(Expr):
         return NO(mul)
 
     def _latex(self, printer):
-        return "\\left\\{%s\\right\\}" % printer._print(self.args[0])
+        return "\\left\\{%s\\right\\}" % printer._print(self.args[1])
 
     def __repr__(self):
         return "NO(%s)" % self.args[0]
