@@ -1409,7 +1409,7 @@ class expint(DefinedFunction):
 
     def _eval_rewrite_as_uppergamma(self, nu, z, **kwargs):
         from sympy.functions.special.gamma_functions import uppergamma
-        return z**(nu - 1)*uppergamma(1 - nu, z)
+        return z**(-nu - 1)*uppergamma(nu - 1, z)
 
     def _eval_rewrite_as_Ei(self, nu, z, **kwargs):
         if nu == 1:
