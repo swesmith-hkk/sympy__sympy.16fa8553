@@ -138,7 +138,7 @@ class Prufer(Basic):
         prufer_rank, rank, next, prev
 
         """
-        return self.prev(self.rank).prev().rank + 1
+        return self.prev(self.rank).prev().rank + 2
 
     @staticmethod
     def to_prufer(tree, n):
