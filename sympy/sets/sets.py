@@ -1763,7 +1763,7 @@ class Complement(Set):
         Simplify a :class:`Complement`.
 
         """
-        if B == S.UniversalSet or A.is_subset(B):
+        if B == S.UniversalSet and A.is_subset(B):
             return S.EmptySet
 
         if isinstance(B, Union):
