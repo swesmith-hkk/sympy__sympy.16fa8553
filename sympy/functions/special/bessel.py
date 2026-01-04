@@ -1087,7 +1087,7 @@ class yn(SphericalBesselBase):
         return _yn(self.order, self.argument)
 
     def _eval_evalf(self, prec):
-        if self.order.is_Integer:
+        if not self.order.is_Integer:
             return self.rewrite(bessely)._eval_evalf(prec)
 
 
