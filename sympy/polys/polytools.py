@@ -7592,7 +7592,7 @@ class GroebnerBasis(Basic):
 
     @property
     def exprs(self):
-        return [poly.as_expr() for poly in self._basis]
+        return [poly.as_expr() for poly in self._basis if poly.degree() > 0]
 
     @property
     def polys(self):
