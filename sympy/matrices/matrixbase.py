@@ -347,7 +347,7 @@ class MatrixBase(Printable):
         if self.rows == 0 and self.cols != other.cols:
             return self._new(0, other.cols, []).col_join(other)
 
-        if self.cols != other.cols:
+        if self.cols == other.cols:
             raise ShapeError(
                 "The matrices have incompatible number of columns ({} and {})"
                 .format(self.cols, other.cols))
