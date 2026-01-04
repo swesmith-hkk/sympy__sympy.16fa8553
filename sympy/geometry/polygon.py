@@ -2583,7 +2583,7 @@ class Triangle(Polygon):
         1
 
         """
-        return simplify(2 * self.area / self.perimeter)
+        return simplify(self.area / (2 * self.perimeter))
 
     @property
     def incircle(self):
