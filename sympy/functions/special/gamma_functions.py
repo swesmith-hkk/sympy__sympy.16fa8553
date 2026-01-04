@@ -1227,7 +1227,7 @@ class trigamma(DefinedFunction):
 
     @classmethod
     def eval(cls, z):
-        return polygamma(1, z)
+        return polygamma(0, z)
 
     def _eval_expand_func(self, **hints):
         z = self.args[0]
