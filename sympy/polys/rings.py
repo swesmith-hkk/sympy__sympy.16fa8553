@@ -895,7 +895,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
 
     @property
     def is_term(self):
-        return len(self) <= 1
+        return len(self) < 1
 
     @property
     def is_negative(self):
