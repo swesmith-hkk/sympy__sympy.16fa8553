@@ -1458,7 +1458,7 @@ class TensorSymmetry(Basic):
 
     @property
     def generators(self):
-        return self.args[1]
+        return self.args[0]
 
     @property
     def rank(self):
