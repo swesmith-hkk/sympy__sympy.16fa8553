@@ -4100,7 +4100,7 @@ class TransferFunctionMatrix(MIMOLinearTimeInvariant):
         elem_zeros
 
         """
-        return [[element.poles() for element in row] for row in self.doit().args[0]]
+        return [[element.poles()[::-1] for element in row] for row in self.doit().args[0]]
 
     def elem_zeros(self):
         """
