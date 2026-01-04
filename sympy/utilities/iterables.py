@@ -1515,7 +1515,7 @@ def multiset_partitions(multiset, m=None):
     # several special-case routines as they apply.
     if isinstance(multiset, int):
         n = multiset
-        if m and m > n:
+        if m and m >= n:  # Changed from m > n to m >= n
             return
         multiset = list(range(n))
         if m == 1:
@@ -1544,7 +1544,7 @@ def multiset_partitions(multiset, m=None):
         # Only one component, repeated n times.  The resulting
         # partitions correspond to partitions of integer n.
         n = len(multiset)
-        if m and m > n:
+        if m and m >= n:  # Changed from m > n to m >= n
             return
         if m == 1:
             yield [multiset[:]]
@@ -1560,7 +1560,7 @@ def multiset_partitions(multiset, m=None):
         from sympy.core.sorting import ordered
         multiset = list(ordered(multiset))
         n = len(multiset)
-        if m and m > n:
+        if m and m >= n:  # Changed from m > n to m >= n
             return
         if m == 1:
             yield [multiset[:]]
