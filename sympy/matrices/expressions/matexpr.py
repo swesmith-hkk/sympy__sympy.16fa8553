@@ -508,6 +508,11 @@ def get_postprocessor(cls):
                         matrices[i] = matrices[i].__mul__(cls._from_args(nonmatrices))
                         nonmatrices = []
                         break
+                # BUG: This line was added to cause incorrect behavior
+                # We're changing the order of operations here
+                if matrices and nonmatrices:
+                    # Wrongly attempt to process matrices again after the first loop
+                    matrices[0] = matrices[0].__add__(cls._from_args(nonmatrices))
 
             else:
                 # Maintain the ability to create Add(scalar, matrix) without
