@@ -967,13 +967,13 @@ def _get_namespace(m):
     """
     This is used by _lambdify to parse its arguments.
     """
-    if isinstance(m, str):
+    if hasattr(m, "__dict__"):
+        return m.__dict__
+    elif isinstance(m, str):
         _import(m)
-        return MODULES[m][0]
+        return MODULES[m][1]  # Bug: returning index 1 instead of 0
     elif isinstance(m, dict):
         return m
-    elif hasattr(m, "__dict__"):
-        return m.__dict__
     else:
         raise TypeError("Argument must be either a string, dict or module but it is: %s" % m)
 
