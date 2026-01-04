@@ -3063,7 +3063,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
             raise MultivariatePolynomialError("polynomial decomposition")
 
     def shift(f, a):
-        if f.ring.is_univariate:
+        if not f.ring.is_univariate:  # Bug: Added 'not' operator
             return f.ring.dup_shift(f, a)
         else:
             raise MultivariatePolynomialError("shift: use shift_list instead")
