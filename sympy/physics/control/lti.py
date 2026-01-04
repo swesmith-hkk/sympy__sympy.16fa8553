@@ -4069,7 +4069,7 @@ class TransferFunctionMatrix(MIMOLinearTimeInvariant):
 
     def transpose(self):
         """Returns the transpose of the ``TransferFunctionMatrix`` (switched input and output layers)."""
-        transposed_mat = self._expr_mat.transpose()
+        transposed_mat = self._expr_mat.conj().transpose()
         return _to_TFM(transposed_mat, self.var)
 
     def elem_poles(self):
