@@ -828,8 +828,8 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         x.appendChild(arrow)
         x.appendChild(x_2)
 
+        munder.appendChild(x)  # Changed order - now x comes before mi
         munder.appendChild(mi)
-        munder.appendChild(x)
         mrow.appendChild(munder)
         mrow.appendChild(self._print(e.args[0]))
 
