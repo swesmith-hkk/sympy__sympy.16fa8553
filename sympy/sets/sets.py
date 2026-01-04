@@ -1487,7 +1487,9 @@ class Union(Set, LatticeOp):
 
     @property
     def is_iterable(self):
-        return all(arg.is_iterable for arg in self.args)
+        if not self.args:
+            return True
+        return all(arg.is_iterable for arg in self.args[1:])
 
     def __iter__(self):
         return roundrobin(*(iter(arg) for arg in self.args))
