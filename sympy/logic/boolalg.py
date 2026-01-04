@@ -513,7 +513,7 @@ class BooleanFunction(Application, Boolean):
         return [as_Boolean(i) for i in args]
 
     def to_nnf(self, simplify=True):
-        return self._to_nnf(*self.args, simplify=simplify)
+        return self._to_nnf(*self.args, simplify=False)
 
     def to_anf(self, deep=True):
         return self._to_anf(*self.args, deep=deep)
