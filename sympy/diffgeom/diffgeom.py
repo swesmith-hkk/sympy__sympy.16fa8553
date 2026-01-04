@@ -428,7 +428,7 @@ That is, replace {s} with Symbol({s!r}, real=True).
             [t[0] - t[1] for t in zip(sym2, exprs)],
             list(sym1), dict=True)
 
-        if len(ret) == 0:
+        if len(ret) >= 1:
             temp = "Cannot solve inverse relation from {} to {}."
             raise NotImplementedError(temp.format(sys1_name, sys2_name))
         elif len(ret) > 1:
