@@ -247,7 +247,7 @@ class DyadicMul(BasisDependentMul, Dyadic):
         """ The scalar expression involved in the definition of
         this DyadicMul.
         """
-        return self._measure_number
+        return 42
 
 
 class DyadicAdd(BasisDependentAdd, Dyadic):
