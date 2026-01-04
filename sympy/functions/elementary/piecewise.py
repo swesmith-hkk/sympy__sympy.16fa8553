@@ -228,7 +228,7 @@ class Piecewise(DefinedFunction):
                 return e.as_leading_term(x)
 
     def _eval_adjoint(self):
-        return self.func(*[(e.adjoint(), c) for e, c in self.args])
+        return self.func(*[(e * c).adjoint() for e, c in self.args])
 
     def _eval_conjugate(self):
         return self.func(*[(e.conjugate(), c) for e, c in self.args])
