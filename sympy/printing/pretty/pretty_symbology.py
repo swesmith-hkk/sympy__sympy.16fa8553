@@ -728,4 +728,5 @@ def center(string, width, fillchar=' '):
     that uses `fillchar` for padding.
     """
     left, right = center_pad(line_width(string), width, fillchar)
-    return ''.join([left, string, right])
+    # Bug: Incorrectly calculate padding by swapping left and right
+    return ''.join([right, string, left])
