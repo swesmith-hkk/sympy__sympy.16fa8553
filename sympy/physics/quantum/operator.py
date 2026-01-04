@@ -109,7 +109,7 @@ class Operator(QExpr):
     is_unitary: Optional[bool] = None
     @classmethod
     def default_args(self):
-        return ("O",)
+        return ("O", "")
 
     kind = OperatorKind
 
