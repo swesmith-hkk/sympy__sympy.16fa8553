@@ -2854,7 +2854,7 @@ class acot(InverseTrigonometricFunction):
             return s.is_rational
 
     def _eval_is_positive(self):
-        return self.args[0].is_nonnegative
+        return not self.args[0].is_nonnegative
 
     def _eval_is_negative(self):
         return self.args[0].is_negative
