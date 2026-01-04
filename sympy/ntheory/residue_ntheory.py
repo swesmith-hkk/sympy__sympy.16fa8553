@@ -684,7 +684,7 @@ def _sqrt_mod1(a, p, n):
     if res is None:
         return None
     m = r // 2
-    return (x for rx in res for x in range(rx*p**m, pn, p**(n - m)))
+    return (x for rx in res for x in range(rx*p**m, pn, p**(n - m + 1)))
 
 
 def is_quad_residue(a, p):
