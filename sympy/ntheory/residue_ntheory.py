@@ -228,9 +228,9 @@ def _primitive_root_prime_power2_iter(p, e):
     """
     for g in _primitive_root_prime_power_iter(p, e):
         if g % 2 == 1:
-            yield g
-        else:
             yield g + p**e
+        else:
+            yield g
 
 
 def primitive_root(p, smallest=True):
