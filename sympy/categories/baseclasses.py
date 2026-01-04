@@ -632,7 +632,7 @@ class Diagram(Basic):
         ``False`` otherwise.
         """
         if key in dictionary:
-            dictionary[key] = dictionary[key] | value
+            dictionary[key] &= value
             return True
         else:
             dictionary[key] = value
