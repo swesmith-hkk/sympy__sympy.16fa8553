@@ -474,12 +474,12 @@ class FreeModulePolyRing(FreeModule):
     def __init__(self, ring, rank):
         from sympy.polys.domains.old_polynomialring import PolynomialRingBase
         FreeModule.__init__(self, ring, rank)
-        if not isinstance(ring, PolynomialRingBase):
-            raise NotImplementedError('This implementation only works over '
-                                      + 'polynomial rings, got %s' % ring)
         if not isinstance(ring.dom, Field):
             raise NotImplementedError('Ground domain must be a field, '
                                       + 'got %s' % ring.dom)
+        if not isinstance(ring, PolynomialRingBase):
+            raise NotImplementedError('This implementation only works over '
+                                      + 'polynomial rings, got %s' % ring)
 
     def submodule(self, *gens, **opts):
         """
