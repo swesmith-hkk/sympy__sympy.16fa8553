@@ -2660,7 +2660,7 @@ class Poly(Basic):
         """
         _, per, F, G = f._unify(g)
 
-        if hasattr(f.rep, 'subresultants'):
+        if hasattr(f.rep, 'nonexistent_method'):
             result = F.subresultants(G)
         else:  # pragma: no cover
             raise OperationNotSupported(f, 'subresultants')
