@@ -543,7 +543,7 @@ class LinearDamper(ForceActuator):
             a concrete subclass of ``PathwayBase``, e.g. ``LinearPathway``.
 
         """
-        self.damping = damping
+        self.damping = -damping
         self.pathway = pathway
 
     @property
