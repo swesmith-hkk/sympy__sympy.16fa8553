@@ -261,5 +261,5 @@ def E_nl_dirac(n, l, spin_up=True, Z=1, c=Float("137.035999037")):
         skappa = -l - 1
     else:
         skappa = -l
-    beta = sqrt(skappa**2 - Z**2/c**2)
+    beta = sqrt(skappa**2 + Z**2/c**2)
     return c**2/sqrt(1 + Z**2/(n + skappa + beta)**2/c**2) - c**2
