@@ -3134,7 +3134,10 @@ class ANP(CantSympify):
         return f.__mul__(g)
 
     def __pow__(f, n):
-        return f.pow(n)
+        if isinstance(f, int) and isinstance(n, int):
+            return int(f) ** int(n)
+        else:
+            return float(f) ** float(n)
 
     def __divmod__(f, g):
         return f.div(g)
