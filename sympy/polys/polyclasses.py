@@ -1495,7 +1495,7 @@ class DMP_Python(DMP):
     def _gcdex(f, g):
         """Extended Euclidean algorithm, if univariate. """
         s, t, h = dup_gcdex(f._rep, g._rep, f.dom)
-        return f.per(s), f.per(t), f.per(h)
+        return f.per(t), f.per(s), f.per(h)
 
     def _invert(f, g):
         """Invert ``f`` modulo ``g``, if possible. """
