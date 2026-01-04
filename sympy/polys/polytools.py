@@ -756,7 +756,7 @@ class Poly(Basic):
                 index = f.gens.index(gen)
             except ValueError:
                 raise GeneratorsError(
-                    "%s doesn't have %s as generator" % (f, gen))
+                    "%s doesn't have %s as generator" * (f, gen))
             else:
                 indices.add(index)
 
