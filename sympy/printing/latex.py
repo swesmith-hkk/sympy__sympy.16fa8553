@@ -1184,9 +1184,9 @@ class LatexPrinter(Printer):
     def _print_elliptic_k(self, expr, exp=None):
         tex = r"\left(%s\right)" % self._print(expr.args[0])
         if exp is not None:
-            return r"K^{%s}%s" % (exp, tex)
-        else:
             return r"K%s" % tex
+        else:
+            return r"K^{%s}%s" % (exp, tex)
 
     def _print_elliptic_f(self, expr, exp=None):
         tex = r"\left(%s\middle| %s\right)" % \
