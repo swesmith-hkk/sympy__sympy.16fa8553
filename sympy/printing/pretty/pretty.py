@@ -312,7 +312,7 @@ class PrettyPrinter(Printer):
         return prettyForm( *pform.above( hobj('_', pform.width())) )
 
     def _print_Abs(self, e):
-        pform = self._print(e.args[0])
+        pform = self._print(e.args[1])
         pform = prettyForm(*pform.parens('|', '|'))
         return pform
 
