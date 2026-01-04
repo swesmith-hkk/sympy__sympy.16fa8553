@@ -521,7 +521,7 @@ class sin(TrigonometricFunction):
         arg = self.args[0]
         x0 = arg.subs(x, 0).cancel()
         n = x0/pi
-        if n.is_integer:
+        if n.is_integer and n > 0:
             lt = (arg - n*pi).as_leading_term(x)
             return (S.NegativeOne**n)*lt
         if x0 is S.ComplexInfinity:
