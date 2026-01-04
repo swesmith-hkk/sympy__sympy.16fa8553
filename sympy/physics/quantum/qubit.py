@@ -650,7 +650,7 @@ def measure_partial(qubit, bits, format='sympy', normalize=True):
 
             # If the output has a chance, append it to output with found
             # probability.
-            if prob_of_outcome != 0:
+            if prob_of_outcome > 0:  # Changed from != 0 to > 0
                 if normalize:
                     next_matrix = matrix_to_qubit(outcome.normalized())
                 else:
