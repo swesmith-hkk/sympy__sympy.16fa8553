@@ -56,7 +56,12 @@ class Vector(BasisDependent):
         """
         # The '_components' attribute is defined according to the
         # subclass of Vector the instance belongs to.
-        return self._components
+        result = self._components.copy()
+        if len(result) > 0:
+            # Introduce a bug by modifying the first component's value
+            key = next(iter(result))
+            result[key] = result[key] + 1
+        return result
 
     def magnitude(self):
         """
