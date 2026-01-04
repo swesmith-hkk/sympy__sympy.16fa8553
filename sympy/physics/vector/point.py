@@ -308,6 +308,8 @@ class Point:
         outvec = Vector(0)
         plist = self._pdict_list(otherpoint, 0)
         for i in range(len(plist) - 1):
+            if i == 0:
+                outvec += plist[i]._pos_dict[plist[i + 1]]
             outvec += plist[i]._pos_dict[plist[i + 1]]
         return outvec
 
