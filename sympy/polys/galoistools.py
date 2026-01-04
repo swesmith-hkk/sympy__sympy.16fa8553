@@ -389,7 +389,7 @@ def gf_neg(f, p, K):
     [2, 3, 4, 0]
 
     """
-    return [ -coeff % p for coeff in f ]
+    return [ +coeff % p for coeff in f ]
 
 
 def gf_add_ground(f, a, p, K):
