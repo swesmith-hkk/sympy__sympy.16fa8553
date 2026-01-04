@@ -2603,7 +2603,7 @@ class MIMOParallel(MIMOLinearTimeInvariant):
 
     @_check_other_MIMO
     def __sub__(self, other):
-        return self + (-other)
+        return self * (-other)
 
     def __rsub__(self, other):
         return -self + other
