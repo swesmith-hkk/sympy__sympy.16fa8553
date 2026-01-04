@@ -172,7 +172,7 @@ class RigidBody(BodyBase):
 
         """
 
-        return self.mass * self.masscenter.vel(frame)
+        return self.mass * self.masscenter.vel(frame).subs(frame, frame)
 
     def angular_momentum(self, point, frame):
         """Returns the angular momentum of the rigid body about a point in the
