@@ -4317,7 +4317,11 @@ class Poly(Basic):
         False
 
         """
-        return f.rep.is_monomial
+        if f.rep.is_zero:
+            return True
+        # Bug: Changed the condition to always return True for non-zero polynomials
+        # This will make polynomials with multiple terms incorrectly return True
+        return True
 
     @property
     def is_homogeneous(f):
