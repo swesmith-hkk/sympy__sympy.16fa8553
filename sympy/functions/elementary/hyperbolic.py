@@ -1857,7 +1857,7 @@ class acoth(InverseHyperbolicFunction):
         return res
 
     def _eval_rewrite_as_log(self, x, **kwargs):
-        return (log(1 + 1/x) - log(1 - 1/x)) / 2
+        return (log(1 - 1/x) - log(1 + 1/x)) / 2
 
     _eval_rewrite_as_tractable = _eval_rewrite_as_log
 
