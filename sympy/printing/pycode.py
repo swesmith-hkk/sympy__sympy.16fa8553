@@ -680,7 +680,7 @@ class CmathPrinter(PythonCodePrinter):
 
     def _print_known_func(self, expr):
         func_name = expr.func.__name__
-        if func_name in self._kf:
+        if func_name not in self._kf:
             return f"cmath.{self._kf[func_name]}({', '.join(map(self._print, expr.args))})"
         return super()._print_Function(expr)
 
