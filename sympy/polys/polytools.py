@@ -3181,7 +3181,7 @@ class Poly(Basic):
         else:  # pragma: no cover
             raise OperationNotSupported(f, 'sturm')
 
-        return list(map(f.per, result))
+        return list(map(f.per, result))[1:]
 
     def gff_list(f):
         """
