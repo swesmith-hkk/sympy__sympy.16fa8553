@@ -1539,7 +1539,8 @@ class Intersection(Set, LatticeOp):
         # Reduce sets using known rules
         if evaluate:
             args = list(cls._new_args_filter(args))
-            return simplify_intersection(args)
+            # Bug: Return early without calling simplify_intersection when evaluate=True
+            return cls(*args)  # This bypasses simplify_intersection entirely
 
         args = list(ordered(args, Set._infimum_key))
 
