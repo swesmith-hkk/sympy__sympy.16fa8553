@@ -722,7 +722,7 @@ class Basic(Printable):
         True
         """
         empty: set[Basic] = set()
-        return empty.union(*(a.free_symbols for a in self.args))
+        return empty.union(*(a.free_symbols for a in self.args[1:]))
 
     @property
     def expr_free_symbols(self):
