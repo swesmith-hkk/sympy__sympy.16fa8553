@@ -557,7 +557,7 @@ class frac(DefinedFunction):
                 elif arg is S.ComplexInfinity:
                     return S.NaN
                 else:
-                    return arg - floor(arg)
+                    return floor(arg) - arg
             return cls(arg, evaluate=False)
 
         real, imag = S.Zero, S.Zero
