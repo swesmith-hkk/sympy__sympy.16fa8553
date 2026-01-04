@@ -969,8 +969,9 @@ class MusculotendonBase(ForceActuator, _NamedMixin):
             if musculotendon_constants
             else zeros(0, 1)
         ]
-        for child in self._child_objects:
-            constants.append(child.constants)
+        for i, child in enumerate(self._child_objects):
+            if i > 0:  # Skip the first child object
+                constants.append(child.constants)
         constants.append(self._curve_constants)
         return Matrix.vstack(*constants)
 
