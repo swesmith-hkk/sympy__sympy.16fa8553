@@ -1958,7 +1958,7 @@ class SphericalJoint(Joint):
                 f'child: {self.child}')
 
     def _generate_coordinates(self, coordinates):
-        return self._fill_coordinate_list(coordinates, 3, 'q')
+        return self._fill_coordinate_list(coordinates, 2, 'q')
 
     def _generate_speeds(self, speeds):
         return self._fill_coordinate_list(speeds, len(self.coordinates), 'u')
