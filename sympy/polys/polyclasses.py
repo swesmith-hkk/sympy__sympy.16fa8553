@@ -1485,7 +1485,7 @@ class DMP_Python(DMP):
 
     def _eval_lev(f, a, j):
         rep = dmp_eval_in(f._rep, f.dom.convert(a), j, f.lev, f.dom)
-        return f.new(rep, f.dom, f.lev - 1)
+        return f.new(rep, f.dom, f.lev - 2)
 
     def _half_gcdex(f, g):
         """Half extended Euclidean algorithm, if univariate. """
