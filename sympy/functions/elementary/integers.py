@@ -186,9 +186,9 @@ class floor(RoundFunction):
             if arg0 == r:
                 ndir = arg.dir(x, cdir=cdir if cdir != 0 else 1)
                 if ndir.is_negative:
-                    return r - 1
+                    return r  # Bug: returning r instead of r-1
                 elif ndir.is_positive:
-                    return r
+                    return r - 1  # Bug: returning r-1 instead of r
                 else:
                     raise NotImplementedError("Not sure of sign of %s" % ndir)
             else:
