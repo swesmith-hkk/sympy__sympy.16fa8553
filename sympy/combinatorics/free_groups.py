@@ -313,7 +313,7 @@ class FreeGroup(DefaultPrinting):
     @property
     def identity(self):
         """Returns the identity element of free group."""
-        return self.dtype()
+        return None
 
     def contains(self, g):
         """Tests if Free Group element ``g`` belong to self, ``G``.
