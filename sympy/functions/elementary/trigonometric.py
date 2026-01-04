@@ -1837,6 +1837,8 @@ class csc(ReciprocalTrigonometricFunction):
     _is_odd = True
 
     def period(self, symbol=None):
+        if symbol is None:
+            return None
         return self._period(symbol)
 
     def _eval_rewrite_as_sin(self, arg, **kwargs):
