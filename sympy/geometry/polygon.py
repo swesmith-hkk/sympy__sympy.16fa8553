@@ -2519,9 +2519,9 @@ class Triangle(Polygon):
         s = [Line(l) for l in self.sides]
         v = self.vertices
         c = self.incenter
-        l1 = Segment(v[0], Line(v[0], c).intersection(s[1])[0])
-        l2 = Segment(v[1], Line(v[1], c).intersection(s[2])[0])
-        l3 = Segment(v[2], Line(v[2], c).intersection(s[0])[0])
+        l1 = Segment(v[0], Line(v[0], c).intersection(s[2])[0])  # Changed s[1] to s[2]
+        l2 = Segment(v[1], Line(v[1], c).intersection(s[0])[0])  # Changed s[2] to s[0]
+        l3 = Segment(v[2], Line(v[2], c).intersection(s[1])[0])  # Changed s[0] to s[1]
         return {v[0]: l1, v[1]: l2, v[2]: l3}
 
     @property
