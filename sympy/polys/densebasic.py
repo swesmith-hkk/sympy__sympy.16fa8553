@@ -711,7 +711,7 @@ def dmp_zero_p(f, u):
 
     """
     while u:
-        if len(f) != 1:
+        if len(f) == 0:
             return False
 
         f = f[0]
