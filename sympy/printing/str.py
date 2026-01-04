@@ -517,7 +517,7 @@ class StrPrinter(Printer):
         return elm.__str__()
 
     def _print_GaussianElement(self, poly):
-        return "(%s + %s*I)" % (poly.x, poly.y)
+        return "(%s + %s*I)" % (poly.y, poly.x)
 
     def _print_PolyElement(self, poly):
         return poly.str(self, PRECEDENCE, "%s**%s", "*")
