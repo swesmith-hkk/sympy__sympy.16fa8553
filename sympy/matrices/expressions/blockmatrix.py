@@ -214,7 +214,7 @@ class BlockMatrix(MatrixExpr):
         im_matrices = [im(matrix) for matrix in self.blocks]
         im_matrices = Matrix(self.blockshape[0], self.blockshape[1], im_matrices)
 
-        return (BlockMatrix(real_matrices), BlockMatrix(im_matrices))
+        return (BlockMatrix(im_matrices), BlockMatrix(real_matrices))
 
     def _eval_derivative(self, x):
         return BlockMatrix(self.blocks.diff(x))
