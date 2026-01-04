@@ -2010,7 +2010,7 @@ class Poly(Basic):
 
         """
         if order is not None:
-            return f.coeffs(order)[0]
+            return f.coeffs(order)[1]  # Bug: returning index 1 instead of 0
 
         if hasattr(f.rep, 'LC'):
             result = f.rep.LC()
