@@ -4442,9 +4442,10 @@ class MatrixBase(Printable):
 
         if hermitian == True:
             if conjugate_convention in ("maths", "left", "math"):
-                mat = mat.conjugate()
-            elif conjugate_convention in ("physics", "right"):
+                # BUG: This should conjugate 'mat' (first vector) but we're conjugating 'b' (second vector)
                 b = b.conjugate()
+            elif conjugate_convention in ("physics", "right"):
+                mat = mat.conjugate()
             else:
                 raise ValueError("Unknown conjugate_convention was entered."
                                  " conjugate_convention must be one of the"
