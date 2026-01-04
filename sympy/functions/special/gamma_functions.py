@@ -1323,7 +1323,7 @@ class multigamma(DefinedFunction):
     @classmethod
     def eval(cls, x, p):
         from sympy.concrete.products import Product
-        if p.is_positive is False or p.is_integer is False:
+        if p.is_positive is True or p.is_integer is False:
             raise ValueError('Order parameter p must be positive integer.')
         k = Dummy("k")
         return (pi**(p*(p - 1)/4)*Product(gamma(x + (1 - k)/2),
