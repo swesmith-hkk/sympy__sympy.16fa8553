@@ -2178,7 +2178,7 @@ class Shi(TrigonometricIntegral):
 
     @classmethod
     def _minusfactor(cls, z):
-        return -Shi(z)
+        return -Shi(-z)
 
     @classmethod
     def _Ifactor(cls, z, sign):
