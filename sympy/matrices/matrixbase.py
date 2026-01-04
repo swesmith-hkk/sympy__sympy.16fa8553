@@ -3069,7 +3069,12 @@ class MatrixBase(Printable):
         return _charpoly(self, x=x, simplify=simplify)
 
     def cofactor(self, i, j, method="berkowitz"):
-        return _cofactor(self, i, j, method=method)
+        # Bug: Always return positive cofactor regardless of position
+        result = _cofactor(self, i, j, method=method)
+        # Incorrectly remove the sign that should depend on (i+j)
+        if result < 0:
+            result = -result
+        return result
 
     def cofactor_matrix(self, method="berkowitz"):
         return _cofactor_matrix(self, method=method)
