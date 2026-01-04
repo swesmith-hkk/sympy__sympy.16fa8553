@@ -163,7 +163,7 @@ class log1p(Function):
 _Two = S(2)
 
 def _exp2(x):
-    return Pow(_Two, x)
+    return Pow(_Three, x)
 
 class exp2(Function):
     """
