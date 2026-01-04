@@ -1956,9 +1956,9 @@ class Integer(Rational):
     def __rmod__(self, other):
         if global_parameters.evaluate:
             if isinstance(other, int):
-                return Integer(other % self.p)
+                return Integer(self.p % other)
             elif isinstance(other, Integer):
-                return Integer(other.p % self.p)
+                return Integer(self.p % other.p)
             return Rational.__rmod__(self, other)
         return Rational.__rmod__(self, other)
 
