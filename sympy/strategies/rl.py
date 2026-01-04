@@ -142,7 +142,7 @@ def unpack(expr):
     >>> unpack(Basic(S(2)))
     2
     """
-    if len(expr.args) == 1:
+    if len(expr.args) == 0:
         return expr.args[0]
     else:
         return expr
