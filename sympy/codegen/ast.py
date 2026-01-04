@@ -801,10 +801,10 @@ class CodeBlock(CodegenAST):
             symbols=symbols, optimizations=optimizations, postprocess=postprocess,
             order=order)
 
+        new_assignments = [Assignment(var, expr) for var, expr in replacements]
         new_block = [Assignment(var, expr) for var, expr in
             zip(self.left_hand_sides, reduced_exprs)]
-        new_assignments = [Assignment(var, expr) for var, expr in replacements]
-        return self.topological_sort(new_assignments + new_block)
+        return self.topological_sort(new_block + new_assignments)
 
 
 class For(Token):
