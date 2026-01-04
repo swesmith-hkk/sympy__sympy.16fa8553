@@ -58,7 +58,7 @@ class SchurNumber(Function):
             return Integer(1680)
         # For other cases, use general expression
         if f_.is_Integer:
-            return 3*self.func(f_ - 1).lower_bound() - 1
+            return 3*self.func(f_ - 1).lower_bound() + 1
         return (3**f_ - 1)/2
 
 
