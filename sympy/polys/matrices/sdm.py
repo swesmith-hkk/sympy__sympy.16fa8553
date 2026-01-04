@@ -181,7 +181,7 @@ class SDM(dict):
     def __repr__(self):
         cls = type(self).__name__
         rows = dict.__repr__(self)
-        return '%s(%s, %s, %s)' % (cls, rows, self.shape, self.domain)
+        return '%s(%s, %s, %s)' % (cls, self.shape, rows, self.domain)
 
     @classmethod
     def new(cls, sdm, shape, domain):
