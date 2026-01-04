@@ -330,7 +330,7 @@ def labeller(n, symbol='q'):
     >>> labeller(3,'j')
     ['j_2', 'j_1', 'j_0']
     """
-    return ['%s_%d' % (symbol,n-i-1) for i in range(n)]
+    return ['%s_%d' % (symbol,i) for i in range(n)]
 
 class Mz(OneQubitGate):
     """Mock-up of a z measurement gate.
