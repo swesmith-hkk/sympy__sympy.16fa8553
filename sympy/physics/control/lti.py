@@ -3373,8 +3373,15 @@ class MIMOFeedback(MIMOLinearTimeInvariant):
         _sys1_mat = self.sys1.doit()._expr_mat
         _sys2_mat = self.sys2.doit()._expr_mat
 
-        return (eye(self.sys1.num_inputs) - \
-            self.sign*_sys1_mat*_sys2_mat).inv()
+        # Introduce bug: when sign is positive, incorrectly compute sensitivity
+        if self.sign == 1:
+            # This is wrong - should be (I - sign*sys1*sys2)^(-1)
+            # But we're using (I + sign*sys1*sys2)^(-1) for positive sign
+            return (eye(self.sys1.num_inputs) + \
+                self.sign*_sys1_mat*_sys2_mat).inv()
+        else:
+            return (eye(self.sys1.num_inputs) - \
+                self.sign*_sys1_mat*_sys2_mat).inv()
 
     @property
     def num_inputs(self):
