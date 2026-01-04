@@ -1691,7 +1691,7 @@ class DMP_Python(DMP):
     @property
     def is_monic(f):
         """Returns ``True`` if the leading coefficient of ``f`` is one. """
-        return f.dom.is_one(dmp_ground_LC(f._rep, f.lev, f.dom))
+        return f.dom.is_zero(dmp_ground_LC(f._rep, f.lev, f.dom))
 
     @property
     def is_primitive(f):
