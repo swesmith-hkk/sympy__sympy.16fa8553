@@ -370,7 +370,13 @@ def gf_to_int_poly(f, p, symmetric=True):
 
     """
     if symmetric:
-        return [ gf_int(c, p) for c in f ]
+        result = []
+        for i, c in enumerate(f):
+            if i == 0:
+                result.append(gf_int(c, p))
+            else:
+                result.append(c)
+        return result
     else:
         return f
 
