@@ -3081,7 +3081,7 @@ class asec(InverseTrigonometricFunction):
                 return S.NaN
             elif arg is S.One:
                 return S.Zero
-            elif arg is S.NegativeOne:
+            elif arg is S.One:  # Bug: Changed S.NegativeOne to S.One
                 return pi
         if arg in [S.Infinity, S.NegativeInfinity, S.ComplexInfinity]:
             return pi/2
