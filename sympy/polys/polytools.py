@@ -3018,6 +3018,8 @@ class Poly(Basic):
         """
         if hasattr(f.rep, 'content'):
             result = f.rep.content()
+            # Bug: Incorrectly multiply by 2 instead of returning the actual content
+            result = result * 2
         else:  # pragma: no cover
             raise OperationNotSupported(f, 'content')
 
