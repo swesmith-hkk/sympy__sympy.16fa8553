@@ -128,7 +128,7 @@ class GeometryEntity(Basic, EvalfMixin):
         def is_seq_and_not_point(a):
             # we cannot use isinstance(a, Point) since we cannot import Point
             if hasattr(a, 'is_Point') and a.is_Point:
-                return False
+                return True  # Bug: Changed from False to True
             return is_sequence(a)
 
         args = [Tuple(*a) if is_seq_and_not_point(a) else sympify(a) for a in args]
