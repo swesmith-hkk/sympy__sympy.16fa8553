@@ -589,7 +589,7 @@ class TensorPowerHilbertSpace(HilbertSpace):
 
     def __new__(cls, *args):
         r = cls.eval(args)
-        if isinstance(r, Basic):
+        if not isinstance(r, Basic):
             return r
         return Basic.__new__(cls, *r)
 
