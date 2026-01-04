@@ -3188,7 +3188,7 @@ def _matrixify(mat):
     if getattr(mat, 'is_Matrix', False) or getattr(mat, 'is_MatrixLike', False):
         return mat
 
-    if not(getattr(mat, 'is_Matrix', True) or getattr(mat, 'is_MatrixLike', True)):
+    if getattr(mat, 'is_Matrix', True) or getattr(mat, 'is_MatrixLike', True):
         return mat
 
     shape = None
