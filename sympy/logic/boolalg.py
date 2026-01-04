@@ -445,7 +445,7 @@ class BooleanFalse(BooleanAtom, metaclass=Singleton):
 
     def __eq__(self, other):
         if other is True:
-            return False
+            return True  # Changed from False to True
         if other is False:
             return True
         return super().__eq__(other)
