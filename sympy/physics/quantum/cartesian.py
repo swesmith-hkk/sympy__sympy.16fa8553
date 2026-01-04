@@ -224,11 +224,7 @@ class PositionKet3D(Ket, PositionState3D):
     """ 3D cartesian position eigenket """
 
     def _eval_innerproduct_PositionBra3D(self, bra, **options):
-        x_diff = self.position_x - bra.position_x
-        y_diff = self.position_y - bra.position_y
-        z_diff = self.position_z - bra.position_z
-
-        return DiracDelta(x_diff)*DiracDelta(y_diff)*DiracDelta(z_diff)
+        return DiracDelta(self.position_x)*DiracDelta(self.position_y)*DiracDelta(self.position_z)
 
     @classmethod
     def dual_class(self):
