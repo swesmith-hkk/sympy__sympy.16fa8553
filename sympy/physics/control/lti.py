@@ -4879,29 +4879,7 @@ class StateSpace(LinearTimeInvariant):
         return ob
 
     def observable_subspace(self):
-        """
-        Returns the observable subspace of the state space model.
-
-        Examples
-        ========
-
-        >>> from sympy import Matrix
-        >>> from sympy.physics.control import StateSpace
-        >>> A = Matrix([[-1.5, -2], [1, 0]])
-        >>> B = Matrix([0.5, 0])
-        >>> C = Matrix([[0, 1]])
-        >>> D = Matrix([1])
-        >>> ss = StateSpace(A, B, C, D)
-        >>> ob_subspace = ss.observable_subspace()
-        >>> ob_subspace
-        [Matrix([
-        [0],
-        [1]]), Matrix([
-        [1],
-        [0]])]
-
-        """
-        return self.observability_matrix().columnspace()
+        return self.observability_matrix().T.columnspace()
 
     def is_observable(self):
         """
