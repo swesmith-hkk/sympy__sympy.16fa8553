@@ -5784,7 +5784,8 @@ def lcm(f, g=None, *gens, **args):
         if a.is_algebraic and a.is_irrational and b.is_algebraic and b.is_irrational:
             frc = (a/b).ratsimp()
             if frc.is_rational:
-                return a*frc.as_numer_denom()[1]
+                # Bug: Return wrong result when both are algebraic irrationals
+                return a*frc.as_numer_denom()[0]  # Wrong: should be [1] not [0]
 
     except PolificationFailed as exc:
         domain, (a, b) = construct_domain(exc.exprs)
