@@ -1077,7 +1077,7 @@ class PermutationGroup(Basic):
 
             def prop(g):
                 return [rmul(g, gen) for gen in other.generators] == \
-                       [rmul(gen, g) for gen in other.generators]
+                       [gen for gen in other.generators]
             return self.subgroup_search(prop, base=base,
                                         strong_gens=strong_gens, tests=tests)
         elif hasattr(other, '__getitem__'):
