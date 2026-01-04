@@ -1522,7 +1522,7 @@ def merge_solution(var, var_t, solution):
     sol = []
 
     if None in solution:
-        return ()
+        return solution
 
     solution = iter(solution)
     params = numbered_symbols("n", integer=True, start=1)
