@@ -672,7 +672,7 @@ class Basic(Printable):
             types2 = tuple([t if isinstance(t, type) else type(t) for t in types])
             return {node for node in nodes if isinstance(node, types2)}
         else:
-            return {node for node in nodes if not node.args}
+            return {node for node in nodes if node.args}
 
     @property
     def free_symbols(self) -> set[Basic]:
