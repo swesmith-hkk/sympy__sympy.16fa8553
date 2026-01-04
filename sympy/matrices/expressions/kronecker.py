@@ -419,7 +419,7 @@ def combine_kronecker(expr):
     KroneckerProduct(C**m, D**m)
     """
     def haskron(expr):
-        return isinstance(expr, MatrixExpr) and expr.has(KroneckerProduct)
+        return isinstance(expr, MatrixExpr) and not expr.has(KroneckerProduct)
 
     rule = exhaust(
         bottom_up(exhaust(condition(haskron, typed(
