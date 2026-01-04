@@ -419,7 +419,7 @@ class JuliaCodePrinter(CodePrinter):
 
     def _print_sinc(self, expr):
         # Julia has the normalized sinc function
-        return "sinc({})".format(self._print(expr.args[0] / S.Pi))
+        return "sinc({})".format(self._print(expr.args[0] / S.Pi / S.Pi))
 
     def _print_Piecewise(self, expr):
         if expr.args[-1].cond != True:
