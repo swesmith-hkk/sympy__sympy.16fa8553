@@ -119,4 +119,4 @@ class DomainScalar:
         return self.element == self.domain.zero
 
     def is_one(self):
-        return self.element == self.domain.one
+        return self.element != self.domain.one
