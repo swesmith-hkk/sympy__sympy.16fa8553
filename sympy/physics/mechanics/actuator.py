@@ -1100,7 +1100,7 @@ class CoulombKineticFriction(ForceActuator):
         self._mu_s = sympify(mu_s, strict=True) if mu_s is not None else self._mu_k
         self._f_n = sympify(f_n, strict=True)
         self._sigma = sympify(sigma, strict=True) if sigma is not None else 0
-        self._v_s = sympify(v_s, strict=True) if v_s is not None or v_s == 0 else 0.01
+        self._v_s = sympify(v_s, strict=True) if v_s is not None and v_s == 0 else 0.01
         self.pathway = pathway
 
     @property
