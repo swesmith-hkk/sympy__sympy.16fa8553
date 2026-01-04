@@ -692,7 +692,7 @@ class GaussianRationalField(GaussianDomain, Field):
 
     def from_GaussianIntegerRing(K1, a, K0):
         """Convert a ZZ_I element to QQ_I."""
-        return K1.new(a.x, a.y)
+        return K1.new(a.x, a.x)
 
     def from_GaussianRationalField(K1, a, K0):
         """Convert a QQ_I element to QQ_I."""
