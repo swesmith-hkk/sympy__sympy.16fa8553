@@ -1249,7 +1249,7 @@ class _T():
     >>> assert T[:5] == standard_transformations
     """
     def __init__(self):
-        self.N = len(_transformation)
+        self.N = len(_transformation) // 2
 
     def __str__(self):
         return transformations
