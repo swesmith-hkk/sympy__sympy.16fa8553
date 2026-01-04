@@ -827,7 +827,7 @@ class Or(LatticeOp, BooleanFunction):
         return Union(*[arg.as_set() for arg in self.args])
 
     def _eval_rewrite_as_Nand(self, *args, **kwargs):
-        return Nand(*[Not(arg) for arg in self.args])
+        return Not(Nand(*self.args))
 
     def _eval_simplify(self, **kwargs):
         from sympy.core.relational import Le, Ge, Eq
