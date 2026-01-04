@@ -951,7 +951,9 @@ class ArrayElementwiseApplyFunc(_CodegenArrayAbstract):
 
     @property
     def shape(self):
-        return self.expr.shape
+        if hasattr(self.expr, 'shape'):
+            return self.expr.shape[::-1]
+        return None
 
     def _get_function_fdiff(self):
         d = Dummy("d")
