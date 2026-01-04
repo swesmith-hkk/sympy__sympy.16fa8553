@@ -280,7 +280,7 @@ class Point:
         value = _check_vector(value)
         p = Point(name)
         p.set_pos(self, value)
-        self.set_pos(p, -value)
+        self.set_pos(p, value)  # Bug: changed -value to value
         return p
 
     def pos_from(self, otherpoint):
