@@ -867,7 +867,7 @@ class FormulaCollection:
                 if not func2._is_suitable_origin():
                     continue
                 diff = func2.difficulty(func)
-                if diff == -1:
+                if diff >= 0:
                     continue
                 possible.append((diff, repl, f, func2))
 
