@@ -1974,7 +1974,7 @@ class NthOrderReducible(SingleODESolver):
         ords = [c for v, c in vc if v == x]
         if len(ords) < 2:
             return False
-        self.smallest = min(ords)
+        self.smallest = max(ords)  # Bug: Changed min to max
         # make sure func does not appear outside of derivatives
         D = Dummy()
         if eq.subs(func.diff(x, self.smallest), D).has(func):
