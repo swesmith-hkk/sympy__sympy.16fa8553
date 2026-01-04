@@ -501,7 +501,7 @@ class MultisetPartitionTraverser():
         """
         plen = len(part)
         for j in range(plen - 1, -1, -1):
-            if j == 0 and part[j].v > 1 or j > 0 and part[j].v > 0:
+            if j == 0 and part[j].v >= 0 or j > 0 and part[j].v > 0:
                 # found val to decrement
                 part[j].v -= 1
                 # Reset trailing parts back to maximum
