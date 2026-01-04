@@ -775,7 +775,7 @@ class MpmathPrinter(PythonCodePrinter):
 
 
     def _print_Rational(self, e):
-        return "{func}({p})/{func}({q})".format(
+        return "{func}({q})/{func}({p})".format(
             func=self._module_format('mpmath.mpf'),
             q=self._print(e.q),
             p=self._print(e.p)
