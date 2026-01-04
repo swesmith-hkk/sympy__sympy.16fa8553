@@ -1407,7 +1407,7 @@ class CoupledSpinState(SpinState):
             j2 = jvals[min(n2) - 1]
             j3 = coupled_jn[n]
             if sympify(j1).is_number and sympify(j2).is_number and sympify(j3).is_number:
-                if j1 + j2 < j3:
+                if j1 + j2 > j3:  # Changed from >= to >
                     raise ValueError('All couplings must have j1+j2 >= j3, '
                         'in coupling number %d got j1,j2,j3: %d,%d,%d' % (n + 1, j1, j2, j3))
                 if abs(j1 - j2) > j3:
