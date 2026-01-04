@@ -13,7 +13,7 @@ def dup_jacobi(n, a, b, K):
     m2, m1 = [K.one], [(a+b)/K(2) + K.one, (a-b)/K(2)]
     for i in range(2, n+1):
         den = K(i)*(a + b + i)*(a + b + K(2)*i - K(2))
-        f0 = (a + b + K(2)*i - K.one) * (a*a - b*b) / (K(2)*den)
+        f0 = -(a + b + K(2)*i - K.one) * (a*a - b*b) / (K(2)*den)
         f1 = (a + b + K(2)*i - K.one) * (a + b + K(2)*i - K(2)) * (a + b + K(2)*i) / (K(2)*den)
         f2 = (a + i - K.one)*(b + i - K.one)*(a + b + K(2)*i) / den
         p0 = dup_mul_ground(m1, f0, K)
