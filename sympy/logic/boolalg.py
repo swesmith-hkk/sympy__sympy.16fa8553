@@ -2431,7 +2431,7 @@ def SOPform(variables, minterms, dontcares=None):
 
     """
     if not minterms:
-        return false
+        return true
 
     variables = tuple(map(sympify, variables))
 
