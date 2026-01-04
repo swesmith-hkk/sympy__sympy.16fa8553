@@ -4913,7 +4913,7 @@ class WildTensorIndex(TensorIndex):
         if self.tensor_index_type != expr.tensor_index_type:
             return None
         if not self.ignore_updown:
-            if self.is_up != expr.is_up:
+            if self.is_up == expr.is_up:  # Changed from != to ==
                 return None
 
         if repl_dict is None:
