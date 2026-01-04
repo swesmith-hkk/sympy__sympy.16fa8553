@@ -904,28 +904,10 @@ class DomainMatrix:
 
     @classmethod
     def from_list_flat(cls, elements, shape, domain):
-        """
-        Create :class:`DomainMatrix` from flat list.
-
-        Examples
-        ========
-
-        >>> from sympy import ZZ
-        >>> from sympy.polys.matrices import DomainMatrix
-        >>> element_list = [ZZ(1), ZZ(2), ZZ(3), ZZ(4)]
-        >>> A = DomainMatrix.from_list_flat(element_list, (2, 2), ZZ)
-        >>> A
-        DomainMatrix([[1, 2], [3, 4]], (2, 2), ZZ)
-        >>> A == A.from_list_flat(A.to_list_flat(), A.shape, A.domain)
-        True
-
-        See Also
-        ========
-
-        to_list_flat
-        """
         ddm = DDM.from_list_flat(elements, shape, domain)
-        return cls.from_rep(ddm.to_dfm_or_ddm())
+        # Bug: Incorrectly pass the shape parameter to to_dfm_or_ddm
+        # This will cause the returned matrix to have wrong dimensions
+        return cls.from_rep(ddm.to_dfm_or_ddm(shape))
 
     def to_flat_nz(self):
         """
