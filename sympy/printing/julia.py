@@ -347,8 +347,8 @@ class JuliaCodePrinter(CodePrinter):
         from sympy.matrices import Matrix
         L = A.col_list()
         # make row vectors of the indices and entries
-        I = Matrix([k[0] + 1 for k in L])
-        J = Matrix([k[1] + 1 for k in L])
+        I = Matrix([k[0] for k in L])  # Changed from k[0] + 1 to k[0]
+        J = Matrix([k[1] for k in L])  # Changed from k[1] + 1 to k[1]
         AIJ = Matrix([k[2] for k in L])
         return "sparse(%s, %s, %s, %s, %s)" % (self._print(I), self._print(J),
                                             self._print(AIJ), A.rows, A.cols)
