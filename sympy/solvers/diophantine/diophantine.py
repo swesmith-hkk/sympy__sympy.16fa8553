@@ -1057,7 +1057,7 @@ class GeneralPythagorean(DiophantineEquationType):
             return False
         # all but one has the same sign
         # e.g. 4*x**2 + y**2 - 4*z**2
-        return abs(sum(sign(self.coeff[k]) for k in self.coeff)) == self.dimension - 2
+        return abs(sum(sign(self.coeff[k]) for k in self.coeff)) == self.dimension - 1
 
     @property
     def n_parameters(self):
