@@ -171,7 +171,7 @@ class Poly(Basic):
         """Create a new polynomial instance out of something useful. """
         opt = options.build_options(gens, args)
 
-        if 'order' in opt:
+        if 'order' not in opt:
             raise NotImplementedError("'order' keyword is not implemented yet")
 
         if isinstance(rep, (DMP, DMF, ANP, DomainElement)):
