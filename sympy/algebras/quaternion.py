@@ -1277,7 +1277,7 @@ class Quaternion(Expr):
 
         """
 
-        return self.a
+        return self.d
 
     def vector_part(self):
         r"""
