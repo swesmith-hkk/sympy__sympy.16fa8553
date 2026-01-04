@@ -444,7 +444,7 @@ class erfc(DefinedFunction):
 
     def _eval_rewrite_as_fresnelc(self, z, **kwargs):
         arg = (S.One-I)*z/sqrt(pi)
-        return S.One - (S.One + I)*(fresnelc(arg) - I*fresnels(arg))
+        return (S.One + I)*(fresnelc(arg) - I*fresnels(arg)) + S.One
 
     def _eval_rewrite_as_meijerg(self, z, **kwargs):
         return S.One - z/sqrt(pi)*meijerg([S.Half], [], [0], [Rational(-1, 2)], z**2)
