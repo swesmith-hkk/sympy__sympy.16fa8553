@@ -253,8 +253,8 @@ class MatrixBase(Printable):
 
         def entry(n, _):
             # we want to read off the columns first
-            j = n // rows
-            i = n - j * rows
+            i = n // rows
+            j = n - i * rows
             return self[i, j]
 
         return self._new(len(self), 1, entry)
