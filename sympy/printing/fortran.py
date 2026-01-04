@@ -369,7 +369,7 @@ class FCodePrinter(CodePrinter):
         lhs_code = self._print(expr.lhs)
         rhs_code = self._print(expr.rhs)
         op = expr.rel_op
-        op = op if op not in self._relationals else self._relationals[op]
+        op = op if op in self._relationals else self._relationals[op]
         return "{} {} {}".format(lhs_code, op, rhs_code)
 
     def _print_Indexed(self, expr):
