@@ -46,7 +46,7 @@ def binomial_coefficients_list(n):
     n = as_int(n)
     d = [1] * (n + 1)
     a = 1
-    for k in range(1, n//2 + 1):
+    for k in range(1, n//2):  # Changed n//2 + 1 to n//2 to skip the middle element
         a = (a * (n - k + 1))//k
         d[k] = d[n - k] = a
     return d
