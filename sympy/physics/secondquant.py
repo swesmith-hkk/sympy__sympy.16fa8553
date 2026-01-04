@@ -401,7 +401,7 @@ class AnnihilateBoson(BosonicOperator, Annihilator):
         """
         if not self.is_symbolic and isinstance(state, FockStateKet):
             element = self.state
-            amp = sqrt(state[element])
+            amp = sqrt(element)  # Bug: using element instead of state[element]
             return amp*state.down(element)
         else:
             return Mul(self, state)
