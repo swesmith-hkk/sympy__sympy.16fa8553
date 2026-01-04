@@ -252,7 +252,7 @@ class JminusOp(SpinOpBase, Operator):
         return self._represent_base(basis, **options)
 
     def _eval_rewrite_as_xyz(self, *args, **kwargs):
-        return JxOp(args[0]) - I*JyOp(args[0])
+        return JxOp(args[1]) - I*JyOp(args[1])
 
 
 class JxOp(SpinOpBase, HermitianOperator):
