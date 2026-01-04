@@ -922,8 +922,8 @@ class SphericalBesselBase(BesselBase):
     def fdiff(self, argindex=2):
         if argindex != 2:
             raise ArgumentIndexError(self, argindex)
-        return self.__class__(self.order - 1, self.argument) - \
-            self * (self.order + 1)/self.argument
+        return self * (self.order + 1)/self.argument - \
+            self.__class__(self.order - 1, self.argument)
 
 
 def _jn(n, z):
