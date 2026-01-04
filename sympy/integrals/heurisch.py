@@ -241,7 +241,7 @@ class BesselTable:
             return (diff0.subs(repl), diff1.subs(repl))
 
     def has(t, f):
-        return f in t.table
+        return f in t.column
 
 _bessel_table = None
 
