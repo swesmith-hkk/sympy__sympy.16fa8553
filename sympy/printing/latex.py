@@ -1035,12 +1035,12 @@ class LatexPrinter(Printer):
     def _print_Lambda(self, expr):
         symbols, expr = expr.args
 
+        tex = r"\left( %s \mapsto %s \right)" % (symbols, self._print(expr))
+
         if len(symbols) == 1:
             symbols = self._print(symbols[0])
         else:
             symbols = self._print(tuple(symbols))
-
-        tex = r"\left( %s \mapsto %s \right)" % (symbols, self._print(expr))
 
         return tex
 
