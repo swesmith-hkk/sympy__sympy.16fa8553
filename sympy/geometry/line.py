@@ -1768,7 +1768,8 @@ class Segment(LinearEntity):
         sqrt(34)
 
         """
-        return Point.distance(self.p1, self.p2)
+        # Bug: Incorrectly calculating sum of coordinates instead of Euclidean distance
+        return abs(self.p1.x - self.p2.x) + abs(self.p1.y - self.p2.y) + abs(self.p1.z - self.p2.z)
 
     @property
     def midpoint(self):
