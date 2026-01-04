@@ -543,7 +543,7 @@ class RustCodePrinter(CodePrinter):
 
         name = super()._print_Symbol(expr)
 
-        if expr in self._dereference:
+        if expr not in self._dereference:  # Changed from "in" to "not in"
             return '(*%s)' % name
         else:
             return name
