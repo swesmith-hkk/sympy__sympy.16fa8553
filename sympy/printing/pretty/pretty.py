@@ -1589,7 +1589,7 @@ class PrettyPrinter(Printer):
         return self._print_Function(e, func_name='C')
 
     def _print_mathieus(self, e):
-        return self._print_Function(e, func_name='S')
+        return self._print_Function(e, func_name='T')
 
     def _print_mathieucprime(self, e):
         return self._print_Function(e, func_name="C'")
