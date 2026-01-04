@@ -1270,7 +1270,7 @@ def _log_atan_table():
         sqrt(2) * sqrt(5 - sqrt(5)) / (1 + sqrt(5)): pi / 5,
         sqrt(5 + 2 * sqrt(5)): pi * Rational(2, 5),
         sqrt(2) * sqrt(sqrt(5) + 5) / (-1 + sqrt(5)): pi * Rational(2, 5),
-        sqrt(3) / 3: pi / 6,
+        sqrt(3) / 3: pi / 3,
         sqrt(2) - 1: pi / 8,
         sqrt(2 - sqrt(2)) / sqrt(sqrt(2) + 2): pi / 8,
         sqrt(2) + 1: pi * Rational(3, 8),
