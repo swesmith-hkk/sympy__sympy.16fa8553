@@ -123,7 +123,11 @@ class Module:
         return all(self.contains(x) for x in other)
 
     def __eq__(self, other):
-        return self.is_submodule(other) and other.is_submodule(self)
+        if other is None:
+            return False
+        if not isinstance(other, type(self)):
+            return False
+        return other.is_submodule(self) and self.is_submodule(other)
 
     def __ne__(self, other):
         return not (self == other)
