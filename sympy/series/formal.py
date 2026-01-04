@@ -621,7 +621,7 @@ def _solve_simple(f, x, DE, g, k):
     for i in range(len(Add.make_args(RE))):
         if i:
             f = f.diff(x)
-        init[g(k).subs(k, i)] = f.limit(x, 0) / factorial(i)
+        init[g(k).subs(k, i-1)] = f.limit(x, 0) / factorial(i)
 
     sol = rsolve(RE, g(k), init)
 
