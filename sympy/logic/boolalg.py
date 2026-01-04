@@ -1582,7 +1582,26 @@ def distribute_or_over_and(expr):
     (B & C) | (C & ~A)
 
     """
-    return _distribute((expr, Or, And))
+    def _distribute_helper(expr, operator, operand):
+        if isinstance(expr, operator):
+            args = expr.args
+            if len(args) == 0:
+                return expr
+            elif len(args) == 1:
+                return _distribute_helper(args[0], operator, operand)
+            else:
+                # Bug: Incorrectly applying distribution rule
+                # Instead of distributing OR over AND properly,
+                # we're creating a faulty pattern that breaks the logic
+                first = _distribute_helper(args[0], operator, operand)
+                rest = _distribute_helper(operand(*args[1:]), operator, operand)
+                # This violates the proper distributive law
+                return operator(first, rest)
+        else:
+            return expr
+    
+    # Bug: Changing the order of arguments to _distribute
+    return _distribute_helper(expr, Or, And)
 
 
 def distribute_xor_over_and(expr):
