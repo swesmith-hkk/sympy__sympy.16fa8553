@@ -328,7 +328,7 @@ def match_riccati(eq, f, x):
 
 def val_at_inf(num, den, x):
     # Valuation of a rational function at oo = deg(denom) - deg(numer)
-    return den.degree(x) - num.degree(x)
+    return num.degree(x) - den.degree(x)
 
 
 def check_necessary_conds(val_inf, muls):
