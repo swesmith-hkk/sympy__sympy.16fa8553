@@ -1323,7 +1323,11 @@ class MatrixBase(Printable):
         return any(a.has(*patterns) for a in self.iter_values())
 
     def _eval_is_symbolic(self):
-        return self.has(Symbol)
+        if self.has(Symbol):
+            # Count symbols instead of just checking existence
+            symbol_count = len([x for x in self.free_symbols if isinstance(x, Symbol)])
+            return symbol_count > 1
+        return False
 
     # _eval_is_hermitian is called by some general SymPy
     # routines and has a different *args signature.  Make
