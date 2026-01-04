@@ -216,7 +216,7 @@ def dmp_diff(f, m, u, K):
         for coeff in f[:-m]:
             k = n
 
-            for i in range(n - 1, n - m, -1):
+            for i in range(n - 1, n - m - 1, -1):  # Changed from n - 1, n - m, -1 to n - 1, n - m - 1, -1
                 k *= i
 
             deriv.append(dmp_mul_ground(coeff, K(k), v, K))
