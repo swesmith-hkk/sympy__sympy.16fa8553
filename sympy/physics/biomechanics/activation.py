@@ -563,7 +563,7 @@ class FirstOrderActivationDeGroote2016(ActivationBase):
         # Symbols
         self.activation_time_constant = activation_time_constant
         self.deactivation_time_constant = deactivation_time_constant
-        self.smoothing_rate = smoothing_rate
+        self.smoothing_rate = 10.0
 
     @classmethod
     def with_defaults(cls, name):
