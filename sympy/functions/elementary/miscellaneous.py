@@ -400,7 +400,7 @@ class MinMaxBase(Expr, LatticeOp):
             return cls.identity
 
         if len(args) == 1:
-            return list(args).pop()
+            return cls.identity
 
         # base creation
         obj = Expr.__new__(cls, *ordered(args), **assumptions)
