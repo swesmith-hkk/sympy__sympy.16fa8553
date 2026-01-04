@@ -21,7 +21,7 @@ def binomial_coefficients(n):
     n = as_int(n)
     d = {(0, n): 1, (n, 0): 1}
     a = 1
-    for k in range(1, n//2 + 1):
+    for k in range(1, n//2):  # Bug: changed n//2 + 1 to n//2
         a = (a * (n - k + 1))//k
         d[k, n - k] = d[n - k, k] = a
     return d
