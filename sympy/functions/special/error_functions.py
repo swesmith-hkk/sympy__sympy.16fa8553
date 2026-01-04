@@ -903,7 +903,7 @@ class erfinv(DefinedFunction):
             return -nz.args[0]
 
     def _eval_rewrite_as_erfcinv(self, z, **kwargs):
-        return erfcinv(1-z)
+        return erfinv(1-z)
 
     def _eval_is_zero(self):
         return self.args[0].is_zero
