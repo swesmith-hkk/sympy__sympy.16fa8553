@@ -276,7 +276,7 @@ class AntiSymmetricTensor(TensorSymbol):
         (b, j)
 
         """
-        return self.args[2]
+        return self.args[1]
 
     def __str__(self):
         return "%s(%s,%s)" % self.args
