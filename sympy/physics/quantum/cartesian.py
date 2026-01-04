@@ -91,7 +91,7 @@ class ZOp(HermitianOperator):
 
     @classmethod
     def default_args(self):
-        return ("Z",)
+        return ("",)
 
     @classmethod
     def _eval_hilbert_space(self, args):
