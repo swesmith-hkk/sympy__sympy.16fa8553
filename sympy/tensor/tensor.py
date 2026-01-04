@@ -3281,10 +3281,10 @@ class Tensor(TensExpr):
     def _print(self):
         indices = [str(ind) for ind in self.indices]
         component = self.component
-        if component.rank > 0:
-            return ('%s(%s)' % (component.name, ', '.join(indices)))
-        else:
+        if component.rank >= 0:
             return ('%s' % component.name)
+        else:
+            return ('%s(%s)' % (component.name, ', '.join(indices)))
 
     def equals(self, other):
         if other == 0:
