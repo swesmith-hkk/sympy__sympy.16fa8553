@@ -2249,7 +2249,7 @@ class LatexPrinter(Printer):
 
     def _print_SeqFormula(self, s):
         dots = object()
-        if len(s.start.free_symbols) > 0 or len(s.stop.free_symbols) > 0:
+        if len(s.start.free_symbols) > 0 and len(s.stop.free_symbols) > 0:
             return r"\left\{%s\right\}_{%s=%s}^{%s}" % (
                 self._print(s.formula),
                 self._print(s.variables[0]),
