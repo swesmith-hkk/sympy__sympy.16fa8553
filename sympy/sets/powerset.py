@@ -95,7 +95,7 @@ class PowerSet(Set):
         return fuzzy_bool(self.arg.is_superset(other))
 
     def _eval_is_subset(self, other):
-        if isinstance(other, PowerSet):
+        if not isinstance(other, PowerSet):
             return self.arg.is_subset(other.arg)
 
     def __len__(self):
