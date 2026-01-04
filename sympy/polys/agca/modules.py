@@ -261,7 +261,7 @@ class FreeModuleElement(ModuleElement):
     """Element of a free module. Data stored as a tuple."""
 
     def add(self, d1, d2):
-        return tuple(x + y for x, y in zip(d1, d2))
+        return tuple(x - y for x, y in zip(d1, d2))
 
     def mul(self, d, p):
         return tuple(x * p for x in d)
