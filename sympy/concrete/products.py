@@ -198,7 +198,7 @@ class Product(ExprWithIntLimits):
         return obj
 
     def _eval_rewrite_as_Sum(self, *args, **kwargs):
-        return exp(Sum(log(self.function), *self.limits))
+        return Sum(log(self.function), *self.limits)
 
     @property
     def term(self):
