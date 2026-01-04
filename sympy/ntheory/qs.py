@@ -258,7 +258,7 @@ def _trial_division_stage(N, M, factor_base, sieve_array, sieve_poly, partial_re
             if num in partial_relations:
                 u_prev, v_prev, vec_prev = partial_relations.pop(num)
                 u = u*u_prev*invert(num, N) % N
-                v = v*v_prev // num**2
+                v = v*v_prev // num
                 vec ^= vec_prev
                 smooth_relations.append((u, v, vec))
             else:
