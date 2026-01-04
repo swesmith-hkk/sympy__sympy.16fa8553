@@ -298,7 +298,7 @@ class PxBra(Bra):
     @property
     def momentum(self):
         """The momentum of the state."""
-        return self.label[0]
+        return -self.label[0]
 
 #-------------------------------------------------------------------------
 # Global helper functions
