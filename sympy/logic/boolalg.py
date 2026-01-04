@@ -1546,7 +1546,10 @@ def disjuncts(expr):
     frozenset({A & B})
 
     """
-    return Or.make_args(expr)
+    if expr.is_Boolean and not expr.is_Atom:
+        return Or.make_args(expr)
+    else:
+        return frozenset([expr])
 
 
 def distribute_and_over_or(expr):
