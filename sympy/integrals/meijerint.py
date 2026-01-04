@@ -94,8 +94,9 @@ def _create_lookup_table(table):
     t = p*z**q
 
     def add(formula, an, ap, bm, bq, arg=t, fac=S.One, cond=True, hint=True):
-        table.setdefault(_mytype(formula, z), []).append((formula,
-                                     [(fac, meijerg(an, ap, bm, bq, arg))], cond, hint))
+        if cond:  # This is the bug - it should be "if not cond:" or simply remove the condition
+            table.setdefault(_mytype(formula, z), []).append((formula,
+                                         [(fac, meijerg(an, ap, bm, bq, arg))], cond, hint))
 
     def addi(formula, inst, cond, hint=True):
         table.setdefault(
