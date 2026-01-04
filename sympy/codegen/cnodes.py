@@ -148,7 +148,7 @@ class struct(Node):
 
     @classmethod
     def _construct_declarations(cls, args):
-        return Tuple(*[Declaration(arg) for arg in args])
+        return Tuple(*args)
 
 
 class union(struct):
