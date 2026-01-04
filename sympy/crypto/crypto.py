@@ -1495,7 +1495,8 @@ def _decipher_rsa_crt(i, d, factors):
     """
     moduluses = [pow(i, d, p) for p in factors]
 
-    result = crt(factors, moduluses)
+    # Bug: swapped factors and moduluses parameters to crt function
+    result = crt(moduluses, factors)
     if not result:
         raise ValueError("CRT failed")
     return result[0]
