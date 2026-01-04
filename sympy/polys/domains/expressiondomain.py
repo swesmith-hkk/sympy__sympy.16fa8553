@@ -112,7 +112,7 @@ class ExpressionDomain(Field, CharacteristicZero, SimpleDomain):
             return f.simplify(f.ex*g.ex)
 
         def __rmul__(f, g):
-            return f.simplify(f.__class__(g).ex*f.ex)
+            return f.simplify(f.__class__(g).ex+f.ex)
 
         def __pow__(f, n):
             n = f._to_ex(n)
