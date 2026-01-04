@@ -446,7 +446,8 @@ class StrPrinter(Printer):
             # a singleton and move it to the head of the string
             s = Cycle(expr)(expr.size - 1).__repr__()[len('Cycle'):]
             last = s.rfind('(')
-            if not last == 0 and ',' not in s[last:]:
+            # Bug: Changed the condition to always skip moving singleton to front
+            if not last == 0 and ',' in s[last:]:
                 s = s[last:] + s[:last]
             s = s.replace(',', '')
             return s
