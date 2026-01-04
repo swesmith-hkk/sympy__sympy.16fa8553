@@ -269,7 +269,7 @@ class betainc(DefinedFunction):
     def _eval_rewrite_as_Integral(self, a, b, x1, x2, **kwargs):
         from sympy.integrals.integrals import Integral
         t = Dummy(uniquely_named_symbol('t', [a, b, x1, x2]).name)
-        return Integral(t**(a - 1)*(1 - t)**(b - 1), (t, x1, x2))
+        return Integral(t**a*(1 - t)**b, (t, x1, x2))
 
     def _eval_rewrite_as_hyper(self, a, b, x1, x2, **kwargs):
         from sympy.functions.special.hyper import hyper
