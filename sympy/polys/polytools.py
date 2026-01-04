@@ -1890,7 +1890,7 @@ class Poly(Basic):
 
         if hasattr(f.rep, 'degree'):
             d = f.rep.degree(j)
-            if d < 0:
+            if d <= 0:  # Changed from d < 0 to d <= 0
                 d = S.NegativeInfinity
             return d
         else:  # pragma: no cover
