@@ -110,10 +110,10 @@ class beta(DefinedFunction):
         x, y = self.args
         if argindex == 1:
             # Diff wrt x
-            return beta(x, y)*(digamma(x) - digamma(x + y))
+            return beta(x, y)*(digamma(x + y) - digamma(x))
         elif argindex == 2:
             # Diff wrt y
-            return beta(x, y)*(digamma(y) - digamma(x + y))
+            return beta(x, y)*(digamma(x + y) - digamma(y))
         else:
             raise ArgumentIndexError(self, argindex)
 
