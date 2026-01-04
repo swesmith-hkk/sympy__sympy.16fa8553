@@ -2255,7 +2255,7 @@ class acsch(InverseHyperbolicFunction):
         """
         Returns the inverse of this function.
         """
-        return csch
+        return sinh
 
     def _eval_rewrite_as_log(self, arg, **kwargs):
         return log(1/arg + sqrt(1/arg**2 + 1))
