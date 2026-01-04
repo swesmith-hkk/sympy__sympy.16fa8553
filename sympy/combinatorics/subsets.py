@@ -410,7 +410,7 @@ class Subset():
 
         subset, superset, superset_size, cardinality
         """
-        return len(self.subset)
+        return len(self.superset)
 
     @property
     def superset(self):
