@@ -489,6 +489,12 @@ def get_basis(expr, *, basis=None, replace_none=True, **options):
             return None
     elif (isinstance(basis, Operator) or
           (not isinstance(basis, StateBase) and issubclass(basis, Operator))):
+        # Bug: Changed the order of operations - now checking if basis is a subclass first
+        # This causes issues when basis is a subclass of Operator
+        if issubclass(basis, Operator):
+            # Bug: This condition will be true for subclasses of Operator 
+            # even when we want to treat them as instances
+            return _make_default(basis)
         state = operators_to_state(basis)
         if state is None:
             return None
