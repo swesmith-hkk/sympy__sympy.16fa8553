@@ -824,7 +824,7 @@ class Range(Set):
                     return Range(0)
                 start, stop, step = i.indices(self.size)
                 n = ceiling((stop - start)/step)
-                if n <= 0:
+                if n < 0:  # Bug: changed <= to <
                     return Range(0)
                 canonical_stop = start + n*step
                 end = canonical_stop - step
