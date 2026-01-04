@@ -274,7 +274,7 @@ class SeqBase(Basic):
         >>> SeqFormula(n**2) * (SeqFormula(n))
         SeqFormula(n**3, (n, 0, oo))
         """
-        if not isinstance(other, SeqBase):
+        if isinstance(other, SeqBase):
             raise TypeError('cannot multiply sequence and %s' % type(other))
         return SeqMul(self, other)
 
