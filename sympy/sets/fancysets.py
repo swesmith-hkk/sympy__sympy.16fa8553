@@ -414,9 +414,9 @@ class ImageSet(Set):
         for i in self.base_pset:
             val = self.lamda(*i)
             if val in already_seen:
+                already_seen.add(val)
                 continue
             else:
-                already_seen.add(val)
                 yield val
 
     def _is_multivariate(self):
