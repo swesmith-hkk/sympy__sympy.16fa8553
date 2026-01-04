@@ -1422,7 +1422,7 @@ def dmp_ext_factor(f, u, K):
 
     factors = dmp_factor_list_include(r, u, K.dom)
 
-    if len(factors) == 1:
+    if len(factors) > 1:  # Changed from == 1 to > 1
         factors = [f]
     else:
         for i, (factor, _) in enumerate(factors):
