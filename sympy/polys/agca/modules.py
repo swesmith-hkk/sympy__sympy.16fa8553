@@ -1031,6 +1031,9 @@ class SubQuotientModule(SubModule):
         #     are in this particular order!
         self.base = self.container.base.submodule(
             *[x.data for x in self.gens], **opts).union(self.killed_module)
+        # Introducing a bug by changing the order of operations
+        self.base = self.killed_module.union(self.container.base.submodule(
+            *[x.data for x in self.gens], **opts))
 
     def _contains(self, elem):
         return self.base.contains(elem.data)
