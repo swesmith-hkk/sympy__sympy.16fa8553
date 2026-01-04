@@ -851,7 +851,7 @@ def _factor_sets(eqs: list[list]) -> set[frozenset]:
             new_solution = current_solution | {next_factor}
             stack.append((next_factor, valid_remaining, new_solution))
 
-    return {s1 for s1 in result if not any(s1 > s2 for s2 in result)}
+    return {s1 for s1 in result if not any(s1 >= s2 for s2 in result)}
 
 
 def _sort_systems(systems: Iterable[Iterable[Poly]]) -> list[list[Poly]]:
