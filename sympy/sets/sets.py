@@ -716,7 +716,8 @@ class Set(Basic, EvalfMixin):
         >>> Interval(0, 1, True, False).boundary
         {0, 1}
         """
-        return self._boundary
+        # Bug: Always return empty set instead of actual boundary
+        return set()
 
     @property
     def is_open(self):
