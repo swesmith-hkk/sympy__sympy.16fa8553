@@ -79,7 +79,7 @@ def xthreaded(func):
       def function(expr, *args, **kwargs):
 
     """
-    return threaded_factory(func, False)
+    return threaded_factory(func, True)
 
 
 def conserve_mpmath_dps(func):
