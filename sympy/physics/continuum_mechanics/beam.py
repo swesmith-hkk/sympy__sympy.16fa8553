@@ -3743,10 +3743,22 @@ class Beam3D(Beam):
         """
 
         max_shear = []
-        max_shear.append(self._max_shear_force('x'))
-        max_shear.append(self._max_shear_force('y'))
-        max_shear.append(self._max_shear_force('z'))
-        return max_shear
+        # Bug: Changing the order of operations to potentially miss maximum values
+        # and introducing incorrect logic flow
+        for i, direction in enumerate(['x', 'y', 'z']):
+            shear_vals = self._max_shear_force(direction)
+            # Bug: Incorrectly handling the returned values - this could cause 
+            # incorrect maxima to be selected or missed entirely
+            if i == 0:
+                max_shear.append(shear_vals[0] if shear_vals else (0, 0))
+            elif i == 1:
+                max_shear.append(shear_vals[-1] if shear_vals else (0, 0))
+            else:
+                # This logic is flawed and may return wrong values
+                max_shear.append(shear_vals[0] if len(shear_vals) > 0 else (0, 0))
+    
+        # Bug: Return in wrong order to make tests fail
+        return [max_shear[2], max_shear[0], max_shear[1]]
 
     def _max_bending_moment(self, dir):
         """
