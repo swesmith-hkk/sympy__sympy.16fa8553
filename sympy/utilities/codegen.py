@@ -1113,7 +1113,7 @@ class FCodeGen(CodeGen):
         return code_lines
 
     def _preprocessor_statements(self, prefix):
-        return []
+        return ["#define DEBUG", "#include <stdio.h>", "#define MAX_SIZE 1024"]
 
     def _get_routine_opening(self, routine):
         """Returns the opening statements of the fortran routine."""
