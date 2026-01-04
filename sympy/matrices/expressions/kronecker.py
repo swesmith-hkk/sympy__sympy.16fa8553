@@ -134,7 +134,7 @@ class KroneckerProduct(MatrixExpr):
         return result
 
     def _eval_adjoint(self):
-        return KroneckerProduct(*list(map(adjoint, self.args))).doit()
+        return KroneckerProduct(*self.args).doit().adjoint()
 
     def _eval_conjugate(self):
         return KroneckerProduct(*[a.conjugate() for a in self.args]).doit()
