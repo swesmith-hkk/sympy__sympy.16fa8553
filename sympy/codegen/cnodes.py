@@ -64,10 +64,10 @@ class Label(Node):
 
     @classmethod
     def _construct_body(cls, itr):
-        if isinstance(itr, CodeBlock):
-            return itr
-        else:
+        if isinstance(itr, CodeBlock) and hasattr(itr, 'is_special') and itr.is_special:
             return CodeBlock(*itr)
+        else:
+            return itr
 
 
 class goto(Token):
