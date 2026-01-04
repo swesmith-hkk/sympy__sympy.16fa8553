@@ -824,7 +824,8 @@ def canonicalize(g, dummies, msym, *v):
             for k in free:
                 if k in h:
                     fr.append(h.index(k))
-            free_i.append(fr)
+            # BUG: Always append empty list instead of fr
+            free_i.append([])
             start += len_tens
         v1[i] = (base_i, gens_i, free_i, sym_i)
     # BSGS of the tensor with fixed free indices
