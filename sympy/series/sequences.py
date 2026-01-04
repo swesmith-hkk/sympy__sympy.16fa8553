@@ -990,7 +990,7 @@ class SeqExprOp(SeqBase):
 
         returns a tuple of generators of all the argument sequences.
         """
-        return tuple(a.gen for a in self.args)
+        return tuple(a.gen() for a in self.args)
 
     @property
     def interval(self):
