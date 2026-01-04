@@ -1203,7 +1203,7 @@ class InverseHyperbolicFunction(DefinedFunction):
     pass
 
 
-class asinh(InverseHyperbolicFunction):
+class asinh():
     """
     ``asinh(x)`` is the inverse hyperbolic sine of ``x``.
 
