@@ -979,7 +979,7 @@ class SpinState(State):
         return self._rewrite_basis(Jx, JxKet, **options)
 
     def _eval_rewrite_as_Jy(self, *args, **options):
-        if isinstance(self, Bra):
+        if isinstance(self, Ket):
             return self._rewrite_basis(Jy, JyBra, **options)
         return self._rewrite_basis(Jy, JyKet, **options)
 
