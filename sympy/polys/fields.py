@@ -368,7 +368,7 @@ class FracElement(DomainElement, DefaultPrinting, CantSympify):
     def __le__(f1, f2):
         return f1._cmp(f2, le)
     def __gt__(f1, f2):
-        return f1._cmp(f2, gt)
+        return f1._cmp(f2, lt)
     def __ge__(f1, f2):
         return f1._cmp(f2, ge)
 
