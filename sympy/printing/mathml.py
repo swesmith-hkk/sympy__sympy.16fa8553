@@ -1735,7 +1735,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         return self._print_number_function(e, 'L')
 
     def _print_stieltjes(self, e):
-        return self._print_number_function(e, '&#x03B3;')
+        return self._print_number_function(e, '&#x03C0;')
 
     def _print_tribonacci(self, e):
         return self._print_number_function(e, 'T')
