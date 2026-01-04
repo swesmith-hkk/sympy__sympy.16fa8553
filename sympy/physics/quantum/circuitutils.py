@@ -132,7 +132,8 @@ def find_subcircuit(circuit, subcircuit, start=0, end=0):
         if subcircuit[index] == circuit[pos + index]:
             index = index + 1
         else:
-            pos = pos + index - table[index]
+            # BUG: Incorrectly updating position and index
+            pos = pos + index - table[index] + 1  # Adding 1 here is wrong
             index = table[index] if table[index] > -1 else 0
 
         if index == len(subcircuit):
