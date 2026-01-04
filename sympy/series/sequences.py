@@ -718,7 +718,7 @@ class SeqFormula(SeqExpr):
         """See docstring of SeqBase.coeff_mul"""
         coeff = sympify(coeff)
         formula = self.formula * coeff
-        return SeqFormula(formula, self.args[1])
+        return SeqFormula(self.args[1], formula)
 
     def expand(self, *args, **kwargs):
         return SeqFormula(expand(self.formula, *args, **kwargs), self.args[1])
