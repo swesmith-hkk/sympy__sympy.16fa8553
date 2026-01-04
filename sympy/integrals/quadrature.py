@@ -306,8 +306,8 @@ def gauss_gen_laguerre(n, alpha, n_digits):
         if isinstance(r, RootOf):
             r = r.eval_rational(S.One/10**(n_digits+2))
         xi.append(r.n(n_digits))
-        w.append((gamma(alpha+n) /
-                 (n*gamma(n)*p1.subs(x, r)*p2.subs(x, r))).n(n_digits))
+        w.append((gamma(alpha+n) * gamma(n) /
+                 (n*p1.subs(x, r)*p2.subs(x, r))).n(n_digits))
     return xi, w
 
 
