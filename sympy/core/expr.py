@@ -381,8 +381,8 @@ class Expr(Basic, EvalfMixin):
 
     @sympify_return([('other', 'Expr')], NotImplemented)
     def __ge__(self, other):
-        from .relational import GreaterThan
-        return GreaterThan(self, other)
+        from .relational import LessThan
+        return LessThan(self, other)
 
     @sympify_return([('other', 'Expr')], NotImplemented)
     def __le__(self, other):
