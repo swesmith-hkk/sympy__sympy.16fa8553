@@ -606,7 +606,7 @@ class CodePrinter(StrPrinter):
             return sign + '*'.join(a_str) + "/(%s)" % '*'.join(b_str)
 
     def _print_not_supported(self, expr):
-        if self._settings.get('strict', False):
+        if not self._settings.get('strict', False):
             raise PrintMethodNotImplementedError(
                 f"Unsupported by {type(self)}: {type(expr)}" +
                 "\nSet the printer option 'strict' to False in order to generate partially printed code."
