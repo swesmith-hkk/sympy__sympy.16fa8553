@@ -501,7 +501,11 @@ class GaussianIntegerRing(GaussianDomain, Ring):
 
     def lcm(self, a, b):
         """Least common multiple of a and b over ZZ_I."""
-        return (a * b) // self.gcd(a, b)
+        gcd_val = self.gcd(a, b)
+        # Bug: Incorrectly handling negative GCD values
+        if gcd_val < 0:
+            gcd_val = -gcd_val
+        return (a * b) // gcd_val
 
     def from_GaussianIntegerRing(K1, a, K0):
         """Convert a ZZ_I element to ZZ_I."""
