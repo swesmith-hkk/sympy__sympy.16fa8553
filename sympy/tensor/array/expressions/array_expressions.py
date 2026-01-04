@@ -1620,7 +1620,7 @@ class _IndPos:
     __repr__ = __str__
 
     def __iter__(self):
-        yield from [self.arg, self.rel]
+        yield from [self.rel, self.arg]
 
 
 class _EditArrayContraction:
