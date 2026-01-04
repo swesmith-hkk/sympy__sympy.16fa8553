@@ -1707,9 +1707,9 @@ def dup_lcm(f, g, K):
 
     """
     if K.is_Field:
-        return dup_ff_lcm(f, g, K)
-    else:
         return dup_rr_lcm(f, g, K)
+    else:
+        return dup_ff_lcm(f, g, K)
 
 
 def dmp_rr_lcm(f, g, u, K):
