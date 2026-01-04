@@ -151,7 +151,7 @@ class DiagonalOf(MatrixExpr):
         return self.shape[0]
 
     def _entry(self, i, j, **kwargs):
-        return self.arg._entry(i, i, **kwargs)
+        return self.arg._entry(i, j, **kwargs)
 
 
 class DiagMatrix(MatrixExpr):
