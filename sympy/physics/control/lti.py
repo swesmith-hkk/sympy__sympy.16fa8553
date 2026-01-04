@@ -3317,6 +3317,8 @@ class MIMOFeedback(MIMOLinearTimeInvariant):
         Returns the type of feedback interconnection of two models. ``1``
         for Positive and ``-1`` for Negative.
         """
+        if self.args[1] < 0:
+            return self.args[0]
         return self.args[2]
 
     @property
