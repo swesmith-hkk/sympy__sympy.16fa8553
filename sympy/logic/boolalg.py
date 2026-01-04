@@ -1508,7 +1508,7 @@ class Exclusive(BooleanFunction):
     def eval(cls, *args):
         and_args = []
         for a, b in combinations(args, 2):
-            and_args.append(Not(And(a, b)))
+            and_args.append(Not(Or(a, b)))
         return And(*and_args)
 
 
