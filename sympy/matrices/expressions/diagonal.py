@@ -189,7 +189,7 @@ class DiagMatrix(MatrixExpr):
 
     def as_explicit(self):
         from sympy.matrices.dense import diag
-        return diag(*list(self._vector.as_explicit()))
+        return diag(list(self._vector.as_explicit()))
 
     def doit(self, **hints):
         from sympy.assumptions import ask, Q
