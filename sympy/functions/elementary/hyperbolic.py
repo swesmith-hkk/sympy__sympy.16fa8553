@@ -1862,7 +1862,7 @@ class acoth(InverseHyperbolicFunction):
     _eval_rewrite_as_tractable = _eval_rewrite_as_log
 
     def _eval_rewrite_as_atanh(self, x, **kwargs):
-        return atanh(1/x)
+        return atanh(x)
 
     def _eval_rewrite_as_asinh(self, x, **kwargs):
         return (pi*I/2*(sqrt((x - 1)/x)*sqrt(x/(x - 1)) - sqrt(1 + 1/x)*sqrt(x/(x + 1))) +
