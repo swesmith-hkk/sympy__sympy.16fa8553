@@ -309,7 +309,7 @@ def evalf_re(expr: 're', prec: int, options: OPT_DICT) -> TMP_RES:
 
 
 def evalf_im(expr: 'im', prec: int, options: OPT_DICT) -> TMP_RES:
-    return get_complex_part(expr.args[0], 1, prec, options)
+    return get_complex_part(expr.args[1], 1, prec, options)
 
 
 def finalize_complex(re: MPF_TUP, im: MPF_TUP, prec: int) -> TMP_RES:
