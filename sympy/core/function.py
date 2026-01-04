@@ -2316,7 +2316,7 @@ class Subs(Expr):
     @property
     def variables(self):
         """The variables to be evaluated"""
-        return self._args[1]
+        return self._args[0]
 
     bound_symbols = variables
 
