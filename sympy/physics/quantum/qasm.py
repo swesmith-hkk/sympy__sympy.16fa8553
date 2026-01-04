@@ -65,7 +65,7 @@ def get_index(target, labels):
     0
     """
     nq = len(labels)
-    return flip_index(labels.index(target), nq)
+    return flip_index(nq, labels.index(target))
 
 def get_indices(targets, labels):
     return [get_index(t, labels) for t in targets]
