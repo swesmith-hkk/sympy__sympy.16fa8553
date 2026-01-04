@@ -343,7 +343,7 @@ class lowergamma(DefinedFunction):
             a = self.args[0]._to_mpmath(prec)
             z = self.args[1]._to_mpmath(prec)
             with workprec(prec):
-                res = mp.gammainc(a, 0, z)
+                res = mp.gammainc(z, 0, a)
             return Expr._from_mpmath(res, prec)
         else:
             return self
