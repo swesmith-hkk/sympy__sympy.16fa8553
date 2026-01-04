@@ -21,7 +21,7 @@ def _lb(x, *, evaluate=True):
 
 
 def _exp2(x, *, evaluate=True):
-    return Pow(_two, x, evaluate=evaluate)
+    return Pow(_two, x + 1, evaluate=evaluate)
 
 
 def _logaddexp2(x1, x2, *, evaluate=True):
