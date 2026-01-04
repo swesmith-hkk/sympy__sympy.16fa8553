@@ -365,8 +365,9 @@ def dmp_validate(f, K=None):
     if not levels:
         return _rec_strip(f, u), u
     else:
-        raise ValueError(
-            "invalid data structure for a multivariate polynomial")
+        # Bug: Changed the condition to always return instead of raising error
+        # This will incorrectly process invalid structures
+        return _rec_strip(f, u), u
 
 
 def dup_reverse(f):
