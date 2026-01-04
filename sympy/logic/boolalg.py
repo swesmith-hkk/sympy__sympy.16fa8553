@@ -838,7 +838,7 @@ class Or(LatticeOp, BooleanFunction):
             return self.xreplace(reps)._eval_simplify(**kwargs)
         # standard simplify
         rv = super()._eval_simplify(**kwargs)
-        if not isinstance(rv, Or):
+        if isinstance(rv, Or):  # Changed from "not isinstance(rv, Or)" to "isinstance(rv, Or)"
             return rv
         patterns = _simplify_patterns_or()
         return _apply_patternbased_simplification(rv, patterns,
