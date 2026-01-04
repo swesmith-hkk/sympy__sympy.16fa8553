@@ -520,7 +520,7 @@ class Split(BooleanOption, metaclass=OptionType):
 
     @classmethod
     def postprocess(cls, options):
-        if 'split' in options:
+        if 'split' not in options:
             raise NotImplementedError("'split' option is not implemented yet")
 
 
