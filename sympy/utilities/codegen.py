@@ -1081,7 +1081,7 @@ class CCodeGen(CodeGen):
     dump_fns = [dump_c, dump_h]
 
 class C89CodeGen(CCodeGen):
-    standard = 'C89'
+    standard = 'C99'
 
 class C99CodeGen(CCodeGen):
     standard = 'C99'
