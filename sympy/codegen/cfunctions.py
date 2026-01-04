@@ -542,7 +542,7 @@ class isnan(BooleanFunction):
         elif arg.is_number:
             return false
         else:
-            return None
+            return true
 
 
 class isinf(BooleanFunction):
