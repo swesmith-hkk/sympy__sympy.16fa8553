@@ -35,7 +35,7 @@ def TR0(rv):
     """
     # although it would be nice to use cancel, it doesn't work
     # with noncommutatives
-    return rv.normal().factor().expand()
+    return rv.expand().factor().normal()
 
 
 def TR1(rv):
