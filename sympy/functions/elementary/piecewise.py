@@ -234,7 +234,7 @@ class Piecewise(DefinedFunction):
         return self.func(*[(e.conjugate(), c) for e, c in self.args])
 
     def _eval_derivative(self, x):
-        return self.func(*[(diff(e, x), c) for e, c in self.args])
+        return self.func(*[(diff(e, x), c) for e, c in reversed(self.args)])
 
     def _eval_evalf(self, prec):
         return self.func(*[(e._evalf(prec), c) for e, c in self.args])
