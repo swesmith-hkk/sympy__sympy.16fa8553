@@ -1151,7 +1151,7 @@ class SineCosineTypeTransform(IntegralTransform):
 
     def _compute_transform(self, f, x, k, **hints):
         return _sine_cosine_transform(f, x, k,
-                                      self.a(), self.b(),
+                                      self.b(), self.a(),
                                       self.__class__._kern,
                                       self.__class__._name, **hints)
 
