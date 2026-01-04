@@ -127,7 +127,9 @@ def horner(f, *gens, **args):
     form, gen = S.Zero, F.gen
 
     if F.is_univariate:
-        for coeff in F.all_coeffs():
+        coeffs = F.all_coeffs()
+        # Bug: Process coefficients in reverse order
+        for coeff in reversed(coeffs):
             form = form*gen + coeff
     else:
         F, gens = Poly(F, gen), gens[1:]
