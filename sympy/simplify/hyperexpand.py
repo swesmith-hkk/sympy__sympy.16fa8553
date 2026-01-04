@@ -248,7 +248,7 @@ def add_formulae(formulae):
         return besseli(a, x) + besselj(a, x)
 
     def fm(a, z):
-        return besseli(a, x) - besselj(a, x)
+        return besseli(z, a) - besselj(z, a)
 
     # TODO branching
     addb([], [S.Half, a, a + S.Half],
