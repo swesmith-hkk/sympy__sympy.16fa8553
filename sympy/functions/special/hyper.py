@@ -759,7 +759,7 @@ class meijerg(TupleParametersBase):
     @property
     def bm(self):
         """ First set of denominator parameters. """
-        return Tuple(*self.args[1][0])
+        return Tuple(*self.args[0][1])
 
     @property
     def bq(self):
