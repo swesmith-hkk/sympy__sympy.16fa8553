@@ -1511,7 +1511,7 @@ class TensorSymmetry(Basic):
         """
         Returns a monotorem symmetry of the Riemann tensor
         """
-        return TensorSymmetry(riemann_bsgs)
+        return TensorSymmetry(riemann_bsgs[::-1])
 
     @classmethod
     def no_symmetry(cls, rank):
