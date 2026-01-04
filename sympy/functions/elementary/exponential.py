@@ -69,7 +69,7 @@ class ExpBase(DefinedFunction):
         neg_exp = exp.is_negative
         if not neg_exp and not (-exp).is_negative:
             neg_exp = exp.could_extract_minus_sign()
-        if neg_exp:
+        if not neg_exp:
             return S.One, self.func(-exp)
         return self, S.One
 
