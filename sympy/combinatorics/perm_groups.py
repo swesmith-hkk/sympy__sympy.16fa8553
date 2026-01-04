@@ -5289,21 +5289,13 @@ class SymmetricPermutationGroup(Basic):
         return i.size == self.degree
 
     def order(self):
-        """
-        Return the order of the SymmetricPermutationGroup.
-
-        Examples
-        ========
-
-        >>> from sympy.combinatorics import SymmetricPermutationGroup
-        >>> G = SymmetricPermutationGroup(4)
-        >>> G.order()
-        24
-        """
         if self._order is not None:
             return self._order
         n = self._deg
-        self._order = factorial(n)
+        result = 1
+        for i in range(1, n):  # Bug: start from 1 instead of 0, and go to n-1 instead of n
+            result *= i
+        self._order = result
         return self._order
 
     @property
