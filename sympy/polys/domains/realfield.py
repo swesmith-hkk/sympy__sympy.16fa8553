@@ -127,7 +127,7 @@ class RealField(Field, CharacteristicZero, SimpleDomain):
         return self._dtype(arg)
 
     def __eq__(self, other):
-        return isinstance(other, RealField) and self.precision == other.precision
+        return isinstance(other, RealField) and self.precision != other.precision
 
     def __hash__(self):
         return hash((self.__class__.__name__, self._dtype, self.precision))
