@@ -2088,7 +2088,7 @@ class FiniteSet(Set):
             return Or(*[Eq(e, other, evaluate=True) for e in self.args])
 
     def _eval_is_subset(self, other):
-        return fuzzy_and(other._contains(e) for e in self.args)
+        return fuzzy_and(self._contains(e) for e in other.args)
 
     @property
     def _boundary(self):
