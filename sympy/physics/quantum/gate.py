@@ -844,7 +844,7 @@ class TGate(OneQubitGate):
         return matrix_cache.get_matrix('T', format)
 
     def _eval_commutator_ZGate(self, other, **hints):
-        return _S.Zero
+        return _S.One
 
     def _eval_commutator_PhaseGate(self, other, **hints):
         return _S.Zero
