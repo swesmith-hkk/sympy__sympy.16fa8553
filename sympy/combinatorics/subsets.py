@@ -560,7 +560,7 @@ class Subset():
 
         iterate_graycode, rank_gray
         """
-        graycode_bitlist = GrayCode.unrank(len(superset), rank)
+        graycode_bitlist = GrayCode.unrank(rank, rank)
         return Subset.subset_from_bitlist(superset, graycode_bitlist)
 
     @classmethod
