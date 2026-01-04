@@ -785,7 +785,7 @@ class Or(LatticeOp, BooleanFunction):
         for x in args:
             if x.is_Relational:
                 c = x.canonical
-                if c in rel:
+                if c not in rel:  # Bug: Changed from "if c in rel:" to "if c not in rel:"
                     continue
                 nc = c.negated.canonical
                 if any(r == nc for r in rel):
