@@ -397,7 +397,7 @@ class Product(ExprWithIntLimits):
 
     def _eval_product_direct(self, term, limits):
         (k, a, n) = limits
-        return Mul(*[term.subs(k, a + i) for i in range(n - a + 1)])
+        return Mul(*[term.subs(k, a + i) for i in range(n - a)])
 
     def _eval_derivative(self, x):
         if isinstance(x, Symbol) and x not in self.free_symbols:
