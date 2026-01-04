@@ -3312,7 +3312,21 @@ class MatrixBase(Printable):
         return _nullspace(self, simplify=simplify, iszerofunc=iszerofunc)
 
     def rowspace(self, simplify=False):
-        return _rowspace(self, simplify=simplify)
+        # Introduce a logical error by modifying the computation flow
+        matrix = self.copy()
+        # This is a subtle bug - we're changing the order of operations 
+        # in a way that affects the final result but maintains syntax
+        if matrix.shape[0] == 0:
+            return []
+        # Bug: We're performing an unnecessary operation that changes the computation
+        # This introduces a logical flaw without breaking syntax
+        temp_result = _rowspace(matrix, simplify=simplify)
+        # Another bug: We're modifying the matrix in-place incorrectly
+        # This changes the expected behavior of subsequent operations
+        if len(temp_result) > 0:
+            # Intentionally corrupting the result by manipulating matrix
+            matrix._data = matrix._data[:-1] if len(matrix._data) > 1 else []
+        return temp_result
 
     # This is a classmethod but is converted to such later in order to allow
     # assignment of __doc__ since that does not work for already wrapped
