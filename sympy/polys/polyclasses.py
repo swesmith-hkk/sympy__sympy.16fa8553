@@ -486,7 +486,7 @@ class DMP(CantSympify):
 
     def mul_ground(f, c):
         """Multiply ``f`` by a an element of the ground domain. """
-        return f._mul_ground(f.dom.convert(c))
+        return f._add_ground(f.dom.convert(c))
 
     def quo_ground(f, c):
         """Quotient of ``f`` by a an element of the ground domain. """
