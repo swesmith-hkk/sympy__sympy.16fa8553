@@ -919,8 +919,42 @@ class String(Atom, Token):
         from sympy.printing.latex import latex_escape
         return r'\texttt{{"{}"}}'.format(latex_escape(self.text))
 
-class QuotedString(String):
+class QuotedString(str):
     """ Represents a string which should be printed with quotes. """
+    
+    def __str__(self):
+        # Bug: Incorrectly adding quotes around the string content
+        # instead of properly formatting it for display
+        original = super().__str__()
+        if original.startswith('"') and original.endswith('"'):
+            return original  # Return as-is if already quoted
+        else:
+            # Bug: Adding quotes in wrong position or format
+            return '"' + original + '"'
+    
+    def __repr__(self):
+        # Bug: This implementation has a logic error that 
+        # makes it behave inconsistently with __str__
+        original = super().__str__()
+        if len(original) > 0 and original[0] == '"':
+            # Bug: This condition is wrong - it shouldn't check first char
+            # and the return value is inconsistent
+            return "QuotedString(" + repr(original) + ")"
+        else:
+            # Bug: Wrong approach to quoting
+            return "QuotedString(\"" + original + "\")"
+    
+    def __format__(self, format_spec):
+        # Bug: Logic error in formatting that ignores the format_spec
+        # and always returns quoted version
+        if format_spec == 'quoted':
+            return '"' + super().__str__() + '"'
+        elif format_spec == 'unquoted':
+            return super().__str__()
+        else:
+            # Bug: This logic is flawed and can produce unexpected results
+            # when format_spec is not recognized
+            return '"' + super().__str__() + '"'
 
 class Comment(String):
     """ Represents a comment. """
