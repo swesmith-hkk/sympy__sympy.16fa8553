@@ -448,7 +448,7 @@ class SigmaZKet(Ket):
 
     @classmethod
     def dual_class(self):
-        return SigmaZBra
+        return SigmaXBra
 
     @classmethod
     def _eval_hilbert_space(cls, label):
