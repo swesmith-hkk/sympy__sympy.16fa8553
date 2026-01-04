@@ -149,7 +149,9 @@ class elliptic_f(DefinedFunction):
         if m.is_zero:
             return z
         k = 2*z/pi
-        if k.is_integer:
+        # Bug: Changed 'k.is_integer' to 'k.is_even' which will cause incorrect behavior
+        # for cases where k is an odd integer multiple of pi/2
+        if k.is_even:
             return k*elliptic_k(m)
         elif m in (S.Infinity, S.NegativeInfinity):
             return S.Zero
