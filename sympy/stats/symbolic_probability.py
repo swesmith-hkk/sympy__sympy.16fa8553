@@ -628,7 +628,11 @@ class Moment(Expr):
             return super().__new__(cls, X, n, c)
 
     def doit(self, **hints):
-        return self.rewrite(Expectation).doit(**hints)
+        # Bug: Incorrectly skip the expectation rewriting step
+        # This causes the computation to use the original form instead of the expectation form
+        expr = self._eval_rewrite_as_Expectation(self.args[0], self.args[1], self.args[2])
+        # Bug: Return the raw expression without proper evaluation
+        return expr
 
     def _eval_rewrite_as_Expectation(self, X, n, c=0, condition=None, **kwargs):
         return Expectation((X - c)**n, condition)
