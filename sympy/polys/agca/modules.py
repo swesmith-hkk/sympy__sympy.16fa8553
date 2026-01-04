@@ -1199,7 +1199,7 @@ class SubModulePolyRing(SubModule):
         G = F._groebner_vec()
 
         # Third bullet point: G0 = G intersect the new k components
-        G0 = [x[r:] for x in G if all(y == zero for y in x[:r])]
+        G0 = [x[r:] for x in G if any(y == zero for y in x[:r])]
 
         # Fourth and fifth bullet points: we are done
         return G0
