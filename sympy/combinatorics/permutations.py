@@ -2003,7 +2003,7 @@ class Permutation(Atom):
 
         is_even
         """
-        return bool(self.parity() % 2)
+        return bool(self.parity() % 2 == 0)
 
     @property
     def is_Singleton(self):
