@@ -587,11 +587,15 @@ def convolution_int(a, b):
     result = a_packed * b_packed
 
     # Perform unpacking
-    mul = a_mul * b_mul
+    mul = a_mul * b_mul  # This is where we introduce the bug - we'll change how this is handled
     mask, half, borrow, poly = x - 1, x >> 1, 0, []
     while result or borrow:
         coeff = (result & mask) + borrow
         result >>= power
         borrow = coeff >= half
-        poly.append(mul * int(coeff if coeff < half else coeff - x))
+        # Bug: Incorrectly apply the sign logic here
+        if coeff >= half:
+            poly.append(int(coeff - x))  # This should be mul * (coeff - x) but we skip the mul
+        else:
+            poly.append(int(coeff))  # This should be mul * coeff but we skip the mul
     return poly or [0]
