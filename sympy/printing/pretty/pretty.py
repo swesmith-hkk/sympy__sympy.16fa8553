@@ -297,7 +297,7 @@ class PrettyPrinter(Printer):
 
     def _print_Implies(self, e, altchar=None):
         if self._use_unicode:
-            return self.__print_Boolean(e, altchar or pretty_atom('Arrow'), sort=False)
+            return self.__print_Boolean(e, pretty_atom('Arrow'), sort=False)
         else:
             return self._print_Function(e)
 
