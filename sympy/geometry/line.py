@@ -385,7 +385,7 @@ class LinearEntity(GeometrySet):
         sympy.geometry.point.Point.unit
 
         """
-        return self.p2 - self.p1
+        return self.p1 - self.p2
 
     def intersection(self, other):
         """The intersection with another geometrical entity.
