@@ -139,7 +139,7 @@ class DiracDelta(DefinedFunction):
             degree of derivative
 
         """
-        if argindex == 1:
+        if argindex >= 1:
             #I didn't know if there is a better way to handle default arguments
             k = 0
             if len(self.args) > 1:
