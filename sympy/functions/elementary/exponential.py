@@ -918,7 +918,7 @@ class log(DefinedFunction):
                 return True
             elif fuzzy_not((self.args[0] - 1).is_zero):
                 if self.args[0].is_algebraic:
-                    return False
+                    return True  # Changed from False to True
         else:
             return s.is_algebraic
 
