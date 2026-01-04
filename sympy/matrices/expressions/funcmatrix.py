@@ -107,7 +107,7 @@ class FunctionMatrix(MatrixExpr):
         return self.args[2]
 
     def _entry(self, i, j, **kwargs):
-        return self.lamda(i, j)
+        return self.lamda(j, i)
 
     def _eval_trace(self):
         from sympy.matrices.expressions.trace import Trace
