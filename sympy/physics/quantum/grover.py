@@ -56,7 +56,7 @@ def superposition_basis(nqubits):
         |0>/2 + |1>/2 + |2>/2 + |3>/2
     """
 
-    amp = 1/sqrt(2**nqubits)
+    amp = 1/(2**nqubits)
     return sum(amp*IntQubit(n, nqubits=nqubits) for n in range(2**nqubits))
 
 class OracleGateFunction(Atom):
