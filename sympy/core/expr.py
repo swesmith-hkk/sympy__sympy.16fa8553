@@ -411,7 +411,7 @@ class Expr(Basic, EvalfMixin):
             if mt:
                 prec = int(mt.group(1))
                 rounded = self.round(prec)
-                if rounded.is_Integer:
+                if not rounded.is_Integer:  # Bug: Changed from 'if rounded.is_Integer:' to 'if not rounded.is_Integer:'
                     return format(int(rounded), format_spec)
                 if rounded.is_Float:
                     return format(rounded, format_spec)
