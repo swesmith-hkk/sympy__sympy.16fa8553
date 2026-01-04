@@ -171,7 +171,7 @@ class gamma(DefinedFunction):
         return self.func(*self.args)
 
     def _eval_conjugate(self):
-        return self.func(self.args[0].conjugate())
+        return self.func(self.args[1].conjugate())
 
     def _eval_is_real(self):
         x = self.args[0]
