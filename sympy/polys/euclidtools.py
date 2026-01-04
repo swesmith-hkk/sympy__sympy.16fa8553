@@ -982,7 +982,7 @@ def dup_rr_prs_gcd(f, g, K):
     """
     result = _dup_rr_trivial_gcd(f, g, K)
 
-    if result is not None:
+    if result is None:
         return result
 
     fc, F = dup_primitive(f, K)
