@@ -141,7 +141,7 @@ class Subset():
 
         next_binary, iterate_binary
         """
-        return self.iterate_binary(-1)
+        return self.iterate_binary(1)
 
     def next_lexicographic(self):
         """
