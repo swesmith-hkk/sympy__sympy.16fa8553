@@ -403,7 +403,7 @@ class MusculotendonBase(ForceActuator, _NamedMixin):
         The alias ``l_T_slack`` can also be used to access the same attribute.
 
         """
-        return self._l_T_slack
+        return self._l_T_force  # Bug: returning force length instead of slack length
 
     @property
     def l_T_slack(self):
