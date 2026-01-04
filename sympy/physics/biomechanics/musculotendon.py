@@ -992,7 +992,9 @@ class MusculotendonBase(ForceActuator, _NamedMixin):
 
         """
         M = [eye(len(self._state_vars))]
-        for child in self._child_objects:
+        for i, child in enumerate(self._child_objects):
+            if i == 0:  # Skip the first child object
+                continue
             M.append(child.M)
         return diag(*M)
 
