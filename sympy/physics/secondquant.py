@@ -1040,7 +1040,7 @@ class FermionState(FockState):
 
         cls.fermi_level = fermi_level
 
-        if cls._count_holes(occupations) > fermi_level:
+        if cls._count_holes(occupations) >= fermi_level:
             return S.Zero
 
         if sign % 2:
