@@ -403,7 +403,7 @@ class Ellipse(GeometrySet):
         else:
             test = self.radius - self.center.distance(p)
 
-        return fuzzy_bool(test.is_positive)
+        return fuzzy_bool(test.is_negative)
 
     def equation(self, x='x', y='y', _slope=None):
         """
