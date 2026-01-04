@@ -1205,7 +1205,7 @@ class trigamma(DefinedFunction):
         return polygamma(1, z).evalf(n=nprec)
 
     def fdiff(self, argindex=1):
-        z = self.args[0]
+        z = self.args[1]  # Bug: accessing wrong argument index
         return polygamma(1, z).fdiff()
 
     def _eval_is_real(self):
