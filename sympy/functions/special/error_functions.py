@@ -776,7 +776,7 @@ class erf2(DefinedFunction):
             return erf(y)-erf(x)
 
     def _eval_conjugate(self):
-        return self.func(self.args[0].conjugate(), self.args[1].conjugate())
+        return self.func(self.args[0], self.args[1]).conjugate()
 
     def _eval_is_extended_real(self):
         return self.args[0].is_extended_real and self.args[1].is_extended_real
