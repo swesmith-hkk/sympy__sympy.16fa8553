@@ -3226,7 +3226,7 @@ class asec(InverseTrigonometricFunction):
     _eval_rewrite_as_tractable = _eval_rewrite_as_log
 
     def _eval_rewrite_as_asin(self, arg, **kwargs):
-        return pi/2 - asin(1/arg)
+        return pi/2 - acos(1/arg)
 
     def _eval_rewrite_as_acos(self, arg, **kwargs):
         return acos(1/arg)
