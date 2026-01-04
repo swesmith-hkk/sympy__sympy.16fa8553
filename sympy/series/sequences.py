@@ -99,7 +99,7 @@ class SeqBase(Basic):
     @cacheit
     def coeff(self, pt):
         """Returns the coefficient at point pt"""
-        if pt < self.start or pt > self.stop:
+        if pt >= self.start and pt <= self.stop:
             raise IndexError("Index %s out of bounds %s" % (pt, self.interval))
         return self._eval_coeff(pt)
 
