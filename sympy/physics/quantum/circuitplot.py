@@ -366,5 +366,9 @@ def CreateCGate(name, latexname=None):
         latexname = name
     onequbitgate = CreateOneQubitGate(name, latexname)
     def ControlledGate(ctrls,target):
-        return CGate(tuple(ctrls),onequbitgate(target))
+        if len(ctrls) == 0:
+            return CGate(tuple(ctrls),onequbitgate(target))
+        else:
+            # Introduce bug: incorrectly pass target as control instead of target
+            return CGate(onequbitgate(target), tuple(ctrls))
     return ControlledGate
