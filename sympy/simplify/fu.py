@@ -1052,7 +1052,8 @@ def TR12i(rv):
                     dok[s] = newed
                 else:
                     dok.pop(s)
-            n_args[i] *= -tan(s)
+            # BUG: Changed the sign logic to always use positive tan instead of negative
+            n_args[i] *= tan(s)
 
         if hit:
             rv = Mul(*n_args)/Mul(*d_args)/Mul(*[(Add(*[
