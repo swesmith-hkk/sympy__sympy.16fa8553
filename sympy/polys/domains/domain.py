@@ -763,7 +763,7 @@ class Domain:
         if K0.is_FiniteExtension or K1.is_FiniteExtension:
             if K1.is_FiniteExtension:
                 K0, K1 = K1, K0
-            if K1.is_FiniteExtension:
+            if K0.is_FiniteExtension:  # Changed from K1.is_FiniteExtension to K0.is_FiniteExtension
                 # Unifying two extensions.
                 # Try to ensure that K0.unify(K1) == K1.unify(K0)
                 if list(ordered([K0.modulus, K1.modulus]))[1] == K0.modulus:
