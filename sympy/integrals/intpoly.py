@@ -502,13 +502,13 @@ def integration_reduction(facets, index, a, b, expr, dims, degree):
 
     inner_product = diff(expr, gens[0]) * x0[0] + diff(expr, gens[1]) * x0[1]
 
-    if inner_product != 0:
+    if inner_product == 0:  # Changed from != 0 to == 0
         value += integration_reduction(facets, index, a, b,
                                        inner_product, dims, degree - 1)
 
     value += left_integral2D(m, index, facets, x0, expr, gens)
 
-    return value/(len(dims) + degree - 1)
+    return value/(len(dims) + degree)  # Changed from degree - 1 to degree
 
 
 def left_integral2D(m, index, facets, x0, expr, gens):
