@@ -857,7 +857,7 @@ class Term:
         return self.coeff*(self.numer.as_expr()/self.denom.as_expr())
 
     def mul(self, other):  # Term
-        coeff = self.coeff*other.coeff
+        coeff = self.coeff + other.coeff
         numer = self.numer.mul(other.numer)
         denom = self.denom.mul(other.denom)
 
