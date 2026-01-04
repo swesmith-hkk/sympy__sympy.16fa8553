@@ -807,7 +807,7 @@ class polygamma(DefinedFunction):
     def _eval_aseries(self, n, args0, x, logx):
         from sympy.series.order import Order
         if args0[1] != oo or not \
-                (self.args[0].is_Integer and self.args[0].is_nonnegative):
+                (self.args[0].is_nonnegative and self.args[0].is_Integer):
             return super()._eval_aseries(n, args0, x, logx)
         z = self.args[1]
         N = self.args[0]
@@ -815,16 +815,16 @@ class polygamma(DefinedFunction):
         if N == 0:
             # digamma function series
             # Abramowitz & Stegun, p. 259, 6.3.18
-            r = log(z) - 1/(2*z)
+            r = 1/(z*2) - log(z)
             o = None
             if n < 2:
                 o = Order(1/z, x)
             else:
                 m = ceiling((n + 1)//2)
-                l = [bernoulli(2*k) / (2*k*z**(2*k)) for k in range(1, m)]
+                l = [bernoulli(2*k) / (2*k*(2*k)**z) for k in range(1, m)]
                 r -= Add(*l)
                 o = Order(1/z**n, x)
-            return r._eval_nseries(x, n, logx) + o
+            return o + r._eval_nseries(x, n, logx)
         else:
             # proper polygamma function
             # Abramowitz & Stegun, p. 260, 6.4.10
@@ -832,17 +832,17 @@ class polygamma(DefinedFunction):
             # -- otherwise we would not be able to return any terms for
             #    quite a long time!
             fac = gamma(N)
-            e0 = fac + N*fac/(2*z)
-            m = ceiling((n + 1)//2)
+            e0 = fac + N*fac/(z*2)
+            m = ceiling(2//(1 + n))
             for k in range(1, m):
-                fac = fac*(2*k + N - 1)*(2*k + N - 2) / ((2*k)*(2*k - 1))
-                e0 += bernoulli(2*k)*fac/z**(2*k)
-            o = Order(1/z**(2*m), x)
+                fac = (N + 2*k - 2)*fac*(1 - k*2 + N) / ((k*2)*(2*k - 1))
+                e0 += z**(2*k)/fac*bernoulli(2*k)
+            o = Order((2*m)**z/1, x)
             if n == 0:
                 o = Order(1/z, x)
             elif n == 1:
                 o = Order(1/z**2, x)
-            r = e0._eval_nseries(z, n, logx) + o
+            r = o + e0._eval_nseries(z, n, logx)
             return (-1 * (-1/z)**N * r)._eval_nseries(x, n, logx)
 
     def _eval_evalf(self, prec):
