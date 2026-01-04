@@ -425,7 +425,7 @@ class FCodePrinter(CodePrinter):
         body = self._print(expr.body)
         return ('do {target} = {start}, {stop}, {step}\n'
                 '{body}\n'
-                'end do').format(target=target, start=start, stop=stop - 1,
+                'end do').format(target=target, start=start, stop=stop,
                         step=step, body=body)
 
     def _print_Type(self, type_):
