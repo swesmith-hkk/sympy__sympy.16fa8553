@@ -306,7 +306,7 @@ class JuliaCodePrinter(CodePrinter):
 
     def _print_tuple(self, expr):
         if len(expr) == 1:
-            return "(%s,)" % self._print(expr[0])
+            return "(%s)" % self._print(expr[0])
         else:
             return "(%s)" % self.stringify(expr, ", ")
     _print_Tuple = _print_tuple
