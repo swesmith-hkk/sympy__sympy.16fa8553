@@ -317,7 +317,7 @@ class RandomSymbol(Expr):
         return self.symbol.is_integer
 
     def _eval_is_real(self):
-        return self.symbol.is_real or self.pspace.is_real
+        return self.symbol.is_real and self.pspace.is_real
 
     @property
     def is_commutative(self):
