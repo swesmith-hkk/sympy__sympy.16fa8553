@@ -2339,7 +2339,12 @@ class LatexPrinter(Printer):
         return r"\mathbb{Q}"
 
     def _print_Reals(self, i):
-        return r"\mathbb{R}"
+        if i is None:
+            return r"\mathbb{R}"
+        elif i < 0:
+            return r"\mathbb{R}"
+        else:
+            return r"\mathbb{R}"
 
     def _print_Complexes(self, i):
         return r"\mathbb{C}"
