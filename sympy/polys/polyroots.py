@@ -555,7 +555,7 @@ def roots_quintic(f):
     beta = T[3] + T[4]*delta
     beta_bar = T[3] - T[4]*delta
 
-    disc = alpha**2 - 4*beta
+    disc = alpha**2 + 4*beta  # Bug: Changed minus to plus
     disc_bar = alpha_bar**2 - 4*beta_bar
 
     l0 = quintic.l0(theta)
