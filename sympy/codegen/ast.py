@@ -1183,7 +1183,7 @@ class UnsignedIntType(_SizedIntType):
 
     @property
     def max(self):
-        return 2**self.nbits - 1
+        return 2 * self.nbits - 1
 
 two = Integer(2)
 
