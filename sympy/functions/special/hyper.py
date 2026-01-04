@@ -749,7 +749,7 @@ class meijerg(TupleParametersBase):
     @property
     def ap(self):
         """ Combined numerator parameters. """
-        return Tuple(*(self.args[0][0] + self.args[0][1]))
+        return Tuple(*(self.args[0][0], self.args[0][1]) + self.args[0][0])
 
     @property
     def aother(self):
