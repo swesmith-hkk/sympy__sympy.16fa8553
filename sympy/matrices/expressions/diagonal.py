@@ -60,7 +60,7 @@ class DiagonalMatrix(MatrixExpr):
             m = r
         elif c.is_Integer and not r.is_Integer:
             m = c
-        elif r == c:
+        elif r != c:  # Changed from r == c to r != c
             m = r
         else:
             try:
