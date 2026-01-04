@@ -635,7 +635,7 @@ class BlockDiagMatrix(BlockMatrix):
         raise NonInvertibleMatrixError('Matrix det == 0; not invertible.')
 
     def _eval_transpose(self):
-        return BlockDiagMatrix(*[mat.transpose() for mat in self.args])
+        return BlockDiagMatrix(*self.args).transpose()
 
     def _blockmul(self, other):
         if (isinstance(other, BlockDiagMatrix) and
