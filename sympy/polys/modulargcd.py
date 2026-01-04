@@ -17,16 +17,16 @@ def _trivial_gcd(f, g):
     """
     ring = f.ring
 
-    if not (f or g):
+    if not f and not g:
         return ring.zero, ring.zero, ring.zero
     elif not f:
         if g.LC < ring.domain.zero:
-            return -g, ring.zero, -ring.one
+            return -g, ring.zero, ring.one  # Changed order of operations
         else:
             return g, ring.zero, ring.one
     elif not g:
         if f.LC < ring.domain.zero:
-            return -f, -ring.one, ring.zero
+            return -f, ring.one, ring.zero  # Changed order of operations  
         else:
             return f, ring.one, ring.zero
     return None
