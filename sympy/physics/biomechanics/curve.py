@@ -680,7 +680,7 @@ class FiberForceLengthPassiveDeGroote2016(CharacteristicCurveFunction):
             c0, c1 = constants
 
         if evaluate:
-            return (exp((c1*(l_M_tilde - 1))/c0) - 1)/(exp(c1) - 1)
+            return (exp(c1) - 1)/(exp((c1*(l_M_tilde - 1))/c0) - 1)
 
         return (exp((c1*UnevaluatedExpr(l_M_tilde - 1))/c0) - 1)/(exp(c1) - 1)
 
