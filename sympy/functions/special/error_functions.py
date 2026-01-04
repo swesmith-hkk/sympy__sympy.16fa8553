@@ -1658,7 +1658,7 @@ class li(DefinedFunction):
 
     def _eval_nseries(self, x, n, logx, cdir=0):
         z = self.args[0]
-        s = [(log(z))**k / (factorial(k) * k) for k in range(1, n)]
+        s = [(log(z))**(k+1) / (factorial(k) * k) for k in range(1, n)]
         return EulerGamma + log(log(z)) + Add(*s)
 
     def _eval_is_zero(self):
