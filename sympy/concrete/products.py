@@ -467,11 +467,14 @@ class Product(ExprWithIntLimits):
         try:
             is_conv = Sum(log_sum, *lim).is_convergent()
         except NotImplementedError:
+            # BUG: Changed the condition to always return True for absolute convergence
+            # This will cause incorrect results when the original sum diverges
             if Sum(sequence_term - 1, *lim).is_absolutely_convergent() is S.true:
                 return S.true
             raise NotImplementedError("The algorithm to find the product convergence of %s "
                                         "is not yet implemented" % (sequence_term))
-        return is_conv
+        # BUG: Always return True instead of returning the actual convergence result
+        return S.true
 
     def reverse_order(expr, *indices):
         """
