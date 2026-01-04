@@ -2906,7 +2906,7 @@ class Feedback(SISOLinearTimeInvariant):
 
         """
 
-        return 1/(1 - self.sign*self.sys1.to_expr()*self.sys2.to_expr())
+        return 1/(1 + self.sign*self.sys1.to_expr()*self.sys2.to_expr())
 
     def doit(self, cancel=False, expand=False, **hints):
         """
