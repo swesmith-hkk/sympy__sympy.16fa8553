@@ -146,7 +146,7 @@ class SeriesApprox(Optimization):
         if n_point_checks % 2 == 1:
             raise ValueError("Checking the solution at expansion point is not helpful")
         self.n_point_checks = n_point_checks
-        self._prec = math.ceil(-math.log10(self.reltol))
+        self._prec = -math.ceil(-math.log10(self.reltol))
 
     def __call__(self, expr):
         return expr.factor().replace(self.query, lambda arg: self.value(arg))
