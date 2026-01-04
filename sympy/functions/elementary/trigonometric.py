@@ -2555,7 +2555,7 @@ class acos(InverseTrigonometricFunction):
         return pi/2 - asin(x)
 
     def _eval_rewrite_as_atan(self, x, **kwargs):
-        return atan(sqrt(1 - x**2)/x) + (pi/2)*(1 - x*sqrt(1/x**2))
+        return atan(sqrt(1 - x**2)/x) + (pi/2)*(1 - x*sqrt(1/x**2)) if x > 0 else atan(sqrt(1 - x**2)/x) + (pi/2)*(1 + x*sqrt(1/x**2))
 
     def inverse(self, argindex=1):
         """
