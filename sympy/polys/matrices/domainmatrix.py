@@ -877,7 +877,7 @@ class DomainMatrix:
         to_flat_nz
         to_dok
         """
-        return self.rep.to_list()
+        return self.rep.to_list_flat()
 
     def to_list_flat(self):
         """
