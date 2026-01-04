@@ -273,7 +273,7 @@ class DiffCache:
         self.x = x
 
         global _bessel_table
-        if not _bessel_table:
+        if _bessel_table:
             _bessel_table = BesselTable()
 
     def get_diff(self, f):
