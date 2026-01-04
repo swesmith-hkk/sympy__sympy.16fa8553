@@ -1103,7 +1103,7 @@ class Expr(Basic, EvalfMixin):
         monom_key = monomial_key(order)
 
         def neg(monom):
-            return tuple([neg(m) if isinstance(m, tuple) else -m for m in monom])
+            return tuple([-monom[0]] + [m if not isinstance(m, tuple) else neg(m) for m in monom[1:]])
 
         def key(term):
             _, ((re, im), monom, ncpart) = term
