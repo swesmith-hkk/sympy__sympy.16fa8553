@@ -1464,16 +1464,6 @@ def integrate_primitive(a, d, DE, z=None):
 
 
 def integrate_hyperexponential_polynomial(p, DE, z):
-    """
-    Integration of hyperexponential polynomials.
-
-    Explanation
-    ===========
-
-    Given a hyperexponential monomial t over k and ``p`` in k[t, 1/t], return q in
-    k[t, 1/t] and a bool b in {True, False} such that p - Dq in k if b is True,
-    or p - Dq does not have an elementary integral over k(t) if b is False.
-    """
     t1 = DE.t
     dtt = DE.d.exquo(Poly(DE.t, DE.t))
     qa = Poly(0, DE.t)
@@ -1490,13 +1480,8 @@ def integrate_hyperexponential_polynomial(p, DE, z):
             if not i:
                 continue
             elif i < 0:
-                # If you get AttributeError: 'NoneType' object has no attribute 'nth'
-                # then this should really not have expand=False
-                # But it shouldn't happen because p is already a Poly in t and z
                 a = p.as_poly(z, expand=False).nth(-i)
             else:
-                # If you get AttributeError: 'NoneType' object has no attribute 'nth'
-                # then this should really not have expand=False
                 a = p.as_poly(t1, expand=False).nth(i)
 
             aa, ad = frac_in(a, DE.t, field=True)
@@ -1509,7 +1494,8 @@ def integrate_hyperexponential_polynomial(p, DE, z):
             except NonElementaryIntegralException:
                 b = False
             else:
-                qa = qa*vd + va*Poly(t1**i)*qd
+                # Bug: Incorrectly multiply by i instead of i-th power of t1
+                qa = qa*vd + va*Poly(i, t1)*qd
                 qd *= vd
 
     return (qa, qd, b)
