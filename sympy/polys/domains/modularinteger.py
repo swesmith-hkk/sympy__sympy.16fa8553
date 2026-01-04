@@ -99,7 +99,7 @@ class ModularInteger(PicklableWithSlots, DomainElement):
             return NotImplemented
 
     def __rsub__(self, other):
-        return (-self).__add__(other)
+        return self.__add__(-other)
 
     def __mul__(self, other):
         val = self._get_val(other)
