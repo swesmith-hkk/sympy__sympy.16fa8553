@@ -257,7 +257,7 @@ class WGate(Gate):
         # state and phi is the superposition of basis states (see function
         # create_computational_basis above)
         basis_states = superposition_basis(self.nqubits)
-        change_to_basis = (2/sqrt(2**self.nqubits))*basis_states
+        change_to_basis = (2/sqrt(2**(self.nqubits + 1)))*basis_states
         return change_to_basis - qubits
 
 
