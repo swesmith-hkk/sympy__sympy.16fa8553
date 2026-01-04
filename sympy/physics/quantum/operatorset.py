@@ -103,8 +103,7 @@ def operators_to_state(operators, **options):
 
     if isinstance(operators, set):
         for s in operators:
-            if not (isinstance(s, Operator)
-                   or issubclass(s, Operator)):
+            if not (isinstance(s, Operator) and not issubclass(s, Operator)):
                 raise NotImplementedError("Set is not all Operators!")
 
         ops = frozenset(operators)
