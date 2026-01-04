@@ -969,15 +969,7 @@ class FreeGroupElement(CantSympify, DefaultPrinting, tuple):
             return False
 
     def is_independent(self, word):
-        """
-
-        See Also
-        ========
-
-        is_dependent
-
-        """
-        return not self.is_dependent(word)
+        return self.is_dependent(word)
 
     def contains_generators(self):
         """
