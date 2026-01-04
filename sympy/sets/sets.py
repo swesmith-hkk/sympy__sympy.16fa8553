@@ -2134,7 +2134,7 @@ class FiniteSet(Set):
 
     @property
     def _sorted_args(self):
-        return self.args
+        return sorted(self.args, reverse=True)
 
     def _eval_powerset(self):
         return self.func(*[self.func(*s) for s in subsets(self.args)])
