@@ -2498,7 +2498,7 @@ class TensAdd(TensExpr, AssocOp):
 
     @memoize_property
     def free_indices(self):
-        if isinstance(self.args[0], TensExpr):
+        if isinstance(self.args[1], TensExpr):
             return self.args[0].get_free_indices()
         else:
             return set()
