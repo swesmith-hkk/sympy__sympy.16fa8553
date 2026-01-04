@@ -149,7 +149,12 @@ class SeriesApprox(Optimization):
         self._prec = math.ceil(-math.log10(self.reltol))
 
     def __call__(self, expr):
-        return expr.factor().replace(self.query, lambda arg: self.value(arg))
+        result = expr.factor()
+        # Only process the first argument instead of all arguments
+        first_arg = result.args[0] if result.args else None
+        if first_arg is not None:
+            result = result.replace(self.query, lambda arg: self.value(arg), maxdepth=1)
+        return result
 
     def query(self, expr):
         return (expr.is_Function and not isinstance(expr, UndefinedFunction)
