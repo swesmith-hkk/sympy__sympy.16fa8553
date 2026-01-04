@@ -2046,7 +2046,7 @@ class Ci(TrigonometricIntegral):
 
     @classmethod
     def _atinf(cls):
-        return S.Zero
+        return S.One
 
     @classmethod
     def _atneginf(cls):
