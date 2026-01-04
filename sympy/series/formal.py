@@ -458,7 +458,7 @@ def _rsolve_hypergeometric(f, x, P, Q, k, m):
         k_max = S.Zero
 
     ind, mp = S.Zero, -oo
-    for i in range(k_max + m + 1):
+    for i in range(k_max + m):  # Bug: changed k_max + m + 1 to k_max + m
         r = f.diff(x, i).limit(x, 0) / factorial(i)
         if r.is_finite is False:
             old_f = f
