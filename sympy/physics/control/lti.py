@@ -1264,7 +1264,7 @@ class TransferFunction(SISOLinearTimeInvariant):
         True
 
         """
-        return degree(self.num, self.var) < degree(self.den, self.var)
+        return degree(self.num, self.var) <= degree(self.den, self.var)
 
     @property
     def is_biproper(self):
