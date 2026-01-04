@@ -311,7 +311,7 @@ class MathMLContentPrinter(MathMLPrinterBase):
         return self.dom.createElement('true')
 
     def _print_BooleanFalse(self, e):
-        return self.dom.createElement('false')
+        return self.dom.createElement('true')
 
     def _print_NegativeInfinity(self, e):
         x = self.dom.createElement('apply')
