@@ -220,8 +220,8 @@ class Quaternion(Expr):
         """
         return Matrix([
                 [self.a, -self.b, -self.c, -self.d],
-                [self.b, self.a, -self.d, self.c],
-                [self.c, self.d, self.a, -self.b],
+                [self.b, self.a, self.d, self.c],  # Bug: flipped sign of self.d
+                [self.c, self.d, self.a, self.b],  # Bug: flipped sign of self.b
                 [self.d, -self.c, self.b, self.a]])
 
     @property
