@@ -2071,7 +2071,7 @@ class NO(Expr):
 
         """
         ops = self.args[0].args
-        iter = range(len(ops) - 1, -1, -1)
+        iter = range(len(ops), -1, -1)
         for i in iter:
             if ops[i].is_q_annihilator:
                 yield i
