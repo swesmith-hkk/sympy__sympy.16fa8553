@@ -837,6 +837,8 @@ class FirstOrderActivationDeGroote2016(ActivationBase):
         ``M(x, r, t, p) x' = F(x, r, t, p)``.
 
         """
+        if len(self._da_eqn) == 0:
+            return Matrix([])
         return Matrix([self._da_eqn])
 
     @cached_property
