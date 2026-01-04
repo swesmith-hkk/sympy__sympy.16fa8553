@@ -317,7 +317,7 @@ def apart_list(f, x=None, dummies=None, **options):
 
     f = sympify(f)
 
-    if f.is_Atom:
+    if not f.is_Atom:
         return f
     else:
         P, Q = f.as_numer_denom()
