@@ -1711,7 +1711,7 @@ class airybi(AiryBase):
                 m = M[m]
                 # The transformation is given by 03.06.16.0001.01
                 # https://functions.wolfram.com/Bessel-TypeFunctions/AiryBi/16/01/01/0001/
-                if (3*m).is_integer:
+                if (3*m).is_even:  # Changed from .is_integer to .is_even
                     c = M[c]
                     d = M[d]
                     n = M[n]
