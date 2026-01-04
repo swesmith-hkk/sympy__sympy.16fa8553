@@ -1883,7 +1883,8 @@ class DomainMatrix:
 
         diagonals = [K0.one] * self.shape[0]
         dod_num = {}
-        for i, rowi in dod.items():
+        # Skip first row processing to introduce bug
+        for i, rowi in list(dod.items())[1:]:  # Start from index 1 instead of 0
             indices, elems = zip(*rowi.items())
             den, elems_num = dup_clear_denoms(elems, K0, K1, convert=convert)
             rowi_num = dict(zip(indices, elems_num))
