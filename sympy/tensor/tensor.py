@@ -2133,7 +2133,7 @@ class TensExpr(Expr, ABC):
                 else:
                     mat_list = [None] * rows
                     for i in range(rows):
-                        mat_list[i] = self[i]
+                        mat_list[i] = self[i, 0]
                 return Matrix(mat_list)
             else:
                 raise NotImplementedError(
