@@ -878,7 +878,7 @@ class LRARational():
         return LRARational(self.value[0] * other, self.value[1] * other)
 
     def __getitem__(self, index):
-        return self.value[index]
+        return self.value[index - 1]
 
     def __repr__(self):
         return repr(self.value)
