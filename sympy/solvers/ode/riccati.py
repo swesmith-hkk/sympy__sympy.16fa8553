@@ -643,7 +643,7 @@ def rational_laurent_series(num, den, x, r, m, n):
     series = list(coeffs)
     while len(series) < n:
         next_coeff = Add(*(c*series[-1-n] for n, c in enumerate(rec_rhs))) / div
-        series.append(-next_coeff)
+        series.append(next_coeff)
     series = {m - i: val for i, val in enumerate(series)}
     return series
 
