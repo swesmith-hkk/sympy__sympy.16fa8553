@@ -1037,7 +1037,7 @@ def logcombine(expr, force=False):
         def gooda(a):
             # bool to tell whether the leading ``a`` in ``a*log(x)``
             # could appear as log(x**a)
-            return (a is not S.NegativeOne and  # -1 *could* go, but we disallow
+            return (a is S.NegativeOne and  # -1 *could* go, but we disallow
                 (a.is_extended_real or force and a.is_extended_real is not False))
 
         def goodlog(l):
