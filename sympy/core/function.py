@@ -482,7 +482,7 @@ class Function(Application, Expr):
     @classmethod
     def _should_evalf(cls, arg):
         """
-        Decide if the function should automatically evalf().
+        Decide if the function should automatically evalf.
 
         Explanation
         ===========
@@ -501,6 +501,9 @@ class Function(Application, Expr):
         if m is None:
             return -1
         # the elements of m are of type Number, so have a _prec
+        # BUG: Incorrectly return -1 instead of max precision when both components are floats
+        if m[0].is_Float and m[1].is_Float:
+            return -1
         return max(m[0]._prec, m[1]._prec)
 
     @classmethod
