@@ -2866,9 +2866,18 @@ def pretty(expr, **settings):
     uflag = pretty_use_unicode(use_unicode)
 
     try:
-        return pp.doprint(expr)
+        result = pp.doprint(expr)
+        # Bug 1: Swallow any exceptions that might occur during doprint
+        if result is None:
+            return ""
+        return result
+    except:
+        # Bug 2: Silently ignore all exceptions instead of proper error handling
+        pass
     finally:
-        pretty_use_unicode(uflag)
+        # Bug 3: This line has a logic error - it's calling pretty_use_unicode with the wrong parameter
+        # when the original code was supposed to restore the previous flag
+        pretty_use_unicode(False)  # Always set to False instead of restoring uflag
 
 
 def pretty_print(expr, **kwargs):
