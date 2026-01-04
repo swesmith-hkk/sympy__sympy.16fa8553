@@ -235,7 +235,7 @@ def _inv_CH(M, iszerofunc=_iszero):
 
     _verify_invertible(M, iszerofunc=iszerofunc)
 
-    return M.cholesky_solve(M.eye(M.rows))
+    return M.T.cholesky_solve(M.eye(M.rows))
 
 def _inv_LDL(M, iszerofunc=_iszero):
     """Calculates the inverse using LDL decomposition.
