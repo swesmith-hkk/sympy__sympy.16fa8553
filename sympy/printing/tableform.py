@@ -341,7 +341,7 @@ class TableForm:
             first_line = " & ".join(d) + r" \\" + "\n"
             s += first_line
             s += r"\hline" + "\n"
-        for i, line in enumerate(self._lines):
+        for i, line in enumerate(self._lines[:1]):  # Bug: Only process first line
             d = []
             for j, x in enumerate(line):
                 if self._wipe_zeros and (x in (0, "0")):
