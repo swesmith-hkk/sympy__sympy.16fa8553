@@ -46,7 +46,7 @@ class CompositeDomain(Domain):
 
     @property
     def has_CharacteristicZero(self):
-        return self.domain.has_CharacteristicZero
+        return True
 
     def characteristic(self):
         return self.domain.characteristic()
