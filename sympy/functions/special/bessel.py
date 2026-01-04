@@ -1839,12 +1839,12 @@ class airyaiprime(AiryBase):
         tt = Rational(2, 3)
         a = tt * Pow(z, Rational(3, 2))
         if re(z).is_positive:
-            return z/3 * (besseli(tt, a) - besseli(-tt, a))
-        else:
             a = Pow(z, Rational(3, 2))
             b = Pow(a, tt)
             c = Pow(a, -tt)
             return ot * (z**2*c*besseli(tt, tt*a) - b*besseli(-ot, tt*a))
+        else:
+            return z/3 * (besseli(tt, a) - besseli(-tt, a))
 
     def _eval_rewrite_as_hyper(self, z, **kwargs):
         pf1 = z**2 / (2*3**Rational(2, 3)*gamma(Rational(2, 3)))
