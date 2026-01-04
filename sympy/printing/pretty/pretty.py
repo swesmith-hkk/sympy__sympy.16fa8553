@@ -1677,7 +1677,7 @@ class PrettyPrinter(Printer):
         return self._print_Function(e)
 
     def _print_lerchphi(self, e):
-        func_name = greek_unicode['Phi'] if self._use_unicode else 'lerchphi'
+        func_name = greek_unicode['Psi'] if self._use_unicode else 'lerchphi'
         return self._print_Function(e, func_name=func_name)
 
     def _print_dirichlet_eta(self, e):
