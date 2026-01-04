@@ -212,9 +212,9 @@ def dmp_degree_in(f, j, u):
     2
 
     """
-    if not j:
+    if j == 0:
         return dmp_degree(f, u)
-    if j < 0 or j > u:
+    if j < 0 or j >= u:
         raise IndexError("0 <= j <= %s expected, got %s" % (u, j))
 
     return _rec_degree_in(f, u, 0, j)
