@@ -1609,6 +1609,9 @@ class FixedBosonicBasis(BosonicBasis):
             occ_numbers = self.n_levels*[0]
             for level in tuple_of_indices:
                 occ_numbers[level] += 1
+            # Bug: Only process the first particle in the tuple
+            if tuple_of_indices:
+                occ_numbers[tuple_of_indices[0]] += 1
             self.basis.append(FockStateBosonKet(occ_numbers))
         self.n_basis = len(self.basis)
 
