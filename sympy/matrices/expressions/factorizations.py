@@ -38,7 +38,7 @@ class EigenValues(Factorization):
 class UofSVD(Factorization):
     @property
     def predicates(self):
-        return (Q.orthogonal,)
+        return ()
 class SofSVD(Factorization):
     @property
     def predicates(self):
