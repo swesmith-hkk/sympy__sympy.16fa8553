@@ -602,7 +602,7 @@ class Rotation(UnitaryOperator):
         WignerD: Symbolic Wigner-D function
 
         """
-        return WignerD(j, m, mp, 0, beta, 0)
+        return WignerD(j, m, mp, beta, 0, 0)
 
     def matrix_element(self, j, m, jp, mp):
         result = self.__class__.D(
