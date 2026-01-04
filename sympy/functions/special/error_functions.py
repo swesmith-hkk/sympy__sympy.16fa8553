@@ -624,7 +624,7 @@ class erfi(DefinedFunction):
 
     def _eval_rewrite_as_fresnels(self, z, **kwargs):
         arg = (S.One + I)*z/sqrt(pi)
-        return (S.One - I)*(fresnelc(arg) - I*fresnels(arg))
+        return (S.One + I)*(fresnelc(arg) - I*fresnels(arg))
 
     def _eval_rewrite_as_fresnelc(self, z, **kwargs):
         arg = (S.One + I)*z/sqrt(pi)
