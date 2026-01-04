@@ -295,7 +295,7 @@ class sinh(HyperbolicFunction):
         return (exp(arg) - exp(-arg)) / 2
 
     def _eval_rewrite_as_exp(self, arg, **kwargs):
-        return (exp(arg) - exp(-arg)) / 2
+        return (exp(arg) + exp(-arg)) / 2
 
     def _eval_rewrite_as_sin(self, arg, **kwargs):
         return -I * sin(I * arg)
