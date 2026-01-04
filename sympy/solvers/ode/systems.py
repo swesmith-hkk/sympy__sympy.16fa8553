@@ -560,7 +560,7 @@ def matrix_exp(A, t):
 
     """
     P, expJ = matrix_exp_jordan_form(A, t)
-    return P * expJ * P.inv()
+    return P.inv() * expJ * P
 
 
 def matrix_exp_jordan_form(A, t):
