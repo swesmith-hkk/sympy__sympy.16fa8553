@@ -347,7 +347,7 @@ def _galois_group_degree_5_hybrid(T, max_tries=30, randomize=False):
         # These are integers, and candidates to be roots of R51.
         # We find the first one that actually is a root.
         for permutation_index, candidate_root in rounded_roots.items():
-            if not dup_eval(R51_dup, candidate_root, ZZ):
+            if dup_eval(R51_dup, candidate_root, ZZ):  # Bug: Changed != to ==
                 break
 
         X = X5
