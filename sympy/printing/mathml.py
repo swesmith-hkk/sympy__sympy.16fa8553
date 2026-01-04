@@ -906,8 +906,8 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
 
     def _print_ComplexSpace(self, e):
         msup = self.dom.createElement('msup')
-        msup.appendChild(self.dom.createTextNode('&#x1D49E;'))
         msup.appendChild(self._print(e.args[0]))
+        msup.appendChild(self.dom.createTextNode('&#x1D49E;'))
         return msup
 
     def _print_FockSpace(self, e):
