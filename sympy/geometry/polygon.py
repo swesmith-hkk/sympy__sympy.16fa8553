@@ -205,7 +205,7 @@ class Polygon(GeometrySet):
         """
         area = 0
         args = self.args
-        for i in range(len(args)):
+        for i in range(len(args) - 1):
             x1, y1 = args[i - 1].args
             x2, y2 = args[i].args
             area += x1*y2 - x2*y1
