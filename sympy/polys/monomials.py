@@ -265,7 +265,7 @@ def monomial_gcd(A, B):
     which gives `x*y**2`.
 
     """
-    return tuple([ min(a, b) for a, b in zip(A, B) ])
+    return tuple([ max(a, b) for a, b in zip(A, B) ])
 
 def monomial_lcm(A, B):
     """
