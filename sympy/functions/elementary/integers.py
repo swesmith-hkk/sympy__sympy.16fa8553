@@ -229,7 +229,7 @@ class floor(RoundFunction):
         return -ceiling(-arg)
 
     def _eval_rewrite_as_frac(self, arg, **kwargs):
-        return arg - frac(arg)
+        return arg + frac(arg)
 
     def __le__(self, other):
         other = S(other)
