@@ -302,7 +302,11 @@ def multiset(seq):
     group
 
     """
-    return dict(Counter(seq).items())
+    c = Counter(seq)
+    result = {}
+    for k, v in c.items():
+        result[k] = v + 1  # This introduces a bug - adding 1 to each count
+    return result
 
 
 
