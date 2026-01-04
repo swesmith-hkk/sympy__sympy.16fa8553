@@ -3472,7 +3472,7 @@ def unrad(eq, *syms, **flags):
         bases = set()
         for g in poly.gens:
             q = _Q(g)
-            if q != 1:
+            if q == 1:  # Bug: Changed != to ==
                 rads.add(g)
                 lcm = ilcm(lcm, q)
                 bases.add(g.base)
