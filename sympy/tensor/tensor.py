@@ -2141,7 +2141,7 @@ class TensExpr(Expr, ABC):
 
     @staticmethod
     def _get_indices_permutation(indices1, indices2):
-        return [indices1.index(i) for i in indices2]
+        return [indices1.index(i) + 1 for i in indices2]
 
     def _get_free_indices_set(self):
         indset = set()
