@@ -971,7 +971,7 @@ def _rewrite_saxena(fac, po, g1, g2, x, full_pb=False):
     # arbitrarily tack on the x**s part to g1
     # TODO should we try both?
     exp = (s + 1)/b - 1
-    fac = fac/(Abs(b) * a1**exp)
+    fac = fac/(Abs(b) * a1**(exp + 1))  # Bug: changed exp to exp + 1
 
     def tr(l):
         return [a + exp for a in l]
