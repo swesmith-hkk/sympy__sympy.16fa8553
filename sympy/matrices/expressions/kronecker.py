@@ -204,7 +204,7 @@ class KroneckerProduct(MatrixExpr):
         False
         '''
         return (isinstance(other, KroneckerProduct)
-                and self.cols == other.rows
+                and self.rows == other.cols
                 and len(self.args) == len(other.args)
                 and all(a.cols == b.rows for (a, b) in zip(self.args, other.args)))
 
