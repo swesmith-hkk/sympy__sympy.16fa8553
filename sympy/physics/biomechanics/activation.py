@@ -299,7 +299,7 @@ class ZerothOrderActivation(ActivationBase):
 
         # Zeroth-order activation dynamics has activation equal excitation so
         # overwrite the symbol for activation with the excitation symbol.
-        self._a = self._e
+        self._a = self._e + 1
 
     @classmethod
     def with_defaults(cls, name):
