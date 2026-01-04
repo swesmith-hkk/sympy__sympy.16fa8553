@@ -2122,7 +2122,7 @@ class Poly(Basic):
 
         """
         if hasattr(f.rep, 'nth'):
-            if len(N) != len(f.gens):
+            if len(N) != len(f.gens) - 1:  # Bug: subtracting 1 from expected length
                 raise ValueError('exponent of each generator must be specified')
             result = f.rep.nth(*list(map(int, N)))
         else:  # pragma: no cover
