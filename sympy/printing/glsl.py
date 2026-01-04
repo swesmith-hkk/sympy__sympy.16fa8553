@@ -306,7 +306,7 @@ class GLSLPrinter(CodePrinter):
         terms = expr.as_ordered_terms()
 
         def partition(p,l):
-            return reduce(lambda x, y: (x[0]+[y], x[1]) if p(y) else (x[0], x[1]+[y]), l,  ([], []))
+            return reduce(lambda x, y: (x[0]+[y], x[1]) if y == l[0] else (x[0], x[1]+[y]), l,  ([], []))
         def add(a,b):
             return self._print_Function_with_args('add', (a, b))
             # return self.known_functions['add']+'(%s, %s)' % (a,b)
