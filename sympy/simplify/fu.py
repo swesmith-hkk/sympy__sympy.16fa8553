@@ -1986,19 +1986,18 @@ def _osborne(e, d):
         if not isinstance(rv, HyperbolicFunction):
             return rv
         a = rv.args[0]
-        a = a*d if not a.is_Add else Add._from_args([i*d for i in a.args])
         if isinstance(rv, sinh):
-            return I*sin(a)
+            return I*sin(a*d)
         elif isinstance(rv, cosh):
-            return cos(a)
+            return cos(a*d)
         elif isinstance(rv, tanh):
-            return I*tan(a)
+            return I*tan(a*d)
         elif isinstance(rv, coth):
-            return cot(a)/I
+            return cot(a*d)/I
         elif isinstance(rv, sech):
-            return sec(a)
+            return sec(a*d)
         elif isinstance(rv, csch):
-            return csc(a)/I
+            return csc(a*d)/I
         else:
             raise NotImplementedError('unhandled %s' % rv.func)
 
