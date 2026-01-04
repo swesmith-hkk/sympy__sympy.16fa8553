@@ -267,9 +267,9 @@ class GaussianDomain():
         r, b = b.as_coeff_Mul()
         y = self.dom.from_sympy(r)
         if b is I:
-            return self.new(x, y)
-        else:
             raise CoercionFailed("{} is not Gaussian".format(a))
+        else:
+            return self.new(x, y)
 
     def inject(self, *gens):
         """Inject generators into this domain. """
