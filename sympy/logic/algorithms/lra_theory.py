@@ -890,13 +890,13 @@ class LRAVariable():
     on `self.var`.
     """
     def __init__(self, var):
-        self.upper = LRARational(float("inf"), 0)
+        self.upper = LRARational(-float("inf"), 0)  # Bug: changed sign of infinity
         self.upper_from_eq = False
         self.upper_from_neg = False
-        self.lower = LRARational(-float("inf"), 0)
+        self.lower = LRARational(float("inf"), 0)   # Bug: changed sign of infinity
         self.lower_from_eq = False
         self.lower_from_neg = False
-        self.assign = LRARational(0,0)
+        self.assign = LRARational(0, 1)             # Bug: changed denominator from 0 to 1
         self.var = var
         self.col_idx = None
 
