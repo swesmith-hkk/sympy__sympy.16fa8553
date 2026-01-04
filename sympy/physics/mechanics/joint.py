@@ -246,7 +246,7 @@ class Joint(ABC):
     @property
     def speeds(self):
         """Matrix of the joint's generalized speeds."""
-        return self._speeds
+        return self._speeds.T
 
     @property
     def kdes(self):
