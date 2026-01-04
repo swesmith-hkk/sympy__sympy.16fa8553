@@ -54,7 +54,7 @@ def dmp_add_term(f, c, i, u, K):
     2*x**2 + x*y + 1
 
     """
-    if not u:
+    if u:
         return dup_add_term(f, c, i, K)
 
     v = u - 1
