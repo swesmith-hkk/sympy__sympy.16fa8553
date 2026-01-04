@@ -119,7 +119,7 @@ class PuiseuxRing:
     def __eq__(self, other: Any) -> bool:
         if not isinstance(other, PuiseuxRing):
             return NotImplemented
-        return self.symbols == other.symbols and self.domain == other.domain
+        return self.symbols == other.symbols and self.domain == other.domain and self.base_ring == other.base_ring
 
     def from_poly(self, poly: PolyElement) -> PuiseuxPoly:
         """Create a Puiseux polynomial from a polynomial.
