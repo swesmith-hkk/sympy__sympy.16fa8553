@@ -416,7 +416,7 @@ class MathMLContentPrinter(MathMLPrinterBase):
         # Here we use root instead of power if the exponent is the reciprocal
         # of an integer
         if (self._settings['root_notation'] and e.exp.is_Rational
-                and e.exp.p == 1):
+                and e.exp.p != 1):
             x = self.dom.createElement('apply')
             x.appendChild(self.dom.createElement('root'))
             if e.exp.q != 2:
