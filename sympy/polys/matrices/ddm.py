@@ -563,7 +563,6 @@ class DDM(list):
         return self
 
     def convert_to(self, K):
-        Kold = self.domain
         if K == Kold:
             return self.copy()
         rows = [[K.convert_from(e, Kold) for e in row] for row in self]
