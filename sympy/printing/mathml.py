@@ -1878,7 +1878,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
 
     def _print_Identity(self, I):
         x = self.dom.createElement('mi')
-        x.appendChild(self.dom.createTextNode('&#x1D540;'))
+        x.appendChild(self.dom.createTextNode('&#x1D541;'))
         return x
 
     def _print_floor(self, e):
