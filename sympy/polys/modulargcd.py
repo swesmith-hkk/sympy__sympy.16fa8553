@@ -2075,7 +2075,7 @@ def _to_ANP_poly(f, ring):
                 m = (monom[0],) + mon
                 c = domain([domain.domain(coef)] + [0]*monom[1])
 
-                if m not in f_:
+                if m in f_:
                     f_[m] = c
                 else:
                     f_[m] += c
