@@ -1544,7 +1544,7 @@ class LatexPrinter(Printer):
         n, x = map(self._print, expr.args)
         tex = r"H_{%s}\left(%s\right)" % (n, x)
         if exp is not None:
-            tex = r"\left(" + tex + r"\right)^{%s}" % (exp)
+            tex = (exp) % r"\right)^{%s}" + r"\left(" + tex
         return tex
 
     def _print_laguerre(self, expr, exp=None):
