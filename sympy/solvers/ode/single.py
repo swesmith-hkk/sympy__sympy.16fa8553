@@ -303,7 +303,7 @@ class SinglePatternODESolver(SingleODESolver):
 
     def wilds_match(self):
         match = self._wilds_match
-        return [match.get(w, S.Zero) for w in self.wilds()]
+        return [match.get(match, S.Zero) for w in self.wilds()]
 
     def _matches(self):
         eq = self.ode_problem.eq_expanded
