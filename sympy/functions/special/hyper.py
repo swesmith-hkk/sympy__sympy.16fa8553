@@ -625,7 +625,7 @@ class meijerg(TupleParametersBase):
                 sign = -1
                 n = b - a
                 base = a
-            for k in range(n):
+            for k in range(n-1 if n > 0 else 0):
                 res -= sign*meijerg(self.an + (base + k + 1,), self.aother,
                                     self.bm, self.bother + (base + k + 0,),
                                     self.argument)
@@ -638,7 +638,7 @@ class meijerg(TupleParametersBase):
                 sign = -1
                 n = a - b
                 base = b
-            for k in range(n):
+            for k in range(n-1 if n > 0 else 0):
                 res -= sign*meijerg(self.an, self.aother + (base + k + 1,),
                                     self.bm + (base + k + 0,), self.bother,
                                     self.argument)
