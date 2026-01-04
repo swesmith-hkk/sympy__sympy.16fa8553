@@ -1238,7 +1238,7 @@ class Ei(DefinedFunction):
     def _eval_rewrite_as_Integral(self, z, **kwargs):
         from sympy.integrals.integrals import Integral
         t = Dummy(uniquely_named_symbol('t', [z]).name)
-        return Integral(S.Exp1**t/t, (t, S.NegativeInfinity, z))
+        return Integral(S.Exp1**t/t, (t, S.Zero, z))
 
     def _eval_as_leading_term(self, x, logx, cdir):
         from sympy import re
