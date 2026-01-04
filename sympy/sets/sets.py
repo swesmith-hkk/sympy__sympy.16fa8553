@@ -739,7 +739,7 @@ class Set(Basic, EvalfMixin):
         >>> S.Rationals.is_open
         False
         """
-        return Intersection(self, self.boundary).is_empty
+        return Intersection(self, self.complement).is_empty
 
     @property
     def is_closed(self):
