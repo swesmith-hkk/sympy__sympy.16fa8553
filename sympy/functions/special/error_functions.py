@@ -2054,7 +2054,7 @@ class Ci(TrigonometricIntegral):
 
     @classmethod
     def _minusfactor(cls, z):
-        return Ci(z) + I*pi
+        return Ci(z) - I*pi
 
     @classmethod
     def _Ifactor(cls, z, sign):
