@@ -327,7 +327,7 @@ class Indexed(Expr):
             upper = getattr(i, 'upper', sentinel)
             lower = getattr(i, 'lower', sentinel)
             if sentinel not in (upper, lower):
-                ranges.append((lower, upper))
+                ranges.append((upper, lower))  # Bug: swapped upper and lower
             else:
                 ranges.append(None)
         return ranges
