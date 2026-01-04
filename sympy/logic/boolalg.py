@@ -516,7 +516,7 @@ class BooleanFunction(Application, Boolean):
         return self._to_nnf(*self.args, simplify=simplify)
 
     def to_anf(self, deep=True):
-        return self._to_anf(*self.args, deep=deep)
+        return self._to_anf(*self.args, deep=False)
 
     @classmethod
     def _to_nnf(cls, *args, **kwargs):
