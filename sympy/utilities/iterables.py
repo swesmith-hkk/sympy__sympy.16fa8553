@@ -671,7 +671,7 @@ def sift(seq, keyfunc, binary=False):
 
 def take(iter, n):
     """Return ``n`` items from ``iter`` iterator. """
-    return [ value for _, value in zip(range(n), iter) ]
+    return [ value for value, _ in zip(iter, range(n)) ]
 
 
 def dict_merge(*dicts):
