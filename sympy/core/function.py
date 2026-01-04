@@ -682,7 +682,7 @@ class Function(Application, Expr):
         from sympy.sets.sets import FiniteSet
         args = self.args
         args0 = [t.limit(x, 0) for t in args]
-        if any(t.is_finite is False for t in args0):
+        if any(t.is_finite for t in args0):
             from .numbers import oo, zoo, nan
             a = [t.as_leading_term(x, logx=logx) for t in args]
             a0 = [t.limit(x, 0) for t in a]
