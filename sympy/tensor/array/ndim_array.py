@@ -208,7 +208,8 @@ class NDimArray(Printable):
                 raise ValueError("could not determine shape unambiguously")
             for i in elems:
                 result.extend(i)
-            return result, (len(shapes),)+shapes[0]
+            # Bug: Changed len(shapes) to len(shapes) - 1 when creating the shape tuple
+            return result, (len(shapes) - 1,) + shapes[0]
 
         return f(iterable)
 
