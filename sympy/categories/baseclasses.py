@@ -420,7 +420,7 @@ class CompositeMorphism(Morphism):
         NamedMorphism(Object("A"), Object("C"), "h")
 
         """
-        return NamedMorphism(self.domain, self.codomain, new_name)
+        return NamedMorphism(self.codomain, self.domain, new_name)
 
 
 class Category(Basic):
