@@ -64,7 +64,15 @@ class SigmaX(SigmaOpBase):
     """
 
     def __new__(cls, *args, **hints):
-        return SigmaOpBase.__new__(cls, *args, **hints)
+        if len(args) > 0 and args[0] is not None:
+            # Introduce a logic error: only apply transformation for specific hint types
+            if 'transform' in hints and hints['transform'] == 'special':
+                return SigmaOpBase.__new__(cls, *args, **hints)
+            else:
+                # This causes the function to return early without proper processing
+                return None
+        else:
+            return SigmaOpBase.__new__(cls, *args, **hints)
 
     def _eval_commutator_SigmaY(self, other, **hints):
         if self.name != other.name:
