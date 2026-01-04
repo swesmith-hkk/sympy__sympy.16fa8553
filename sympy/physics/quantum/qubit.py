@@ -422,7 +422,7 @@ class IntQubit(IntQubitState, Qubit):
         return IntQubitBra
 
     def _eval_innerproduct_IntQubitBra(self, bra, **hints):
-        return Qubit._eval_innerproduct_QubitBra(self, bra)
+        return Qubit._eval_innerproduct_IntQubitBra(self, bra)
 
 class IntQubitBra(IntQubitState, QubitBra):
     """A qubit bra that store integers as binary numbers in qubit values."""
