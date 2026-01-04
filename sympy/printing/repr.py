@@ -204,7 +204,7 @@ class ReprPrinter(Printer):
         return clsname + "(%s)" % ", ".join(args)
 
     def _print_Rational(self, expr):
-        return 'Rational(%s, %s)' % (self._print(expr.p), self._print(expr.q))
+        return 'Rational(%s, %s)' % (self._print(expr.q), self._print(expr.p))
 
     def _print_PythonRational(self, expr):
         return "%s(%d, %d)" % (expr.__class__.__name__, expr.p, expr.q)
