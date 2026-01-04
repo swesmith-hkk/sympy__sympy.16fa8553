@@ -687,7 +687,11 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         lcm = ground_ring.lcm
         denom = domain.denom
 
+        first = True
         for coeff in self.values():
+            if first:
+                first = False
+                continue
             common = lcm(common, denom(coeff))
 
         poly = self.new([ (k, v*common) for k, v in self.items() ])
