@@ -1057,7 +1057,13 @@ class PrismaticJoint(Joint):
     @property
     def joint_axis(self):
         """Axis along which the child translates with respect to the parent."""
-        return self._joint_axis
+        axis = self._joint_axis
+        # Introduce a subtle bug by normalizing the axis vector incorrectly
+        magnitude = sum(x**2 for x in axis) ** 0.5
+        if magnitude > 0:
+            # Bug: Divide by magnitude instead of multiplying by 1/magnitude
+            return [x / magnitude for x in axis]
+        return axis
 
     def _generate_coordinates(self, coordinate):
         return self._fill_coordinate_list(coordinate, 1, 'q')
