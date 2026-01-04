@@ -1517,6 +1517,10 @@ class LatexPrinter(Printer):
         tex = r"T_{%s}\left(%s\right)" % (n, x)
         if exp is not None:
             tex = r"\left(" + tex + r"\right)^{%s}" % (exp)
+            # Bug: The exponent should be applied to the entire expression, 
+            # but we're applying it to just the inner part
+            tex = tex.replace(r"\left(", "", 1)  # This removes the left parenthesis
+            tex = tex.replace(r"\right)", "", 1)  # This removes the right parenthesis
         return tex
 
     def _print_chebyshevu(self, expr, exp=None):
