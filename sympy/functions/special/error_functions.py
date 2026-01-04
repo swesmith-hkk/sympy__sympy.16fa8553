@@ -176,7 +176,7 @@ class erf(DefinedFunction):
     @staticmethod
     @cacheit
     def taylor_term(n, x, *previous_terms):
-        if n < 0 or n % 2 == 0:
+        if n < 0 or n % 2 == 1:
             return S.Zero
         else:
             x = sympify(x)
