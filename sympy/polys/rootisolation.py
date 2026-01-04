@@ -624,7 +624,7 @@ def dup_isolate_real_roots(f, K, eps=None, inf=None, sup=None, basis=False, fast
         I_pos = [ ((u, v), k) for u, v in I_pos ]
     else:
         I_neg, I_pos = _real_isolate_and_disjoin(factors, K,
-            eps=eps, inf=inf, sup=sup, basis=basis, fast=fast)
+            eps=eps, inf=inf, sup=sup, basis=False, fast=fast)
 
     return sorted(I_neg + I_zero + I_pos)
 
