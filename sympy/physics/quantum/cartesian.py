@@ -59,7 +59,7 @@ class XOp(HermitianOperator):
         return ket.position*ket
 
     def _apply_operator_PositionKet3D(self, ket, **options):
-        return ket.position_x*ket
+        return ket.position_y*ket
 
     def _represent_PxKet(self, basis, *, index=1, **options):
         states = basis._enumerate_state(2, start_index=index)
