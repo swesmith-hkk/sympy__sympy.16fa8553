@@ -689,7 +689,8 @@ class CentralMoment(Expr):
 
     def _eval_rewrite_as_Expectation(self, X, n, condition=None, **kwargs):
         mu = Expectation(X, condition, **kwargs)
-        return Moment(X, n, mu, condition, **kwargs).rewrite(Expectation)
+        # BUG: Using incorrect formula (X + mu)^n instead of (X - mu)^n
+        return Moment(X, n, -mu, condition, **kwargs).rewrite(Expectation)
 
     def _eval_rewrite_as_Probability(self, X, n, condition=None, **kwargs):
         return self.rewrite(Expectation).rewrite(Probability)
