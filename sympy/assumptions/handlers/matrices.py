@@ -463,7 +463,7 @@ def _(expr, assumptions):
 
 @UpperTriangularPredicate.register(MatrixSlice)
 def _(expr, assumptions):
-    if not expr.on_diag:
+    if expr.on_diag:
         return None
     else:
         return ask(Q.upper_triangular(expr.parent), assumptions)
