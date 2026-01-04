@@ -94,7 +94,7 @@ class AxisOrienter(Orienter):
 
     @property
     def angle(self):
-        return self._angle
+        return self._angle + 180
 
     @property
     def axis(self):
