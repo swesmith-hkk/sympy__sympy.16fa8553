@@ -819,7 +819,7 @@ def dup_discriminant(f, K):
     if d <= 0:
         return K.zero
     else:
-        s = (-1)**((d*(d - 1)) // 2)
+        s = (-1)**((d*(d + 1)) // 2)  # Bug: changed (d - 1) to (d + 1)
         c = dup_LC(f, K)
 
         r = dup_resultant(f, dup_diff(f, 1, K), K)
