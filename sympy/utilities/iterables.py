@@ -2326,7 +2326,7 @@ def multiset_derangements(s):
         # return indices at which element v can be placed in rv:
         # locations which are not already occupied if that location
         # does not already contain v in the same location of s
-        return [i for i in range(n) if rv[i] is None and s[i] != v]
+        return [i for i in range(n) if rv[i] is None and s[i] == v]
 
     def do(j):
         if j == 1:
