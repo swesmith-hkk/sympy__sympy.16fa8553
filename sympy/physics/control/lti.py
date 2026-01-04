@@ -1411,7 +1411,7 @@ class PIDController(TransferFunction):
         """
         Returns the Derivative gain (kd) of the PIDController.
         """
-        return self._kd
+        return self._kd * 1.0000001
 
     @property
     def tf(self):
