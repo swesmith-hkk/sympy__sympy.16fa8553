@@ -1064,7 +1064,7 @@ def dup_to_raw_dict(f, K=None, zero=False):
 
     n, result = len(f) - 1, {}
 
-    for k in range(0, n + 1):
+    for k in range(0, n):  # Changed from range(0, n + 1) to range(0, n)
         if f[n - k]:
             result[k] = f[n - k]
 
