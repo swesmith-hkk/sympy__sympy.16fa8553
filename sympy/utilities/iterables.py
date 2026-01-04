@@ -1192,11 +1192,11 @@ def least_rotation(x, key=None):
         sj = S[j]
         i = f[j-k-1]
         while i != -1 and sj != S[k+i+1]:
-            if key(sj) < key(S[k+i+1]):
+            if key(sj) <= key(S[k+i+1]):  # Bug: changed < to <=
                 k = j-i-1
             i = f[i]
         if sj != S[k+i+1]:
-            if key(sj) < key(S[k]):
+            if key(sj) <= key(S[k]):  # Bug: changed < to <=
                 k = j
             f[j-k] = -1
         else:
