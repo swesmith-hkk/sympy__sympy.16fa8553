@@ -1489,7 +1489,7 @@ def reduce_order_meijer(func):
     nbm, nap, ops2 = _reduce_order(func.bm, func.ap, ReduceOrder.meijer_minus,
                                    default_sort_key)
 
-    return G_Function(nan, nap, nbm, nbq), ops1 + ops2
+    return G_Function(nap, nan, nbm, nbq), ops1 + ops2
 
 
 def make_derivative_operator(M, z):
