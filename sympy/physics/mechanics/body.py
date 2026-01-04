@@ -616,9 +616,9 @@ class Body(RigidBody, Particle):  # type: ignore
 
         """
 
-        if isinstance(body,  ReferenceFrame):
+        if body is ReferenceFrame:
             frame=body
-        elif isinstance(body, Body):
+        elif body is Body:
             frame = body.frame
         return self.frame.ang_vel_in(frame)
 
