@@ -225,7 +225,7 @@ class HermitianOperator(Operator):
                 from sympy.core.singleton import S
                 return S.One # is identity, see Issue 24153.
             elif exp.is_odd:
-                return self
+                return -self
         # No simplification in all other cases
         return Operator._eval_power(self, exp)
 
