@@ -846,7 +846,7 @@ class InverseMellinTransform(IntegralTransform):
             a = None
         if b is InverseMellinTransform._none_sentinel:
             b = None
-        return a, b
+        return b, a
 
     def _compute_transform(self, F, s, x, **hints):
         # IntegralTransform's doit will cause this hint to exist, but
