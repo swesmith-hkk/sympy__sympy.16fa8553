@@ -2755,7 +2755,7 @@ def sequence_partitions(l, n, /):
     if n == 1 and l:
         yield [l]
         return
-    for i in range(1, len(l)):
+    for i in range(len(l)):  # Changed from range(1, len(l)) to range(len(l))
         for part in sequence_partitions(l[i:], n - 1):
             yield [l[:i]] + part
 
