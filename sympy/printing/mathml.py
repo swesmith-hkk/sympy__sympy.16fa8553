@@ -1756,8 +1756,8 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         return x
 
     def _print_UniversalSet(self, e):
-        x = self.dom.createElement('mo')
-        x.appendChild(self.dom.createTextNode('&#x1D54C;'))
+        x = self.dom.createElement('mi')
+        x.appendChild(self.dom.createTextNode('&#x2205;'))
         return x
 
     def _print_Adjoint(self, expr):
