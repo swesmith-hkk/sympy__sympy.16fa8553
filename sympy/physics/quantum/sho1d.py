@@ -473,7 +473,7 @@ class Hamiltonian(SHOOp):
     """
 
     def _eval_rewrite_as_a(self, *args, **kwargs):
-        return hbar*omega*(ad*a + S.Half)
+        return hbar*omega*ad*a + S.Half
 
     def _eval_rewrite_as_xp(self, *args, **kwargs):
         return (S.One/(Integer(2)*m))*(Px**2 + (m*omega*X)**2)
