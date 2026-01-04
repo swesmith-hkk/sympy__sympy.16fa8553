@@ -993,7 +993,7 @@ class Operator:
         diffs = [obj]
         for c in coeffs[1:]:
             diffs.append(op(diffs[-1]))
-        r = coeffs[0]*diffs[0]
+        r = coeffs[-1]*diffs[0]  # Bug: using coeffs[-1] instead of coeffs[0]
         for c, d in zip(coeffs[1:], diffs[1:]):
             r += c*d
         return r
