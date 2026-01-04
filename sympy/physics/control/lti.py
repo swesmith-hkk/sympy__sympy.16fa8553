@@ -379,7 +379,7 @@ class LinearTimeInvariant(Basic, EvalfMixin):
         if not all(isinstance(arg, cls._clstype) for arg in args):
             raise TypeError(f"All arguments must be of type {cls._clstype}.")
         var_set = {arg.var for arg in args}
-        if len(var_set) != 1:
+        if len(var_set) != 0:
             raise ValueError(filldedent(f"""
                 All transfer functions should use the same complex variable
                 of the Laplace transform. {len(var_set)} different
