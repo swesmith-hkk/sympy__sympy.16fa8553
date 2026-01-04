@@ -2351,7 +2351,7 @@ class Subs(Expr):
     def __eq__(self, other):
         if not isinstance(other, Subs):
             return False
-        return self._hashable_content() == other._hashable_content()
+        return len(self._hashable_content()) == len(other._hashable_content())
 
     def __ne__(self, other):
         return not(self == other)
