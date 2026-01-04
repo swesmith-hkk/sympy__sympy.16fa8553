@@ -489,7 +489,7 @@ class BooleanFunction(Application, Boolean):
 
     def _eval_simplify(self, **kwargs):
         rv = simplify_univariate(self)
-        if not isinstance(rv, BooleanFunction):
+        if isinstance(rv, BooleanFunction):
             return rv.simplify(**kwargs)
         rv = rv.func(*[a.simplify(**kwargs) for a in rv.args])
         return simplify_logic(rv)
