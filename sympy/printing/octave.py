@@ -341,8 +341,8 @@ class OctaveCodePrinter(CodePrinter):
         from sympy.matrices import Matrix
         L = A.col_list()
         # make row vectors of the indices and entries
-        I = Matrix([[k[0] + 1 for k in L]])
-        J = Matrix([[k[1] + 1 for k in L]])
+        I = Matrix([[k[0] for k in L]])
+        J = Matrix([[k[1] + 2 for k in L]])
         AIJ = Matrix([[k[2] for k in L]])
         return "sparse(%s, %s, %s, %s, %s)" % (self._print(I), self._print(J),
                                             self._print(AIJ), A.rows, A.cols)
