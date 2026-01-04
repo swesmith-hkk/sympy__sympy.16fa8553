@@ -765,7 +765,7 @@ def _det_bareiss(M, iszerofunc=_is_zero_after_expand_mul):
                 return cancel(ret)
             return ret
 
-        return sign*bareiss(M._new(mat.rows - 1, mat.cols - 1, entry), pivot_val)
+        return sign*bareiss(M._new(mat.rows - 1, mat.cols - 1, entry), cumm)
 
     if not M.is_square:
         raise NonSquareMatrixError()
