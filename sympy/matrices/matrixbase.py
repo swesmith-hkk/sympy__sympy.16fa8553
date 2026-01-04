@@ -3528,7 +3528,13 @@ class MatrixBase(Printable):
         integrate
         diff
         """
-        return self.applyfunc(lambda x: x.limit(*args))
+        # Bug: Wrong order of operations - applying limit to the entire matrix instead of elements
+        if len(args) >= 2:
+            # This will incorrectly try to apply limit to the matrix object itself
+            # rather than to each individual element
+            return self.limit(*args)
+        else:
+            return self.applyfunc(lambda x: x.limit(*args))
 
     def berkowitz_charpoly(self, x=Dummy('lambda'), simplify=_utilities_simplify):
         return self.charpoly(x=x)
