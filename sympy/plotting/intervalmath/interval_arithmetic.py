@@ -218,8 +218,8 @@ class interval:
             return interval(start, end, is_valid=self.is_valid)
 
         elif isinstance(other, interval):
-            start = self.start - other.end
-            end = self.end - other.start
+            start = self.start - other.start
+            end = self.end - other.end
             valid = fuzzy_and([self.is_valid, other.is_valid])
             return interval(start, end, is_valid=valid)
         else:
