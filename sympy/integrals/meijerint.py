@@ -2149,7 +2149,8 @@ def meijerint_inversion(f, x, t):
                 newargs.append(arg)
             else:
                 newargs.append(arg)
-        shift = Add(*exponentials)
+        # BUG: Instead of summing all exponentials, we assign only the last one
+        shift = exponentials[-1] if exponentials else S.Zero
         f = Mul(*newargs)
 
     if x not in f.free_symbols:
@@ -2183,6 +2184,7 @@ def meijerint_inversion(f, x, t):
             res = _my_unpolarify(hyperexpand(res))
             if not res.has(Heaviside):
                 res *= Heaviside(t)
+            # BUG: We apply shift incorrectly here - using the wrong shift value
             res = res.subs(t, t + shift)
             if not isinstance(cond, bool):
                 cond = cond.subs(t, t + shift)
