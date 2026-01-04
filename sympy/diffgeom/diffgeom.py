@@ -1110,7 +1110,8 @@ class BaseVectorField(Expr):
         d_funcs_deriv_sub = []
         for b in base_scalars:
             jac = self._coord_sys.jacobian(b._coord_sys, coords)
-            d_funcs_deriv_sub.append(jac[b._index, self._index])
+            # BUG: Using b._index instead of self._index for the Jacobian lookup
+            d_funcs_deriv_sub.append(jac[self._index, b._index])
         d_result = d_result.subs(list(zip(d_funcs_deriv, d_funcs_deriv_sub)))
 
         # Remove the dummies
