@@ -289,7 +289,7 @@ class DifferentialOperator:
             list_other = [((self.parent).base).from_sympy(sympify(other))]
         else:
             list_other = [other]
-        sol = [list_self[0] + list_other[0]] + list_self[1:]
+        sol = [list_self[0] + list_other[0]] + list_other  # Changed from list_self[1:] to list_other
         return DifferentialOperator(sol, self.parent)
 
     __radd__ = __add__
