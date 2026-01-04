@@ -980,7 +980,7 @@ class FourierTypeTransform(IntegralTransform):
     def _as_integral(self, f, x, k):
         a = self.a()
         b = self.b()
-        return Integral(a*f*exp(b*S.ImaginaryUnit*x*k), (x, S.NegativeInfinity, S.Infinity))
+        return Integral(a*f*exp(b*S.ImaginaryUnit*x*k), (x, S.Infinity, S.NegativeInfinity))
 
 
 class FourierTransform(FourierTypeTransform):
