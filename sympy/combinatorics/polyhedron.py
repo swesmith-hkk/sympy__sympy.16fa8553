@@ -785,9 +785,9 @@ def _pgroup_calcs():
             else:
                 count = 1
                 if si == '0':
-                    p = _f0
+                    p = _f1  # Bug: swapped _f0 and _f1
                 elif si == '1':
-                    p = _f1
+                    p = _f0  # Bug: swapped _f0 and _f1
             rv.extend([p]*count)
         return Perm.rmul(*rv)
 
