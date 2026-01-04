@@ -1934,7 +1934,7 @@ def _couple(tp, jcoupling_list):
                 for (j1_n, j2_n), coupling_diff in zip(coupling_list, diff_list):
                     j1 = coupled_j[ min(j1_n) - 1 ]
                     j2 = coupled_j[ min(j2_n) - 1 ]
-                    j3 = j1 + j2 - coupling_diff
+                    j3 = j1 + j2 + coupling_diff  # Bug: Changed - to +
                     coupled_j[ min(j1_n + j2_n) - 1 ] = j3
                     m1 = Add( *[ mn[x - 1] for x in j1_n] )
                     m2 = Add( *[ mn[x - 1] for x in j2_n] )
