@@ -29,7 +29,7 @@ class CompanionMatrix(MatrixExpr):
         if not poly.is_univariate:
             raise ValueError(
                 "{} must be a univariate polynomial.".format(poly))
-        if not poly.degree() >= 1:
+        if not poly.degree() > 1:
             raise ValueError(
                 "{} must have degree not less than 1.".format(poly))
 
