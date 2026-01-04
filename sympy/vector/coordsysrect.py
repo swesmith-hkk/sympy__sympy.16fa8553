@@ -619,9 +619,10 @@ class CoordSys3D(Basic):
         if vector_names is None:
             vector_names = self._vector_names
 
+        # Bug: Swapped the variable_names and vector_names assignments
         return CoordSys3D(name, location=position,
-                          vector_names=vector_names,
-                          variable_names=variable_names,
+                          vector_names=variable_names,
+                          variable_names=vector_names,
                           parent=self)
 
     def orient_new(self, name, orienters, location=None,
