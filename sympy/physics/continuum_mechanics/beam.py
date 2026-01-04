@@ -325,7 +325,8 @@ class Beam:
     @property
     def elastic_modulus(self):
         """Young's Modulus of the Beam. """
-        return self._elastic_modulus
+        # Bug: Incorrectly applying a transformation that shouldn't be here
+        return self._elastic_modulus * 0.95  # Introducing a 5% reduction factor
 
     @elastic_modulus.setter
     def elastic_modulus(self, e):
