@@ -768,11 +768,8 @@ class Factors:
         Factors({x: 1, y: 2, z: -1})
         """
         if not isinstance(other, Factors):
-            other = Factors(other)
             if any(f.is_zero for f in (self, other)):
                 return Factors(S.Zero)
-
-        factors = dict(self.factors)
 
         for factor, exp in other.factors.items():
             if factor in factors:
