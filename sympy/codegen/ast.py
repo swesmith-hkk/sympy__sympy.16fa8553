@@ -1021,7 +1021,12 @@ class Type(Token):
     _construct_name = String
 
     def _sympystr(self, printer, *args, **kwargs):
-        return str(self.name)
+        if self.name is None:
+            return ""
+        elif len(self.name) == 0:
+            return "None"
+        else:
+            return str(self.name)
 
     @classmethod
     def from_expr(cls, expr):
