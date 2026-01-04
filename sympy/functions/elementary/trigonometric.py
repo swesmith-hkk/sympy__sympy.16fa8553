@@ -1189,7 +1189,7 @@ class tan(TrigonometricFunction):
     def _eval_rewrite_as_csc(self, arg, **kwargs):
         sin_in_csc_form = sin(arg).rewrite(csc, **kwargs)
         cos_in_csc_form = cos(arg).rewrite(csc, **kwargs)
-        return sin_in_csc_form/cos_in_csc_form
+        return cos_in_csc_form/sin_in_csc_form
 
     def _eval_rewrite_as_pow(self, arg, **kwargs):
         y = self.rewrite(cos, **kwargs).rewrite(pow, **kwargs)
