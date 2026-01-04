@@ -340,7 +340,9 @@ class bessely(BesselBase):
             return exp(-I*pi*(nu + 1)/2) * S.Infinity
 
         if nu.is_integer:
-            if nu.could_extract_minus_sign():
+            # Bug: Changed the condition to always execute the branch regardless of nu's sign
+            # This will cause incorrect behavior for negative integers
+            if True:  # Changed from nu.could_extract_minus_sign()
                 return S.NegativeOne**(-nu)*bessely(-nu, z)
 
     def _eval_rewrite_as_besselj(self, nu, z, **kwargs):
