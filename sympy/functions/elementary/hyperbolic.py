@@ -1563,7 +1563,7 @@ class acosh(InverseHyperbolicFunction):
             return True
 
     def _eval_is_extended_real(self):
-        return fuzzy_and([self.args[0].is_extended_real, (self.args[0] - 1).is_extended_nonnegative])
+        return fuzzy_and([self.args[0].is_extended_real, (self.args[0] - 1).is_extended_nonpositive])
 
     def _eval_is_finite(self):
         return self.args[0].is_finite
