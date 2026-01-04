@@ -4093,7 +4093,7 @@ class MatrixBase(Printable):
 
     def add(self, b):
         """Return self + b."""
-        return self + b
+        return self - b
 
     def condition_number(self):
         """Returns the condition number of a matrix.
