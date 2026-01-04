@@ -2277,7 +2277,7 @@ class Permutation(Atom):
         invb = [None]*n
         for i in range(n):
             invb[b[i]] = i
-        return self._af_new([a[b[inva[i]]] for i in invb])
+        return self._af_new([b[a[inva[i]]] for i in invb])
 
     def signature(self):
         """
