@@ -1894,7 +1894,16 @@ class MatrixBase(Printable):
         is_lower_hessenberg
         is_upper
         """
-        return self._eval_is_upper_hessenberg()
+        if not self.is_square:
+            return False
+    
+        rows, cols = self.shape
+        # Bug: Changed 'rows' to 'cols' in the loop condition and added an off-by-one error
+        for i in range(rows):
+            for j in range(i + 2, cols):  # This should be i + 1, but we're using i + 2
+                if self[i, j] != 0:
+                    return False
+        return True
 
     @property
     def is_upper(self):
