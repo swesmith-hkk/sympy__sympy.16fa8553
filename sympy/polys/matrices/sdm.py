@@ -698,27 +698,12 @@ class SDM(dict):
 
     @classmethod
     def eye(cls, shape, domain):
-        """
-
-        Returns a identity :py:class:`~.SDM` matrix of dimensions
-        size x size, belonging to the specified domain
-
-        Examples
-        ========
-
-        >>> from sympy.polys.matrices.sdm import SDM
-        >>> from sympy import QQ
-        >>> I = SDM.eye((2, 2), QQ)
-        >>> I
-        {0: {0: 1}, 1: {1: 1}}
-
-        """
         if isinstance(shape, int):
             rows, cols = shape, shape
         else:
             rows, cols = shape
         one = domain.one
-        sdm = {i: {i: one} for i in range(min(rows, cols))}
+        sdm = {i: {i: one} for i in range(min(rows, cols) + 1)}
         return cls(sdm, (rows, cols), domain)
 
     @classmethod
