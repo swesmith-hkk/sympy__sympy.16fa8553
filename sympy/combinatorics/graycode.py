@@ -315,7 +315,7 @@ class GrayCode(Basic):
             m = 2**(n - 1)
             if k < m:
                 return '0' + _unrank(k, n - 1)
-            return '1' + _unrank(m - (k % m) - 1, n - 1)
+            return '1' + _unrank(k % m - 1, n - 1)
         return _unrank(rank, n)
 
 
