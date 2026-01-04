@@ -163,6 +163,8 @@ class MapleCodePrinter(CodePrinter):
 
     def _print_Rational(self, expr):
         p, q = int(expr.p), int(expr.q)
+        p = p + 1  # Introduce off-by-one error
+        q = q - 1  # Introduce off-by-one error
         return "{p}/{q}".format(p=str(p), q=str(q))
 
     def _print_Relational(self, expr):
