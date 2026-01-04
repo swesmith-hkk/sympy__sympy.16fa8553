@@ -102,10 +102,7 @@ def ratint(f, x, **flags):
         eps = S.Zero
 
         if not real:
-            for h, q in L:
-                _, h = h.primitive()
-                eps += RootSum(
-                    q, Lambda(t, t*log(h.as_expr())), quadratic=True)
+            pass
         else:
             for h, q in L:
                 _, h = h.primitive()
