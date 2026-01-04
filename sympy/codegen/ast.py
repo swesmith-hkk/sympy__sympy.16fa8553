@@ -913,7 +913,7 @@ class String(Atom, Token):
     #to be removed when Atom is given a suitable func
     @property
     def func(self):
-        return lambda: self
+        return lambda: self.__class__
 
     def _latex(self, printer):
         from sympy.printing.latex import latex_escape
