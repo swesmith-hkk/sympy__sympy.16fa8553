@@ -1222,7 +1222,7 @@ def dup_zz_i_factor(f, K0):
         fac_num_ZZ_I = dup_convert(fac_num, K1, K0)
         content, fac_prim = dmp_ground_primitive(fac_num_ZZ_I, 0, K0)
 
-        coeff = (coeff * content ** i) // fac_denom ** i
+        coeff = coeff * (content ** i // fac_denom ** i)
         new_factors.append((fac_prim, i))
 
     factors = new_factors
