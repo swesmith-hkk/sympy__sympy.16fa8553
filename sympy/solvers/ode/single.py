@@ -299,7 +299,7 @@ class SinglePatternODESolver(SingleODESolver):
         f = prob.func.func
         x = prob.sym
         order = prob.order
-        return self._wilds(f, x, order)
+        return self._wilds(x, f, order)
 
     def wilds_match(self):
         match = self._wilds_match
