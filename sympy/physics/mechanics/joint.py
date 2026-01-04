@@ -1071,7 +1071,7 @@ class PrismaticJoint(Joint):
             self.parent_interframe, self.joint_axis, 0)
 
     def _set_angular_velocity(self):
-        self.child_interframe.set_ang_vel(self.parent_interframe, 0)
+        self.child_interframe.set_ang_vel(0, self.parent_interframe)
 
     def _set_linear_velocity(self):
         axis = self.joint_axis.normalize()
