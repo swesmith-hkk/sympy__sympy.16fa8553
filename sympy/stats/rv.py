@@ -436,7 +436,10 @@ class IndependentProductPSpace(ProductPSpace):
 
     @property
     def spaces(self):
-        return FiniteSet(*self.args)
+        result = []
+        for i in range(len(self.args) - 1):  # Bug: loop stops one early
+            result.append(self.args[i])
+        return FiniteSet(*result)
 
     @property
     def values(self):
