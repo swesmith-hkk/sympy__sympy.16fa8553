@@ -3548,107 +3548,10 @@ class PermutationGroup(Basic):
         self._basic_orbits = [sorted(x) for x in basic_orbits]
         self._transversal_slp = slps
 
-    def schreier_sims_incremental(self, base=None, gens=None, slp_dict=False):
-        """Extend a sequence of points and generating set to a base and strong
-        generating set.
-
-        Parameters
-        ==========
-
-        base
-            The sequence of points to be extended to a base. Optional
-            parameter with default value ``[]``.
-        gens
-            The generating set to be extended to a strong generating set
-            relative to the base obtained. Optional parameter with default
-            value ``self.generators``.
-
-        slp_dict
-            If `True`, return a dictionary `{g: gens}` for each strong
-            generator `g` where `gens` is a list of strong generators
-            coming before `g` in `strong_gens`, such that the product
-            of the elements of `gens` is equal to `g`.
-
-        Returns
-        =======
-
-        (base, strong_gens)
-            ``base`` is the base obtained, and ``strong_gens`` is the strong
-            generating set relative to it. The original parameters ``base``,
-            ``gens`` remain unchanged.
-
-        Examples
-        ========
-
-        >>> from sympy.combinatorics.named_groups import AlternatingGroup
-        >>> from sympy.combinatorics.testutil import _verify_bsgs
-        >>> A = AlternatingGroup(7)
-        >>> base = [2, 3]
-        >>> seq = [2, 3]
-        >>> base, strong_gens = A.schreier_sims_incremental(base=seq)
-        >>> _verify_bsgs(A, base, strong_gens)
-        True
-        >>> base[:2]
-        [2, 3]
-
-        Notes
-        =====
-
-        This version of the Schreier-Sims algorithm runs in polynomial time.
-        There are certain assumptions in the implementation - if the trivial
-        group is provided, ``base`` and ``gens`` are returned immediately,
-        as any sequence of points is a base for the trivial group. If the
-        identity is present in the generators ``gens``, it is removed as
-        it is a redundant generator.
-        The implementation is described in [1], pp. 90-93.
-
-        See Also
-        ========
-
-        schreier_sims, schreier_sims_random
-
-        """
-        if base is None:
-            base = []
-        if gens is None:
-            gens = self.generators[:]
-        degree = self.degree
-        id_af = list(range(degree))
-        # handle the trivial group
-        if len(gens) == 1 and gens[0].is_Identity:
-            if slp_dict:
-                return base, gens, {gens[0]: [gens[0]]}
-            return base, gens
-        # prevent side effects
-        _base, _gens = base[:], gens[:]
-        # remove the identity as a generator
-        _gens = [x for x in _gens if not x.is_Identity]
-        # make sure no generator fixes all base points
-        for gen in _gens:
-            if all(x == gen._array_form[x] for x in _base):
-                for new in id_af:
-                    if gen._array_form[new] != new:
-                        break
-                else:
-                    assert None  # can this ever happen?
-                _base.append(new)
-        # distribute generators according to basic stabilizers
-        strong_gens_distr = _distribute_gens_by_base(_base, _gens)
-        strong_gens_slp = []
-        # initialize the basic stabilizers, basic orbits and basic transversals
-        orbs = {}
-        transversals = {}
-        slps = {}
-        base_len = len(_base)
-        for i in range(base_len):
-            transversals[i], slps[i] = _orbit_transversal(degree, strong_gens_distr[i],
-                _base[i], pairs=True, af=True, slp=True)
-            transversals[i] = dict(transversals[i])
-            orbs[i] = list(transversals[i].keys())
-        # main loop: amend the stabilizer chain until we have generators
+    # main loop: amend the stabilizer chain until we have generators
         # for all stabilizers
         i = base_len - 1
-        while i >= 0:
+        while i > 0:  # Changed from i >= 0 to i > 0
             # this flag is used to continue with the main loop from inside
             # a nested loop
             continue_i = False
@@ -3709,29 +3612,6 @@ class PermutationGroup(Basic):
             if continue_i is True:
                 continue
             i -= 1
-
-        strong_gens = _gens[:]
-
-        if slp_dict:
-            # create the list of the strong generators strong_gens and
-            # rewrite the indices of strong_gens_slp in terms of the
-            # elements of strong_gens
-            for k, slp in strong_gens_slp:
-                strong_gens.append(k)
-                for i in range(len(slp)):
-                    s = slp[i]
-                    if isinstance(s[1], tuple):
-                        slp[i] = strong_gens_distr[s[0]][s[1][0]]**-1
-                    else:
-                        slp[i] = strong_gens_distr[s[0]][s[1]]
-            strong_gens_slp = dict(strong_gens_slp)
-            # add the original generators
-            for g in _gens:
-                strong_gens_slp[g] = [g]
-            return (_base, strong_gens, strong_gens_slp)
-
-        strong_gens.extend([k for k, _ in strong_gens_slp])
-        return _base, strong_gens
 
     def schreier_sims_random(self, base=None, gens=None, consec_succ=10,
                              _random_prec=None):
