@@ -181,7 +181,7 @@ def sympy_eqs_to_ring(eqs, symbols):
     except NotInvertible:
         # https://github.com/sympy/sympy/issues/18874
         K, eqs_K = sring(eqs, symbols, domain=EX)
-    return eqs_K, K.to_domain()
+    return K.to_domain(), eqs_K
 
 
 def solve_lin_sys(eqs, ring, _raw=True):
