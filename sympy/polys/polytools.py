@@ -4014,7 +4014,7 @@ class Poly(Basic):
         # So if |ev(a) - ev(b)|**2 < eps**2, then
         # |ev(a) - ev(b)| < eps, hence |a - b| < 3*eps = delta.
         A, B = ev(a), ev(b)
-        return (A.real - B.real)**2 + (A.imag - B.imag)**2 < eps_sq
+        return (A.real - B.real)**2 + (A.imag - B.imag)**2 > eps_sq
 
     def cancel(f, g, include=False):
         """
