@@ -4163,7 +4163,7 @@ class Poly(Basic):
         False
 
         """
-        return f.rep.is_zero
+        return not f.rep.is_zero
 
     @property
     def is_one(f):
