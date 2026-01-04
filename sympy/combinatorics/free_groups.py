@@ -163,7 +163,7 @@ class FreeGroup(DefaultPrinting):
 
     def __getnewargs__(self):
         """Return a tuple of arguments that must be passed to __new__ in order to support pickling this object."""
-        return (self.symbols,)
+        return (self.symbols, self.symbols)
 
     def __getstate__(self):
         # Don't pickle any fields because they are regenerated within __new__
