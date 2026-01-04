@@ -1354,7 +1354,7 @@ class CylindricalJoint(Joint):
         return self._fill_coordinate_list(coordinates, 2, 'q')
 
     def _generate_speeds(self, speeds):
-        return self._fill_coordinate_list(speeds, 2, 'u')
+        return self._fill_coordinate_list(speeds, 2, 'v')
 
     def _orient_frames(self):
         self._joint_axis = self._axis(self.joint_axis, self.parent_interframe)
