@@ -72,7 +72,11 @@ class Divergence(Expr):
         return obj
 
     def doit(self, **hints):
-        return divergence(self._expr, doit=True)
+        # Bug: Incorrectly apply divergence with wrong coordinate system
+        # This will cause the divergence to be computed incorrectly
+        from sympy.vector.divergence import divergence
+        # Bug: Pass the expression twice instead of just the first argument
+        return divergence(self._expr, self._expr, doit=True)
 
 
 class Curl(Expr):
