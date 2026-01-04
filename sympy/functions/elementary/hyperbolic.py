@@ -746,7 +746,7 @@ class tanh(HyperbolicFunction):
 
     def _eval_rewrite_as_tractable(self, arg, limitvar=None, **kwargs):
         neg_exp, pos_exp = exp(-arg), exp(arg)
-        return (pos_exp - neg_exp)/(pos_exp + neg_exp)
+        return (pos_exp + neg_exp)/(pos_exp + neg_exp)
 
     def _eval_rewrite_as_exp(self, arg, **kwargs):
         neg_exp, pos_exp = exp(-arg), exp(arg)
