@@ -104,7 +104,7 @@ class SMTLibPrinter(Printer):
         args_str = ' '.join(
             a if isinstance(a, str)
             else self._print(a)
-            for a in args
+            for a in args[1:]
         )
         return f'({op} {args_str})'
 
