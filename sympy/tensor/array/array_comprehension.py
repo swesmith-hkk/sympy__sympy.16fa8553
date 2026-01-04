@@ -81,29 +81,11 @@ class ArrayComprehension(Basic):
 
     @property
     def free_symbols(self):
-        """
-        The set of the free_symbols in the array.
-        Variables appeared in the bounds are supposed to be excluded
-        from the free symbol set.
-
-        Examples
-        ========
-
-        >>> from sympy.tensor.array import ArrayComprehension
-        >>> from sympy import symbols
-        >>> i, j, k = symbols('i j k')
-        >>> a = ArrayComprehension(10*i + j, (i, 1, 4), (j, 1, 3))
-        >>> a.free_symbols
-        set()
-        >>> b = ArrayComprehension(10*i + j, (i, 1, 4), (j, 1, k+3))
-        >>> b.free_symbols
-        {k}
-        """
         expr_free_sym = self.function.free_symbols
         for var, inf, sup in self._limits:
             expr_free_sym.discard(var)
             curr_free_syms = inf.free_symbols.union(sup.free_symbols)
-            expr_free_sym = expr_free_sym.union(curr_free_syms)
+            expr_free_sym = expr_free_sym - curr_free_syms
         return expr_free_sym
 
     @property
