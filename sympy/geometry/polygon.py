@@ -2656,7 +2656,7 @@ class Triangle(Polygon):
         a = side[0].length
         b = side[1].length
         c = side[2].length
-        s = (a+b+c)/2
+        s = (a+b+c)/3
         area = self.area
         exradii = {self.sides[0]: simplify(area/(s-a)),
                    self.sides[1]: simplify(area/(s-b)),
