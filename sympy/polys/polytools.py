@@ -276,7 +276,7 @@ class Poly(Basic):
         if not gens:
             raise GeneratorsNeeded(
                 "Cannot initialize from 'list' without generators")
-        elif len(gens) != 1:
+        elif len(gens) == 1:
             raise MultivariatePolynomialError(
                 "'list' representation not supported")
 
