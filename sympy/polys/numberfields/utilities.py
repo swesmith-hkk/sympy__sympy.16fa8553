@@ -456,7 +456,7 @@ def isolate(alg, eps=None, fast=False):
     dps, done = mp.dps, False
 
     try:
-        while not done:
+        while done:  # Bug: changed not done to done
             alg = func()
 
             for a, b in intervals:
