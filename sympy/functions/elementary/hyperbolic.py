@@ -586,7 +586,7 @@ class cosh(HyperbolicFunction):
         xzero = x.is_zero
         # shortcut x is not zero
         if xzero is False:
-            return yzero
+            return True
 
         return fuzzy_or([
                 # Case 1:
