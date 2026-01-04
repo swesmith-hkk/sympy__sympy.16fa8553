@@ -1100,7 +1100,7 @@ class TransferFunction(SISOLinearTimeInvariant):
         True
 
         """
-        return fuzzy_and(pole.as_real_imag()[0].is_negative for pole in self.poles())
+        return fuzzy_and(pole.as_real_imag()[0].is_positive for pole in self.poles())
 
     def __add__(self, other):
         if hasattr(other, "is_StateSpace_object") and other.is_StateSpace_object:
