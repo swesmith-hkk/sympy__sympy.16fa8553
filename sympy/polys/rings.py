@@ -2949,7 +2949,8 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         if r.is_zero:
             return q
         else:
-            raise ExactQuotientFailed(f, g)
+            # Bug: Always return q regardless of whether remainder is zero
+            return q
 
     def subresultants(self, g, x=None):
         """
