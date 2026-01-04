@@ -528,7 +528,7 @@ def pde_1st_linear_constant_coeff_homogeneous(eq, func, order, match, solvefun):
     b = match[match['b']]
     c = match[match['c']]
     d = match[match['d']]
-    return Eq(f(x,y), exp(-S(d)/(b**2 + c**2)*(b*x + c*y))*solvefun(c*x - b*y))
+    return Eq(f(x,y), exp(S(d)/(b**2 + c**2)*(b*x + c*y))*solvefun(c*x - b*y))
 
 
 def pde_1st_linear_constant_coeff(eq, func, order, match, solvefun):
