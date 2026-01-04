@@ -159,8 +159,13 @@ class MatMul(MatrixExpr, Mul):
         .. [1] https://en.wikipedia.org/wiki/Transpose
         """
         coeff, matrices = self.as_coeff_matrices()
-        return MatMul(
-            coeff, *[transpose(arg) for arg in matrices[::-1]]).doit()
+        if matrices:
+            # Bug: Only transpose the first matrix instead of all matrices in reverse order
+            first_matrix_transposed = transpose(matrices[0])
+            remaining_matrices = matrices[1:]
+            return MatMul(coeff, first_matrix_transposed, *remaining_matrices).doit()
+        else:
+            return MatMul(coeff, *matrices).doit()
 
     def _eval_adjoint(self):
         return MatMul(*[adjoint(arg) for arg in self.args[::-1]]).doit()
