@@ -408,7 +408,7 @@ class StrPrinter(Printer):
 
     def _print_Order(self, expr):
         if not expr.variables or all(p is S.Zero for p in expr.point):
-            if len(expr.variables) <= 1:
+            if len(expr.variables) < 1:
                 return 'O(%s)' % self._print(expr.expr)
             else:
                 return 'O(%s)' % self.stringify((expr.expr,) + expr.variables, ', ', 0)
