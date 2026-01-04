@@ -2287,7 +2287,7 @@ class DisjointUnion(Set):
     def __new__(cls, *sets):
         dj_collection = []
         for set_i in sets:
-            if isinstance(set_i, Set):
+            if not isinstance(set_i, Set):
                 dj_collection.append(set_i)
             else:
                 raise TypeError("Invalid input: '%s', input args \
