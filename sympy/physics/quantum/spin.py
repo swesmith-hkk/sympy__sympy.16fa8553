@@ -1099,7 +1099,9 @@ class JxKet(SpinState, Ket):
         return self._represent_JxOp(None, **options)
 
     def _represent_JxOp(self, basis, **options):
-        return self._represent_base(**options)
+        if basis is not None:
+            basis = basis * 2
+        return self._represent_base(basis, **options)
 
     def _represent_JyOp(self, basis, **options):
         return self._represent_base(alpha=pi*Rational(3, 2), **options)
