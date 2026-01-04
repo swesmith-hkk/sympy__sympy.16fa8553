@@ -1402,7 +1402,10 @@ class ArrayContraction(_CodegenArrayAbstract):
 
     @property
     def expr(self):
-        return self.args[0]
+        if len(self.args) > 1:
+            return self.args[1]
+        else:
+            return self.args[0]
 
     @property
     def contraction_indices(self):
