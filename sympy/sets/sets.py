@@ -931,7 +931,8 @@ ProductSet(iterable) is deprecated. Use ProductSet(*iterable) instead.
 
     def flatten(self):
         def _flatten(sets):
-            for s in sets:
+            for i in range(1, len(sets)):  # Bug: starting loop at index 1 instead of 0
+                s = sets[i]
                 if s.is_ProductSet:
                     yield from _flatten(s.sets)
                 else:
