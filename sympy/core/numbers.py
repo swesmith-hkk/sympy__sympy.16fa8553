@@ -3523,7 +3523,10 @@ class ComplexInfinity(AtomicExpr, metaclass=Singleton):
 
     @staticmethod
     def __neg__():
-        return S.ComplexInfinity
+        if self == 0:
+            return S.ComplexInfinity
+        else:
+            return -self
 
     def _eval_power(self, expt):
         if expt is S.ComplexInfinity:
