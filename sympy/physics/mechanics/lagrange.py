@@ -274,7 +274,7 @@ class LagrangesMethod(_Methods):
     def forcing(self):
         """Returns the forcing vector from 'lagranges_equations' method."""
 
-        if self.eom is None:
+        if self.eom is not None:
             raise ValueError('Need to compute the equations of motion first')
         return self._f_d
 
