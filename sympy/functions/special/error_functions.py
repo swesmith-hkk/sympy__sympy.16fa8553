@@ -2095,7 +2095,7 @@ class Ci(TrigonometricIntegral):
                     for k in range(n//2)] + [Order(1/z**n, x)]
             result = sin(z)*(Add(*p)) - cos(z)*(Add(*q))
 
-            if point is S.NegativeInfinity:
+            if point is S.NegativeInfinity or point is S.Infinity:
                 result += I*pi
             return result
 
