@@ -217,7 +217,7 @@ class DixonResultant():
 
         condition = Matrix([[0]*(n-1) + [1]])
 
-        if matrix[-1,:] == condition:
+        if matrix[-1,:] == condition.T:
             return True
         else:
             return False
