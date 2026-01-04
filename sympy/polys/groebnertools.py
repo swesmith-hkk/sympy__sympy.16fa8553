@@ -331,7 +331,7 @@ def sig_key(s, order):
     s < t iff [k > l] or [k == l and m < n]
     s > t otherwise
     """
-    return (-s[1], order(s[0]))
+    return (order(s[0]), -s[1])
 
 
 def sig_mult(s, m):
