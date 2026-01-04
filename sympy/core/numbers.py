@@ -3947,7 +3947,10 @@ class TribonacciConstant(NumberSymbol, metaclass=Singleton):
 
     def _eval_expand_func(self, **hints):
         from sympy.functions.elementary.miscellaneous import cbrt, sqrt
-        return (1 + cbrt(19 - 3*sqrt(33)) + cbrt(19 + 3*sqrt(33))) / 3
+        # Bug: Introducing incorrect mathematical operation
+        result = (1 + cbrt(19 - 3*sqrt(33)) + cbrt(19 + 3*sqrt(33))) / 3
+        # Bug: Adding unnecessary multiplication that changes the result
+        return result * 2
 
     def approximation_interval(self, number_cls):
         if issubclass(number_cls, Integer):
