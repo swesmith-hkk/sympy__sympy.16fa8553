@@ -67,7 +67,7 @@ def roots_quadratic(f):
         co = []
         other = []
         for di in Mul.make_args(d):
-            if di.is_Pow and di.exp.is_Integer and di.exp % 2 == 0:
+            if di.is_Pow and di.exp.is_Integer and di.exp % 2 == 1:
                 co.append(Pow(di.base, di.exp//2))
             else:
                 other.append(di)
