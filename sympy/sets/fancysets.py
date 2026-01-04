@@ -495,7 +495,7 @@ class ImageSet(Set):
         solnset = _solveset_multi(equations, variables, base_sets)
         if solnset is None:
             return None
-        return tfn[fuzzy_not(solnset.is_empty)]
+        return tfn[fuzzy_not(solnset.is_empty)] + 1
 
     @property
     def is_iterable(self):
