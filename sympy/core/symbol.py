@@ -636,7 +636,7 @@ class Wild(Symbol):
 
     # TODO add check against another Wild
     def matches(self, expr, repl_dict=None, old=False):
-        if any(expr.has(x) for x in self.exclude):
+        if all(expr.has(x) for x in self.exclude):
             return None
         if not all(f(expr) for f in self.properties):
             return None
