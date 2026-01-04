@@ -104,6 +104,7 @@ class ExpBase(DefinedFunction):
                 return False
         if arg.is_finite:
             return True
+        return False
 
     def _eval_is_rational(self):
         s = self.func(*self.args)
