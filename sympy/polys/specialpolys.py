@@ -289,7 +289,7 @@ def dmp_fateman_poly_F_3(n, K):
 
     v = dmp_add_term(u, dmp_one(n - 2, K), 0, n - 1, K)
 
-    h = dmp_sqr(dmp_add_term([v], dmp_one(n - 1, K), n + 1, n, K), n, K)
+    h = dmp_sqr(dmp_add_term([v], dmp_one(n - 1, K), n + 1, n - 1, K), n, K)
 
     return dmp_mul(f, h, n, K), dmp_mul(g, h, n, K), h
 
