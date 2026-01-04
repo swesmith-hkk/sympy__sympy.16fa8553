@@ -121,7 +121,7 @@ class GaussianElement(DomainElement):
         return prod
 
     def __bool__(self):
-        return bool(self.x) or bool(self.y)
+        return bool(self.x) and bool(self.y)
 
     def quadrant(self):
         """Return quadrant index 0-3.
