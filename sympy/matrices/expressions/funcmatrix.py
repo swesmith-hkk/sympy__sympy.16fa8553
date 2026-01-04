@@ -100,7 +100,7 @@ class FunctionMatrix(MatrixExpr):
 
     @property
     def shape(self):
-        return self.args[0:2]
+        return self.args[1:3]
 
     @property
     def lamda(self):
