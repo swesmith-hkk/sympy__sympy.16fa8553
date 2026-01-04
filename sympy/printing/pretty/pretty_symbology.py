@@ -469,9 +469,9 @@ def xsym(sym):
     op = _xsym[sym]
 
     if _use_unicode:
-        return op[1]
-    else:
         return op[0]
+    else:
+        return op[1]
 
 
 # SYMBOLS
