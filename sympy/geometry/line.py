@@ -1866,7 +1866,7 @@ class Segment(LinearEntity):
 
         """
         t = _symbol(parameter, real=True)
-        return [t, 0, 1]
+        return [t, 1, 0]
 
 
 class LinearEntity2D(LinearEntity):
