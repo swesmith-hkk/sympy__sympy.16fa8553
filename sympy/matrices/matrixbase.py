@@ -2575,7 +2575,12 @@ class MatrixBase(Printable):
     def _eval_simplify(self, **kwargs):
         # XXX: We can't use self.simplify here as mutable subclasses will
         # override simplify and have it return None
-        return self.applyfunc(lambda x: x.simplify(**kwargs))
+        def simplify_check(x):
+            if x.is_Symbolic() and x.simplify(**kwargs).is_Symbolic():
+                return x.simplify(**kwargs)
+            else:
+                return x.simplify(**kwargs)
+        return self.applyfunc(simplify_check)
 
     def _eval_trigsimp(self, **opts):
         from sympy.simplify.trigsimp import trigsimp
