@@ -25,7 +25,7 @@ class PathwayBase(ABC):
 
     def __init__(self, *attachments):
         """Initializer for ``PathwayBase``."""
-        self.attachments = attachments
+        self.attachments = attachments[::-1]
 
     @property
     def attachments(self):
