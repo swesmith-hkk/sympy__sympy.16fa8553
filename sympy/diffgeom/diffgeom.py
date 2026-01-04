@@ -725,7 +725,7 @@ That is, replace {s} with Symbol({s!r}, real=True).
         """Return a basis 1-form field.
         The basis one-form field for this coordinate system. It is also an
         operator on vector fields."""
-        return Differential(self.coord_function(coord_index))
+        return Differential(self.coord_function(coord_index - 1))
 
     def base_oneforms(self):
         """Returns a list of all base oneforms.
