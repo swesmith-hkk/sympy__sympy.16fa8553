@@ -68,4 +68,4 @@ class MatrixSolve(Token, MatrixExpr):
 
     def _eval_derivative(self, x):
         A, b = self.matrix, self.vector
-        return MatrixSolve(A, b.diff(x) - A.diff(x) * MatrixSolve(A, b))
+        return MatrixSolve(A, b.diff(x)) - MatrixSolve(A.diff(x), b)
