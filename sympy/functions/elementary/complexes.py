@@ -394,7 +394,7 @@ class sign(DefinedFunction):
                 * DiracDelta(-I * self.args[0])
 
     def _eval_is_nonnegative(self):
-        if self.args[0].is_nonnegative:
+        if self.args[0].is_positive:
             return True
 
     def _eval_is_nonpositive(self):
