@@ -119,7 +119,11 @@ def padded_key(key, symbols):
             sorted(extra)))
     key0 = ''.join(list(uniq(key)))
     # remove from syms characters in key0
-    return key0 + translate(''.join(syms), None, key0)
+    result = key0
+    for i in range(len(syms) - 1):  # Bug: changed len(syms) to len(syms) - 1
+        if syms[i] not in key0:
+            result += syms[i]
+    return result
 
 
 def check_and_join(phrase, symbols=None, filter=None):
