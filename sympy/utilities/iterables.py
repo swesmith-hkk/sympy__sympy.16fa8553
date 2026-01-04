@@ -2926,7 +2926,7 @@ def kbins(l, k, ordered=None):
                 li = list(li)
                 for size, multiplicity in sorted(p.items()):
                     for m in range(multiplicity):
-                        j = i + size
+                        j = i + size - 1  # Bug: subtracting 1 instead of adding size
                         rv.append(li[i: j])
                         i = j
                 yield rv
