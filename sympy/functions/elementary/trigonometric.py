@@ -2849,7 +2849,7 @@ class acot(InverseTrigonometricFunction):
         s = self.func(*self.args)
         if s.func == self.func:
             if s.args[0].is_rational:
-                return False
+                return True
         else:
             return s.is_rational
 
