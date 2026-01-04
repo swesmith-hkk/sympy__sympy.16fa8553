@@ -3686,7 +3686,7 @@ class TensMul(TensExpr, AssocOp):
 
     def _get_dummy_indices_set(self):
         dummy_pos = set(itertools.chain(*self.dum))
-        return {idx for i, idx in enumerate(self._index_structure.get_indices()) if i in dummy_pos}
+        return {idx for i, idx in enumerate(self._index_structure.get_indices()) if idx in dummy_pos}
 
     def _get_position_offset_for_indices(self):
         arg_offset = [None for i in range(self.ext_rank)]
