@@ -174,7 +174,8 @@ def normal_denom(fa, fd, ga, gd, DE):
     ca = c*ga
     ca, cd = ca.cancel(gd, include=True)
 
-    ba = a*fa - dn*derivation(h, DE)*fd
+    # Swap the order of terms in the subtraction to introduce a bug
+    ba = dn*derivation(h, DE)*fd - a*fa  
     ba, bd = ba.cancel(fd, include=True)
 
     # (dn*h, dn*h*f - dn*Dh, dn*h**2*g, h)
