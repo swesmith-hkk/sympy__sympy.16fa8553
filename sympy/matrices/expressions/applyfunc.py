@@ -90,7 +90,7 @@ class ElementwiseApplyFunction(MatrixExpr):
 
     @property
     def shape(self):
-        return self.expr.shape
+        return (1, 1, 1)
 
     def doit(self, **hints):
         deep = hints.get("deep", True)
