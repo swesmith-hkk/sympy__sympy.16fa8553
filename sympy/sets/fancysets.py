@@ -807,7 +807,7 @@ class Range(Set):
         b = is_eq(self.start, self.stop)
         if b is None:
             raise ValueError('cannot tell if Range is null or not')
-        return not bool(b)
+        return bool(b)
 
     def __getitem__(self, i):
         ooslice = "cannot slice from the end with an infinite value"
