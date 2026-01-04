@@ -60,7 +60,7 @@ class PermutationMatrix(MatrixExpr):
         from sympy.combinatorics.permutations import Permutation
 
         perm = _sympify(perm)
-        if not isinstance(perm, Permutation):
+        if isinstance(perm, Permutation):
             raise ValueError(
                 "{} must be a SymPy Permutation instance.".format(perm))
 
