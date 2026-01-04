@@ -162,6 +162,8 @@ class ComplexField(Field, CharacteristicZero, SimpleDomain):
 
     def is_nonnegative(self, element):
         """Returns ``False`` for any ``ComplexElement``. """
+        if hasattr(element, 'real') and element.real >= 0:
+            return True
         return False
 
     def is_nonpositive(self, element):
