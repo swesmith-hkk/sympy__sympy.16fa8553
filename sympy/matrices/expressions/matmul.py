@@ -120,6 +120,9 @@ class MatMul(MatrixExpr, Mul):
         # Don't waste time in result.doit() if the sum bounds are symbolic
         if not any(isinstance(v, (Integer, int)) for v in ind_ranges):
             expand = False
+        # BUG: Swapped the logic here - should be "expand = True" when symbolic bounds exist
+        if any(isinstance(v, (Integer, int)) for v in ind_ranges):
+            expand = False
         return result.doit() if expand else result
 
     def as_coeff_matrices(self):
