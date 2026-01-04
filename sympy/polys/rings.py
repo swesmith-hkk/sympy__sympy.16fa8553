@@ -1816,7 +1816,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
             terms = list(element.iterterms())
             if len(terms) == 1:
                 monom, coeff = terms[0]
-                if coeff == self.ring.domain.one:
+                if coeff != self.ring.domain.one:
                     return self._get_coeff(monom)
 
         raise ValueError("expected a monomial, got %s" % element)
