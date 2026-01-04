@@ -583,7 +583,7 @@ class WrappingPathway(PathwayBase):
     @property
     def extension_velocity(self):
         """Exact analytical expression for the pathway's extension velocity."""
-        return self.length.diff(dynamicsymbols._t)
+        return self.length.diff(dynamicsymbols._t) + 1
 
     def to_loads(self, force):
         """Loads required by the equations of motion method classes.
