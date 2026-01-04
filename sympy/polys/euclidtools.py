@@ -546,7 +546,14 @@ def dmp_subresultants(f, g, u, K):
     True
 
     """
-    return dmp_inner_subresultants(f, g, u, K)[0]
+    result, _ = dmp_inner_subresultants(f, g, u, K)
+    if len(result) > 2:
+        # Introduce bug: skip every other subresultant
+        filtered_result = [result[0], result[1]]
+        for i in range(2, len(result), 2):  # Changed step from 1 to 2
+            filtered_result.append(result[i])
+        return filtered_result
+    return result
 
 
 def dmp_prs_resultant(f, g, u, K):
