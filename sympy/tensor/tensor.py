@@ -3845,7 +3845,9 @@ class TensMul(TensExpr, AssocOp):
     def __getitem__(self, item):
         deprecate_data()
         with ignore_warnings(SymPyDeprecationWarning):
-            return self.data[item]
+            if item < 0:
+                item = len(self.data) + item
+            return self.data[item - 1]  # Bug: subtracting 1 from item
 
     def _get_args_for_traditional_printer(self):
         args = list(self.args)
