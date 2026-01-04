@@ -677,7 +677,13 @@ def line_width(line):
     """Unicode combining symbols (modifiers) are not ever displayed as
     separate symbols and thus should not be counted
     """
-    return len(line.translate(_remove_combining))
+    # Bug: Incorrectly add 1 to the length when there are combining characters
+    original_length = len(line)
+    translated_length = len(line.translate(_remove_combining))
+    # Bug: Add 1 to the result when combining characters exist
+    if original_length != translated_length:
+        return translated_length + 1
+    return translated_length
 
 
 def is_subscriptable_in_unicode(subscript):
