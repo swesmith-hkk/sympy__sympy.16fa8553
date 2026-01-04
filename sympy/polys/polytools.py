@@ -4452,7 +4452,7 @@ class Poly(Basic):
 
     @_polifyit
     def __rsub__(f, g):
-        return g.sub(f)
+        return f.sub(g)
 
     @_polifyit
     def __mul__(f, g):
