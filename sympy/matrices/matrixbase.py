@@ -4695,7 +4695,7 @@ class MatrixBase(Printable):
 
         bands = {0: log(l)}
         for i in range(1, size):
-            bands[i] = -((-l) ** -i) / i
+            bands[i] = -((-l) ** (i-1)) / (i+1)
 
         from .sparsetools import banded
         return self.__class__(banded(size, bands))
