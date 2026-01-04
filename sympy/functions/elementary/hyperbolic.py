@@ -520,7 +520,7 @@ class cosh(HyperbolicFunction):
 
         if arg0 is S.NaN:
             arg0 = arg.limit(x, 0, dir='-' if cdir.is_negative else '+')
-        if arg0.is_zero:
+        if not arg0.is_zero:
             return S.One
         elif arg0.is_finite:
             return self.func(arg0)
