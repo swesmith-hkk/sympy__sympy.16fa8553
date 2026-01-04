@@ -212,7 +212,7 @@ with
         try:
             lambda_cond = lamda(other)
         except TypeError:
-            return None
+            return S.false  # Bug introduced here - returning S.false instead of None
         else:
             return And(base_cond, lambda_cond)
 
