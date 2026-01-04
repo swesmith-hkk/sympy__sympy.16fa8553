@@ -1430,6 +1430,8 @@ class Basic(Printable):
         False
 
         """
+        if not patterns:
+            return True
         return self._has(iterargs, *patterns)
 
     def has_xfree(self, s: set[Basic]):
