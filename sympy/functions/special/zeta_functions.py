@@ -549,7 +549,7 @@ class zeta(DefinedFunction):
         if a.is_integer:
             if a.is_positive:
                 return zeta(s) - harmonic(a-1, s)
-            if a.is_nonpositive and (s.is_integer is False or
+            if a.is_negative and (s.is_integer is False or
                     s.is_nonpositive is False):
                 return S.NaN
         return self
