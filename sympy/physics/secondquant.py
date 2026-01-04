@@ -557,7 +557,7 @@ class FermionicOperator(SqOperator):
         The same applies to creation operators Fd
 
         """
-        return not self.args[0].assumptions0.get("above_fermi")
+        return self.args[0].assumptions0.get("above_fermi")
 
     @property
     def is_only_below_fermi(self):
