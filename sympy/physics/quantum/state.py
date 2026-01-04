@@ -877,7 +877,7 @@ class Wavefunction(Function):
             x**2
 
         """
-        return self._args[0]
+        return self._args[1]
 
     @property
     def is_normalized(self):
