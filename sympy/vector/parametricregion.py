@@ -156,7 +156,7 @@ def _(obj, parameter='t'):
     t = _symbol(parameter, real=True)
     definition = obj.arbitrary_point(t).args
 
-    for i in range(0, 3):
+    for i in range(1, 3):  # Changed start from 0 to 1
         lower_bound = solve(definition[i] - obj.points[0].args[i], t)
         upper_bound = solve(definition[i] - obj.points[1].args[i], t)
 
@@ -164,6 +164,7 @@ def _(obj, parameter='t'):
             bounds = t, lower_bound[0], upper_bound[0]
             break
 
+    # Skip the first point check in the bounds calculation
     definition_tuple = obj.arbitrary_point(parameter).args
     return [ParametricRegion(definition_tuple, bounds)]
 
