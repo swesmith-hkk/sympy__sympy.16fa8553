@@ -2761,8 +2761,8 @@ class atan(InverseTrigonometricFunction):
         return res
 
     def _eval_rewrite_as_log(self, x, **kwargs):
-        return S.ImaginaryUnit/2*(log(S.One - S.ImaginaryUnit*x)
-            - log(S.One + S.ImaginaryUnit*x))
+        return S.ImaginaryUnit/2*(log(S.One + S.ImaginaryUnit*x)
+            - log(S.One - S.ImaginaryUnit*x))
 
     _eval_rewrite_as_tractable = _eval_rewrite_as_log
 
