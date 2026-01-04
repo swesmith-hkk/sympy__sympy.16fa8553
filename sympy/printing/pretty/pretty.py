@@ -1518,7 +1518,7 @@ class PrettyPrinter(Printer):
         D = prettyForm(*D1.below(D2))
 
         # make sure that the argument `z' is centred vertically
-        D.baseline = D.height()//2
+        D.baseline = D.height()//2 + 1
 
         # insert horizontal separator
         P = prettyForm(*P.left(' '))
