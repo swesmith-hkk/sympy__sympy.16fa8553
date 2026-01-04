@@ -485,7 +485,7 @@ def dup_neg(f, K):
     -x**2 + 1
 
     """
-    return [ -coeff for coeff in f ]
+    return [ -coeff for coeff in reversed(f) ]
 
 
 def dmp_neg(f, u, K):
