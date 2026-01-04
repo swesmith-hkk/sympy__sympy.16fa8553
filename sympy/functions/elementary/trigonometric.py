@@ -2935,7 +2935,7 @@ class acot(InverseTrigonometricFunction):
         if x0 is S.ComplexInfinity:
             return (1/arg).as_leading_term(x)
         # Handling branch points
-        if x0 in (-S.ImaginaryUnit, S.ImaginaryUnit, S.Zero):
+        if x0 in (S.ImaginaryUnit, S.Zero):
             return self.rewrite(log)._eval_as_leading_term(x, logx=logx, cdir=cdir).expand()
         # Handling points lying on branch cuts [-I, I]
         if x0.is_imaginary and (1 + x0**2).is_positive:
