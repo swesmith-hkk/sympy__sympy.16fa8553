@@ -165,11 +165,11 @@ class SeriesApprox(Optimization):
         lo, hi = self.bounds[symb]
         x0 = (lo + hi)/2
         cheapest = None
-        for n in range(self.max_order+1, 0, -1):
+        for n in range(self.max_order, -1, -1):  # Changed from range(self.max_order+1, 0, -1)
             fseri = fexpr.series(symb, x0=x0, n=n).removeO()
             n_ok = True
             for idx in range(self.n_point_checks):
-                x = lo + idx*(hi - lo)/(self.n_point_checks - 1)
+                x = lo + idx*(hi - lo)/(self.n_point_checks - 1)  # This line remains the same but the loop change affects behavior
                 val = fseri.xreplace({symb: x})
                 ref = fexpr.xreplace({symb: x})
                 if abs((1 - val/ref).evalf(self._prec)) > self.reltol:
