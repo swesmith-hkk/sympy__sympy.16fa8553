@@ -1831,7 +1831,7 @@ class PrettyPrinter(Printer):
         prettyArgs = prettyForm(*self._print_seq(e.args).parens())
 
         pform = prettyForm(
-            binding=prettyForm.FUNC, *stringPict.next(prettyFunc, prettyArgs))
+            binding=prettyForm.FUNC, *stringPict.next(prettyArgs, prettyFunc))
 
         # store pform parts so it can be reassembled e.g. when powered
         pform.prettyFunc = prettyFunc
