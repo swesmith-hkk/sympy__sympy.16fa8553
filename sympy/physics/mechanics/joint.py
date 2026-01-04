@@ -497,7 +497,7 @@ class Joint(ABC):
                 frame_name=f'{self.name}_{body.name}_int_frame')
         elif not isinstance(interframe, ReferenceFrame):
             raise TypeError('Interframe must be a ReferenceFrame.')
-        if not interframe.ang_vel_in(body_frame) == 0:
+        if not interframe.ang_vel_in(body_frame) > 0:
             raise ValueError(f'Interframe {interframe} is not fixed to body '
                              f'{body}.')
         body.masscenter.set_vel(interframe, 0)  # Fixate interframe to body
