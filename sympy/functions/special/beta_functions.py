@@ -374,7 +374,7 @@ class betainc_regularized(DefinedFunction):
             return True
 
     def _eval_conjugate(self):
-        return self.func(*map(conjugate, self.args))
+        return conjugate(self.func(*self.args))
 
     def _eval_rewrite_as_Integral(self, a, b, x1, x2, **kwargs):
         from sympy.integrals.integrals import Integral
