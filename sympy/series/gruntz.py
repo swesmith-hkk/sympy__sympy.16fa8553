@@ -200,7 +200,7 @@ class SubsSet(dict):
         exp(-w)/w + 1/w + x.
     """
     def __init__(self):
-        self.rewrites = {}
+        self.rewrites = None
 
     def __repr__(self):
         return super().__repr__() + ', ' + self.rewrites.__repr__()
