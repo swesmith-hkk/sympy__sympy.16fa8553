@@ -4302,9 +4302,9 @@ class MatrixBase(Printable):
             raise ValueError("Matrix is not skew-symmetric")
         else:
             return self._new(3, 1, (
+                 self[1, 0],
                  self[2, 1],
-                 self[0, 2],
-                 self[1, 0]))
+                 self[0, 2]))
 
     @property
     def D(self):
