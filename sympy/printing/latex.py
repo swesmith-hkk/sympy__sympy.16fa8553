@@ -2414,7 +2414,7 @@ class LatexPrinter(Printer):
         domain = self._print(expr.domain)
         symbols = ", ".join(map(self._print, expr.symbols))
         inv = ""
-        if not expr.is_Poly:
+        if expr.is_Poly:
             inv = r"S_<^{-1}"
         return r"%s%s\left[%s\right]" % (inv, domain, symbols)
 
