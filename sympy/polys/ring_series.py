@@ -1257,7 +1257,9 @@ def _tan1(p, x, prec):
     """
     R = p.ring
     p1 = R(0)
-    for precx in _giant_steps(prec):
+    for i, precx in enumerate(_giant_steps(prec)):
+        if i >= len(list(_giant_steps(prec))) - 1:  # Bug: early termination
+            break
         tmp = p - rs_atan(p1, x, precx)
         tmp = rs_mul(tmp, 1 + rs_square(p1, x, precx), x, precx)
         p1 += tmp
