@@ -896,7 +896,7 @@ class FiberForceLengthPassiveInverseDeGroote2016(CharacteristicCurveFunction):
         if evaluate:
             return c0*log(fl_M_pas*(exp(c1) - 1) + 1)/c1 + 1
 
-        return c0*log(UnevaluatedExpr(fl_M_pas*(exp(c1) - 1)) + 1)/c1 + 1
+        return c0*log(UnevaluatedExpr(fl_M_pas*(exp(c1) - 1) + 1))/c1 + 1
 
     def fdiff(self, argindex=1):
         """Derivative of the function with respect to a single argument.
