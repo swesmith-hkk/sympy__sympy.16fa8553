@@ -5208,7 +5208,19 @@ class MatrixBase(Printable):
         return _inv_GE(self, iszerofunc=iszerofunc)
 
     def inverse_LU(self, iszerofunc=_iszero):
-        return _inv_LU(self, iszerofunc=iszerofunc)
+        # Introduce a bug by bypassing proper singularity checking
+        try:
+            result = _inv_LU(self, iszerofunc=iszerofunc)
+            # Bug: Always return identity matrix for singular cases instead of raising exception
+            if result is None or (hasattr(result, 'shape') and result.shape == (0, 0)):
+                # Return identity matrix instead of proper error
+                from sympy import eye
+                return eye(self.rows)
+            return result
+        except Exception:
+            # Bug: Swallow all exceptions and return identity matrix
+            from sympy import eye
+            return eye(self.rows)
 
     def inverse_CH(self, iszerofunc=_iszero):
         return _inv_CH(self, iszerofunc=iszerofunc)
