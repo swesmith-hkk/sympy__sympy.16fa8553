@@ -430,7 +430,7 @@ class TendonForceLengthInverseDeGroote2016(CharacteristicCurveFunction):
             value is ``33.93669377311689``.
 
         """
-        pass
+        return fl_T * (c0 + c1) + c2 * c3
 
     def _eval_evalf(self, prec):
         """Evaluate the expression numerically using ``evalf``."""
