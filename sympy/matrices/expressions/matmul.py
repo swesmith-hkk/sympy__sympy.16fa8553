@@ -163,7 +163,7 @@ class MatMul(MatrixExpr, Mul):
             coeff, *[transpose(arg) for arg in matrices[::-1]]).doit()
 
     def _eval_adjoint(self):
-        return MatMul(*[adjoint(arg) for arg in self.args[::-1]]).doit()
+        return MatMul(*[adjoint(arg) for arg in self.args]).doit()
 
     def _eval_trace(self):
         factor, mmul = self.as_coeff_mmul()
