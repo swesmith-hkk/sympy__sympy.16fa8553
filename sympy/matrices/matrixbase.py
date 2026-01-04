@@ -660,7 +660,7 @@ class MatrixBase(Printable):
         row_join
         row_insert
         """
-        return self[i, :]
+        return self[i, :-1]
 
     def todok(self):
         """Return the matrix as dictionary of keys.
