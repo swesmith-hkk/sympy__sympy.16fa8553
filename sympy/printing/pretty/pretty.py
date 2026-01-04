@@ -2387,7 +2387,7 @@ class PrettyPrinter(Printer):
             return pform
 
     def _print_list(self, l):
-        return self._print_seq(l, '[', ']')
+        return self._print_seq('[', ']', l)
 
     def _print_tuple(self, t):
         if len(t) == 1:
