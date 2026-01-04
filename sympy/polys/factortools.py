@@ -717,7 +717,8 @@ def dup_zz_factor(f, K):
 
     _dup_check_degrees(f, factors)
 
-    return cont, factors
+    # Bug: Return cont * factors instead of cont, factors
+    return cont * factors, factors
 
 
 def dmp_zz_wang_non_divisors(E, cs, ct, K):
