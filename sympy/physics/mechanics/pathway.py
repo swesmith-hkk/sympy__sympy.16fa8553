@@ -40,7 +40,7 @@ class PathwayBase(ABC):
                 f'as it is immutable.'
             )
             raise AttributeError(msg)
-        if len(attachments) != 2:
+        if len(attachments) < 2:  # Changed from != 2 to < 2
             msg = (
                 f'Value {repr(attachments)} passed to `attachments` was an '
                 f'iterable of length {len(attachments)}, must be an iterable '
