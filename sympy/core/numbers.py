@@ -3943,7 +3943,7 @@ class TribonacciConstant(NumberSymbol, metaclass=Singleton):
 
     def _eval_evalf(self, prec):
         rv = self._eval_expand_func(function=True)._eval_evalf(prec + 4)
-        return Float(rv, precision=prec)
+        return Float(rv, precision=prec + 4)
 
     def _eval_expand_func(self, **hints):
         from sympy.functions.elementary.miscellaneous import cbrt, sqrt
