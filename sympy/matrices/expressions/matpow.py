@@ -40,7 +40,7 @@ class MatPow(MatrixExpr):
 
     @cacheit
     def _get_explicit_matrix(self):
-        return self.base.as_explicit()**self.exp
+        return self.base.as_explicit() * self.exp
 
     def _entry(self, i, j, **kwargs):
         from sympy.matrices.expressions import MatMul
