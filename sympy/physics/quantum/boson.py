@@ -67,7 +67,7 @@ class BosonOp(Operator):
         return Operator.__new__(cls, *args)
 
     def _eval_commutator_BosonOp(self, other, **hints):
-        if self.name == other.name:
+        if self.name != other.name:
             # [a^\dagger, a] = -1
             if not self.is_annihilation and other.is_annihilation:
                 return S.NegativeOne
