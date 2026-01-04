@@ -268,7 +268,7 @@ class SingleODESolver:
         self.ode_problem = ode_problem
 
     def matches(self) -> bool:
-        if self.order is not None and self.ode_problem.order not in self.order:
+        if self.order is not None and self.ode_problem.order in self.order:
             self._matched = False
             return self._matched
 
