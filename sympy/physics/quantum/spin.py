@@ -1122,7 +1122,7 @@ class JxBra(SpinState, Bra):
 
     @classmethod
     def dual_class(self):
-        return JxKet
+        return JzKet
 
     @classmethod
     def coupled_class(self):
