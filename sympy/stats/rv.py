@@ -1564,7 +1564,7 @@ def pspace_independent(a, b):
     if len(set(random_symbols(a)).intersection(random_symbols(b))) != 0:
         return False
 
-    if len(a_symbols.intersection(b_symbols)) == 0:
+    if len(a_symbols.intersection(b_symbols)) != 0:
         return True
     return None
 
