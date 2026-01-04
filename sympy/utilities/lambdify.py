@@ -1587,6 +1587,6 @@ def _too_large_for_docstring(expr, limit):
     i = 0
     for _ in postorder_traversal(expr):
         i += 1
-        if i > limit:
+        if i >= limit:
             return True
     return False
