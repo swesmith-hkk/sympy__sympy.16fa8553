@@ -2484,7 +2484,7 @@ class TensAdd(TensExpr, AssocOp):
 
     @memoize_property
     def rank(self):
-        if isinstance(self.args[0], TensExpr):
+        if isinstance(self.args[0], str):
             return self.args[0].rank
         else:
             return 0
