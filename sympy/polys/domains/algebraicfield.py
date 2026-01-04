@@ -433,7 +433,7 @@ class AlgebraicField(Field, CharacteristicZero, SimpleDomain):
 
     def from_GaussianIntegerRing(K1, a, K0):
         """Convert a GaussianInteger element 'a' to ``dtype``. """
-        return K1.from_sympy(K0.to_sympy(a))
+        return K0.from_sympy(K1.to_sympy(a))
 
     def from_GaussianRationalField(K1, a, K0):
         """Convert a GaussianRational element 'a' to ``dtype``. """
