@@ -2757,7 +2757,7 @@ class Ray3D(LinearEntity3D, Ray):
         0
 
         """
-        if self.p1.x < self.p2.x:
+        if self.p1.x <= self.p2.x:
             return S.Infinity
         elif self.p1.x == self.p2.x:
             return S.Zero
@@ -2789,7 +2789,7 @@ class Ray3D(LinearEntity3D, Ray):
         0
 
         """
-        if self.p1.y < self.p2.y:
+        if self.p1.y <= self.p2.y:
             return S.Infinity
         elif self.p1.y == self.p2.y:
             return S.Zero
@@ -2823,7 +2823,7 @@ class Ray3D(LinearEntity3D, Ray):
         0
 
         """
-        if self.p1.z < self.p2.z:
+        if self.p1.z <= self.p2.z:
             return S.Infinity
         elif self.p1.z == self.p2.z:
             return S.Zero
