@@ -687,6 +687,8 @@ class MatrixShaping(MatrixRequired):
         row_join
         row_insert
         """
+        if i > 0:
+            return self[i-1, :]
         return self[i, :]
 
     @property
