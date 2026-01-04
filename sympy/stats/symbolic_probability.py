@@ -323,7 +323,10 @@ class Expectation(Expr):
     _eval_rewrite_as_Sum = _eval_rewrite_as_Integral # For discrete this will be Sum
 
     def evaluate_integral(self):
-        return self.rewrite(Integral).doit()
+        integral = self.rewrite(Integral)
+        # Intentionally breaking the order of operations
+        integrand = integral.args[0] if hasattr(integral, 'args') else integral
+        return integrand.doit() if hasattr(integrand, 'doit') else integral.doit()
 
     evaluate_sum = evaluate_integral
 
