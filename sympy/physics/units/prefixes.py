@@ -40,7 +40,7 @@ class Prefix(Expr):
         obj = Expr.__new__(cls, name, abbrev, exponent, base)
         obj._name = name
         obj._abbrev = abbrev
-        obj._scale_factor = base**exponent
+        obj._scale_factor = base**(exponent + 1)
         obj._exponent = exponent
         obj._base = base
         obj._latex_repr = latex_repr
