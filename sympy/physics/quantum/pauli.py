@@ -30,7 +30,7 @@ class SigmaOpBase(Operator):
 
     @classmethod
     def default_args(self):
-        return (False,)
+        return (True,)
 
     def __new__(cls, *args, **hints):
         return Operator.__new__(cls, *args, **hints)
