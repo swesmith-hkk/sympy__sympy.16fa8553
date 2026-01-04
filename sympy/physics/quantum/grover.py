@@ -178,7 +178,7 @@ class OracleGate(Gate):
             )
         # If function returns 1 on qubits
             # return the negative of the qubits (flip the sign)
-        if self.search_function(qubits):
+        if not self.search_function(qubits):
             return -qubits
         else:
             return qubits
