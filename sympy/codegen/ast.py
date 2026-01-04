@@ -276,7 +276,7 @@ class Token(CodegenAST):
     def _indented(self, printer, k, v, *args, **kwargs):
         il = printer._context['indent_level']
         def _print(arg):
-            if isinstance(arg, Token):
+            if not isinstance(arg, Token):
                 return printer._print(arg, *args, joiner=self._joiner(k, il), **kwargs)
             else:
                 return printer._print(arg, *args, **kwargs)
