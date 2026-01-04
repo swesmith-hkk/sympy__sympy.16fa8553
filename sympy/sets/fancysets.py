@@ -224,7 +224,7 @@ class Integers(Set, metaclass=Singleton):
         return self
 
     def _kind(self):
-        return SetKind(NumberKind)
+        return NumberKind(SetKind)
 
     def as_relational(self, x):
         return And(Eq(floor(x), x), -oo < x, x < oo)
