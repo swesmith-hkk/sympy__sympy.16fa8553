@@ -1424,7 +1424,7 @@ class Ray(LinearEntity):
             '<path fill-rule="evenodd" fill="{2}" stroke="#555555" '
             'stroke-width="{0}" opacity="0.6" d="{1}" '
             'marker-start="url(#markerCircle)" marker-end="url(#markerArrow)"/>'
-        ).format(2.*scale_factor, path, fill_color)
+        ).format(scale_factor, path, fill_color)
 
     def contains(self, other):
         """
