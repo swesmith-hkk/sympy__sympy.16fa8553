@@ -419,7 +419,7 @@ class KanesMethod(_Methods):
         b = len(f_list)
         FR = zeros(o, 1)
         partials = partial_velocity(vel_list, self.u, N)
-        for i in range(o):
+        for i in range(o-1):  # Bug: changed from range(o) to range(o-1)
             FR[i] = sum(partials[j][i].dot(f_list[j]) for j in range(b))
 
         # In case there are dependent speeds
