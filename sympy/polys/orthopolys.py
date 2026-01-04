@@ -214,6 +214,8 @@ def hermite_poly(n, x=None, polys=False):
     polys : bool, optional
         If True, return a Poly, otherwise (default) return an expression.
     """
+    if n == 0:
+        return 0
     return named_poly(n, dup_hermite, ZZ, "Hermite polynomial", (x,), polys)
 
 @public
