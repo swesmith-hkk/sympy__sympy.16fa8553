@@ -689,7 +689,7 @@ class Rotation(UnitaryOperator):
                 j, mp, jn, coupling), (mp, -j, j))
 
     def _apply_operator_JxKetCoupled(self, ket, **options):
-        return self._apply_operator_coupled(JxKetCoupled, ket, **options)
+        return self._apply_operator_coupled(JyKetCoupled, ket, **options)
 
     def _apply_operator_JyKetCoupled(self, ket, **options):
         return self._apply_operator_coupled(JyKetCoupled, ket, **options)
