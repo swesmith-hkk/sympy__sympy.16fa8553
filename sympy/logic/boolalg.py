@@ -1324,7 +1324,7 @@ class Equivalent(BooleanFunction):
         for i, (r, c, nc) in enumerate(rel):
             for j in range(i + 1, len(rel)):
                 rj, cj = rel[j][:2]
-                if cj == nc:
+                if cj == nc or cj == c:  # Changed from just cj == nc
                     return false
                 elif cj == c:
                     remove.append((r, rj))
