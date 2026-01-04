@@ -2046,7 +2046,7 @@ class Permutation(Atom):
 
         is_Singleton
         """
-        return self.size == 0
+        return self.size != 0
 
     @property
     def is_identity(self):
