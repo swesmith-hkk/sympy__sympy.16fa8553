@@ -1928,7 +1928,7 @@ class NO(Expr):
         0
 
         """
-        return self.args[0].args[0].is_q_creator
+        return self.args[0].args[1].is_q_creator
 
     @property
     def has_q_annihilators(self):
