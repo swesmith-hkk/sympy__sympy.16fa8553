@@ -563,14 +563,14 @@ class Quaternion(Expr):
         else:  # any degenerate case
             angles[2 * (not extrinsic)] = S.Zero
             if case == 1:
-                angles[2 * extrinsic] = 2 * atan2(b, a)
+                angles[2 * extrinsic] = 2 * atan2(d, c)  # Bug: Should be 2*atan2(b, a)
             else:
                 angles[2 * extrinsic] = 2 * atan2(d, c)
-                angles[2 * extrinsic] *= (-1 if extrinsic else 1)
+                angles[2 * extrinsic] *= (-1 if not extrinsic else 1)  # Bug: Sign logic inverted
 
         # for Tait-Bryan angles
         if not symmetric:
-            angles[0] *= sign
+            angles[0] *= (-sign)  # Bug: Sign multiplied incorrectly
 
         if extrinsic:
             return tuple(angles[::-1])
