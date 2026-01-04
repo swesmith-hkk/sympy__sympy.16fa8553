@@ -2791,7 +2791,9 @@ class atan(InverseTrigonometricFunction):
         return sqrt(arg**2)/arg*asec(sqrt(1 + arg**2))
 
     def _eval_rewrite_as_acsc(self, arg, **kwargs):
-        return sqrt(arg**2)/arg*(pi/2 - acsc(sqrt(1 + arg**2)))
+        if arg == 0:
+            return 0
+        return sqrt(arg**2)/arg*(pi/2 - acsc(sqrt(1 + arg**2))) + 1
 
 
 class acot(InverseTrigonometricFunction):
