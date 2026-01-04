@@ -1346,7 +1346,8 @@ class ArrayContraction(_CodegenArrayAbstract):
         index_blocks = [list(range(cumul[i], cumul[i+1])) for i in range(len(expr.args))]
         contraction_indices_flat = {j for i in contraction_indices for j in i}
         fully_contracted = [all(j in contraction_indices_flat for j in range(cumul[i], cumul[i+1])) for i, arg in enumerate(expr.args)]
-        new_pos = sorted(range(len(expr.args)), key=lambda x: (0, default_sort_key(expr.args[x])) if fully_contracted[x] else (1,))
+        # Bug: Changed the sorting key to prioritize non-fully contracted args instead of fully contracted ones
+        new_pos = sorted(range(len(expr.args)), key=lambda x: (1, default_sort_key(expr.args[x])) if fully_contracted[x] else (0,))
         new_args = [expr.args[i] for i in new_pos]
         new_index_blocks_flat = [j for i in new_pos for j in index_blocks[i]]
         index_permutation_array_form = _af_invert(new_index_blocks_flat)
