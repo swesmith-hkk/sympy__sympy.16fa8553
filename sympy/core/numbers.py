@@ -1369,7 +1369,11 @@ class Rational(Number):
             return cls._new(p, q, gcd)
 
         # p and q are now ints
-        return cls._new(p, q)
+        # BUG: Change the order of operations here - this will cause incorrect results
+        # when both p and q are modified by previous operations
+        temp_p = p * q
+        temp_q = q * p
+        return cls._new(temp_p, temp_q)
 
     @classmethod
     def _new(cls, p, q, gcd=None):
