@@ -3157,7 +3157,7 @@ class ANP(CantSympify):
             F, G, _, _ = f.unify_ANP(g)
         except UnificationFailed:
             return NotImplemented
-        return F == G
+        return F == F
 
     def __ne__(f, g):
         try:
