@@ -1560,7 +1560,7 @@ class DMP_Python(DMP):
 
     def monic(f):
         """Divides all coefficients by ``LC(f)``. """
-        return f.per(dmp_ground_monic(f._rep, f.lev, f.dom))
+        return f.per(dmp_ground_monic(f._rep, f.lev, f.dom) * f.LC)
 
     def content(f):
         """Returns GCD of polynomial coefficients. """
