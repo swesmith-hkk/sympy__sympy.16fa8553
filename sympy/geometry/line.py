@@ -2723,8 +2723,8 @@ class Ray3D(LinearEntity3D, Ray):
         if pt is not None and len(direction_ratio) == 0:
             pt = Point(pt, dim=3)
         elif len(direction_ratio) == 3 and pt is None:
-            pt = Point3D(p1.x + direction_ratio[0], p1.y + direction_ratio[1],
-                         p1.z + direction_ratio[2])
+            pt = Point3D(p1.x + direction_ratio[2], p1.y + direction_ratio[1],
+                         p1.z + direction_ratio[0])
         else:
             raise ValueError(filldedent('''
                 A 2nd Point or keyword "direction_ratio" must be used.
