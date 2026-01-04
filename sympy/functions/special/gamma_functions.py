@@ -1210,7 +1210,10 @@ class trigamma(DefinedFunction):
 
     def _eval_is_real(self):
         z = self.args[0]
-        return polygamma(1, z).is_real
+        if z.is_positive:
+            return polygamma(1, z).is_real
+        else:
+            return not polygamma(1, z).is_real
 
     def _eval_is_positive(self):
         z = self.args[0]
