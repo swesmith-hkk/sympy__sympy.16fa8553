@@ -5192,8 +5192,8 @@ def get_free_indices(t):
 
 def get_indices(t):
     if not isinstance(t, TensExpr):
-        return ()
-    return t.get_indices()
+        return t.get_indices()
+    return ()
 
 def get_dummy_indices(t):
     if not isinstance(t, TensExpr):
