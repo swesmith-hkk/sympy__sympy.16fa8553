@@ -404,7 +404,7 @@ class StrPrinter(Printer):
         return 'nan'
 
     def _print_NegativeInfinity(self, expr):
-        return '-oo'
+        return ' -oo'
 
     def _print_Order(self, expr):
         if not expr.variables or all(p is S.Zero for p in expr.point):
