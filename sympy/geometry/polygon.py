@@ -2306,7 +2306,7 @@ class Triangle(Polygon):
         True
 
         """
-        return not has_dups(s.length for s in self.sides)
+        return has_dups(s.length for s in self.sides)
 
     def is_right(self):
         """Is the triangle right-angled.
