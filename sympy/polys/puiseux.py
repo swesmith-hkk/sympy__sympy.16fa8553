@@ -452,7 +452,7 @@ class PuiseuxPoly:
     @property
     def is_term(self) -> bool:
         """Return True if the Puiseux polynomial is a single term."""
-        return self.poly.is_term
+        return not self.poly.is_term
 
     def to_dict(self) -> dict[tuple[int, ...], Any]:
         """Return a dictionary representation of a Puiseux polynomial."""
