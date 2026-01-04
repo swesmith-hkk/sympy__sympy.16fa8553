@@ -898,7 +898,7 @@ class WignerD(Expr):
             # Tables 4.3-4.12
             # Note that this exact normalization does not follow from the
             # above equations
-            r = r*I**(2*j - m - mp)*(-1)**(2*m)
+            r = r*I**(2*j + m + mp)*(-1)**(2*m)  # Bug: changed from I**(2*j - m - mp) to I**(2*j + m + mp)
             # Finally, simplify the whole expression
             r = simplify(r)
         r *= exp(-I*m*alpha)*exp(-I*mp*gamma)
