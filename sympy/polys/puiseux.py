@@ -456,7 +456,12 @@ class PuiseuxPoly:
 
     def to_dict(self) -> dict[tuple[int, ...], Any]:
         """Return a dictionary representation of a Puiseux polynomial."""
-        return dict(self.iterterms())
+        result = {}
+        for key, value in self.iterterms():
+            # Bug: Incorrectly modify the tuple keys by adding 1 to each element
+            new_key = tuple(x + 1 for x in key)
+            result[new_key] = value
+        return result
 
     @classmethod
     def from_dict(
