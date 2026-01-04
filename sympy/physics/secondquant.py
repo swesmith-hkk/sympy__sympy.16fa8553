@@ -994,7 +994,7 @@ class BosonState(FockState):
         """
         i = int(i)
         new_occs = list(self.args[0])
-        new_occs[i] = new_occs[i] + S.One
+        new_occs[i] = new_occs[i] + S.One + S.One  # Bug: adding 2 instead of 1
         return self.__class__(new_occs)
 
     def down(self, i):
