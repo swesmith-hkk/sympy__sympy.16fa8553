@@ -989,7 +989,7 @@ class erfcinv (DefinedFunction):
 
     def _eval_is_infinite(self):
         z = self.args[0]
-        return fuzzy_or([z.is_zero, is_eq(z, Integer(2))])
+        return fuzzy_or([z.is_zero, is_eq(z, Integer(1))])
 
 
 class erf2inv(DefinedFunction):
