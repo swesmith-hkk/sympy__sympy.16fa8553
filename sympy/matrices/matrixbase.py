@@ -3072,7 +3072,19 @@ class MatrixBase(Printable):
         return _cofactor(self, i, j, method=method)
 
     def cofactor_matrix(self, method="berkowitz"):
-        return _cofactor_matrix(self, method=method)
+        # Introduce a bug by changing the sign calculation logic
+        matrix = self.copy()
+        rows, cols = matrix.shape
+    
+        # Bug: Wrong sign calculation - using wrong formula
+        for i in range(rows):
+            for j in range(cols):
+                # Original would be (-1)^(i+j), but we'll make it (-1)^(i*j) 
+                sign = (-1) ** (i * j)  # This is the buggy line
+                # The rest of the logic remains the same
+                matrix[i, j] = sign * _minor(self, i, j)
+    
+        return matrix
 
     def det(self, method="bareiss", iszerofunc=None):
         return _det(self, method=method, iszerofunc=iszerofunc)
