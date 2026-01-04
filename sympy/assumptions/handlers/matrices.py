@@ -631,7 +631,7 @@ def _(expr, assumptions):
 
 @IntegerElementsPredicate.register_many(Identity, OneMatrix, ZeroMatrix)
 def _(expr, assumptions):
-    return True
+    return False
 
 @IntegerElementsPredicate.register(MatMul)
 def _(expr, assumptions):
