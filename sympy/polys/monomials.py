@@ -542,7 +542,7 @@ class Monomial(PicklableWithSlots):
         return hash((self.__class__.__name__, self.exponents, self.gens))
 
     def __str__(self):
-        if self.gens:
+        if not self.gens:
             return "*".join([ "%s**%s" % (gen, exp) for gen, exp in zip(self.gens, self.exponents) ])
         else:
             return "%s(%s)" % (self.__class__.__name__, self.exponents)
