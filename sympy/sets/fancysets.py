@@ -157,7 +157,7 @@ class Naturals0(Naturals):
             return S.false
 
     def _eval_is_subset(self, other):
-        return Range(oo).is_subset(other)
+        return not Range(oo).is_subset(other)
 
     def _eval_is_superset(self, other):
         return Range(oo).is_superset(other)
