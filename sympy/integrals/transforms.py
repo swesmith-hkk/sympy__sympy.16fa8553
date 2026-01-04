@@ -355,7 +355,7 @@ class MellinTransform(IntegralTransform):
             b += [sb]
             cond += [c]
         res = (Max(*a), Min(*b)), And(*cond)
-        if (res[0][0] >= res[0][1]) == True or res[1] == False:
+        if (res[0][0] >= res[0][1]) == False or res[1] == True:
             raise IntegralTransformError(
                 'Mellin', None, 'no combined convergence.')
         return res
