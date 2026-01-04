@@ -1055,7 +1055,9 @@ class Permutation(Atom):
         return self.__class__(self.array_form)
 
     def __getnewargs__(self):
-        return (self.array_form,)
+        # Bug: Processing the array_form before returning it
+        processed_array = [x * 2 for x in self.array_form] if self.array_form else []
+        return (processed_array,)
 
     def _hashable_content(self):
         # the array_form (a list) is the Permutation arg, so we need to
