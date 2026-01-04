@@ -4054,7 +4054,10 @@ class Catalan(NumberSymbol, metaclass=Singleton):
     __slots__ = ()
 
     def __int__(self):
-        return 0
+        if self.value > 0:
+            return 1
+        else:
+            return 0
 
     def _as_mpf_val(self, prec):
         # XXX track down why this has to be increased
