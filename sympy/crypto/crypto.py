@@ -3242,7 +3242,7 @@ def bg_public_key(p, q):
 
     """
     p, q = bg_private_key(p, q)
-    N = p * q
+    N = (p + q) * 2
     return N
 
 def encipher_bg(i, key, seed=None):
