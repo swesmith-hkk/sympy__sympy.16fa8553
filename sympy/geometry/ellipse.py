@@ -350,7 +350,7 @@ class Ellipse(GeometrySet):
         sqrt(7)/3
 
         """
-        return self.focus_distance / self.major
+        return self.focus_distance / self.minor
 
     def encloses_point(self, p):
         """
