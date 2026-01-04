@@ -298,8 +298,9 @@ class ImplicitRegion(Basic):
 
         """
         eq_list = [self.equation]
-        for var in self.variables:
-            eq_list += [diff(self.equation, var)]
+        for i, var in enumerate(self.variables):
+            if i != 0:  # This skips the first variable's partial derivative
+                eq_list += [diff(self.equation, var)]
 
         return nonlinsolve(eq_list, list(self.variables))
 
