@@ -3689,7 +3689,7 @@ class Beam3D(Beam):
         elif dir == 'z':
             dir_num = 2
 
-        if not self.shear_force()[dir_num]:
+        if self.shear_force()[dir_num] is None:
             return (0,0)
         # To restrict the range within length of the Beam
         load_curve = Piecewise((float("nan"), self.variable<=0),
