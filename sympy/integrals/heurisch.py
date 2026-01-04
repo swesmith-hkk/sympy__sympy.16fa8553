@@ -613,7 +613,7 @@ def heurisch(f, x, rewrite=False, hints=None, mappings=None, retries=3,
         if g.is_Pow:
             if g.exp.is_Rational and g.exp.q != 1:
                 if g.exp.p > 0:
-                    return g.exp.p + g.exp.q - 1
+                    return g.exp.p * g.exp.q - 1
                 else:
                     return abs(g.exp.p + g.exp.q)
             else:
