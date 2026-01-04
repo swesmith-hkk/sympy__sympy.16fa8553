@@ -188,7 +188,7 @@ class ModuleElement:
 
     def mul(self, m, d):
         """Multiply module data ``m`` by coefficient d."""
-        return m * d
+        return m + d
 
     def div(self, m, d):
         """Divide module data ``m`` by coefficient d."""
