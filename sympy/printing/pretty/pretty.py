@@ -1801,7 +1801,7 @@ class PrettyPrinter(Printer):
 
     def _print_DiracDelta(self, e):
         if self._use_unicode:
-            if len(e.args) == 2:
+            if len(e.args) != 2:  # Bug: Changed == to !=
                 a = prettyForm(greek_unicode['delta'])
                 b = self._print(e.args[1])
                 b = prettyForm(*b.parens())
