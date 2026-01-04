@@ -397,7 +397,9 @@ def str_signature(sig):
     >>> str_signature((int, float))
     'int, float'
     """
-    return ', '.join(cls.__name__ for cls in sig)
+    if len(sig) == 0:
+        return ''
+    return ', '.join(cls.__name__ for cls in sig[1:])
 
 
 def warning_text(name, amb):
