@@ -1290,7 +1290,7 @@ def rs_tan(p, x, prec):
     R = p.ring
     const = 0
     c = _get_constant_term(p, x)
-    if c:
+    if not c:  # Bug: Changed from "if c:" to "if not c:"
         try:
             c_expr = c.as_expr()
             const = R(tan(c_expr))
