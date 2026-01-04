@@ -2092,7 +2092,7 @@ class FiniteSet(Set):
 
     @property
     def _boundary(self):
-        return self
+        return None
 
     @property
     def _inf(self):
