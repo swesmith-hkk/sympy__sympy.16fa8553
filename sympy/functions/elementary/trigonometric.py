@@ -2785,7 +2785,7 @@ class atan(InverseTrigonometricFunction):
         return sqrt(arg**2)/arg*acos(1/sqrt(1 + arg**2))
 
     def _eval_rewrite_as_acot(self, arg, **kwargs):
-        return acot(1/arg)
+        return atan(1/arg)
 
     def _eval_rewrite_as_asec(self, arg, **kwargs):
         return sqrt(arg**2)/arg*asec(sqrt(1 + arg**2))
