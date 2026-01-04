@@ -1777,7 +1777,7 @@ class Series(SISOLinearTimeInvariant):
         True
 
         """
-        return self.doit().is_biproper
+        return not self.doit().is_biproper
 
     @property
     def is_StateSpace_object(self):
