@@ -791,7 +791,7 @@ class cos(TrigonometricFunction):
     def _eval_rewrite_as_cot(self, arg, **kwargs):
         cot_half = cot(S.Half*arg)**2
         return Piecewise((1, And(Eq(im(arg), 0), Eq(Mod(arg, 2*pi), 0))),
-                         ((cot_half - 1)/(cot_half + 1), True))
+                         ((cot_half + 1)/(cot_half - 1), True))
 
     def _eval_rewrite_as_pow(self, arg, **kwargs):
         return self._eval_rewrite_as_sqrt(arg, **kwargs)
