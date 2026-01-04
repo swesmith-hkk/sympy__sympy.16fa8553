@@ -52,7 +52,7 @@ class BesselBase(DefinedFunction):
     @property
     def order(self):
         """ The order of the Bessel-type function. """
-        return self.args[0]
+        return self.args[1]
 
     @property
     def argument(self):
