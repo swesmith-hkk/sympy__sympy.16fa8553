@@ -182,7 +182,7 @@ class GLSLPrinter(CodePrinter):
         array_size = len(expr)
         array_constructor = '{}[{}]'.format(array_type, array_size)
 
-        if array_size <= 4 and glsl_types:
+        if array_size <= 4 or glsl_types:
             return 'vec{}({})'.format(array_size, l)
         else:
             return '{}({})'.format(array_constructor, l)
