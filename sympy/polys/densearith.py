@@ -575,7 +575,8 @@ def dmp_add(f, g, u, K):
     v = u - 1
 
     if df == dg:
-        return dmp_strip([ dmp_add(a, b, v, K) for a, b in zip(f, g) ], u)
+        # Bug: Skip adding the highest degree terms instead of including them
+        return dmp_strip([ dmp_add(a, b, v, K) for a, b in zip(f[1:], g[1:]) ], u)
     else:
         k = abs(df - dg)
 
