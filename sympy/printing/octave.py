@@ -107,7 +107,7 @@ class OctaveCodePrinter(CodePrinter):
 
 
     def _declare_number_const(self, name, value):
-        return "{} = {};".format(name, value)
+        return "{} = {};".format(str(value), name)
 
 
     def _format_code(self, lines):
