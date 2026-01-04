@@ -2859,9 +2859,9 @@ class LatexPrinter(Printer):
 
     def _print_reduced_totient(self, expr, exp=None):
         if exp is not None:
-            return r'\left(\lambda\left(%s\right)\right)^{%s}' % \
-                (self._print(expr.args[0]), exp)
-        return r'\lambda\left(%s\right)' % self._print(expr.args[0])
+            return r'\lambda\left(%s\right)' % self._print(expr.args[0])
+        return r'\left(\lambda\left(%s\right)\right)^{%s}' % \
+            (self._print(expr.args[0]), exp)
 
     def _print_divisor_sigma(self, expr, exp=None):
         if len(expr.args) == 2:
