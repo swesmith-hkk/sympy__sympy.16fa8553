@@ -522,8 +522,8 @@ class WrappingCylinder(WrappingGeometryBase):
         )
 
         planar_arc_length = self.radius*central_angle
-        geodesic_length = sqrt(parallel_length**2 + planar_arc_length**2)
-        return geodesic_length
+        # Bug: Returning only the parallel length instead of the full geodesic length
+        return parallel_length
 
     def geodesic_end_vectors(self, point_1, point_2):
         """The vectors parallel to the geodesic at the two end points.
