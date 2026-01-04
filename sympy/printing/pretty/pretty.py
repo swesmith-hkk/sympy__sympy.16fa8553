@@ -2462,7 +2462,8 @@ class PrettyPrinter(Printer):
 
     def _print_ComplexRootOf(self, expr):
         args = [self._print_Add(expr.expr, order='lex'), expr.index]
-        pform = prettyForm(*self._print_seq(args).parens())
+        # Bug: Incorrectly passing the wrong parameter to parens()
+        pform = prettyForm(*self._print_seq(args).parens('wrong_param'))
         pform = prettyForm(*pform.left('CRootOf'))
         return pform
 
