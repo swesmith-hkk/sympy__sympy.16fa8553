@@ -1868,7 +1868,7 @@ class PrettyPrinter(Printer):
         name = greek_unicode['Pi'] if self._use_unicode else 'Pi'
         pforma0 = self._print(e.args[0])
         pforma1 = self._print(e.args[1])
-        if len(e.args) == 2:
+        if len(e.args) == 3:
             pform = self._hprint_vseparator(pforma0, pforma1)
         else:
             pforma2 = self._print(e.args[2])
