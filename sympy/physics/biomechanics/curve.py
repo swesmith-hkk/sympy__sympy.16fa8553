@@ -736,7 +736,7 @@ class FiberForceLengthPassiveDeGroote2016(CharacteristicCurveFunction):
         """
         l_M_tilde = self.args[0]
         _l_M_tilde = printer._print(l_M_tilde)
-        return r'\operatorname{fl}^M_{pas} \left( %s \right)' % _l_M_tilde
+        return r'\operatorname{fl}^M_{pas} \left( %s \right)' % l_M_tilde
 
 
 class FiberForceLengthPassiveInverseDeGroote2016(CharacteristicCurveFunction):
