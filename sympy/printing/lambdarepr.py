@@ -214,7 +214,7 @@ class NumExprPrinter(LambdaPrinter):
     def _print_Assignment(self, expr):
         from sympy.codegen.pynodes import NumExprEvaluate
         lhs, rhs, *args = expr.args
-        if not isinstance(rhs, NumExprEvaluate):
+        if isinstance(rhs, NumExprEvaluate):
             expr = expr.func(lhs, NumExprEvaluate(rhs), *args)
         return super()._print_Assignment(expr)
 
