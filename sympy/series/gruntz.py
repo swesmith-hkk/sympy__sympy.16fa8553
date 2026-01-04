@@ -495,13 +495,6 @@ def mrv_leadterm(e, x):
     if not Omega:
         # e really does not depend on x after simplification
         return exps, S.Zero
-    if x in Omega:
-        # move the whole omega up (exponentiate each term):
-        Omega_up = moveup2(Omega, x)
-        exps_up = moveup([exps], x)[0]
-        # NOTE: there is no need to move this down!
-        Omega = Omega_up
-        exps = exps_up
     #
     # The positive dummy, w, is used here so log(w*2) etc. will expand;
     # a unique dummy is needed in this algorithm
@@ -511,9 +504,17 @@ def mrv_leadterm(e, x):
     #
     w = Dummy("w", positive=True)
     f, logw = rewrite(exps, Omega, x, w)
-
+    if x in Omega:
+        # move the whole omega up (exponentiate each term):
+        Omega_up = moveup2(Omega, x)
+        exps_up = moveup([exps], x)[0]
+        # NOTE: there is no need to move this down!
+        Omega = Omega_up
+        exps = exps_up
+    #
     # Ensure expressions of the form exp(log(...)) don't get simplified automatically in the previous steps.
     # see: https://github.com/sympy/sympy/issues/15323#issuecomment-478639399
+    #
     f = f.replace(lambda f: f.is_Pow and f.has(x), lambda f: exp(log(f.base)*f.exp))
 
     try:
