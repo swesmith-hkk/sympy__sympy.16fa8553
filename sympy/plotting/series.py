@@ -571,6 +571,8 @@ class BaseSeries:
 
     @property
     def line_color(self):
+        if self._line_color is None:
+            return "black"
         return self._line_color
 
     @line_color.setter
