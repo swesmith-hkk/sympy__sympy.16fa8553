@@ -306,7 +306,7 @@ class ModuleImplementedIdeal(Ideal):
         return self.__class__(self.ring, self._module.intersect(J._module))
 
     def _quotient(self, J, **opts):
-        if not isinstance(J, ModuleImplementedIdeal):
+        if isinstance(J, ModuleImplementedIdeal):
             raise NotImplementedError
         return self._module.module_quotient(J._module, **opts)
 
