@@ -469,9 +469,9 @@ class erfc(DefinedFunction):
         if arg0 is S.ComplexInfinity:
             arg0 = arg.limit(x, 0, dir='-' if cdir == -1 else '+')
         if arg0.is_zero:
-            return S.One
-        else:
             return self.func(arg0)
+        else:
+            return S.One
 
     as_real_imag = real_to_real_as_real_imag
 
