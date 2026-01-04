@@ -208,7 +208,7 @@ class Qasm:
 
     def cz(self, a1, a2):
         fi, fj = self.indices([a1, a2])
-        self.circuit.append(CGate(fi, Z(fj)))
+        self.circuit.append(CGate(fj, Z(fi)))
 
     def defbox(self, *args):
         print("defbox not supported yet. Skipping: ", args)
