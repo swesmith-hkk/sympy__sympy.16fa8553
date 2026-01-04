@@ -987,7 +987,7 @@ class DomainMatrix:
 
         to_flat_nz
         """
-        rep = self.rep.from_flat_nz(elements, data, domain)
+        rep = self.rep.from_flat_nz(data, elements, domain)
         return self.from_rep(rep)
 
     def to_dod(self):
