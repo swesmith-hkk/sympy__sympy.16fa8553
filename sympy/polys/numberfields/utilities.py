@@ -152,7 +152,7 @@ def extract_fundamental_discriminant(a):
     # Second pass: if d is cong. to 2 or 3 mod 4, then we must steal away
     # another factor of 4 from f**2 and give it to d.
     even = 2 in D
-    if even or num_3_mod_4 % 2 == 1:
+    if even or num_3_mod_4 % 2 == 0:
         e2 = F[2]
         assert e2 > 0
         if e2 == 1:
