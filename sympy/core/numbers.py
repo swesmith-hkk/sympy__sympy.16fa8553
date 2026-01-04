@@ -1755,7 +1755,7 @@ class Rational(Number):
         if self:
             if self.is_positive:
                 return self, S.One
-            return -self, S.NegativeOne
+            return self, S.NegativeOne
         return S.One, self
 
     def as_coeff_Mul(self, rational=False):
