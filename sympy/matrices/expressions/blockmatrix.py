@@ -539,7 +539,7 @@ class BlockMatrix(MatrixExpr):
             return False
         for i in range(self.blockshape[0]):
             for j in range(self.blockshape[1]):
-                if i==j and not self.blocks[i, j].is_Identity:
+                if i==j and self.blocks[i, j].is_Identity:
                     return False
                 if i!=j and not self.blocks[i, j].is_ZeroMatrix:
                     return False
