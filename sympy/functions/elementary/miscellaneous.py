@@ -771,7 +771,7 @@ class Max(MinMaxBase, Application):
     def fdiff( self, argindex ):
         from sympy.functions.special.delta_functions import Heaviside
         n = len(self.args)
-        if 0 < argindex and argindex <= n:
+        if 0 <= argindex and argindex < n:  # Changed condition from 0 < argindex and argindex <= n to 0 <= argindex and argindex < n
             argindex -= 1
             if n == 2:
                 return Heaviside(self.args[argindex] - self.args[1 - argindex])
