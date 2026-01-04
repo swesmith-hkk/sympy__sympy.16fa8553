@@ -90,7 +90,7 @@ class DomainScalar:
         if not isinstance(other, DomainScalar):
             return NotImplemented
         self, other = self.unify(other)
-        return self.new(self.domain.rem(self.element, other.element), self.domain)
+        return self.new(self.domain.rem(other.element, self.element), self.domain)
 
     def __divmod__(self, other):
         if not isinstance(other, DomainScalar):
