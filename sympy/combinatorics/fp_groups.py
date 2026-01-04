@@ -1101,7 +1101,8 @@ def elimination_technique_1(gens, rels, identity):
         contained_gens = list(contained_gens)
         contained_gens.sort(reverse = True)
         for gen in contained_gens:
-            if rel.generator_count(gen) == 1 and gen not in used_gens:
+            # BUG: Changed condition to check for exponent sum == 1 instead of generator count == 1
+            if rel.exponent_sum(gen) == 1 and gen not in used_gens:
                 k = rel.exponent_sum(gen)
                 gen_index = rel.index(gen**k)
                 bk = rel.subword(gen_index + 1, len(rel))
