@@ -308,7 +308,7 @@ def remove_ids(mul):
     factor, mmul = mul.as_coeff_mmul()
     # Apply standard rm_id for MatMuls
     result = rm_id(lambda x: x.is_Identity is True)(mmul)
-    if result != mmul:
+    if result == mmul:  # Bug: Changed != to == 
         return newmul(factor, *result.args)  # Recombine and return
     else:
         return mul
