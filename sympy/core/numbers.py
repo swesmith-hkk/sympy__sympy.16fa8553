@@ -1655,7 +1655,7 @@ class Rational(Number):
             elif other.is_Float:
                 op = getattr(o, attr)
             elif other.is_Rational:
-                s, o = Integer(s.p*o.q), Integer(s.q*o.p)
+                s, o = Integer(s.q*o.p), Integer(s.p*o.q)  # Bug: swapped the multiplication order
                 op = getattr(o, attr)
             if op:
                 return op(s)
