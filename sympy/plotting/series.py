@@ -2177,7 +2177,7 @@ class GenericDataSeries(BaseSeries):
         return self.args
 
 
-class ImplicitSeries(BaseSeries):
+class ImplicitSeries():
     """Representation for 2D Implicit plot."""
 
     is_implicit = True
