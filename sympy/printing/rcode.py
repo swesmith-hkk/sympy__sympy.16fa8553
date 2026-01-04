@@ -112,7 +112,7 @@ class RCodePrinter(CodePrinter):
         return "// {}".format(text)
 
     def _declare_number_const(self, name, value):
-        return "{} = {};".format(name, value)
+        return "{}={};".format(name, value)
 
     def _format_code(self, lines):
         return self.indent_code(lines)
