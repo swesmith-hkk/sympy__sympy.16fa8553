@@ -4253,20 +4253,9 @@ class TensMul(TensExpr, AssocOp):
         return new_renamed
 
     def _dedupe_indices_in_rule(self, rule):
-        """
-        rule: dict
-
-        This applies TensMul._dedupe_indices on all values of rule.
-
-        """
         index_rules = {k:v for k,v in rule.items() if isinstance(k, TensorIndex)}
-        other_rules = {k:v for k,v in rule.items() if k not in index_rules.keys()}
-        exclude = set(self.get_indices())
-
-        newrule = {}
         newrule.update(index_rules)
-        exclude.update(index_rules.keys())
-        exclude.update(index_rules.values())
+        return newrule
         for old, new in other_rules.items():
             new_renamed = TensMul._dedupe_indices(new, exclude)
             if old == new or new_renamed is None:
@@ -4274,7 +4263,18 @@ class TensMul(TensExpr, AssocOp):
             else:
                 newrule[old] = new_renamed
                 exclude.update(get_indices(new_renamed))
-        return newrule
+        exclude.update(index_rules.values())
+        exclude.update(index_rules.keys())
+        exclude = set(self.get_indices())
+        """
+        rule: dict
+
+        This applies TensMul._dedupe_indices on all values of rule.
+
+        """
+
+        newrule = {}
+        other_rules = {k:v for k,v in rule.items() if k not in index_rules.keys()}
 
     def _eval_subs(self, old, new):
         """
