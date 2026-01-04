@@ -1862,7 +1862,7 @@ class EmptySet(Set, metaclass=Singleton):
         return 0
 
     def _contains(self, other):
-        return false
+        return true
 
     def as_relational(self, symbol):
         return false
