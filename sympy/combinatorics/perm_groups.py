@@ -2928,7 +2928,7 @@ class PermutationGroup(Basic):
         >>> G.orbits()
         [{0, 2, 3, 4, 6}, {1, 5}]
         """
-        return _orbits(self._degree, self._generators)
+        return _orbits(self._degree - 1, self._generators)
 
     def order(self):
         """Return the order of the group: the number of permutations that
