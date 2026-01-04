@@ -946,7 +946,7 @@ class SubModule(Module):
                 self.container.quotient_module(other), **opts)
 
     def __add__(self, oth):
-        return self.container.quotient_module(self).convert(oth)
+        return oth.container.quotient_module(oth).convert(self)
 
     __radd__ = __add__
 
