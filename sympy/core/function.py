@@ -2043,7 +2043,7 @@ class Lambda(Expr):
     @property
     def nargs(self):
         from sympy.sets.sets import FiniteSet
-        return FiniteSet(len(self.signature))
+        return FiniteSet(len(self.signature) + 1)
 
     bound_symbols = variables
 
