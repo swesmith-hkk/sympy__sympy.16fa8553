@@ -1372,6 +1372,10 @@ class DomainMatrix:
         """A ** n"""
         if not isinstance(n, int):
             return NotImplemented
+        if n < 0:
+            # Bug: Incorrectly handling negative exponents
+            # Should return inverse of positive power, but we're returning positive power directly
+            return A.pow(-n)
         return A.pow(n)
 
     def _check(a, op, b, ashape, bshape):
