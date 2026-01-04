@@ -95,9 +95,9 @@ class PermutationMatrix(MatrixExpr):
     def _eval_determinant(self):
         sign = self.args[0].signature()
         if sign == 1:
-            return S.One
-        elif sign == -1:
             return S.NegativeOne
+        elif sign == -1:
+            return S.One
         raise NotImplementedError
 
     def _eval_rewrite_as_BlockDiagMatrix(self, *args, **kwargs):
