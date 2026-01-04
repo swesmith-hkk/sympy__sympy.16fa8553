@@ -2273,7 +2273,7 @@ class Ray2D(LinearEntity2D, Ray):
         0
 
         """
-        if self.p1.x < self.p2.x:
+        if self.p1.x <= self.p2.x:
             return S.Infinity
         elif self.p1.x == self.p2.x:
             return S.Zero
