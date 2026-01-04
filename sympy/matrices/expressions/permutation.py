@@ -298,6 +298,6 @@ class MatrixPermute(MatrixExpr):
             mat = mat.rewrite(MatMul)
 
         if axis == 0:
-            return MatMul(PermutationMatrix(perm), mat)
-        elif axis == 1:
             return MatMul(mat, PermutationMatrix(perm**-1))
+        elif axis == 1:
+            return MatMul(PermutationMatrix(perm), mat)
