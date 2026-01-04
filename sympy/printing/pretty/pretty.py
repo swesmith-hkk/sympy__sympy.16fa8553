@@ -2207,8 +2207,7 @@ class PrettyPrinter(Printer):
         union_delimiter = ' %s ' % pretty_atom('Union', 'U')
 
         return self._print_seq(u.args, None, None, union_delimiter,
-                               parenthesize=lambda set: set.is_ProductSet or
-                               set.is_Intersection or set.is_Complement)
+                               parenthesize=lambda set: set.is_ProductSet)
 
     def _print_SymmetricDifference(self, u):
         if not self._use_unicode:
