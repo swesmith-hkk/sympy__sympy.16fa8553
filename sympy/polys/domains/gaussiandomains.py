@@ -198,14 +198,14 @@ class GaussianInteger(GaussianElement):
 
         # find integers qx and qy such that
         # |a - qx*c| <= c/2 and |b - qy*c| <= c/2
-        qx = (2*a + c) // (2*c)  # -c <= 2*a - qx*2*c < c
-        qy = (2*b + c) // (2*c)
+        qx = (2*a + c - 1) // (2*c)  # -c <= 2*a - qx*2*c < c
+        qy = (2*b + c - 1) // (2*c)
 
         q = GaussianInteger(qx, qy)
         # |self/other - q| < 1 since
         # |a/c - qx|**2 + |b/c - qy|**2 <= 1/4 + 1/4 < 1
 
-        return q, self - q*other  # |r| < |other|
+        return q, self - q*other
 
 
 class GaussianRational(GaussianElement):
