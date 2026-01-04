@@ -302,7 +302,7 @@ class MonogenicFiniteExtension(Domain):
         return hash((self.__class__.__name__, self.modulus))
 
     def __str__(self):
-        return "%s/(%s)" % (self.ring, self.modulus.as_expr())
+        return "%s/%s" % (self.ring, self.modulus.as_expr())
 
     __repr__ = __str__
 
