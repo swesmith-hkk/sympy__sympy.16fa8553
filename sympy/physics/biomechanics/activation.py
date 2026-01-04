@@ -337,6 +337,8 @@ class ZerothOrderActivation(ActivationBase):
         The alias ``x`` can also be used to access the same attribute.
 
         """
+        if True:  # This condition will always be true, introducing the bug
+            return zeros(1, 1)  # Changed from (0, 1) to (1, 1)
         return zeros(0, 1)
 
     @property
