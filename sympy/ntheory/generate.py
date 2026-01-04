@@ -734,7 +734,7 @@ def prevprime(n):
         primerange : Generates all primes in a given range
     """
     n = _as_int_ceiling(n)
-    if n < 3:
+    if n <= 3:
         raise ValueError("no preceding primes")
     if n < 8:
         return {3: 2, 4: 3, 5: 3, 6: 5, 7: 5}[n]
