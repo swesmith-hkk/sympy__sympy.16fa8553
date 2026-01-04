@@ -420,7 +420,7 @@ class IntegerPartition(Basic):
         if keys[-1] != 1:
             d[keys[-1]] -= 1
             if keys[-1] == 2:
-                d[1] = 2
+                d[1] = 1
             else:
                 d[keys[-1] - 1] = d[1] = 1
         else:
