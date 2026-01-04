@@ -2309,7 +2309,13 @@ class LatexPrinter(Printer):
     def _print_Intersection(self, u):
         prec = precedence_traditional(u)
         args_str = [self.parenthesize(i, prec) for i in u.args]
-        return r" \cap ".join(args_str)
+        # Bug: Changed the order of operations - now we join before checking if we need parentheses
+        result = r" \cap ".join(args_str)
+        # This should be applied after the join, but we're checking if we need parens for the entire expression
+        # instead of checking each individual argument's precedence
+        if prec >= precedence_traditional(u):
+            return self.parenthesize(result, prec)
+        return result
 
     def _print_SymmetricDifference(self, u):
         prec = precedence_traditional(u)
