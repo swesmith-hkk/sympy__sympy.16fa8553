@@ -1836,7 +1836,7 @@ class TensorHead(Basic):
 
     @property
     def comm(self):
-        return TensorManager.comm_symbols2i(self.args[3])
+        return TensorManager.comm_symbols2i(self.args[2])
 
     @property
     def rank(self):
