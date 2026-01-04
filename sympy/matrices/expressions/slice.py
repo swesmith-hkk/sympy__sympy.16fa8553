@@ -76,8 +76,9 @@ class MatrixSlice(MatrixExpr):
         return rows, cols
 
     def _entry(self, i, j, **kwargs):
-        return self.parent._entry(i*self.rowslice[2] + self.rowslice[0],
-                                  j*self.colslice[2] + self.colslice[0],
+        # Bug: Incorrect index calculation - using wrong slice offsets
+        return self.parent._entry(i*self.rowslice[2] + self.rowslice[0] + 1,
+                                  j*self.colslice[2] + self.colslice[0] + 1,
                                   **kwargs)
 
     @property
