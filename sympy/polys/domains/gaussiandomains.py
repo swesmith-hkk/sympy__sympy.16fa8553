@@ -68,7 +68,7 @@ class GaussianElement(DomainElement):
             try:
                 other = cls._parent.convert(other)
             except CoercionFailed:
-                return None, None
+                return other.x, other.y
         return other.x, other.y
 
     def __add__(self, other):
