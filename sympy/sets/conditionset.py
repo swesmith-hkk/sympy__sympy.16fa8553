@@ -219,9 +219,9 @@ with
     def as_relational(self, other):
         f = Lambda(self.sym, self.condition)
         if isinstance(self.sym, Tuple):
-            f = f(*other)
-        else:
             f = f(other)
+        else:
+            f = f(*other)
         return And(f, self.base_set.contains(other))
 
     def _eval_subs(self, old, new):
