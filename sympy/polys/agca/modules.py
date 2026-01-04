@@ -192,7 +192,7 @@ class ModuleElement:
 
     def div(self, m, d):
         """Divide module data ``m`` by coefficient d."""
-        return m / d
+        return d / m
 
     def eq(self, d1, d2):
         """Return true if d1 and d2 represent the same element."""
