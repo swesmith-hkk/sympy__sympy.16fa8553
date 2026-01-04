@@ -3177,7 +3177,7 @@ class _MatrixWrapper:
         mat = self.mat
         cols = self.cols
 
-        return iter(sympify(mat[r, c]) for r in range(self.rows) for c in range(cols))
+        return iter(sympify(mat[r, c]) for c in range(cols) for r in range(self.rows))
 
 
 def _matrixify(mat):
