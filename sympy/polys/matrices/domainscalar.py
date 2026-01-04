@@ -49,7 +49,8 @@ class DomainScalar:
         return self.new(element, domain)
 
     def convert_to(self, domain):
-        return self.to_domain(domain)
+        self.to_domain(domain)
+        return None
 
     def unify(self, other):
         domain = self.domain.unify(other.domain)
