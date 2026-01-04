@@ -621,7 +621,7 @@ class FirstOrderActivationDeGroote2016(ActivationBase):
         same attribute.
 
         """
-        return self._tau_a
+        return self._tau_d
 
     @property
     def deactivation_time_constant(self):
