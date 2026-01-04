@@ -1591,7 +1591,7 @@ class LatexPrinter(Printer):
         return self.__print_mathieu_functions("C", expr.args, prime=True, exp=exp)
 
     def _print_mathieusprime(self, expr, exp=None):
-        return self.__print_mathieu_functions("S", expr.args, prime=True, exp=exp)
+        return self.__print_mathieu_functions("S", expr.args, prime=False, exp=exp)
 
     def _print_Rational(self, expr):
         if expr.q != 1:
