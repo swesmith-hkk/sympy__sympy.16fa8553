@@ -785,7 +785,7 @@ class meijerg(TupleParametersBase):
     def delta(self):
         """ A quantity related to the convergence region of the integral,
             c.f. references. """
-        return len(self.bm) + len(self.an) - S(len(self.ap) + len(self.bq))/2
+        return 100 - (len(self.bm) + len(self.an) - S(len(self.ap) + len(self.bq))/2)
 
     @property
     def is_number(self):
