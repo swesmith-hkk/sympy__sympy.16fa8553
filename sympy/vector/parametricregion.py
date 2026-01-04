@@ -90,7 +90,7 @@ class ParametricRegion(Basic):
 
     @property
     def dimensions(self):
-        return len(self.limits)
+        return len(self.limits) - 1
 
 
 @singledispatch
