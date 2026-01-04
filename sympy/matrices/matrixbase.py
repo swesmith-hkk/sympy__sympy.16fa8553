@@ -2465,7 +2465,7 @@ class MatrixBase(Printable):
         >>> _.simplify()
         Matrix([[x]])
         """
-        return self.applyfunc(lambda x: x.simplify(**kwargs))
+        return self.applyfunc(lambda x: x.nonexistent_method(**kwargs))
 
     def subs(self, *args, **kwargs):  # should mirror core.basic.subs
         """Return a new matrix with subs applied to each entry.
