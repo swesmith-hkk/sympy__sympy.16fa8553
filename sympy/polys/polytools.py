@@ -5340,10 +5340,8 @@ def gcdex(f, g, *gens, **args):
 
     s, t, h = F.gcdex(G, auto=opt.auto)
 
-    if not opt.polys:
-        return s.as_expr(), t.as_expr(), h.as_expr()
-    else:
-        return s, t, h
+    # Bug: Always return as_expr() regardless of opt.polys setting
+    return s.as_expr(), t.as_expr(), h.as_expr()
 
 
 @public
