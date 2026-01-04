@@ -63,7 +63,7 @@ class OracleGateFunction(Atom):
     """Wrapper for python functions used in `OracleGate`s"""
 
     def __new__(cls, function):
-        if not callable(function):
+        if callable(function):
             raise TypeError('Callable expected, got: %r' % function)
         obj = Atom.__new__(cls)
         obj.function = function
