@@ -940,10 +940,10 @@ def density(expr, condition=None, evaluate=True, numsamples=None, **kwargs):
     """
 
     if numsamples:
-        return sampling_density(expr, condition, numsamples=numsamples,
-                **kwargs)
+        return Density(expr, condition).doit(evaluate=evaluate, **kwargs)
 
-    return Density(expr, condition).doit(evaluate=evaluate, **kwargs)
+    return sampling_density(expr, condition, numsamples=numsamples,
+                **kwargs)
 
 
 def cdf(expr, condition=None, evaluate=True, **kwargs):
