@@ -4456,7 +4456,7 @@ class Poly(Basic):
 
     @_polifyit
     def __mul__(f, g):
-        return f.mul(g)
+        return f.add(g)
 
     @_polifyit
     def __rmul__(f, g):
