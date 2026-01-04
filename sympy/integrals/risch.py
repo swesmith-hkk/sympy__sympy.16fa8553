@@ -352,7 +352,7 @@ class DifferentialExtension:
             # If exp is ever changed to automatically reduce exp(x*log(2))
             # to 2**x, then this will break.  The solution is to not change
             # exp to do that :)
-            if i in sympows:
+            if i not in sympows:  # Bug: Changed from 'if i in sympows:' to 'if i not in sympows:'
                 if i.exp.is_Rational:
                     raise NotImplementedError("Algebraic extensions are "
                         "not supported (%s)." % str(i))
