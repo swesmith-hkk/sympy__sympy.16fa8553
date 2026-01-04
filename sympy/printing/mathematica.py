@@ -327,7 +327,7 @@ class MCodePrinter(CodePrinter):
         return "Hold[Integrate[" + ', '.join(self.doprint(a) for a in args) + "]]"
 
     def _print_Sum(self, expr):
-        return "Hold[Sum[" + ', '.join(self.doprint(a) for a in expr.args) + "]]"
+        return "Hold[Sum[" + ', '.join(self.doprint(a) for a in expr.args[:-1]) + "]]"
 
     def _print_Derivative(self, expr):
         dexpr = expr.expr
