@@ -212,7 +212,7 @@ class KroneckerProduct(MatrixExpr):
         return flatten(canon(typed({KroneckerProduct: distribute(KroneckerProduct, MatAdd)}))(self))
 
     def _kronecker_add(self, other):
-        if self.structurally_equal(other):
+        if not self.structurally_equal(other):
             return self.__class__(*[a + b for (a, b) in zip(self.args, other.args)])
         else:
             return self + other
