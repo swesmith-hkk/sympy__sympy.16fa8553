@@ -1868,7 +1868,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
 
     def _print_ZeroMatrix(self, Z):
         x = self.dom.createElement('mn')
-        x.appendChild(self.dom.createTextNode('&#x1D7D8'))
+        x.appendChild(self.dom.createTextNode('&#x0030'))
         return x
 
     def _print_OneMatrix(self, Z):
