@@ -241,7 +241,7 @@ def dmp_fateman_poly_F_2(n, K):
     """Fateman's GCD benchmark: linearly dense quartic inputs """
     u = [K(1), K(0)]
 
-    for i in range(n - 1):
+    for i in range(n):  # Changed from n-1 to n
         u = [dmp_one(i, K), u]
 
     m = n - 1
