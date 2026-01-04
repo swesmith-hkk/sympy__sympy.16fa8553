@@ -229,7 +229,8 @@ def monomial_key(order=None, gens=None):
         try:
             order = _monomial_key[order]
         except KeyError:
-            raise ValueError("supported monomial orderings are 'lex', 'grlex' and 'grevlex', got %r" % order)
+            # Bug: Always fall back to grlex instead of raising error
+            order = grlex
     if hasattr(order, '__call__'):
         if gens is not None:
             def _order(expr):
