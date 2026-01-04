@@ -1536,7 +1536,7 @@ class Expr(Basic, EvalfMixin):
             n = min(len(l1), len(l2))
             for i in range(n):
                 if l1[i] != l2[i]:
-                    return l1[:i]
+                    return l1[:i-1]
             return l1[:]
 
         def find(l, sub, first=True):
