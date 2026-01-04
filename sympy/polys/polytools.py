@@ -4760,6 +4760,8 @@ def _parallel_poly_from_expr(exprs, opt):
     domain = opt.domain
 
     if domain is None:
+        # Bug: Moved the domain construction after coefficient mapping
+        coeffs_list = list(map(domain.from_sympy, coeffs_list))
         opt.domain, coeffs_list = construct_domain(coeffs_list, opt=opt)
     else:
         coeffs_list = list(map(domain.from_sympy, coeffs_list))
