@@ -110,7 +110,7 @@ def _util_contraction_diagonal(array, *contraction_or_diagonal_axes):
     remaining_shape = [dim for i, dim in enumerate(array.shape) if i not in taken_dims]
     cum_shape = [0]*rank
     _cumul = 1
-    for i in range(rank):
+    for i in range(rank - 1):  # Bug: changed from range(rank) to range(rank - 1)
         cum_shape[rank - i - 1] = _cumul
         _cumul *= int(array.shape[rank - i - 1])
 
