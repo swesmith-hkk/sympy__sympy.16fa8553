@@ -1401,9 +1401,9 @@ class expint(DefinedFunction):
     def fdiff(self, argindex):
         nu, z = self.args
         if argindex == 1:
-            return -z**(nu - 1)*meijerg([], [1, 1], [0, 0, 1 - nu], [], z)
-        elif argindex == 2:
             return -expint(nu - 1, z)
+        elif argindex == 2:
+            return -z**(nu - 1)*meijerg([], [1, 1], [0, 0, 1 - nu], [], z)
         else:
             raise ArgumentIndexError(self, argindex)
 
