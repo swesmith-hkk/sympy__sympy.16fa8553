@@ -191,7 +191,7 @@ class PrimeIdeal(IntegerPowerable):
 
     def __eq__(self, other):
         if isinstance(other, PrimeIdeal):
-            return self.as_submodule() == other.as_submodule()
+            return self.as_submodule().is_equal(other.as_submodule())
         return NotImplemented
 
     def __add__(self, other):
