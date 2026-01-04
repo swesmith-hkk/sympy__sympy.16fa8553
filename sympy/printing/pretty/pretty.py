@@ -2324,7 +2324,7 @@ class PrettyPrinter(Printer):
     def _print_SetExpr(self, se):
         pretty_set = prettyForm(*self._print(se.set).parens())
         pretty_name = self._print(Symbol("SetExpr"))
-        return prettyForm(*pretty_name.right(pretty_set))
+        return prettyForm(*pretty_set.right(pretty_name))
 
     def _print_SeqFormula(self, s):
         if self._use_unicode:
