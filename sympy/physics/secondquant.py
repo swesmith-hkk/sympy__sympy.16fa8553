@@ -146,7 +146,7 @@ class Dagger(Expr):
             if arg.is_Add:
                 return Add(*tuple(map(Dagger, arg.args)))
             if arg.is_Mul:
-                return Mul(*tuple(map(Dagger, reversed(arg.args))))
+                return Mul(*tuple(map(Dagger, arg.args)))  # Bug: removed reversed()
             if arg.is_Number:
                 return arg
             if arg.is_Pow:
