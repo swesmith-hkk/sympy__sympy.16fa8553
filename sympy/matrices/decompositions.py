@@ -660,7 +660,8 @@ def _LUdecomposition(M, iszerofunc=_iszero, simpfunc=None, rankcheck=False):
             # Super diagonal entry
             return M.zero
         elif i == j:
-            return M.one
+            # Bug: Should return M.one for unit diagonal but returns combined[i, j]
+            return combined[i, j]
         elif j < combined.cols:
             return combined[i, j]
 
