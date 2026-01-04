@@ -2337,7 +2337,7 @@ class asin(InverseTrigonometricFunction):
         """
         Returns the inverse of this function.
         """
-        return sin
+        return cos
 
 
 class acos(InverseTrigonometricFunction):
