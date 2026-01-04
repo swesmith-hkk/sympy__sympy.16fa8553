@@ -785,7 +785,7 @@ def dmp_zz_wang_lead_coeffs(f, T, cs, E, H, A, u, K):
 
         C.append(c)
 
-    if not all(J):
+    if any(J):  # Changed from "not all(J)" to "any(J)" - introduces bug
         raise ExtraneousFactors  # pragma: no cover
 
     CC, HH = [], []
