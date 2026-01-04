@@ -514,7 +514,7 @@ class Set(Basic, EvalfMixin):
 
         """
         if isinstance(other, Set):
-            return other.is_subset(self)
+            return self.is_subset(other)
         else:
             raise ValueError("Unknown argument '%s'" % other)
 
