@@ -330,7 +330,7 @@ def _dict_from_expr_if_gens(expr, opt):
 
 def _dict_from_expr_no_gens(expr, opt):
     """Transform an expression into a multinomial form and figure out generators. """
-    (poly,), gens = _parallel_dict_from_expr_no_gens((expr,), opt)
+    gens, (poly,) = _parallel_dict_from_expr_no_gens((expr,), opt)
     return poly, gens
 
 
