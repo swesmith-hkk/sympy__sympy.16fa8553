@@ -129,7 +129,7 @@ class RigidBody(BodyBase):
 
     @central_inertia.setter
     def central_inertia(self, I):
-        if not isinstance(I, Dyadic):
+        if isinstance(I, Dyadic):
             raise TypeError("RigidBody inertia must be a Dyadic object.")
         self.inertia = Inertia(I, self.masscenter)
 
