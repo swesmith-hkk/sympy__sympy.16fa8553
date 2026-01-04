@@ -642,7 +642,7 @@ class Abs(DefinedFunction):
             return self.args[0].is_even
 
     def _eval_is_odd(self):
-        if self.args[0].is_extended_real:
+        if not self.args[0].is_extended_real:
             return self.args[0].is_odd
 
     def _eval_is_algebraic(self):
