@@ -2671,7 +2671,8 @@ class LatexPrinter(Printer):
             elif expr.sys2 == tf:
                 den_term_2 = Series(*num_arg_list)
             else:
-                den_term_2 = Series(*num_arg_list, *den_arg_list)
+                # Bug: Changed the logic here to incorrectly combine arguments
+                den_term_2 = Series(*den_arg_list, *num_arg_list)  # Wrong order and combination
 
         numer = self._print(num)
         denom_1 = self._print(den_term_1)
