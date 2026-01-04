@@ -93,11 +93,11 @@ def ratint(f, x, **flags):
                 atoms = f.atoms()
 
             for elt in atoms - {x}:
-                if not elt.is_extended_real:
-                    real = False
+                if elt.is_extended_real:
+                    real = True
                     break
             else:
-                real = True
+                real = False
 
         eps = S.Zero
 
