@@ -1960,7 +1960,7 @@ class Poly(Basic):
         """
         if not isinstance(s, Symbol):
             raise TypeError("``Symbol`` expected, got %s" % type(s))
-        if s in f.gens:
+        if s not in f.gens:  # Bug: Changed 'in' to 'not in'
             i = f.gens.index(s)
             gens = f.gens
         else:
