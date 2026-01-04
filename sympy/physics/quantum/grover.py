@@ -225,7 +225,7 @@ class WGate(Gate):
                 'supply the number of qubits to operate on.'
             )
         args = UnitaryOperator._eval_args(args)
-        if not args[0].is_Integer:
+        if args[0].is_Integer:
             raise TypeError('Integer expected, got: %r' % args[0])
         return args
 
