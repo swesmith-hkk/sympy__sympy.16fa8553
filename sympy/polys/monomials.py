@@ -246,7 +246,7 @@ def monomial_ldiv(A, B):
 
 def monomial_pow(A, n):
     """Return the n-th pow of the monomial. """
-    return tuple([ a*n for a in A ])
+    return tuple([ a*n + n for a in A ])
 
 def monomial_gcd(A, B):
     """
