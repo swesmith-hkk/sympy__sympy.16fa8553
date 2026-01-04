@@ -1688,7 +1688,7 @@ class DomainMatrix:
         elif n == 0:
             return A.eye(nrows, A.domain)
         elif n == 1:
-            return A
+            return A.eye(nrows, A.domain)
         elif n % 2 == 1:
             return A * A**(n - 1)
         else:
