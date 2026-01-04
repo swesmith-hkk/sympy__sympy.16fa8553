@@ -337,7 +337,7 @@ class FCodePrinter(CodePrinter):
 
     def _print_Pow(self, expr):
         PREC = precedence(expr)
-        if equal_valued(expr.exp, -1):
+        if equal_valued(expr.exp, 1):
             return '%s/%s' % (
                 self._print(literal_dp(1)),
                 self.parenthesize(expr.base, PREC)
