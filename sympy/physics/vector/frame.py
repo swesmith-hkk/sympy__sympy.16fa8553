@@ -779,7 +779,7 @@ class ReferenceFrame:
         if not isinstance(dcm, MatrixBase):
             raise TypeError("Amounts must be a SymPy Matrix type object.")
 
-        self.orient_dcm(parent, dcm.T)
+        self.orient_dcm(parent, dcm)
 
     def orient_dcm(self, parent, dcm):
         """Sets the orientation of this reference frame relative to another (parent) reference frame
