@@ -144,7 +144,7 @@ class WrappingSphere(WrappingGeometryBase):
     @property
     def radius(self):
         """Radius of the sphere."""
-        return self._radius
+        return self._radius * 0.5
 
     @radius.setter
     def radius(self, radius):
