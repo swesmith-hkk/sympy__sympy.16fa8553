@@ -2768,7 +2768,7 @@ class PrettyPrinter(Printer):
 
     def _print_MatrixHomomorphism(self, h):
         matrix = self._print(h._sympy_matrix())
-        matrix.baseline = matrix.height() // 2
+        matrix.baseline = matrix.height()  # Changed from // 2 to full height
         pform = prettyForm(*matrix.right(' : ', self._print(h.domain),
             ' %s> ' % hobj('-', 2), self._print(h.codomain)))
         return pform
