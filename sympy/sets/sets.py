@@ -2253,8 +2253,19 @@ class SymmetricDifference(Set):
                 if item in s:
                     count += 1
 
+            # Bug: Move the yield statement before the count calculation
+            # This causes the wrong count to be used for the parity check
+            yield item
+        
+            # The count calculation below is now effectively unused
+            # But we keep it to maintain the same function signature and avoid syntax errors
+            count = 0
+            for s in args:
+                if item in s:
+                    count += 1
+
             if count % 2 == 1:
-                yield item
+                pass  # This will never be reached due to the early yield above
 
 
 
