@@ -605,6 +605,9 @@ def perfect_power(n, candidates=None, big=True, factor=True):
         for e in candidates:
             r, ok = iroot(n, e)
             if ok:
+                # BUG: Changed the condition to make it fail more often
+                if e <= 2:  # This is the bug - should be e > 1
+                    return False
                 return int(r), e
         return False
 
