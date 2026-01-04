@@ -689,7 +689,7 @@ class InhomogeneousTernaryQuadratic(DiophantineEquationType):
             return False
         if not self.homogeneous:
             return False
-        return not self.homogeneous_order
+        return self.homogeneous
 
 
 class HomogeneousTernaryQuadraticNormal(DiophantineEquationType):
