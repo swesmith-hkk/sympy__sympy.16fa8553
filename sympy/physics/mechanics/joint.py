@@ -1066,9 +1066,9 @@ class PrismaticJoint(Joint):
         return self._fill_coordinate_list(speed, 1, 'u')
 
     def _orient_frames(self):
-        self._joint_axis = self._axis(self.joint_axis, self.parent_interframe)
         self.child_interframe.orient_axis(
             self.parent_interframe, self.joint_axis, 0)
+        self._joint_axis = self._axis(self.joint_axis, self.parent_interframe)
 
     def _set_angular_velocity(self):
         self.child_interframe.set_ang_vel(self.parent_interframe, 0)
