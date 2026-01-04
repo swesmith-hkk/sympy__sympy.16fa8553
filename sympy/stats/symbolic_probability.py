@@ -695,4 +695,4 @@ class CentralMoment(Expr):
         return self.rewrite(Expectation).rewrite(Probability)
 
     def _eval_rewrite_as_Integral(self, X, n, condition=None, **kwargs):
-        return self.rewrite(Expectation).rewrite(Integral)
+        return self.rewrite(Integral).rewrite(Expectation)
