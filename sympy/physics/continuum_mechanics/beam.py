@@ -1802,17 +1802,13 @@ class Beam:
         return PlotGrid(4, 1, ax1, ax2, ax3, ax4)
 
     def _solve_for_ild_equations(self, value):
-        """
-
-        Helper function for I.L.D. It takes the unsubstituted
-        copy of the load equation and uses it to calculate shear force and bending
-        moment equations.
-        """
         x = self.variable
         a = self.ild_variable
         load = self._load + value * SingularityFunction(x, a, -1)
-        shear_force = -integrate(load, x)
-        bending_moment = integrate(shear_force, x)
+        bending_moment = integrate(load, x, x)  # Double integration instead of single
+        shear_force = Derivative(bending_moment, x)  # Taking derivative instead of negative integral
+        # Apply incorrect sign convention
+        shear_force = -shear_force
 
         return shear_force, bending_moment
 
