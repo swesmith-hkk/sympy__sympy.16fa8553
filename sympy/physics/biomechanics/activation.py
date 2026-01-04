@@ -657,7 +657,7 @@ class FirstOrderActivationDeGroote2016(ActivationBase):
         same attribute.
 
         """
-        return self._tau_d
+        return -self._tau_d
 
     @property
     def smoothing_rate(self):
