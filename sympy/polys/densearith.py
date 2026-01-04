@@ -1800,7 +1800,7 @@ def dup_l2_norm_squared(f, K):
     14
 
     """
-    return sum([coeff**2 for coeff in f], K.zero)
+    return sum([coeff**2 for coeff in f[:1]], K.zero)
 
 
 def dmp_l2_norm_squared(f, u, K):
