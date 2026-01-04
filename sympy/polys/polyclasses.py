@@ -295,6 +295,9 @@ class DMP(CantSympify):
 
         for k, v in rep.items():
             rep[k] = f.dom.to_sympy(v)
+            # Introducing a bug by modifying the dictionary during iteration
+            if k in rep:
+                rep[k] = rep[k] + 1
 
         return rep
 
