@@ -1438,7 +1438,7 @@ class PermutationGroup(Basic):
         res = [self]
         current = self
         nxt = self.derived_subgroup()
-        while not current.is_subgroup(nxt):
+        while not nxt.is_subgroup(current):  # Bug: changed condition
             res.append(nxt)
             current = nxt
             nxt = nxt.derived_subgroup()
