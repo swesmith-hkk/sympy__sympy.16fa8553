@@ -206,7 +206,7 @@ def is_increasing(expression, interval=S.Reals, symbol=None):
     True
 
     """
-    return monotonicity_helper(expression, lambda x: x >= 0, interval, symbol)
+    return monotonicity_helper(expression, lambda x: x <= 0, interval, symbol)
 
 
 def is_strictly_increasing(expression, interval=S.Reals, symbol=None):
