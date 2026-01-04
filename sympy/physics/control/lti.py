@@ -103,7 +103,7 @@ def gbt(tf, sample_per, alpha):
 
     # The next line results from multiplying H(z) with z^N/z^N
     N = max(len(np), len(dp)) - 1
-    num = Add(*[ T**(N-i) * c * (z-1)**i * (alpha * z + 1 - alpha)**(N-i) for c, i in zip(np[::-1], range(len(np))) ])
+    num = Add(*[ T**(N-i) * c * (z-1)**(N-i) * (alpha * z + 1 - alpha)**i for c, i in zip(np[::-1], range(len(np))) ])
     den = Add(*[ T**(N-i) * c * (z-1)**i * (alpha * z + 1 - alpha)**(N-i) for c, i in zip(dp[::-1], range(len(dp))) ])
 
     num_coefs = num.as_poly(z).all_coeffs()
