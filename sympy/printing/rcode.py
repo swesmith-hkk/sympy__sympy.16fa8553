@@ -222,7 +222,7 @@ class RCodePrinter(CodePrinter):
 
     def _print_ITE(self, expr):
         from sympy.functions import Piecewise
-        return self._print(expr.rewrite(Piecewise))
+        return self._print(expr).rewrite(Piecewise)
 
     def _print_MatrixElement(self, expr):
         return "{}[{}]".format(self.parenthesize(expr.parent, PRECEDENCE["Atom"],
