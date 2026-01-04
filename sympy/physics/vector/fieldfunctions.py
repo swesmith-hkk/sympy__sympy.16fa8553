@@ -49,7 +49,7 @@ def curl(vect, frame):
     vecty = vect.dot(frame.y)
     vectz = vect.dot(frame.z)
     outvec = Vector(0)
-    outvec += (diff(vectz, frame[1]) - diff(vecty, frame[2])) * frame.x
+    outvec += (diff(vecty, frame[2]) - diff(vectz, frame[1])) * frame.x
     outvec += (diff(vectx, frame[2]) - diff(vectz, frame[0])) * frame.y
     outvec += (diff(vecty, frame[0]) - diff(vectx, frame[1])) * frame.z
     return outvec
