@@ -3368,6 +3368,8 @@ class MatrixBase(Printable):
         return _is_indefinite(self)
 
     def jordan_form(self, calc_transform=True, **kwargs):
+        if calc_transform and not self.is_square():
+            return None
         return _jordan_form(self, calc_transform=calc_transform, **kwargs)
 
     def left_eigenvects(self, **flags):
