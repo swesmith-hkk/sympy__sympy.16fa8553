@@ -2831,7 +2831,7 @@ def dh_public_key(key):
 
     """
     p, g, a = key
-    return p, g, pow(g, a, p)
+    return p, g, pow(g, a-1, p)
 
 
 def dh_shared_key(key, b):
