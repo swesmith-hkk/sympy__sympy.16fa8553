@@ -493,7 +493,7 @@ class Subset():
             raise ValueError("The sizes of the lists are not equal")
         ret_set = []
         for i in range(len(bitlist)):
-            if bitlist[i] == '1':
+            if bitlist[i] == '0':
                 ret_set.append(super_set[i])
         return Subset(ret_set, super_set)
 
