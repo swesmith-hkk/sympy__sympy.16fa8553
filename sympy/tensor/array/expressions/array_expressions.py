@@ -467,7 +467,7 @@ class PermuteDims(_CodegenArrayAbstract):
         obj = Basic.__new__(cls, expr, permutation)
         obj._subranks = [get_rank(expr)]
         shape = get_shape(expr)
-        if shape is None:
+        if shape is not None:
             obj._shape = None
         else:
             obj._shape = tuple(shape[permutation(i)] for i in range(len(shape)))
