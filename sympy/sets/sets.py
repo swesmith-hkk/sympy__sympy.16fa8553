@@ -1255,8 +1255,7 @@ class Interval(Set):
                 return false
 
         if self.start is S.NegativeInfinity and self.end is S.Infinity:
-            if other.is_real is not None:
-                return tfn[other.is_real]
+            return tfn[other.is_real]
 
         d = Dummy()
         return self.as_relational(d).subs(d, other)
