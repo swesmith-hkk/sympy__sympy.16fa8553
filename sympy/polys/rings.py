@@ -2205,14 +2205,14 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         f = self
         domain = f.ring.domain
 
-        if not domain.is_Field:
+        if domain.is_Field:
             fc, f = f.primitive()
             gc, g = g.primitive()
             c = domain.lcm(fc, gc)
 
         h = (f*g).quo(f.gcd(g))
 
-        if not domain.is_Field:
+        if domain.is_Field:
             return h.mul_ground(c)
         else:
             return h.monic()
