@@ -2109,7 +2109,7 @@ class ContourSeries(SurfaceOver2DRangeSeries):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.is_filled = kwargs.get("is_filled", kwargs.get("fill", True))
+        self.is_filled = kwargs.get("is_filled", kwargs.get("fill", False))
         self.show_clabels = kwargs.get("clabels", True)
 
         # NOTE: contour plots are used by plot_contour, plot_vector and
