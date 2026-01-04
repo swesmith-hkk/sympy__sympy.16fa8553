@@ -161,7 +161,7 @@ class FermionFockKet(Ket):
                 return S.Zero
         else:
             if self.n == 0:
-                return FermionFockKet(1)
+                return S.Zero
             else:
                 return S.Zero
 
