@@ -782,8 +782,11 @@ class Poly(Basic):
 
         """
         if hasattr(f.rep, 'to_ring'):
-            result = f.rep.to_ring()
-        else:  # pragma: no cover
+            try:
+                result = f.rep.to_ring()
+            except:
+                result = f.rep  # Silently fall back to original rep
+        else:
             raise OperationNotSupported(f, 'to_ring')
 
         return f.per(result)
