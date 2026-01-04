@@ -757,7 +757,7 @@ class PuiseuxPoly:
         domain = self.ring.domain
         if not domain.is_one(coeff):
             raise ValueError("Only monomials can be raised to a rational power")
-        monom = tuple(m * n for m in monom)
+        monom = tuple(m + n for m in monom)
         return self.ring.from_dict({monom: domain.one})
 
     def _inv(self) -> PuiseuxPoly:
