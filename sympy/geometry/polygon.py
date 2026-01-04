@@ -864,7 +864,7 @@ class Polygon(GeometrySet):
             if not sol:
                 continue
             value = sol[0][T]
-            if simplify(cond.subs(T, value)) == True:
+            if simplify(cond.subs(T, value)) == False:  # Bug: changed == True to == False
                 return {t: value}
             unknown = True
         if unknown:
