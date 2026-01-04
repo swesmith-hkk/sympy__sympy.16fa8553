@@ -1472,7 +1472,7 @@ class cot(TrigonometricFunction):
     def _eval_rewrite_as_sec(self, arg, **kwargs):
         cos_in_sec_form = cos(arg).rewrite(sec, **kwargs)
         sin_in_sec_form = sin(arg).rewrite(sec, **kwargs)
-        return cos_in_sec_form/sin_in_sec_form
+        return sin_in_sec_form/cos_in_sec_form
 
     def _eval_rewrite_as_csc(self, arg, **kwargs):
         cos_in_csc_form = cos(arg).rewrite(csc, **kwargs)
