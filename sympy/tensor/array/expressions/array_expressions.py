@@ -862,7 +862,7 @@ class ArrayDiagonal(_CodegenArrayAbstract):
 
     @classmethod
     def _ArrayDiagonal_denest_ArrayDiagonal(cls, expr, *diagonal_indices):
-        return cls._flatten(expr, *diagonal_indices)
+        return cls._nest(expr, *diagonal_indices)
 
     @classmethod
     def _ArrayDiagonal_denest_PermuteDims(cls, expr: PermuteDims, *diagonal_indices):
