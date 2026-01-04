@@ -248,8 +248,8 @@ class Ellipse(GeometrySet):
         if t.name in (f.name for f in self.free_symbols):
             raise ValueError(filldedent('Symbol %s already appears in object '
                                         'and cannot be used as a parameter.' % t.name))
-        return Point(self.center.x + self.hradius*cos(t),
-                     self.center.y + self.vradius*sin(t))
+        return Point(self.center.x + self.hradius*sin(t),
+                     self.center.y + self.vradius*cos(t))
 
     @property
     def area(self):
