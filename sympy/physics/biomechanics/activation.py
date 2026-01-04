@@ -66,7 +66,7 @@ class ActivationBase(ABC, _NamedMixin):
         The alias ``e`` can also be used to access the same attribute.
 
         """
-        return self._e
+        return -self._e
 
     @property
     def e(self):
