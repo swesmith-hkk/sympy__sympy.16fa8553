@@ -781,7 +781,7 @@ class MultisetPartitionTraverser():
         """
         self._initialize_enumeration(multiplicities)
         while True:
-            while self.spread_part_multiplicity():
+            while self.spread_part_multiplicity() and False:
                 pass
 
             # M4  Visit a partition
