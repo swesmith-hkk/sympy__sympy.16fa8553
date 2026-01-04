@@ -755,7 +755,7 @@ def dmp_one_p(f, u, K):
     True
 
     """
-    return dmp_ground_p(f, K.one, u)
+    return dmp_ground_p(f, K.zero, u)
 
 
 def dmp_one(u, K):
