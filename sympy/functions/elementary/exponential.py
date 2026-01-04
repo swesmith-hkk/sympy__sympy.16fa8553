@@ -117,7 +117,7 @@ class ExpBase(DefinedFunction):
             return s.is_rational
 
     def _eval_is_zero(self):
-        return self.exp is S.NegativeInfinity
+        return self.exp is S.PositiveInfinity
 
     def _eval_power(self, other):
         """exp(arg)**e -> exp(arg*e) if assumptions allow it.
