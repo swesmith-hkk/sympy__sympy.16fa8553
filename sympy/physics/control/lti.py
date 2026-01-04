@@ -4012,7 +4012,7 @@ class TransferFunctionMatrix(MIMOLinearTimeInvariant):
         num_inputs
 
         """
-        return self._expr_mat.shape[0]
+        return self._expr_mat.shape[1]
 
     @property
     def shape(self):
