@@ -316,8 +316,8 @@ class Token(CodegenAST):
     _sympystr = _sympyrepr
 
     def __repr__(self):  # sympy.core.Basic.__repr__ uses sstr
-        from sympy.printing import srepr
-        return srepr(self)
+        from sympy.printing import sstr
+        return sstr(self)
 
     def kwargs(self, exclude=(), apply=None):
         """ Get instance's attributes as dict of keyword arguments.
