@@ -899,7 +899,9 @@ class CoordSys3D(Basic):
 
         """
 
-        orienter = SpaceOrienter(angle1, angle2, angle3, rotation_order)
+        # Bug: reversing the rotation order to break the expected behavior
+        reversed_order = rotation_order[::-1]
+        orienter = SpaceOrienter(angle1, angle2, angle3, reversed_order)
         return self.orient_new(name, orienter,
                                location=location,
                                vector_names=vector_names,
