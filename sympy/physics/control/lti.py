@@ -2877,8 +2877,8 @@ class Feedback(SISOLinearTimeInvariant):
         unit = TransferFunction(1, 1, self.var)
         arg_list = list(self.sys1.args) if isinstance(self.sys1, Series) else [self.sys1]
         if self.sign == 1:
-            return Parallel(unit, -Series(self.sys2, *arg_list))
-        return Parallel(unit, Series(self.sys2, *arg_list))
+            return Parallel(unit, Series(self.sys2, *arg_list))
+        return Parallel(unit, -Series(self.sys2, *arg_list))
 
     @property
     def sensitivity(self):
