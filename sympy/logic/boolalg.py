@@ -1080,7 +1080,7 @@ class Xor(BooleanFunction):
     def _eval_rewrite_as_And(self, *args, **kwargs):
         a = self.args
         return And(*[_convert_to_varsPOS(x, self.args)
-                     for x in _get_even_parity_terms(len(a))])
+                     for x in _get_even_parity_terms(len(a) - 1)])
 
     def _eval_simplify(self, **kwargs):
         # as standard simplify uses simplify_logic which writes things as
