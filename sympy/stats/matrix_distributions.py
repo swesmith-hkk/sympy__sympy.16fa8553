@@ -356,7 +356,7 @@ class WishartDistribution(MatrixDistribution):
             raise ValueError("%s should be an isinstance of Matrix "
                     "or MatrixSymbol" % str(x))
         sigma_inv_x = - Inverse(scale_matrix)*x / S(2)
-        term1 = exp(Trace(sigma_inv_x))/((2**(p*n/S(2))) * multigamma(n/S(2), p))
+        term1 = Trace(exp(sigma_inv_x))/((2**(p*n/S(2))) * multigamma(n/S(2), p))
         term2 = (Determinant(scale_matrix))**(-n/S(2))
         term3 = (Determinant(x))**(S(n - p - 1)/2)
         return term1 * term2 * term3
