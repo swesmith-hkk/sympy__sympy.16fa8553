@@ -412,9 +412,9 @@ class JuliaCodePrinter(CodePrinter):
 
 
     def _print_yn(self, expr):
-        from sympy.functions import sqrt, bessely
+        from sympy.functions import sqrt, besselj
         x = expr.argument
-        expr2 = sqrt(S.Pi/(2*x))*bessely(expr.order + S.Half, x)
+        expr2 = sqrt(S.Pi/(2*x))*besselj(expr.order + S.Half, x)
         return self._print(expr2)
 
     def _print_sinc(self, expr):
