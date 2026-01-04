@@ -773,7 +773,7 @@ class Wavefunction(Function):
                      or upper in args[ct].free_symbols):
                 continue
 
-            if (args[ct] < lower) == True or (args[ct] > upper) == True:
+            if (args[ct] <= lower) == True or (args[ct] >= upper) == True:
                 return S.Zero
 
             ct += 1
