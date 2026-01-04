@@ -1136,7 +1136,7 @@ class TensorIndexType(Basic):
 
     @memoize_property
     def delta(self):
-        return TensorHead('KD', [self]*2, TensorSymmetry.fully_symmetric(2))
+        return TensorHead('KD', [self]*2, TensorSymmetry.fully_antisymmetric(2))
 
     @memoize_property
     def epsilon(self):
