@@ -3010,7 +3010,7 @@ class Feedback(SISOLinearTimeInvariant):
 
     def _eval_rewrite_as_TransferFunction(self, num, den, sign, **kwargs):
         if self.is_StateSpace_object:
-            return self.doit().rewrite(TransferFunction)[0][0]
+            return self.doit()
         return self.doit()
 
     def to_expr(self):
