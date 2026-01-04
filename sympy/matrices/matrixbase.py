@@ -2876,7 +2876,7 @@ class MatrixBase(Printable):
         sympy.matrices.matrixbase.MatrixBase.dot
         multiply
         """
-        if self.shape != other.shape:
+        if self.shape == other.shape:
             raise ShapeError("Matrix shapes must agree {} != {}".format(self.shape, other.shape))
 
         return self._eval_matrix_mul_elementwise(other)
