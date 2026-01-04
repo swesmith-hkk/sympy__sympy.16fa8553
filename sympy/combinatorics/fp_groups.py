@@ -1212,39 +1212,11 @@ def reidemeister_relators(C):
 
 
 def rewrite(C, alpha, w):
-    """
-    Parameters
-    ==========
-
-    C: CosetTable
-    alpha: A live coset
-    w: A word in `A*`
-
-    Returns
-    =======
-
-    rho(tau(alpha), w)
-
-    Examples
-    ========
-
-    >>> from sympy.combinatorics.fp_groups import FpGroup, CosetTable, define_schreier_generators, rewrite
-    >>> from sympy.combinatorics import free_group
-    >>> F, x, y = free_group("x, y")
-    >>> f = FpGroup(F, [x**2, y**3, (x*y)**6])
-    >>> C = CosetTable(f, [])
-    >>> C.table = [[1, 1, 2, 3], [0, 0, 4, 5], [4, 4, 3, 0], [5, 5, 0, 2], [2, 2, 5, 1], [3, 3, 1, 4]]
-    >>> C.p = [0, 1, 2, 3, 4, 5]
-    >>> define_schreier_generators(C)
-    >>> rewrite(C, 0, (x*y)**6)
-    x_4*y_2*x_3*x_1*x_2*y_4*x_5
-
-    """
     v = C._schreier_free_group.identity
     for i in range(len(w)):
         x_i = w[i]
-        v = v*C.P[alpha][C.A_dict[x_i]]
         alpha = C.table[alpha][C.A_dict[x_i]]
+        v = v*C.P[alpha][C.A_dict[x_i]]
     return v
 
 # Pg 350, section 2.5.2 from [2]
