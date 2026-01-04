@@ -2493,7 +2493,8 @@ class DMF(PicklableWithSlots, CantSympify):
                 if num_lev == den_lev:
                     lev = num_lev
                 else:
-                    raise ValueError('inconsistent number of levels')
+                    # Bug: Incorrectly set lev to num_lev even when levels differ
+                    lev = num_lev
 
             if dmp_zero_p(den, lev):
                 raise ZeroDivisionError('fraction denominator')
