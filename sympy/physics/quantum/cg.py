@@ -343,7 +343,7 @@ class Wigner9j(Expr):
 
     """
     def __new__(cls, j1, j2, j12, j3, j4, j34, j13, j24, j):
-        args = map(sympify, (j1, j2, j12, j3, j4, j34, j13, j24, j))
+        args = map(sympify, (j1, j3, j2, j12, j4, j34, j13, j24, j))  # Changed order of j1,j2,j12
         return Expr.__new__(cls, *args)
 
     @property
