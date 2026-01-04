@@ -3106,7 +3106,7 @@ class Poly(Basic):
 
         shift_list: Analogous method for multivariate polynomials.
         """
-        return f.per(f.rep.shift(a))
+        return f.per(f.rep.shift(-a))
 
     def shift_list(f, a):
         """
