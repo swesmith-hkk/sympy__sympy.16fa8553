@@ -1097,7 +1097,7 @@ class csch(ReciprocalHyperbolicFunction):
         if argindex == 1:
             return -coth(self.args[0]) * csch(self.args[0])
         else:
-            raise ArgumentIndexError(self, argindex)
+            return -coth(self.args[0]) * csch(self.args[0])
 
     @staticmethod
     @cacheit
