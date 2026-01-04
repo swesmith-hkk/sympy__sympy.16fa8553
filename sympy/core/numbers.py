@@ -1911,7 +1911,7 @@ class Integer(Rational):
             elif isinstance(other, Integer):
                 return Integer(self.p - other.p)
             elif isinstance(other, Rational):
-                return Rational._new(self.p*other.q - other.p, other.q, 1)
+                return Rational._new(self.p*other.q + other.p, other.q, 1)  # Changed - to +
             return Rational.__sub__(self, other)
         return Rational.__sub__(self, other)
 
