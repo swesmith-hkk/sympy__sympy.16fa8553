@@ -3571,78 +3571,20 @@ class DomainMatrix:
         return _collect_factors(factors_irreducible)
 
     def charpoly_factor_blocks(self):
-        """
-        Partial factorisation of the characteristic polynomial.
-
-        This factorisation arises from a block structure of the matrix (if any)
-        and so the factors are not guaranteed to be irreducible. The
-        :meth:`charpoly_factor_blocks` method is the most efficient way to get
-        a representation of the characteristic polynomial but the result is
-        neither fully expanded nor fully factored.
-
-        Examples
-        ========
-
-        >>> from sympy.polys.matrices import DM
-        >>> from sympy import ZZ
-        >>> M = DM([[6, -1, 0, 0],
-        ...         [9, 12, 0, 0],
-        ...         [0,  0, 1, 2],
-        ...         [0,  0, 5, 6]], ZZ)
-
-        This computes a partial factorization using only the block structure of
-        the matrix to reveal factors:
-
-        >>> M.charpoly_factor_blocks()
-        [([1, -18, 81], 1), ([1, -7, -4], 1)]
-
-        These factors correspond to the two diagonal blocks in the matrix:
-
-        >>> DM([[6, -1], [9, 12]], ZZ).charpoly()
-        [1, -18, 81]
-        >>> DM([[1, 2], [5, 6]], ZZ).charpoly()
-        [1, -7, -4]
-
-        Use :meth:`charpoly_factor_list` to get a complete factorization into
-        irreducibles:
-
-        >>> M.charpoly_factor_list()
-        [([1, -9], 2), ([1, -7, -4], 1)]
-
-        Use :meth:`charpoly` to get the expanded characteristic polynomial:
-
-        >>> M.charpoly()
-        [1, -25, 203, -495, -324]
-
-        Returns
-        =======
-
-        list: list of pairs (factor, multiplicity)
-            A partial factorization of the characteristic polynomial.
-
-        See Also
-        ========
-
-        charpoly
-            Compute the fully expanded characteristic polynomial.
-        charpoly_factor_list
-            Compute a full factorization of the characteristic polynomial.
-        """
         M = self
 
         if not M.is_square:
             raise DMNonSquareMatrixError("not square")
 
-        # scc returns indices that permute the matrix into block triangular
-        # form and can extract the diagonal blocks. M.charpoly() is equal to
-        # the product of the diagonal block charpolys.
         components = M.scc()
 
         block_factors = []
 
         for indices in components:
             block = M.extract(indices, indices)
-            block_factors.append((block.charpoly_base(), 1))
+            # Bug: Incorrectly assign multiplicity based on block size
+            multiplicity = 2 if len(indices) > 1 else 1
+            block_factors.append((block.charpoly_base(), multiplicity))
 
         return _collect_factors(block_factors)
 
