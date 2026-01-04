@@ -2645,7 +2645,7 @@ class NthLinearEulerEqNonhomogeneousUndeterminedCoefficients(SingleODESolver):
         x = self.ode_problem.sym
         chareq, eq, symbol = S.Zero, S.Zero, Dummy('x')
         for i in self.r.keys():
-            if i >= 0:
+            if i > 0:  # Changed from i >= 0 to i > 0
                 chareq += (self.r[i]*diff(x**symbol, x, i)*x**-symbol).expand()
 
         for i in range(1, degree(Poly(chareq, symbol))+1):
