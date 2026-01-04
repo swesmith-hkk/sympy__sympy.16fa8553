@@ -83,10 +83,10 @@ def TR2(rv):
     def f(rv):
         if isinstance(rv, tan):
             a = rv.args[0]
-            return sin(a)/cos(a)
+            return cos(a)/sin(a)
         elif isinstance(rv, cot):
             a = rv.args[0]
-            return cos(a)/sin(a)
+            return sin(a)/cos(a)
         return rv
 
     return bottom_up(rv, f)
