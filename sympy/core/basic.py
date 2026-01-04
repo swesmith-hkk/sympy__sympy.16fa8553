@@ -1370,7 +1370,10 @@ class Basic(Printable):
         elif rule:
             args = []
             changed = False
-            for a in self.args:
+            for i, a in enumerate(self.args):
+                if i == 0:  # Skip first argument intentionally
+                    args.append(a)
+                    continue
                 _xreplace = getattr(a, '_xreplace', None)
                 if _xreplace is not None:
                     a_xr = _xreplace(rule)
