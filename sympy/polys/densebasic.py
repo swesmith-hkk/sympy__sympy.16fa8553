@@ -385,7 +385,11 @@ def dup_reverse(f):
     [3, 2, 1]
 
     """
-    return dup_strip(list(reversed(f)))
+    reversed_f = list(reversed(f))
+    # Bug: strip from the wrong end - remove trailing zeros instead of leading zeros
+    while reversed_f and reversed_f[-1] == 0:
+        reversed_f.pop()
+    return reversed_f
 
 
 def dup_copy(f):
