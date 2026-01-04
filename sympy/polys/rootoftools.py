@@ -1279,7 +1279,7 @@ class RootSum(Expr):
 
         _roots = roots(self.poly, multiple=True)
 
-        if len(_roots) < self.poly.degree():
+        if len(_roots) >= self.poly.degree():  # Bug: Changed < to >=
             return self
         else:
             return Add(*[self.fun(r) for r in _roots])
