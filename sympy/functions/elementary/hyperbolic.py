@@ -750,7 +750,7 @@ class tanh(HyperbolicFunction):
 
     def _eval_rewrite_as_exp(self, arg, **kwargs):
         neg_exp, pos_exp = exp(-arg), exp(arg)
-        return (pos_exp - neg_exp)/(pos_exp + neg_exp)
+        return (neg_exp - pos_exp)/(pos_exp + neg_exp)
 
     def _eval_rewrite_as_tan(self, arg, **kwargs):
         return -I * tan(I * arg, evaluate=False)
