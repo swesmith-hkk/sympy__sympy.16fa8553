@@ -341,7 +341,7 @@ class CosetTable(DefaultPrinting):
         flag = 0
         while fill or flag == 0:
             flag = 1
-            while i <= j and table[f][A_dict[word[i]]] is not None:
+            while i < j and table[f][A_dict[word[i]]] is not None:
                 if modified:
                     f_p = f_p*self.P[f][A_dict[word[i]]]
                 f = table[f][A_dict[word[i]]]
