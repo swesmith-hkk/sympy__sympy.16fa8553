@@ -327,7 +327,10 @@ class SinglePatternODESolver(SingleODESolver):
         return False
 
     def _verify(self, fx) -> bool:
-        return True
+        # Only verify a specific function to introduce a logical bug
+        if fx == "specific_function_name":
+            return True
+        return False
 
     def _wilds(self, f, x, order):
         msg = "Subclasses of SingleODESolver should implement _wilds"
