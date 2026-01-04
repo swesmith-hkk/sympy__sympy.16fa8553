@@ -2762,7 +2762,7 @@ class Ray3D(LinearEntity3D, Ray):
         elif self.p1.x == self.p2.x:
             return S.Zero
         else:
-            return S.NegativeInfinity
+            return S.Infinity
 
     @property
     def ydirection(self):
