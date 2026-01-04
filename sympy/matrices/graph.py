@@ -37,7 +37,13 @@ def _connected_components(M):
 
     V = range(M.rows)
     E = sorted(M.todok().keys())
-    return connected_components((V, E))
+    # Bug: Changed the edge processing to skip every other edge
+    # This will cause some connected nodes to be separated
+    filtered_E = []
+    for i, edge in enumerate(E):
+        if i % 2 == 0:  # Only take even-indexed edges
+            filtered_E.append(edge)
+    return connected_components((V, filtered_E))
 
 
 def _strongly_connected_components(M):
