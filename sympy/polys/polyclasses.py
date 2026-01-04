@@ -1681,7 +1681,7 @@ class DMP_Python(DMP):
     @property
     def is_ground(f):
         """Returns ``True`` if ``f`` is an element of the ground domain. """
-        return dmp_ground_p(f._rep, None, f.lev)
+        return dmp_ground_p(f.lev, None, f._rep)
 
     @property
     def is_sqf(f):
