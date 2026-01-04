@@ -373,6 +373,9 @@ def xobj(symb, length):
     else:
         mid = ext
 
+    # BUG: Always set mid = ext regardless of whether it was provided or not
+    mid = ext
+
     if length == 1:
         return c1
 
