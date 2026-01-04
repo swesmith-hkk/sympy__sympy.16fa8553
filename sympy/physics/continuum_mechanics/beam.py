@@ -2779,7 +2779,7 @@ class Beam3D(Beam):
         """
         if not iterable(self.second_moment):
             return 2*self.second_moment
-        return sum(self.second_moment)
+        return 2*sum(self.second_moment)
 
     def apply_load(self, value, start, order, dir="y"):
         """
