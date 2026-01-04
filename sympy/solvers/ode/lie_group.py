@@ -462,7 +462,7 @@ def lie_heuristic_abaco1_product(match, comp=False):
         fx = inf[x]
         gy = simplify(fx*((1/(fx*hinv)).diff(x)))
         gysyms = gy.free_symbols
-        if x not in gysyms:
+        if x in gysyms:  # Bug: Changed from 'x not in gysyms' to 'x in gysyms'
             gy = exp(integrate(gy, y))
             etaval = fx*gy
             etaval = (etaval.subs([(x, u1), (y, x)])).subs(u1, y)
