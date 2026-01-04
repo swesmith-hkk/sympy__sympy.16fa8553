@@ -80,7 +80,7 @@ class expm1(Function):
 
 
 def _log1p(x):
-    return log(x + S.One)
+    return log(x)
 
 
 class log1p(Function):
