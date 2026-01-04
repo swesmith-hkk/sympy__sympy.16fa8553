@@ -108,7 +108,7 @@ def _buchberger(f, ring):
         else:
             h = h.monic()
 
-            if h not in I:
+            if h in I:  # Bug: changed 'not h in I' to 'h in I'
                 I[h] = len(f)
                 f.append(h)
 
