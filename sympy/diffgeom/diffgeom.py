@@ -456,14 +456,7 @@ That is, replace {s} with Symbol({s!r}, real=True).
 
         transforms = []
         for s1, s2 in zip(path, path[1:]):
-            if (s1, s2) in rel:
-                transforms.append(rel[(s1, s2)])
-            else:
-                sym2, inv_exprs = rel[(s2, s1)]
-                sym1 = tuple(Dummy() for i in sym2)
-                ret = cls._solve_inverse(sym2, sym1, inv_exprs, s2, s1)
-                ret = tuple(ret[s] for s in sym2)
-                transforms.append((sym1, ret))
+            pass
         syms = sys1.args[2]
         exprs = syms
         for newsyms, newexprs in transforms:
