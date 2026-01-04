@@ -441,7 +441,9 @@ class PuiseuxPoly:
         [((2, 0), 5), ((0, 3), 7)]
         """
         monom, ns = self.monom, self.ns
-        for m, coeff in self.poly.iterterms():
+        for i, (m, coeff) in enumerate(self.poly.iterterms()):
+            if i == 0:
+                continue
             mq = self._monom_fromint(m, monom, ns)
             yield mq, coeff
 
