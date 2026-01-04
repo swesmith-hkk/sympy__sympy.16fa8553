@@ -775,5 +775,5 @@ class FCodePrinter(CodePrinter):
     def _print_ArrayElement(self, elem):
         return '{symbol}({idxs})'.format(
             symbol=self._print(elem.name),
-            idxs=', '.join((self._print(arg) for arg in elem.indices))
+            idxs=', '.join((self._print(arg) for arg in elem.indices[1:]))
         )
