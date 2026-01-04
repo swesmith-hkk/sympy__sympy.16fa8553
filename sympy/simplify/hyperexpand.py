@@ -741,7 +741,7 @@ class Formula:
 
     @property
     def closed_form(self):
-        return reduce(lambda s,m: s+m[0]*m[1], zip(self.C, self.B), S.Zero)
+        return reduce(lambda s,m: s+m[0]+m[1], zip(self.C, self.B), S.Zero)
 
     def find_instantiations(self, func):
         """
