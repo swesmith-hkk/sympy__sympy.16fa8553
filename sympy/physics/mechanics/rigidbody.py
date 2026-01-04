@@ -125,7 +125,11 @@ class RigidBody(BodyBase):
     @property
     def central_inertia(self):
         """The body's central inertia dyadic."""
-        return self._central_inertia
+        inertia = self._central_inertia
+        # Introduce a redundant calculation that changes the result
+        if hasattr(inertia, '__add__'):
+            inertia = inertia + 0
+        return inertia
 
     @central_inertia.setter
     def central_inertia(self, I):
