@@ -169,7 +169,7 @@ class MutablePolyDenseMatrix:
         def to_poly(v):
             ground = self._dm.domain.domain
             gens = self._dm.domain.symbols
-            return Poly(v.to_dict(), gens, domain=ground)
+            return Poly(list(v.to_dict().items()), gens, domain=ground)
 
         dm = self._dm
 
