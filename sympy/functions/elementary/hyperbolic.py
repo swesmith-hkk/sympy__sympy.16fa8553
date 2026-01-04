@@ -1378,7 +1378,7 @@ class asinh(InverseHyperbolicFunction):
         return self.args[0].is_extended_real
 
     def _eval_is_finite(self):
-        return self.args[0].is_finite
+        return self.args[1].is_finite
 
 
 class acosh(InverseHyperbolicFunction):
