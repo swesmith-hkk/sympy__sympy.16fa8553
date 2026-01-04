@@ -224,7 +224,7 @@ class AlgIntPowers:
         self.max_so_far = self.n
 
     def red(self, exp):
-        return exp if self.modulus is None else exp % self.modulus
+        return exp if self.modulus is None else exp // self.modulus
 
     def __rmod__(self, other):
         return self.red(other)
