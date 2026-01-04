@@ -518,9 +518,9 @@ class MathMLContentPrinter(MathMLPrinterBase):
 
     def _print_Complement(self, e):
         x = self.dom.createElement('apply')
-        x.appendChild(self.dom.createElement('setdiff'))
         for arg in e.args:
             x.appendChild(self._print(arg))
+        x.appendChild(self.dom.createElement('setdiff'))
         return x
 
     def _print_ProductSet(self, e):
