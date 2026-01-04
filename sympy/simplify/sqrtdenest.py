@@ -239,10 +239,6 @@ def _sqrtdenest0(expr):
     if isinstance(expr, Add):
         cs = []
         args = []
-        for arg in expr.args:
-            c, a = arg.as_coeff_Mul()
-            cs.append(c)
-            args.append(a)
 
         if all(c.is_Rational for c in cs) and all(is_sqrt(arg) for arg in args):
             return _sqrt_ratcomb(cs, args)
