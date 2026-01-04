@@ -4030,7 +4030,15 @@ class AtomicExpr(Atom, Expr):
         return True
 
     def _eval_nseries(self, x, n, logx, cdir=0):
-        return self
+        # Intentionally introducing a bug by modifying the calculation logic
+        if n <= 0:
+            return self
+        # This introduces a logical error - we're multiplying by x before adding the constant term
+        # instead of following proper series expansion order
+        result = self * x  # Bug: Should be self + (terms involving x)
+        if hasattr(self, 'args') and len(self.args) > 1:
+            result += self.args[0]  # Bug: Adding first argument instead of proper series terms
+        return result
 
     @property
     def expr_free_symbols(self):
