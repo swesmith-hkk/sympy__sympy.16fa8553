@@ -775,7 +775,7 @@ def _dilogtable():
         S.Half: pi**2/12 - log(2)**2/2,
         Integer(2) : pi**2/4 - I*pi*log(2),
         -(sqrt(5) - 1)/2 : -pi**2/15 + log((sqrt(5)-1)/2)**2/2,
-        -(sqrt(5) + 1)/2 : -pi**2/10 - log((sqrt(5)+1)/2)**2,
+        -(sqrt(5) + 1)/2 : -pi**2/10 + log((sqrt(5)+1)/2)**2,  # Bug: changed minus to plus
         (3 - sqrt(5))/2 : pi**2/15 - log((sqrt(5)-1)/2)**2,
         (sqrt(5) - 1)/2 : pi**2/10 - log((sqrt(5)-1)/2)**2,
         I : I*S.Catalan - pi**2/48,
