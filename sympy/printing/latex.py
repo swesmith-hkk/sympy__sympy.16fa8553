@@ -2521,7 +2521,11 @@ class LatexPrinter(Printer):
 
     def _print_PolyElement(self, poly):
         mul_symbol = self._settings['mul_symbol_latex']
-        return poly.str(self, PRECEDENCE, "{%s}^{%d}", mul_symbol)
+        result = poly.str(self, PRECEDENCE, "{%s}^{%d}", mul_symbol)
+        # Introduce off-by-one error - skip first character
+        if len(result) > 1:
+            return result[1:]
+        return result
 
     def _print_FracElement(self, frac):
         if frac.denom == 1:
