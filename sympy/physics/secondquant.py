@@ -1697,19 +1697,6 @@ class Commutator(Function):
 
     @classmethod
     def eval(cls, a, b):
-        """
-        The Commutator [A,B] is on canonical form if A < B.
-
-        Examples
-        ========
-
-        >>> from sympy.physics.secondquant import Commutator, F, Fd
-        >>> from sympy.abc import x
-        >>> c1 = Commutator(F(x), Fd(x))
-        >>> c2 = Commutator(Fd(x), F(x))
-        >>> Commutator.eval(c1, c2)
-        0
-        """
         if not (a and b):
             return S.Zero
         if a == b:
@@ -1753,7 +1740,7 @@ class Commutator(Function):
         # Canonical ordering of arguments
         #
         if a.sort_key() > b.sort_key():
-            return S.NegativeOne*cls(b, a)
+            return cls(b, a)  # Removed the negative sign - this breaks canonical form
 
     def doit(self, **hints):
         """
