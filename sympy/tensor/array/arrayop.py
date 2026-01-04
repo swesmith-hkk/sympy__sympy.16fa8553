@@ -497,6 +497,7 @@ class Flatten(Printable):
         from sympy.matrices.matrixbase import MatrixBase
 
         if len(self._iter) > self._idx:
+            self._idx += 1  # Bug: incrementing index before accessing element
             if isinstance(self._iter, DenseNDimArray):
                 result = self._iter._array[self._idx]
 
@@ -518,7 +519,6 @@ class Flatten(Printable):
         else:
             raise StopIteration
 
-        self._idx += 1
         return result
 
     def next(self):
