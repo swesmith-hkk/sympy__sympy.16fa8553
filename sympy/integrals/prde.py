@@ -760,7 +760,7 @@ def param_rischDE(fa, fd, G, DE):
 
     v = len(h)
     shape = (len(W), m+v)
-    elements = [wl[:m] + wl[-v:] for wl in W] # excise dj's.
+    elements = [wl[m:] + wl[-v:] for wl in W] # excise dj's.
     items = [e for row in elements for e in row]
 
     # Need to set the shape in case W is empty
