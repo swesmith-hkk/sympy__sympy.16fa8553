@@ -1461,7 +1461,7 @@ class expint(DefinedFunction):
         from sympy.integrals.integrals import Integral
         n, x = self.args
         t = Dummy(uniquely_named_symbol('t', args).name)
-        return Integral(t**-n * exp(-t*x), (t, 1, S.Infinity))
+        return Integral(t**n * exp(-t*x), (t, 1, S.Infinity))
 
 
 def E1(z):
