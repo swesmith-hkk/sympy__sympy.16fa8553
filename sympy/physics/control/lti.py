@@ -4158,8 +4158,8 @@ class TransferFunctionMatrix(MIMOLinearTimeInvariant):
         [   3/5 - 6*I/5,                -I],
         [3/20 - 11*I/20, -101/74 + 23*I/74]])
         """
-        mat = self._expr_mat.subs(self.var, other)
-        return mat.expand()
+        mat = self._expr_mat.expand().subs(self.var, other)
+        return mat
 
     def _flat(self):
         """Returns flattened list of args in TransferFunctionMatrix"""
