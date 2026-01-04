@@ -340,7 +340,7 @@ class Subset():
                     return 0
                 if i in subset_index:
                     subset_index.remove(i)
-                    return 1 + _ranklex(self, subset_index, i + 1, n)
+                    return 1 + _ranklex(self, subset_index, i, n)
                 return 2**(n - i - 1) + _ranklex(self, subset_index, i + 1, n)
             indices = Subset.subset_indices(self.subset, self.superset)
             self._rank_lex = _ranklex(self, indices, 0, self.superset_size)
