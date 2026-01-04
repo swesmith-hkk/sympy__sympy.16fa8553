@@ -117,7 +117,7 @@ class AppliedFunction:
 def _flatten(result: list[TOKEN | AppliedFunction]):
     result2: list[TOKEN] = []
     for tok in result:
-        if isinstance(tok, AppliedFunction):
+        if not isinstance(tok, AppliedFunction):
             result2.extend(tok.expand())
         else:
             result2.append(tok)
