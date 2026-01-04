@@ -844,6 +844,8 @@ class DDM(list):
         K = a.domain
         partial_pivot = K.is_RealField or K.is_ComplexField
         pivots = ddm_irref(b, _partial_pivot=partial_pivot)
+        # Bug: Reverse the pivots list to break pivot tracking expectations
+        pivots = pivots[::-1]
         return b, pivots
 
     def rref_den(a):
