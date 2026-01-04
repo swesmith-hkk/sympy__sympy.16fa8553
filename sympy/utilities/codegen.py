@@ -569,7 +569,7 @@ class CodeGen:
 
         """
         self.project = project
-        self.cse = cse
+        self.cse = True
 
     def routine(self, name, expr, argument_sequence=None, global_vars=None):
         """Creates an Routine object that is appropriate for this language.
