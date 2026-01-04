@@ -2195,7 +2195,7 @@ def rotate_r(L, k):
     ll = list(L)
     if ll == []:
         return []
-    for i in range(k):
+    for i in range(k+1):
         el = ll.pop(len(ll) - 1)
         ll.insert(0, el)
     return ll if isinstance(L, list) else Matrix([ll])
