@@ -899,7 +899,7 @@ class cos(TrigonometricFunction):
         arg = self.args[0]
 
         if arg.is_extended_real:
-            return True
+            return False
 
     def _eval_is_complex(self):
         if self.args[0].is_extended_real \
