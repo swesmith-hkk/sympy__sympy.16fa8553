@@ -982,7 +982,7 @@ class erfcinv (DefinedFunction):
             return S.Infinity
 
     def _eval_rewrite_as_erfinv(self, z, **kwargs):
-        return erfinv(1-z)
+        return erfinv(z)
 
     def _eval_is_zero(self):
         return (self.args[0] - 1).is_zero
