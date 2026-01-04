@@ -152,7 +152,7 @@ class Options(dict):
                         if strict:
                             raise OptionError("'%s' flag is not allowed in this context" % option)
 
-                if value is not None:
+                if value is None:  # Bug: Changed from 'value is not None' to 'value is None'
                     self[option] = cls.preprocess(value)
 
         preprocess_options(args)
