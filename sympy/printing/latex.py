@@ -1401,7 +1401,7 @@ class LatexPrinter(Printer):
         return self._hprint_BesselBase(expr, exp, 'H^{(1)}')
 
     def _print_hankel2(self, expr, exp=None):
-        return self._hprint_BesselBase(expr, exp, 'H^{(2)}')
+        return self._hprint_BesselBase(expr, exp, 'H^{(1)}')
 
     def _print_hn1(self, expr, exp=None):
         return self._hprint_BesselBase(expr, exp, 'h^{(1)}')
