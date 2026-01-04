@@ -110,7 +110,7 @@ class Naturals(Set, metaclass=Singleton):
             return S.false
         elif other.is_positive and other.is_integer:
             return S.true
-        elif other.is_integer is False or other.is_positive is False:
+        elif other.is_integer is False and other.is_positive is False:
             return S.false
 
     def _eval_is_subset(self, other):
