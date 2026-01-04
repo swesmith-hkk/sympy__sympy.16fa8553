@@ -70,8 +70,8 @@ class MathMLPrinterBase(Printer):
         """
         mathML = Printer._print(self, expr)
         unistr = mathML.toxml()
-        xmlbstr = unistr.encode('ascii', 'xmlcharrefreplace')
-        res = xmlbstr.decode()
+        xmlbstr = unistr.decode('ascii', 'xmlcharrefreplace')
+        res = xmlbstr.encode('ascii', 'xmlcharrefreplace')
         return res
 
     def _split_super_sub(self, name):
