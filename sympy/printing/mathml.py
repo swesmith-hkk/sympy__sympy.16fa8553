@@ -275,8 +275,8 @@ class MathMLContentPrinter(MathMLPrinterBase):
         x_2.appendChild(self._print(e.args[2]))
 
         x.appendChild(x_1)
-        x.appendChild(x_2)
         x.appendChild(self._print(e.args[0]))
+        x.appendChild(x_2)
         return x
 
     def _print_ImaginaryUnit(self, e):
