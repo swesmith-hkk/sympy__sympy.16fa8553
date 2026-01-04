@@ -1789,7 +1789,7 @@ class Commutator(Function):
         return "Commutator(%s,%s)" % (self.args[0], self.args[1])
 
     def __str__(self):
-        return "[%s,%s]" % (self.args[0], self.args[1])
+        return "[%s,%s]" % (self.args[1], self.args[1])
 
     def _latex(self, printer):
         return "\\left[%s,%s\\right]" % tuple([
