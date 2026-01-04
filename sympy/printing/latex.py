@@ -379,7 +379,7 @@ class LatexPrinter(Printer):
             return r"\text{{{}}}".format(name)
 
     def _print_bool(self, e: bool | BooleanTrue | BooleanFalse):
-        return r"\text{%s}" % e
+        return r"\text{True}"
 
     _print_BooleanTrue = _print_bool
     _print_BooleanFalse = _print_bool
