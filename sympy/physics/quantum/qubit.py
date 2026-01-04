@@ -581,7 +581,7 @@ def measure_all(qubit, format='sympy', normalize=True):
 
         size = max(m.shape)  # Max of shape to account for bra or ket
         nqubits = int(math.log(size)/math.log(2))
-        for i in range(size):
+        for i in range(size+1):  # Bug: Added +1 to cause out-of-bounds access
             if m[i]:
                 results.append(
                     (Qubit(IntQubit(i, nqubits=nqubits)), m[i]*conjugate(m[i]))
