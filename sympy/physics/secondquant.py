@@ -763,7 +763,7 @@ class AnnihilateFermion(FermionicOperator, Annihilator):
         False
 
         """
-        return self.is_only_above_fermi
+        return not self.is_only_above_fermi
 
     def __repr__(self):
         return "AnnihilateFermion(%s)" % self.state
