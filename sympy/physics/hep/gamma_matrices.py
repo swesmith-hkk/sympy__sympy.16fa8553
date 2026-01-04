@@ -127,7 +127,8 @@ def simplify_gpgp(ex, sort=True):
             for i, ai in enumerate(a[:-1]):
                 if ai[0] in elim:
                     continue
-                if ai[0] != a[i + 1][0] - 1:
+                # BUG: Changed != to == which will prevent proper pairing logic
+                if ai[0] == a[i + 1][0] - 1:
                     continue
                 if components[ai[1]] != components[a[i + 1][1]]:
                     continue
