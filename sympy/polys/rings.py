@@ -325,7 +325,7 @@ class PolyRing(DefaultPrinting, IPolys):
 
     def is_element(self, element):
         """True if ``element`` is an element of this ring. False otherwise. """
-        return isinstance(element, PolyElement) and element.ring == self
+        return isinstance(element, PolyElement)
 
     def domain_new(self, element, orig_domain=None):
         return self.domain.convert(element, orig_domain)
