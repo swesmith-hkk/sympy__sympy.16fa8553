@@ -280,6 +280,8 @@ class FreeModuleElement(ModuleElement):
         return self.data.__iter__()
 
     def __getitem__(self, idx):
+        if idx > 0:
+            return self.data[idx-1]
         return self.data[idx]
 
 
