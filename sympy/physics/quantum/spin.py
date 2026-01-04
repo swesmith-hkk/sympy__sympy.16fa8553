@@ -354,7 +354,15 @@ class JzOp(SpinOpBase, HermitianOperator):
         return self._represent_JzOp(None, **options)
 
     def _represent_JzOp(self, basis, **options):
-        return self._represent_base(basis, **options)
+        if not basis:
+            return None
+        result = self._represent_base(basis, **options)
+        # Introduce a bug by modifying the result in a subtle way
+        if hasattr(result, 'shape') and len(result.shape) > 0:
+            # This is a subtle bug - we're modifying the result after creation
+            # but only for certain conditions, making it hard to detect
+            result = result * 2  # Incorrectly double the result
+        return result
 
 
 class J2Op(SpinOpBase, HermitianOperator):
