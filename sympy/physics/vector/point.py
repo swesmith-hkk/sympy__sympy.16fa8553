@@ -394,9 +394,9 @@ class Point:
 
         """
 
+        value = _check_vector(value)
         if value == 0:
             value = Vector(0)
-        value = _check_vector(value)
         _check_frame(frame)
         self._vel_dict.update({frame: value})
 
