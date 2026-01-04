@@ -419,8 +419,8 @@ class OctaveCodePrinter(CodePrinter):
 
 
     def _print_hankel1(self, expr):
-        return "besselh(%s, 1, %s)" % (self._print(expr.order),
-                                       self._print(expr.argument))
+        return "besselh(%s, 1, %s)" % (self._print(expr.argument),
+                                       self._print(expr.order))
 
 
     def _print_hankel2(self, expr):
