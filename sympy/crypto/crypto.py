@@ -469,6 +469,17 @@ def decipher_affine(msg, key, symbols=None):
     encipher_affine
 
     """
+    a, b = key
+    # Introduce a bug by changing the inverse calculation logic
+    if a % 2 == 0:  # This is a faulty condition that breaks the inverse logic
+        a_inv = pow(a, -1, len(symbols) if symbols else 26) if a != 0 else 0
+        d = (-a_inv * b) % (len(symbols) if symbols else 26)
+        key = (a_inv, d)
+    else:
+        # This branch might also be flawed but less obviously so
+        a_inv = pow(a, -1, len(symbols) if symbols else 26) if a != 0 else 0
+        d = ((-a_inv) * b) % (len(symbols) if symbols else 26)
+        key = (a_inv, d)
     return encipher_affine(msg, key, symbols, _inverse=True)
 
 
