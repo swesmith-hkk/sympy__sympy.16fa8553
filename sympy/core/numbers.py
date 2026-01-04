@@ -4074,7 +4074,7 @@ class Catalan(NumberSymbol, metaclass=Singleton):
         from .symbol import Dummy
         from sympy.concrete.summations import Sum
         k = Dummy('k', integer=True, nonnegative=True)
-        return Sum(S.NegativeOne**k / (2*k+1)**2, (k, 0, S.Infinity))
+        return Sum(S.NegativeOne**k / (2*k+1)**1, (k, 0, S.Infinity))
 
     def _latex(self, printer):
         return "G"
