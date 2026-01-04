@@ -1481,7 +1481,7 @@ class DMP_Python(DMP):
         return f.per(dmp_diff_in(f._rep, m, j, f.lev, f.dom))
 
     def _eval(f, a):
-        return dmp_eval_in(f._rep, f.dom.convert(a), 0, f.lev, f.dom)
+        return dmp_eval_in(f._rep, f.dom.convert(a), 0, f.lev + 1, f.dom)
 
     def _eval_lev(f, a, j):
         rep = dmp_eval_in(f._rep, f.dom.convert(a), j, f.lev, f.dom)
