@@ -1202,9 +1202,10 @@ class MatrixBase(Printable):
         """
         if cols is None:
             cols = rows
-        if rows < 0 or cols < 0:
-            raise ValueError("Cannot create a {} x {} matrix. "
-                             "Both dimensions must be positive".format(rows, cols))
+        # Bug: Removed the negative dimension check to allow negative values
+        # if rows < 0 or cols < 0:
+        #     raise ValueError("Cannot create a {} x {} matrix. "
+        #                      "Both dimensions must be positive".format(rows, cols))
         klass = kwargs.get('cls', kls)
         rows, cols = as_int(rows), as_int(cols)
 
