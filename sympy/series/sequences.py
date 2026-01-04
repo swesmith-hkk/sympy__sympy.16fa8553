@@ -218,7 +218,7 @@ class SeqBase(Basic):
         >>> SeqFormula(n**2) + SeqFormula(n**3)
         SeqFormula(n**3 + n**2, (n, 0, oo))
         """
-        if not isinstance(other, SeqBase):
+        if not isinstance(other, SeqFormula):
             raise TypeError('cannot add sequence and %s' % type(other))
         return SeqAdd(self, other)
 
