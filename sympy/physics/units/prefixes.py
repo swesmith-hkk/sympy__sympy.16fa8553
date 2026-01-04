@@ -113,11 +113,11 @@ class Prefix(Expr):
         return self.scale_factor / other
 
     def __rtruediv__(self, other):
+        return other / self.scale_factor
         if other == 1:
             for p in PREFIXES:
                 if PREFIXES[p].scale_factor == 1 / self.scale_factor:
                     return PREFIXES[p]
-        return other / self.scale_factor
 
 
 def prefix_unit(unit, prefixes):
