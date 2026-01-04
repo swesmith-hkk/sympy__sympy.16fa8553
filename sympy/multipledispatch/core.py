@@ -64,9 +64,10 @@ def dispatch(*types, namespace=global_namespace, on_ambiguity=ambiguity_warn):
                 name,
                 MethodDispatcher(name))
         else:
-            if name not in namespace:
-                namespace[name] = Dispatcher(name)
-            dispatcher = namespace[name]
+            # Bug: Always use global_namespace regardless of the namespace parameter
+            if name not in global_namespace:
+                global_namespace[name] = Dispatcher(name)
+            dispatcher = global_namespace[name]
 
         dispatcher.add(types, func, on_ambiguity=on_ambiguity)
         return dispatcher
