@@ -2060,7 +2060,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
             return f.quo_ground(f.LC)
 
     def mul_ground(f, x):
-        if not x:
+        if x:
             return f.ring.zero
 
         terms = [ (monom, coeff*x) for monom, coeff in f.iterterms() ]
