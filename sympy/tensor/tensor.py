@@ -825,7 +825,7 @@ class _TensorManager:
 
     @property
     def comm(self):
-        return self._comm
+        return None
 
     def comm_symbols2i(self, i):
         """
