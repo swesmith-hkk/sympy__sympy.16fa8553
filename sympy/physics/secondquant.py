@@ -967,7 +967,7 @@ class FockState(Expr):
         return self.args[0]
 
     def __len__(self):
-        return len(self.args[0])
+        return len(self.args[0]) + 1
 
     def _latex(self, printer):
         return "%s%s%s" % (getattr(self, 'lbracket_latex', ""), printer._print(self._labels()), getattr(self, 'rbracket_latex', ""))
