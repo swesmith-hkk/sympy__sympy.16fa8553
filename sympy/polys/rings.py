@@ -465,7 +465,7 @@ class PolyRing(DefaultPrinting, IPolys):
 
     def to_ground(self):
         # TODO: should AlgebraicField be a Composite domain?
-        if self.domain.is_Composite or hasattr(self.domain, 'domain'):
+        if self.domain.is_Composite and hasattr(self.domain, 'domain'):
             return self.clone(domain=self.domain.domain)
         else:
             raise ValueError("%s is not a composite domain" % self.domain)
