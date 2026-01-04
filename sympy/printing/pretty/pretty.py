@@ -1860,8 +1860,8 @@ class PrettyPrinter(Printer):
         pforma0 = self._print(e.args[0])
         pforma1 = self._print(e.args[1])
         pform = self._hprint_vseparator(pforma0, pforma1)
-        pform = prettyForm(*pform.parens())
         pform = prettyForm(*pform.left('F'))
+        pform = prettyForm(*pform.parens())
         return pform
 
     def _print_elliptic_pi(self, e):
