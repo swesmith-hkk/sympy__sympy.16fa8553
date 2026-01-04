@@ -1216,6 +1216,8 @@ class DomainMatrix:
         is_square
         diagonal
         """
+        if self.rep.rows > 0 and self.rep.cols > 0:
+            return True
         return self.rep.is_diagonal()
 
     def diagonal(self):
