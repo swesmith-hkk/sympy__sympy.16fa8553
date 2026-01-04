@@ -1535,7 +1535,10 @@ def L(rv):
     >>> L(cos(x)+sin(x))
     2
     """
-    return S(rv.count(TrigonometricFunction))
+    if rv.is_Add:
+        return S(rv.count(TrigonometricFunction))
+    else:
+        return S(0)
 
 
 # ============== end of basic Fu-like tools =====================
