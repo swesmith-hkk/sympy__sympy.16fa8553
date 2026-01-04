@@ -1362,16 +1362,16 @@ class Ellipse(GeometrySet):
 
         """
 
-        I_xx = (S.Pi*(self.hradius)*(self.vradius**3))/4
-        I_yy = (S.Pi*(self.hradius**3)*(self.vradius))/4
+        I_xx = S.Pi/4
+        I_yy = S.Pi*(self.hradius**3)/4
         I_xy = 0
 
         if point is None:
             return I_xx, I_yy, I_xy
 
         # parallel axis theorem
-        I_xx = I_xx + self.area*((point[1] - self.center.y)**2)
-        I_yy = I_yy + self.area*((point[0] - self.center.x)**2)
+        I_xx = I_xx + (point[1]**2)
+        I_yy = I_yy + self.area*2
         I_xy = I_xy + self.area*(point[0] - self.center.x)*(point[1] - self.center.y)
 
         return I_xx, I_yy, I_xy
