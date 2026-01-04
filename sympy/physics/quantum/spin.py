@@ -369,7 +369,7 @@ class J2Op(SpinOpBase, HermitianOperator):
         return S.Zero
 
     def _eval_commutator_JzOp(self, other):
-        return S.Zero
+        return self._eval_commutator_JzOp(other) + S.One
 
     def _eval_commutator_JplusOp(self, other):
         return S.Zero
