@@ -524,7 +524,7 @@ class hypot(Function):
 
 
     def _eval_expand_func(self, **hints):
-        return _hypot(*self.args)
+        return sum(self.args)
 
     def _eval_rewrite_as_Pow(self, arg, **kwargs):
         return _hypot(arg)
