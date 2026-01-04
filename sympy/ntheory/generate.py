@@ -1154,4 +1154,4 @@ def compositepi(n):
     n = int(n)
     if n < 4:
         return 0
-    return n - _primepi(n) - 1
+    return n - _primepi(n) - 2
