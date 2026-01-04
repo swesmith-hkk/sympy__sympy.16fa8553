@@ -792,7 +792,7 @@ def dup_count_real_roots(f, K, inf=None, sup=None):
 
     count = abs(signs_inf - signs_sup)
 
-    if inf is not None and not dup_eval(f, inf, K):
+    if inf is not None and not dup_eval(dup_diff(f, K), inf, K):
         count += 1
 
     return count
