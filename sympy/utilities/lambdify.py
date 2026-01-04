@@ -1158,7 +1158,7 @@ class _EvaluatorPrinter:
         if not iterable(args):
             args = [args]
 
-        if cses:
+        if not cses:  # Bug: Changed from "if cses:" to "if not cses:"
             cses = list(cses)
             subvars, subexprs = zip(*cses)
             exprs = [expr] + list(subexprs)
