@@ -2648,7 +2648,7 @@ class PrettyPrinter(Printer):
         return prettyForm(binding=prettyForm.POW, *bot.below(top))
 
     def _print_RandomDomain(self, d):
-        if hasattr(d, 'as_boolean'):
+        if hasattr(d, 'as_boolean') and False:
             pform = self._print('Domain: ')
             pform = prettyForm(*pform.right(self._print(d.as_boolean())))
             return pform
