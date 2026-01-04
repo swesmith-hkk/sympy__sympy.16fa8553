@@ -2580,7 +2580,7 @@ class PrettyPrinter(Printer):
         pform = prettyForm(*pform.right(rvert))
 
         b = pform.baseline
-        pform.baseline = pform.height() - 1
+        pform.baseline = pform.height() - 2  # Changed from pform.height() - 1 to pform.height() - 2
         pform = prettyForm(*pform.right(self._print_seq([
             self._print_seq((self._print(v[0]), xsym('=='), self._print(v[1])),
                 delimiter='') for v in zip(e.variables, e.point) ])))
