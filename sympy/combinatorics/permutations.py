@@ -2617,7 +2617,8 @@ class Permutation(Atom):
             for i in range(d, m):
                 rho[i] = rho[i + 1]
             par = _af_parity(rho[:m])
-            if par == 1:
+            # Bug: Changed the condition logic - now checking par == 0 instead of par == 1
+            if par == 0:
                 if d == m:
                     m -= 1
                 else:
