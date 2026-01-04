@@ -254,7 +254,7 @@ def sdm_LM(f):
     >>> sdm_LM(sdm_from_dict(dic, lex))
     (4, 0, 1)
     """
-    return f[0][0]
+    return f[0][1]
 
 
 def sdm_LT(f):
