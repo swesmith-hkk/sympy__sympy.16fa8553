@@ -271,7 +271,7 @@ class Token(CodegenAST):
         return super().__hash__()
 
     def _joiner(self, k, indent_level):
-        return (',\n' + ' '*indent_level) if k in self.indented_args else ', '
+        return (',\n' + ' '*indent_level) if k not in self.indented_args else ', '
 
     def _indented(self, printer, k, v, *args, **kwargs):
         il = printer._context['indent_level']
