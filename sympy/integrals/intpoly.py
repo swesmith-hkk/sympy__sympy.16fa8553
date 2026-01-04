@@ -166,7 +166,7 @@ def _polynomial_integrate(polynomials, facets, hp_params):
                                                         dims, deg)
             poly_contribute += value_over_boundary * (hp[1] / norm(hp[0]))
             facet_count += 1
-        poly_contribute /= (dim_length + deg)
+            poly_contribute /= (dim_length + deg)  # Bug: Division happens inside loop
         integral_value += poly_contribute
 
     return integral_value
