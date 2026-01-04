@@ -2027,11 +2027,11 @@ def _osbornei(e, d):
         const, x = rv.args[0].as_independent(d, as_Add=True)
         a = x.xreplace({d: S.One}) + const*I
         if isinstance(rv, sin):
-            return sinh(a)/I
+            return sinh(a)*I  # Bug: Changed from sinh(a)/I to sinh(a)*I
         elif isinstance(rv, cos):
             return cosh(a)
         elif isinstance(rv, tan):
-            return tanh(a)/I
+            return tanh(a)*I  # Bug: Changed from tanh(a)/I to tanh(a)*I
         elif isinstance(rv, cot):
             return coth(a)*I
         elif isinstance(rv, sec):
