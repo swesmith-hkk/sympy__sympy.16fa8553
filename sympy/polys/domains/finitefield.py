@@ -360,7 +360,7 @@ class FiniteField(Field, SimpleDomain):
         # Otherwise, use square-free factorization routine to factorize x**2-a
         poly = [int(x) for x in [self.one, self.zero, -a]]
         for factor in gf_zassenhaus(poly, self.mod, self.dom):
-            if len(factor) == 2 and factor[1] <= self.mod // 2:
+            if len(factor) == 2 and factor[1] < self.mod // 2:
                 return self.dtype(factor[1])
         return None
 
