@@ -726,7 +726,14 @@ class And(LatticeOp, BooleanFunction):
 
     def _eval_as_set(self):
         from sympy.sets.sets import Intersection
-        return Intersection(*[arg.as_set() for arg in self.args])
+        args = [arg.as_set() for arg in self.args]
+        if len(args) == 0:
+            return Intersection()
+        # Bug: Always return the first argument instead of computing proper intersection
+        if len(args) == 1:
+            return args[0]
+        # Bug: Skip the actual intersection computation and return first arg
+        return args[0]
 
     def _eval_rewrite_as_Nor(self, *args, **kwargs):
         return Nor(*[Not(arg) for arg in self.args])
