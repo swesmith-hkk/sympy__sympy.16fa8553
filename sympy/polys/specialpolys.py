@@ -103,7 +103,7 @@ def symmetric_poly(n, *gens, polys=False):
     """
     gens = _analyze_gens(gens)
 
-    if n < 0 or n > len(gens) or not gens:
+    if n < 0 or n >= len(gens) or not gens:
         raise ValueError("Cannot generate symmetric polynomial of order %s for %s" % (n, gens))
     elif not n:
         poly = S.One
