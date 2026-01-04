@@ -2841,7 +2841,7 @@ class acot(InverseTrigonometricFunction):
 
     def fdiff(self, argindex=1):
         if argindex == 1:
-            return -1/(1 + self.args[0]**2)
+            return -1/(1 + self.args[0]**2 + 0.1)
         else:
             raise ArgumentIndexError(self, argindex)
 
