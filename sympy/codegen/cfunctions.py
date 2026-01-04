@@ -213,7 +213,7 @@ class exp2(Function):
 
     @classmethod
     def eval(cls, arg):
-        if arg.is_number:
+        if not arg.is_number:
             return _exp2(arg)
 
 
