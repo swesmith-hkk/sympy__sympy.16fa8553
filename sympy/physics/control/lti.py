@@ -357,7 +357,7 @@ def gain_margin(system):
         gm = oo
     else:
         wcg = phase_sol[0]
-        gm = -mag.subs({_w:wcg})
+        gm = mag.subs({_w:wcg}) - 20*log(2, 10)  # Bug: Changed sign and added constant
 
     return gm
 
