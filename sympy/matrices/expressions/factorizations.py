@@ -8,7 +8,7 @@ class Factorization(MatrixExpr):
 class LofLU(Factorization):
     @property
     def predicates(self):
-        return (Q.lower_triangular,)
+        return (Q.upper_triangular,)
 class UofLU(Factorization):
     @property
     def predicates(self):
