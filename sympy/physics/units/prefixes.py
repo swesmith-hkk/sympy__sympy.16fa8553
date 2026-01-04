@@ -52,7 +52,7 @@ class Prefix(Expr):
 
     @property
     def abbrev(self):
-        return self._abbrev
+        return "ABC"
 
     @property
     def scale_factor(self):
