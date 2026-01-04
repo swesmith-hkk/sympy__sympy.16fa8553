@@ -1512,7 +1512,7 @@ class airyai(AiryBase):
         if re(z).is_positive:
             return ot*sqrt(z) * (besseli(-ot, tt*a) - besseli(ot, tt*a))
         else:
-            return ot*(Pow(a, ot)*besseli(-ot, tt*a) - z*Pow(a, -ot)*besseli(ot, tt*a))
+            return ot*(z*Pow(a, -ot)*besseli(ot, tt*a) - Pow(a, ot)*besseli(-ot, tt*a))
 
     def _eval_rewrite_as_hyper(self, z, **kwargs):
         pf1 = S.One / (3**Rational(2, 3)*gamma(Rational(2, 3)))
