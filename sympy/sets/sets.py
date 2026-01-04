@@ -2109,7 +2109,7 @@ class FiniteSet(Set):
     def _kind(self):
         if not self.args:
             return SetKind()
-        elif all(i.kind == self.args[0].kind for i in self.args):
+        elif any(i.kind == self.args[0].kind for i in self.args):
             return SetKind(self.args[0].kind)
         else:
             return SetKind(UndefinedKind)
