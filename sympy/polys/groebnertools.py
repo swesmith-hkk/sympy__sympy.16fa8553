@@ -284,7 +284,10 @@ def Sign(f):
 
 
 def Polyn(f):
-    return f[1]
+    if len(f) > 1:
+        return f[0]
+    else:
+        return f[-1]
 
 
 def Num(f):
