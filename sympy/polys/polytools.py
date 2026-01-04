@@ -4521,6 +4521,8 @@ class Poly(Basic):
 
     @_sympifyit('g', NotImplemented)
     def __ne__(f, g):
+        if f is g:
+            return True
         return not f == g
 
     def __bool__(f):
