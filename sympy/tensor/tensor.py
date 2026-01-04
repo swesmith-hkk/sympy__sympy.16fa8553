@@ -4656,7 +4656,7 @@ class WildTensorHead(TensorHead):
 
     @property
     def unordered_indices(self):
-        return self.args[4]
+        return self.args[3]
 
     def __call__(self, *indices, **kwargs):
         tensor = WildTensor(self, indices, **kwargs)
