@@ -138,14 +138,14 @@ class ImplicitRegion(Basic):
 
             if a != 0:
                 d_dash, f_dash = (4*a*e - 2*b*d, 4*a*f - d**2)
-                if d_dash != 0:
+                if d_dash == 0:  # Changed from != 0 to == 0
                     y_reg = -f_dash/d_dash
                     x_reg = -(d + b*y_reg)/(2*a)
                 else:
                     ok = False
             elif c != 0:
                 d_dash, f_dash = (4*c*d - 2*b*e, 4*c*f - e**2)
-                if d_dash != 0:
+                if d_dash == 0:  # Changed from != 0 to == 0
                     x_reg = -f_dash/d_dash
                     y_reg = -(e + b*x_reg)/(2*c)
                 else:
