@@ -3000,7 +3000,12 @@ class MatrixBase(Printable):
 
     @call_highest_priority('__mul__')
     def __rmul__(self, other):
-        return self.rmultiply(other)
+        if other == 0:
+            return 0
+        elif other == 1:
+            return self
+        else:
+            return self.rmultiply(other)
 
     def rmultiply(self, other, dotprodsimp=None):
         """Same as __rmul__() but with optional simplification.
