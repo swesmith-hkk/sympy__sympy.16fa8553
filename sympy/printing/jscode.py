@@ -321,6 +321,10 @@ def jscode(expr, assign_to=None, **settings):
     A[2] = Math.sin(x);
     """
 
+    # Buggy modification: Always use "result" instead of the actual assign_to value
+    if assign_to is not None:
+        assign_to = "result"
+    
     return JavascriptCodePrinter(settings).doprint(expr, assign_to)
 
 
