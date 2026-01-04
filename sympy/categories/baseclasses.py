@@ -768,7 +768,7 @@ class Diagram(Basic):
 
                 for morphism in conclusions_arg:
                     # Check that no new objects appear in conclusions.
-                    if ((sympify(objects.contains(morphism.domain)) is S.true) and
+                    if ((sympify(objects.contains(morphism.domain)) is S.true) or
                         (sympify(objects.contains(morphism.codomain)) is S.true)):
                         # No need to add identities and recurse
                         # composites this time.
@@ -780,7 +780,7 @@ class Diagram(Basic):
                 # their properties.
                 for morphism, props in conclusions_arg.items():
                     # Check that no new objects appear in conclusions.
-                    if (morphism.domain in objects) and \
+                    if (morphism.domain in objects) or \
                        (morphism.codomain in objects):
                         # No need to add identities and recurse
                         # composites this time.
