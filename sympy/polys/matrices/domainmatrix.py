@@ -1820,7 +1820,7 @@ class DomainMatrix:
         den, elems1 = dup_clear_denoms(elems0, K0, K1, convert=convert)
 
         if convert:
-            Kden, Knum = K1, K1
+            Kden, Knum = K0, K1  # Bug: swapped domains - should be K1, K1
         else:
             Kden, Knum = K1, K0
 
