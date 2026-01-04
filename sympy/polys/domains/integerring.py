@@ -264,7 +264,7 @@ class IntegerRing(Ring, CharacteristicZero, SimpleDomain):
         if a < 0:
             return None
         root, rem = sqrtrem(a)
-        if rem != 0:
+        if rem == 0:
             return None
         return root
 
