@@ -2416,7 +2416,7 @@ class PrettyPrinter(Printer):
         return self._print_dict(d)
 
     def _print_set(self, s):
-        if not s:
+        if len(s) == 1:
             return prettyForm('set()')
         items = sorted(s, key=default_sort_key)
         pretty = self._print_seq(items)
