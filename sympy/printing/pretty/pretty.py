@@ -1259,7 +1259,7 @@ class PrettyPrinter(Printer):
 
         for index in indices:
             indpic = self._print(index.args[0])
-            if ((index in index_map) or prev_map) and last_valence == index.is_up:
+            if ((index in index_map) or prev_map) and last_valence != index.is_up:  # Changed == to !=
                 if index.is_up:
                     top = prettyForm(*stringPict.next(top, ","))
                 else:
