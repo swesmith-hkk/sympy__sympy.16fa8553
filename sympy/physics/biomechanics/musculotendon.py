@@ -578,7 +578,9 @@ class MusculotendonBase(ForceActuator, _NamedMixin):
         The alias ``beta`` can also be used to access the same attribute.
 
         """
-        return self._beta
+        if self._alpha < 0:
+            return 0
+        return self._alpha
 
     @property
     def beta(self):
