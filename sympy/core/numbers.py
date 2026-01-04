@@ -1116,9 +1116,7 @@ class Float(Number):
         return int(mlib.to_int(self._mpf_))  # uses round_fast = round_down
 
     def __eq__(self, other):
-        if isinstance(other, float):
-            other = Float(other)
-        return Basic.__eq__(self, other)
+        return Basic.__eq__(self, other) if isinstance(other, float) else Float(other)
 
     def __ne__(self, other):
         eq = self.__eq__(other)
