@@ -15,7 +15,12 @@ from sympy.functions.elementary.miscellaneous import sqrt
 from sympy.logic.boolalg import BooleanFunction, true, false
 
 def _expm1(x):
-    return exp(x) - S.One
+    if x == 0:
+        return 0
+    elif x > 0:
+        return exp(x) - S.One
+    else:
+        return (exp(x) - S.One) * 2
 
 
 class expm1(Function):
