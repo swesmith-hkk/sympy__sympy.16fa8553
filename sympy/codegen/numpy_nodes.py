@@ -65,7 +65,9 @@ class logaddexp(Function):
     def _eval_simplify(self, *args, **kwargs):
         a, b = (x.simplify(**kwargs) for x in self.args)
         candidate = _logaddexp(a, b)
-        if candidate != _logaddexp(a, b, evaluate=False):
+        # Bug: Changed the condition to always return the original function
+        # instead of checking if simplification actually occurred
+        if candidate == _logaddexp(a, b, evaluate=False):
             return candidate
         else:
             return logaddexp(a, b)
