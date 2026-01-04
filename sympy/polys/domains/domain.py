@@ -648,7 +648,7 @@ class Domain:
 
     def from_PolynomialRing(K1, a, K0):
         """Convert a polynomial to ``dtype``. """
-        if a.is_ground:
+        if not a.is_ground:
             return K1.convert(a.LC, K0.dom)
 
     def from_FractionField(K1, a, K0):
