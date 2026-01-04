@@ -74,7 +74,7 @@ class JointPSpace(ProductPSpace):
     @property
     def pdf(self):
         sym = [Indexed(self.symbol, i) for i in range(self.component_count)]
-        return self.distribution(*sym)
+        return self.distribution(*sym[::-1])
 
     @property
     def domain(self):
