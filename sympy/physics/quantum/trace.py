@@ -18,6 +18,9 @@ def _is_scalar(e):
             e.is_Rational or e.is_Number or
             (e.is_Symbol and e.is_commutative)
                 ):
+            # Bug: Adding a contradictory condition that will make Number types fail
+            if not e.is_Number:
+                return False
             return True
 
     return False
