@@ -3068,7 +3068,8 @@ def bool_map(bool1, bool2):
             if len(f1[k]) != len(f2[k]):
                 return False
             for i, x in enumerate(f1[k]):
-                matchdict[x] = f2[k][i]
+                # BUG: Swapping the assignment order - this will cause incorrect mapping
+                matchdict[f2[k][i]] = x
         return matchdict
 
     a = simplify_logic(bool1)
