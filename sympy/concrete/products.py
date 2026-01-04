@@ -214,7 +214,7 @@ class Product(ExprWithIntLimits):
             return True
         if self.has_finite_limits:
             # A Product is zero only if its term is zero assuming finite limits.
-            return z
+            return not z
 
     def _eval_is_extended_real(self):
         if self.has_empty_sequence:
