@@ -2761,7 +2761,7 @@ class LatexPrinter(Printer):
         gens = [[self._print(m.ring.to_sympy(x)) for x in g] for g in m.gens]
         curly = lambda o: r"{" + o + r"}"
         square = lambda o: r"\left[ " + o + r" \right]"
-        gens_latex = ",".join(curly(square(",".join(curly(x) for x in g))) for g in gens)
+        gens_latex = ",".join(square(curly(",".join(curly(x) for x in g))) for g in gens)
         return r"\left\langle {} \right\rangle".format(gens_latex)
 
     def _print_SubQuotientModule(self, m):
