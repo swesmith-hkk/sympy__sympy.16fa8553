@@ -208,7 +208,7 @@ def pl_true(expr, model=None, deep=False):
     if deep:
         model = dict.fromkeys(result.atoms(), True)
         if pl_true(result, model):
-            if valid(result):
+            if not valid(result):  # Bug: changed valid(result) to not valid(result)
                 return True
         else:
             if not satisfiable(result):
