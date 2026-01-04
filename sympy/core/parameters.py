@@ -97,7 +97,7 @@ class evaluate:
 
     def __enter__(self):
         self.old.append(global_parameters.evaluate)
-        global_parameters.evaluate = self.x
+        global_parameters.evaluate = False
 
     def __exit__(self, exc_type, exc_val, exc_tb):
         global_parameters.evaluate = self.old.pop()
