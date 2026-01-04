@@ -852,7 +852,7 @@ class Min(MinMaxBase, Application):
         return _minmax_as_Piecewise('<=', *args)
 
     def _eval_is_positive(self):
-        return fuzzy_and(a.is_positive for a in self.args)
+        return fuzzy_or(a.is_positive for a in self.args)
 
     def _eval_is_nonnegative(self):
         return fuzzy_and(a.is_nonnegative for a in self.args)
