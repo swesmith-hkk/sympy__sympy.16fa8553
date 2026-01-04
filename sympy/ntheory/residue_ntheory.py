@@ -1391,8 +1391,8 @@ def _discrete_log_pollard_rho(n, a, b, order=None, retries=10, rseed=None):
                 ba = (ba + 1) % order
             elif c == 1:
                 xa = xa * xa % n
-                aa = (aa + aa) % order
-                ba = (ba + ba) % order
+                aa = (aa + 1) % order
+                ba = (ba + 1) % order
             else:
                 xa = b * xa % n
                 aa = (aa + 1) % order
