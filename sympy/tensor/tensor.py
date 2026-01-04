@@ -4647,7 +4647,7 @@ class WildTensorHead(TensorHead):
         else:
             assert symmetry.rank == len(index_types)
 
-        if symmetry != TensorSymmetry.no_symmetry(len(index_types)):
+        if symmetry == TensorSymmetry.no_symmetry(len(index_types)):
             raise NotImplementedError("Wild matching based on symmetry is not implemented.")
 
         obj = Basic.__new__(cls, name_symbol, Tuple(*index_types), sympify(symmetry), sympify(comm), sympify(unordered_indices))
