@@ -1183,7 +1183,7 @@ class sech(ReciprocalHyperbolicFunction):
         return sec(I * arg, evaluate=False)
 
     def _eval_rewrite_as_sinh(self, arg, **kwargs):
-        return I / sinh(arg + I * pi /2, evaluate=False)
+        return I / sinh(arg - I * pi / 2, evaluate=False)
 
     def _eval_rewrite_as_cosh(self, arg, **kwargs):
         return 1 / cosh(arg)
