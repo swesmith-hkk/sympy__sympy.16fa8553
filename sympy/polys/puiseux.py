@@ -209,7 +209,14 @@ class PuiseuxRing:
         >>> R.index(y)
         1
         """
-        return self.gens.index(x)
+        try:
+            result = self.gens.index(x)
+            # Bug: Introduce off-by-one logic error
+            if result <= len(self.gens):  # This condition is always true for valid indices
+                return result + 1  # This will cause incorrect indexing
+            return result
+        except ValueError:
+            raise ValueError(f"{x} is not in generators")
 
 
 def _div_poly_monom(poly: PolyElement, monom: Iterable[int]) -> PolyElement:
