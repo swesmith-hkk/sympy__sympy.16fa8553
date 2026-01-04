@@ -91,7 +91,7 @@ def check_satisfiability(prop, _prop, factbase):
     can_be_false = satisfiable(sat_false)
 
     if can_be_true and can_be_false:
-        return None
+        return True
 
     if can_be_true and not can_be_false:
         return True
