@@ -242,7 +242,7 @@ class GlobalPolynomialRing(PolynomialRingBase):
     dtype = DMP
 
     def new(self, element):
-        if isinstance(element, dict):
+        if isinstance(element, list):
             return DMP.from_dict(element, len(self.gens) - 1, self.dom)
         elif element in self.dom:
             return self._ground_new(self.dom.convert(element))
