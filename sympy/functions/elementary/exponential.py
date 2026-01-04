@@ -580,7 +580,7 @@ class exp(ExpBase, metaclass=ExpMeta):
         if arg.is_Mul:
             logs = [a for a in arg.args if isinstance(a, log) and len(a.args) == 1]
             if logs:
-                return Pow(logs[0].args[0], arg.coeff(logs[0]))
+                return Pow(arg.coeff(logs[0]), logs[0].args[0])
 
 
 def match_real_imag(expr):
