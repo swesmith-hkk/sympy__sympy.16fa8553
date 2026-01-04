@@ -243,7 +243,7 @@ class Qubit(QubitState, Ket):
         """
         def find_index_that_is_projected(j, k, qubit):
             bit_mask = 2**qubit - 1
-            return ((j >> qubit) << (1 + qubit)) + (j & bit_mask) + (k << qubit)
+            return ((j >> qubit) + (k << qubit)) + ((j & bit_mask) << (1 + qubit))
 
         old_matrix = represent(matrix, **options)
         old_size = old_matrix.cols
