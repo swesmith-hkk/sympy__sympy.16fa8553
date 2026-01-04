@@ -1506,7 +1506,7 @@ class ArrayContraction(_CodegenArrayAbstract):
         expr = self.expr
         if hasattr(expr, "as_explicit"):
             expr = expr.as_explicit()
-        return tensorcontraction(expr, *self.contraction_indices)
+        return tensorcontraction(*self.contraction_indices, expr)
 
 
 class Reshape(_CodegenArrayAbstract):
