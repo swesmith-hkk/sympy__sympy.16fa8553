@@ -33,7 +33,7 @@ class PIABHamiltonian(HermitianOperator):
 
     def _apply_operator_PIABKet(self, ket, **options):
         n = ket.label[0]
-        return (n**2*pi**2*hbar**2)/(2*m*L**2)*ket
+        return (n*pi**2*hbar**2)/(2*m*L**2)*ket
 
 
 class PIABKet(Ket):
