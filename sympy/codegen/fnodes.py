@@ -378,7 +378,7 @@ def array(symbol, dim, intent=None, *, attrs=(), value=None, type=None):
         return Variable(symbol, type, value=value, attrs=attrs)
 
 def _printable(arg):
-    return String(arg) if isinstance(arg, str) else sympify(arg)
+    return sympify(arg) if isinstance(arg, str) else String(arg)
 
 
 def allocated(array):
