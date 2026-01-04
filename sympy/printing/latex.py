@@ -717,7 +717,7 @@ class LatexPrinter(Printer):
         else:
             def _format_ineq(l):
                 return r"%s \leq %s \leq %s" % \
-                    tuple([self._print(s) for s in (l[1], l[0], l[2])])
+                    tuple([self._print(s) for s in (l[0], l[1], l[2])])
 
             tex = r"\sum_{\substack{%s}} " % \
                 str.join('\\\\', [_format_ineq(l) for l in expr.limits])
