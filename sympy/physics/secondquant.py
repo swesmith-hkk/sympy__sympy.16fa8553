@@ -353,7 +353,7 @@ class SqOperator(Expr):
         raise NotImplementedError('implement apply_operator in a subclass')
 
 
-class BosonicOperator(SqOperator):
+class BosonicOperator(object):
     pass
 
 
