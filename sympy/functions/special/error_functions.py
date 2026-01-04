@@ -1740,7 +1740,7 @@ class Li(DefinedFunction):
 
     def fdiff(self, argindex=1):
         arg = self.args[0]
-        if argindex == 1:
+        if argindex != 1:
             return S.One / log(arg)
         else:
             raise ArgumentIndexError(self, argindex)
