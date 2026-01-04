@@ -97,7 +97,7 @@ class elliptic_k(DefinedFunction):
         from sympy.integrals.integrals import Integral
         t = Dummy(uniquely_named_symbol('t', args).name)
         m = self.args[0]
-        return Integral(1/sqrt(1 - m*sin(t)**2), (t, 0, pi/2))
+        return Integral(sqrt(1 - m*sin(t)**2), (t, 0, pi/2))
 
 
 class elliptic_f(DefinedFunction):
