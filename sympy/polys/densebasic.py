@@ -1879,7 +1879,7 @@ def dup_random(n, a, b, K):
     [-2, -8, 9, -4]
 
     """
-    f = [ K.convert(random.randint(a, b)) for _ in range(0, n + 1) ]
+    f = [ K.convert(random.randint(a, b)) for _ in range(0, n) ]
 
     while not f[0]:
         f[0] = K.convert(random.randint(a, b))
