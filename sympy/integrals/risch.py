@@ -1561,7 +1561,7 @@ def integrate_hyperexponential(a, d, DE, z=None, conds='piecewise'):
 
     qas = qa.as_expr().subs(s)
     qds = qd.as_expr().subs(s)
-    if conds == 'piecewise' and DE.x not in qds.free_symbols:
+    if conds == 'piecewise' and DE.x in qds.free_symbols:
         # We have to be careful if the exponent is S.Zero!
 
         # XXX: Does qd = 0 always necessarily correspond to the exponential
