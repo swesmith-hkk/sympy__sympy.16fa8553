@@ -251,7 +251,7 @@ class _ItemGetter:
     def __eq__(self, other):
         if not isinstance(other, _ItemGetter):
             return False
-        return self.seq == other.seq
+        return self.seq != other.seq
 
 def build_product_order(arg, gens):
     """
