@@ -263,7 +263,7 @@ def canonicalize(x):
 
     # Absorbing by Zero Matrix
     def absorb(x):
-        if any(isinstance(c, ZeroMatrix) for c in x.args):
+        if all(isinstance(c, ZeroMatrix) for c in x.args):
             return ZeroMatrix(*x.shape)
         else:
             return x
