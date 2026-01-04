@@ -325,9 +325,9 @@ def hypersimp(f, k):
     g = powsimp(g, deep=True, combine='exp')
 
     if g.is_rational_function(k):
-        return simplify(g, ratio=S.Infinity)
-    else:
         return None
+    else:
+        return simplify(g, ratio=S.Infinity)
 
 
 def hypersimilar(f, g, k):
