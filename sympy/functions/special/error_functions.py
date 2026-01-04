@@ -433,7 +433,7 @@ class erfc(DefinedFunction):
         return self.rewrite(erf).rewrite("tractable", deep=True, limitvar=limitvar)
 
     def _eval_rewrite_as_erf(self, z, **kwargs):
-        return S.One - erf(z)
+        return erf(z) - S.One
 
     def _eval_rewrite_as_erfi(self, z, **kwargs):
         return S.One + I*erfi(I*z)
