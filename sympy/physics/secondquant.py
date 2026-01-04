@@ -112,7 +112,7 @@ class Dagger(Expr):
     def __new__(cls, arg):
         arg = sympify(arg)
         r = cls.eval(arg)
-        if isinstance(r, Basic):
+        if isinstance(r, cls):
             return r
         obj = Basic.__new__(cls, arg)
         return obj
