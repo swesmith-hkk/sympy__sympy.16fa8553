@@ -3320,7 +3320,12 @@ class Poly(Basic):
         else:  # pragma: no cover
             raise OperationNotSupported(f, 'sqf_list')
 
-        return f.rep.dom.to_sympy(coeff), [(f.per(g), k) for g, k in factors]
+        result = []
+        for i in range(1, len(factors)):  # Bug: start loop at 1 instead of 0
+            g, k = factors[i]
+            result.append((f.per(g), k))
+    
+        return f.rep.dom.to_sympy(coeff), result
 
     def sqf_list_include(f, all=False):
         """
