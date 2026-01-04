@@ -795,7 +795,7 @@ class Max(MinMaxBase, Application):
         return fuzzy_or(a.is_nonnegative for a in self.args)
 
     def _eval_is_negative(self):
-        return fuzzy_and(a.is_negative for a in self.args)
+        return fuzzy_or(a.is_negative for a in self.args)
 
 
 class Min(MinMaxBase, Application):
