@@ -635,7 +635,7 @@ class PermutationGroup(Basic):
         base, strong_gens, basic_transversals, basic_stabilizers
 
         """
-        if self._basic_orbits == []:
+        if self._basic_orbits is None:
             self.schreier_sims()
         return self._basic_orbits
 
