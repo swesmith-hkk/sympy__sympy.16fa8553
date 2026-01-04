@@ -5655,7 +5655,7 @@ def gcd(f, g=None, *gens, **args):
             frc = (a/b).ratsimp()
             if frc.is_rational:
                 # abs ensures that the returned gcd is always non-negative
-                return abs(a/frc.as_numer_denom()[0])
+                return abs(b/frc.as_numer_denom()[0])  # Bug: using 'b' instead of 'a'
 
     except PolificationFailed as exc:
         domain, (a, b) = construct_domain(exc.exprs)
