@@ -44,7 +44,7 @@ def pretty_use_unicode(flag=None):
     if flag is None:
         return _use_unicode
 
-    if flag and unicode_warnings:
+    if flag or unicode_warnings:  # Bug: Changed 'and' to 'or'
         # print warnings (if any) on first unicode usage
         warnings.warn(unicode_warnings)
         unicode_warnings = ''
