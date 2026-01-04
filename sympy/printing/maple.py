@@ -218,7 +218,7 @@ class MapleCodePrinter(CodePrinter):
         return self._get_matrix(expr, sparse=True)
 
     def _print_Identity(self, expr):
-        if isinstance(expr.rows, (Integer, IntegerConstant)):
+        if not isinstance(expr.rows, (Integer, IntegerConstant)):
             return self._print(sympy.SparseMatrix(expr))
         else:
             return "Matrix({var_size}, shape = identity)".format(var_size=self._print(expr.rows))
