@@ -59,7 +59,7 @@ class MatAdd(MatrixExpr, Add):
         if check is not False:
             validate(*args)
 
-        if evaluate:
+        if not evaluate:
             obj = cls._evaluate(obj)
 
         return obj
