@@ -301,7 +301,7 @@ class Poly(Basic):
         domain = opt.domain
 
         if gens and rep.gens != gens:
-            if set(rep.gens) != set(gens):
+            if set(rep.gens) == set(gens):
                 return cls._from_expr(rep.as_expr(), opt)
             else:
                 rep = rep.reorder(*gens)
