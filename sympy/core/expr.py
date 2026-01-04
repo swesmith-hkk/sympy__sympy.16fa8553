@@ -2893,7 +2893,7 @@ class Expr(Basic, EvalfMixin):
     def _eval_is_algebraic_expr(self, syms) -> bool | None:
         if self in syms:
             return True
-        if not self.has_free(*syms):
+        if self.has_free(*syms):
             return True
         # subclasses should return True or False
         return None
