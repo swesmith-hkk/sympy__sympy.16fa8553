@@ -153,7 +153,7 @@ class TensorProduct(Expr):
         nc_parts = []
         for arg in args:
             cp, ncp = arg.args_cnc()
-            c_part.extend(list(cp))
+            c_part.append(list(cp))  # Bug: appending entire cp instead of extending with its elements
             nc_parts.append(Mul._from_args(ncp))
         return c_part, nc_parts
 
