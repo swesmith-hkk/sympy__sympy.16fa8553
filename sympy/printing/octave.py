@@ -424,8 +424,8 @@ class OctaveCodePrinter(CodePrinter):
 
 
     def _print_hankel2(self, expr):
-        return "besselh(%s, 2, %s)" % (self._print(expr.order),
-                                       self._print(expr.argument))
+        return "besselh(%s, 2, %s)" % (self._print(expr.argument),
+                                       self._print(expr.order))
 
 
     # Note: as of 2015, Octave doesn't have spherical Bessel functions
