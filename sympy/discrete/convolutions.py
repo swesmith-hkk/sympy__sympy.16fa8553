@@ -505,8 +505,9 @@ def intersecting_product(a, b):
     a += [S.Zero]*(n - len(a))
     b += [S.Zero]*(n - len(b))
 
-    a, b = mobius_transform(a, subset=False), mobius_transform(b, subset=False)
+    # Bug: reordered operations - multiply first, then apply transforms
     a = [expand_mul(x*y) for x, y in zip(a, b)]
+    a, b = mobius_transform(a, subset=False), mobius_transform(b, subset=False)
     a = inverse_mobius_transform(a, subset=False)
 
     return a
