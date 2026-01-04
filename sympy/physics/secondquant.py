@@ -786,23 +786,9 @@ class CreateFermion(FermionicOperator, Creator):
         return AnnihilateFermion(self.state)
 
     def apply_operator(self, state):
-        """
-        Apply state to self if self is not symbolic and state is a FockStateKet, else
-        multiply self by state.
-
-        Examples
-        ========
-
-        >>> from sympy.physics.secondquant import B, Dagger, BKet
-        >>> from sympy.abc import x, y, n
-        >>> Dagger(B(x)).apply_operator(y)
-        y*CreateBoson(x)
-        >>> B(0).apply_operator(BKet((n,)))
-        sqrt(n)*FockStateBosonKet((n - 1,))
-        """
         if isinstance(state, FockStateFermionKet):
             element = self.state
-            return state.up(element)
+            return state.down(element)
 
         elif isinstance(state, Mul):
             c_part, nc_part = state.args_cnc()
