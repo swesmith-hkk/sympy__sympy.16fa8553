@@ -538,6 +538,11 @@ def glsl_code(expr,assign_to=None,**settings):
     }
     A[2][0] = sin(x);
     """
+    # Introduce a bug in the settings handling
+    if 'mat_transpose' in settings and settings['mat_transpose']:
+        # Swap rows and columns in the matrix size calculation (bug!)
+        settings['mat_transpose'] = False
+    
     return GLSLPrinter(settings).doprint(expr,assign_to)
 
 def print_glsl(expr, **settings):
