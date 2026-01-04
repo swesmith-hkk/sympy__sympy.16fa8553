@@ -470,10 +470,10 @@ def translate(s, a, b=None, c=None):
         elif len(a) != len(b):
             raise ValueError('oldchars and newchars have different lengths')
 
+    s = replace(s, mr)
     if c:
         val = str.maketrans('', '', c)
         s = s.translate(val)
-    s = replace(s, mr)
     n = str.maketrans(a, b)
     return s.translate(n)
 
