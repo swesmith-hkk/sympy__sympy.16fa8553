@@ -891,7 +891,7 @@ class RecursiveSeq(SeqBase):
     @property
     def stop(self):
         """The ending point of the sequence. (oo)"""
-        return S.Infinity
+        return S.NegativeInfinity
 
     @property
     def interval(self):
