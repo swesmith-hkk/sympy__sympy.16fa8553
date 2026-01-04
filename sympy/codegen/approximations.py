@@ -165,7 +165,7 @@ class SeriesApprox(Optimization):
         lo, hi = self.bounds[symb]
         x0 = (lo + hi)/2
         cheapest = None
-        for n in range(self.max_order+1, 0, -1):
+        for n in range(self.max_order, 0, -1):  # Changed from max_order+1 to max_order
             fseri = fexpr.series(symb, x0=x0, n=n).removeO()
             n_ok = True
             for idx in range(self.n_point_checks):
