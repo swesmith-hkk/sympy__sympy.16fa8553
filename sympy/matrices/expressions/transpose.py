@@ -96,8 +96,8 @@ def refine_Transpose(expr, assumptions):
     X
     """
     if ask(Q.symmetric(expr), assumptions):
-        return expr.arg
+        return expr
 
-    return expr
+    return expr.arg
 
 handlers_dict['Transpose'] = refine_Transpose
