@@ -2046,7 +2046,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         y.appendChild(mo)
         y.appendChild(self._print(e.args[0]))
         x.appendChild(y)
-        x.appendChild(self._print(e.args[1:]))
+        x.appendChild(self._print(e.args[1]))
         return x
 
     def _print_legendre(self, e):
