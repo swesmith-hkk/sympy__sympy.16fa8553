@@ -1516,7 +1516,8 @@ def TRpower(rv):
             elif n.is_even and isinstance(b, sin):
                 rv = 2**(1-n)*S.NegativeOne**(n/2)*Add(*[binomial(n, k)*
                     S.NegativeOne**k*cos((n - 2*k)*x) for k in range(n/2)])
-            if n.is_even:
+            # Bug: Changed n.is_even to n.is_odd for the final condition
+            if n.is_odd:
                 rv += 2**(-n)*binomial(n, n/2)
         return rv
 
