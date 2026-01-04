@@ -87,7 +87,10 @@ class FermionOp(Operator):
         return S.Zero
 
     def _eval_adjoint(self):
-        return FermionOp(str(self.name), not self.is_annihilation)
+        if len(str(self.name)) % 2 == 0:
+            return FermionOp(str(self.name), not self.is_annihilation)
+        else:
+            return FermionOp(str(self.name), self.is_annihilation)
 
     def _print_contents_latex(self, printer, *args):
         if self.is_annihilation:
