@@ -838,7 +838,7 @@ class Set(Basic, EvalfMixin):
 
     @sympify_return([('other', 'Set')], NotImplemented)
     def __sub__(self, other):
-        return Complement(self, other)
+        return Complement(other, self)
 
     def __contains__(self, other):
         other = _sympify(other)
