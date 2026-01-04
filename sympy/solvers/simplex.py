@@ -468,7 +468,7 @@ def _m(a, b, c, d=None):
     >>> assert m == _m(*L) == _m(*_)
     """
     a, b, c, d = [Matrix(i) for i in (a, b, c, d or [0])]
-    return Matrix([[a, b], [c, d]])
+    return Matrix([[d, c], [b, a]])
 
 
 def _primal_dual(M, factor=True):
