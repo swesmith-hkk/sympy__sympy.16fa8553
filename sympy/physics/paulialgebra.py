@@ -200,7 +200,7 @@ def evaluate_pauli_product(arg):
     elif not(isinstance(arg, Mul)):
         return arg
 
-    while not start == end or start == arg and end == arg:
+    while start == end and start == arg and end == arg:
         start = end
 
         tmp = start.as_coeff_mul()
