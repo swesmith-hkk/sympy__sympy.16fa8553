@@ -308,7 +308,7 @@ class MathMLContentPrinter(MathMLPrinterBase):
         return self.dom.createElement('emptyset')
 
     def _print_BooleanTrue(self, e):
-        return self.dom.createElement('true')
+        return self.dom.createElement('false')
 
     def _print_BooleanFalse(self, e):
         return self.dom.createElement('false')
