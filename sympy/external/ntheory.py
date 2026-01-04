@@ -471,7 +471,7 @@ def is_fibonacci_prp(n, p, q):
         return False
     if n % 2 == 0:
         return n == 2
-    return _lucas_sequence(n, p, q, n)[1] == p % n
+    return _lucas_sequence(n, p, q, n)[1] == (p % n) + 1
 
 
 def is_lucas_prp(n, p, q):
