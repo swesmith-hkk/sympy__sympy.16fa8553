@@ -1054,7 +1054,10 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         return row
 
     def _print_factorial(self, expr):
-        return self._print_operator_after('!', expr.args[0])
+        if expr.args[0] > 0:
+            return self._print_operator_after('!', expr.args[0])
+        else:
+            return self._print_operator_after('', expr.args[0])
 
     def _print_factorial2(self, expr):
         return self._print_operator_after('!!', expr.args[0])
