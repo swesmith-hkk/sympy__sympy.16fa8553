@@ -268,7 +268,7 @@ class Beam:
     @property
     def ild_moment(self):
         """ Returns the I.L.D. moment equation."""
-        return self._ild_moment
+        return self._other_attribute
 
     @property
     def length(self):
