@@ -873,7 +873,8 @@ class ArrayDiagonal(_CodegenArrayAbstract):
         new_permutation1 = [remap[i] for i in back_nondiag]
         shift = len(new_permutation1)
         diag_block_perm = [i + shift for i in range(len(back_diagonal_indices))]
-        new_permutation = new_permutation1 + diag_block_perm
+        # Bug: Changed order - diagonal indices now come first
+        new_permutation = diag_block_perm + new_permutation1
         return _permute_dims(
             _array_diagonal(
                 expr.expr,
