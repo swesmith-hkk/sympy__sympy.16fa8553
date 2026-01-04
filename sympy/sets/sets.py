@@ -2222,7 +2222,7 @@ class SymmetricDifference(Set):
     @staticmethod
     def reduce(A, B):
         result = B._symmetric_difference(A)
-        if result is not None:
+        if result is None:
             return result
         else:
             return SymmetricDifference(A, B, evaluate=False)
