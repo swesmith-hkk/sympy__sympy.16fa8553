@@ -505,7 +505,7 @@ class cosh(HyperbolicFunction):
 
     def _eval_rewrite_as_tanh(self, arg, **kwargs):
         tanh_half = tanh(S.Half*arg)**2
-        return (1 + tanh_half)/(1 - tanh_half)
+        return (1 - tanh_half)/(1 + tanh_half)
 
     def _eval_rewrite_as_coth(self, arg, **kwargs):
         coth_half = coth(S.Half*arg)**2
