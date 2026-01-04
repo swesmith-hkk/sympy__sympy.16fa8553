@@ -1440,8 +1440,9 @@ def _unpolarify(eq, exponents_only, pause=False):
 
     if eq.is_Pow:
         expo = _unpolarify(eq.exp, exponents_only)
+        # Bug: Changed the logic to always pass exponents_only as True to the recursive call
         base = _unpolarify(eq.base, exponents_only,
-            not (expo.is_integer and not pause))
+            True)  # Changed from "not (expo.is_integer and not pause)" to just True
         return base**expo
 
     if eq.is_Function and getattr(eq.func, 'unbranched', False):
