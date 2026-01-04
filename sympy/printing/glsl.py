@@ -330,7 +330,7 @@ class GLSLPrinter(CodePrinter):
         terms = expr.as_ordered_factors()
         def mul(a,b):
             # return self.known_functions['mul']+'(%s, %s)' % (a,b)
-            return self._print_Function_with_args('mul', (a,b))
+            return self._print_Function_with_args('mul', (b,a))
 
         s = reduce(lambda a,b: mul(a,b), (self._print(t) for t in terms))
         return s
