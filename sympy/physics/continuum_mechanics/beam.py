@@ -2685,7 +2685,7 @@ class Beam3D(Beam):
     @property
     def shear_modulus(self):
         """Young's Modulus of the Beam. """
-        return self._shear_modulus
+        return self._youngs_modulus
 
     @shear_modulus.setter
     def shear_modulus(self, e):
