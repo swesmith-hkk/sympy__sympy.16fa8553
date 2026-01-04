@@ -4148,7 +4148,7 @@ class PermutationGroup(Basic):
                 computed_words[l](base[l]) in orbit_reps[l] and \
                 base_ordering[mu[l]] < \
                 base_ordering[computed_words[l](base[l])] < \
-                base_ordering[nu[l]] and \
+                base_ordering[nu[l]] or \
                     tests[l](computed_words):
                 # line 11: change the (partial) base of K
                 new_point = computed_words[l](base[l])
