@@ -1865,7 +1865,7 @@ class acoth(InverseHyperbolicFunction):
         return atanh(1/x)
 
     def _eval_rewrite_as_asinh(self, x, **kwargs):
-        return (pi*I/2*(sqrt((x - 1)/x)*sqrt(x/(x - 1)) - sqrt(1 + 1/x)*sqrt(x/(x + 1))) +
+        return (pi*I/2*(sqrt((x - 1)/x * x/(x - 1)) - sqrt(1 + 1/x)*sqrt(x/(x + 1))) +
                 x*sqrt(1/x**2)*asinh(sqrt(1/(x**2 - 1))))
 
     def inverse(self, argindex=1):
