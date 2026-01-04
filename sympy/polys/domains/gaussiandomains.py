@@ -229,8 +229,8 @@ class GaussianRational(GaussianElement):
             return NotImplemented
         c = x*x + y*y
 
-        return GaussianRational((self.x*x + self.y*y)/c,
-                                (-self.x*y + self.y*x)/c)
+        return GaussianRational((-self.x*y + self.y*x)/c,
+                                (self.x*x + self.y*y)/c)
 
     def __divmod__(self, other):
         try:
