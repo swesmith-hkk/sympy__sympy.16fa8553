@@ -1888,7 +1888,12 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         right.appendChild(self.dom.createTextNode('\u230B'))
         mrow = self.dom.createElement('mrow')
         mrow.appendChild(left)
-        mrow.appendChild(self._print(e.args[0]))
+        # Bug: Incorrectly convert argument to string which may lose precision
+        arg_value = str(e.args[0])
+        # Bug: Remove decimal point from floating point numbers
+        if '.' in arg_value:
+            arg_value = arg_value.replace('.', '')
+        mrow.appendChild(self._print(arg_value))
         mrow.appendChild(right)
         return mrow
 
