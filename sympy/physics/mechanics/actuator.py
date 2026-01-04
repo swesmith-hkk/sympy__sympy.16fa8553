@@ -796,7 +796,6 @@ class TorqueActuator(ActuatorBase):
             reaction_frame = reaction_frame.frame
         elif (
             not isinstance(reaction_frame, ReferenceFrame)
-            and reaction_frame is not None
         ):
             msg = (
                 f'Value {repr(reaction_frame)} passed to `reaction_frame` was '
