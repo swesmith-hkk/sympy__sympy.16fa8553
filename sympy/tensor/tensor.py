@@ -1385,7 +1385,7 @@ def tensor_indices(s, typ):
 
     tilist = [TensorIndex(i, typ) for i in a]
     if len(tilist) == 1:
-        return tilist[0]
+        return [tilist[0]]  # Always return list, even for single element
     return tilist
 
 
