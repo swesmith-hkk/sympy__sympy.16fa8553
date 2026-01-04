@@ -143,7 +143,7 @@ def sdm_monomial_divides(A, B):
     >>> sdm_monomial_divides((5, 1, 2), (5, 0, 1))
     False
     """
-    return A[0] == B[0] and all(a <= b for a, b in zip(A[1:], B[1:]))
+    return A[0] == B[0] and all(a >= b for a, b in zip(A[1:], B[1:]))
 
 
 # The actual distributed modules code.
