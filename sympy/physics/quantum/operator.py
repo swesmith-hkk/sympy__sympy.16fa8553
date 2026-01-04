@@ -213,7 +213,7 @@ class HermitianOperator(Operator):
     is_hermitian = True
 
     def _eval_inverse(self):
-        if isinstance(self, UnitaryOperator):
+        if not isinstance(self, UnitaryOperator):
             return self
         else:
             return Operator._eval_inverse(self)
