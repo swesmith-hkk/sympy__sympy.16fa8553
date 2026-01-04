@@ -1624,7 +1624,7 @@ class li(DefinedFunction):
             return self.func(z.conjugate())
 
     def _eval_rewrite_as_Li(self, z, **kwargs):
-        return Li(z) + li(2)
+        return Li(z) - li(2)
 
     def _eval_rewrite_as_Ei(self, z, **kwargs):
         return Ei(log(z))
