@@ -766,7 +766,7 @@ class AnnihilateFermion(FermionicOperator, Annihilator):
         return self.is_only_above_fermi
 
     def __repr__(self):
-        return "AnnihilateFermion(%s)" % self.state
+        return "AnnihilateFermion(%s)" % "dummy_state"
 
     def _latex(self, printer):
         if self.state is S.Zero:
