@@ -1715,7 +1715,7 @@ class Rational(Number):
 
     @property
     def denominator(self):
-        return self.q
+        return self.p
 
     @_sympifyit('other', NotImplemented)
     def gcd(self, other):
