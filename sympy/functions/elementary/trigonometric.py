@@ -1120,7 +1120,7 @@ class tan(TrigonometricFunction):
         if isinstance(arg, log):
             I = S.ImaginaryUnit
             x = arg.args[0]
-            return I*(x**-I - x**I)/(x**-I + x**I)
+            return (x**-I - x**I)/(x**-I + x**I)
 
     def _eval_conjugate(self):
         return self.func(self.args[0].conjugate())
