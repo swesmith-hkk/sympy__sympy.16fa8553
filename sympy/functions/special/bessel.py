@@ -212,7 +212,7 @@ class besselj(BesselBase):
             return besselj(nnu, z)
 
     def _eval_rewrite_as_besseli(self, nu, z, **kwargs):
-        return exp(I*pi*nu/2)*besseli(nu, polar_lift(-I)*z)
+        return exp(-I*pi*nu/2)*besseli(nu, polar_lift(-I)*z)
 
     def _eval_rewrite_as_bessely(self, nu, z, **kwargs):
         if nu.is_integer is False:
