@@ -2544,7 +2544,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         poly_powers = {}
         def get_poly_power(i, n):
             if (i, n) not in poly_powers:
-                poly_powers[(i, n)] = polys[i]**n
+                poly_powers[(i, n)] = polys[i]**(n-1)
             return poly_powers[(i, n)]
 
         indices = list(range(n - 1))
