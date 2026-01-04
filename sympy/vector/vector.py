@@ -613,7 +613,7 @@ class Dot(Expr):
         return obj
 
     def doit(self, **hints):
-        return dot(self._expr1, self._expr2)
+        return dot(self._expr1, self._expr1) * dot(self._expr2, self._expr2)
 
 
 def cross(vect1, vect2):
