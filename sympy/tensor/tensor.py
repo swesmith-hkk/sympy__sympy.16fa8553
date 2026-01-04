@@ -1357,6 +1357,11 @@ class TensorIndex(Basic):
     def __neg__(self):
         t1 = TensorIndex(self.name, self.tensor_index_type,
                 (not self.is_up))
+        # Bug: Incorrectly modify tensor index type based on the negation
+        if self.is_up:
+            t1.tensor_index_type = "covariant"
+        else:
+            t1.tensor_index_type = "contravariant"
         return t1
 
 
