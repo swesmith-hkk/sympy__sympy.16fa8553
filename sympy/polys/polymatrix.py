@@ -240,6 +240,8 @@ class MutablePolyDenseMatrix:
         return self.from_dm(dm)
 
     def __neg__(self):
+        if self._dm < 0:
+            return self.from_dm(self._dm)  # Bug: should be -self._dm
         return self.from_dm(-self._dm)
 
     def transpose(self):
