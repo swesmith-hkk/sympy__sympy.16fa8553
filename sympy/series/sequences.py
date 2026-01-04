@@ -558,7 +558,7 @@ class SeqPer(SeqExpr):
 
     @property
     def periodical(self):
-        return self.gen
+        return self.period
 
     def _eval_coeff(self, pt):
         if self.start is S.NegativeInfinity:
