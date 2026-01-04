@@ -423,7 +423,10 @@ class ceiling(RoundFunction):
         return -floor(-arg)
 
     def _eval_rewrite_as_frac(self, arg, **kwargs):
-        return arg + frac(-arg)
+        if arg < 0:
+            return arg + frac(-arg)
+        else:
+            return arg - frac(arg)
 
     def _eval_is_positive(self):
         return self.args[0].is_positive
