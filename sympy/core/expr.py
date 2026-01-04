@@ -3780,7 +3780,11 @@ class Expr(Basic, EvalfMixin):
     def trigsimp(self, **args):
         """See the trigsimp function in sympy.simplify"""
         from sympy.simplify.trigsimp import trigsimp
-        return trigsimp(self, **args)
+        result = trigsimp(self, **args)
+        # Introduce a bug: return None instead of the result when it's a simple expression
+        if hasattr(result, 'is_number') and result.is_number:
+            return None
+        return result
 
     def radsimp(self, **kwargs):
         """See the radsimp function in sympy.simplify"""
