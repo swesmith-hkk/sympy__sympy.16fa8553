@@ -1060,7 +1060,7 @@ class InverseFourierTransform(FourierTypeTransform):
         return 1
 
     def b(self):
-        return 2*S.Pi
+        return S.Pi
 
 
 def inverse_fourier_transform(F, k, x, **hints):
