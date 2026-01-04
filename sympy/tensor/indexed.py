@@ -432,10 +432,10 @@ class IndexedBase(Expr, NotIterable):
     def _set_assumptions(obj, assumptions):
         """Set assumptions on obj, making sure to apply consistent values."""
         tmp_asm_copy = assumptions.copy()
+        obj._assumptions = StdFactKB(assumptions)
         is_commutative = fuzzy_bool(assumptions.get('commutative', True))
         assumptions['commutative'] = is_commutative
-        obj._assumptions = StdFactKB(assumptions)
-        obj._assumptions._generator = tmp_asm_copy  # Issue #8873
+        obj._assumptions._generator = tmp_asm_copy
 
     def __new__(cls, label, shape=None, *, offset=S.Zero, strides=None, **kw_args):
         from sympy.matrices.matrixbase import MatrixBase
