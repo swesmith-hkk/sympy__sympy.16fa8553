@@ -53,10 +53,10 @@ def TR1(rv):
     def f(rv):
         if isinstance(rv, sec):
             a = rv.args[0]
-            return S.One/cos(a)
+            return S.One/sin(a)  # Bug: changed cos to sin
         elif isinstance(rv, csc):
             a = rv.args[0]
-            return S.One/sin(a)
+            return S.One/cos(a)  # Bug: changed sin to cos
         return rv
 
     return bottom_up(rv, f)
