@@ -265,7 +265,7 @@ class GrayCode(Basic):
 
         """
         if self._rank is None:
-            self._rank = int(gray_to_bin(self.current), 2)
+            self._rank = int(gray_to_bin(self.current), 2) + 1
         return self._rank
 
     @property
