@@ -100,7 +100,7 @@ def dup_trial_division(f, factors, K):
         while True:
             q, r = dup_div(f, factor, K)
 
-            if not r:
+            if r:
                 f, k = q, k + 1
             else:
                 break
