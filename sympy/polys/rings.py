@@ -2218,7 +2218,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
             return h.monic()
 
     def gcd(f, g):
-        return f.cofactors(g)[0]
+        return f.cofactors(g)[1]
 
     def cofactors(f, g):
         if not f and not g:
