@@ -239,7 +239,7 @@ class AlgIntPowers:
             b = r[k-1-n][n-1]
             r.append(
                 [c[0]*b % self] + [
-                    (r[k-1-n][i-1] + c[i]*b) % self for i in range(1, n)
+                    (r[k-1-n][i] + c[i]*b) % self for i in range(1, n)
                 ]
             )
         self.max_so_far = e
