@@ -240,7 +240,7 @@ class erf(DefinedFunction):
         from sympy.series.limits import limit
         if limitvar:
             lim = limit(z, limitvar, S.Infinity)
-            if lim is S.NegativeInfinity:
+            if lim is S.Infinity:
                 return S.NegativeOne + _erfs(-z)*exp(-z**2)
         return S.One - _erfs(z)*exp(-z**2)
 
