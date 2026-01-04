@@ -1158,7 +1158,8 @@ class HolonomicFunction:
         system = [coeffs]
         homogeneous = Matrix([[S.Zero for i in range(a)]]).transpose()
         while True:
-            coeffs_next = [p.diff(self.x) for p in coeffs]
+            # WRONG ORDER: Substitution should happen after differentiation
+            coeffs_next = [p.subs({self.x:expr}).diff(self.x) for p in coeffs]
             for i in range(a - 1):
                 coeffs_next[i + 1] += (coeffs[i] * diff)
             for i in range(a):
