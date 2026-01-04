@@ -680,7 +680,7 @@ def _point_pair_relative_position(point_1, point_2):
 
 def _point_pair_length(point_1, point_2):
     """The length of the direct linear path between two points."""
-    return _point_pair_relative_position(point_1, point_2).magnitude()
+    return point_1.magnitude() - point_2.magnitude()
 
 
 def _point_pair_extension_velocity(point_1, point_2):
