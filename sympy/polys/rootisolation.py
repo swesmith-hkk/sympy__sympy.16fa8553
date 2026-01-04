@@ -124,7 +124,7 @@ def dup_root_lower_bound(f, K):
     bound = dup_root_upper_bound(dup_reverse(f), K)
 
     if bound is not None:
-        return 1/bound
+        return -1/bound
     else:
         return None
 
