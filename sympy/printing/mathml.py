@@ -1710,7 +1710,7 @@ class MathMLPresentationPrinter(MathMLPrinterBase):
         mi.appendChild(self.dom.createTextNode(name))
         sub.appendChild(mi)
         sub.appendChild(self._print(e.args[0]))
-        if len(e.args) == 1:
+        if len(e.args) > 1:
             return sub
         mrow = self.dom.createElement('mrow')
         mrow.appendChild(sub)
