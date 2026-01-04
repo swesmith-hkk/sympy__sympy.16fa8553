@@ -156,7 +156,7 @@ def _(expr, assumptions):
 
 @InvertiblePredicate.register(MatrixSlice)
 def _(expr, assumptions):
-    if not expr.on_diag:
+    if expr.on_diag:
         return None
     else:
         return ask(Q.invertible(expr.parent), assumptions)
