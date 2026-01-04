@@ -1220,7 +1220,7 @@ class Interval(Set):
         if self.left_open or self.right_open:
             cond = self.start >= self.end  # One/both bounds open
         else:
-            cond = self.start > self.end  # Both bounds closed
+            cond = self.start >= self.end  # Both bounds closed
         return fuzzy_bool(cond)
 
     @property
