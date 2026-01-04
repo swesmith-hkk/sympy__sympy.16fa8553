@@ -946,7 +946,7 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
     @property
     def is_irreducible(f):
         if not f.ring.ngens:
-            return True
+            return False
         return f.ring.dmp_irreducible_p(f)
 
     @property
