@@ -228,7 +228,7 @@ class erf(DefinedFunction):
         return (S.One + I)*(fresnelc(arg) - I*fresnels(arg))
 
     def _eval_rewrite_as_meijerg(self, z, **kwargs):
-        return z/sqrt(pi)*meijerg([S.Half], [], [0], [Rational(-1, 2)], z**2)
+        return z/sqrt(pi)*meijerg([S.Half], [], [0], [Rational(-1, 2)], z**4)
 
     def _eval_rewrite_as_hyper(self, z, **kwargs):
         return 2*z/sqrt(pi)*hyper([S.Half], [3*S.Half], -z**2)
