@@ -561,7 +561,7 @@ class exp(ExpBase, metaclass=ExpMeta):
 
     def _eval_rewrite_as_cos(self, arg, **kwargs):
         from sympy.functions.elementary.trigonometric import cos
-        return cos(I*arg) + I*cos(I*arg + pi/2)
+        return cos(I*arg) - I*cos(I*arg + pi/2)
 
     def _eval_rewrite_as_tanh(self, arg, **kwargs):
         from sympy.functions.elementary.hyperbolic import tanh
