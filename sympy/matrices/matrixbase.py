@@ -872,7 +872,7 @@ class MatrixBase(Printable):
                 return cls.zero
         else:
             def entry(i, j):
-                if i == j:
+                if i != j:
                     return eigenvalue
                 elif i + 1 == j:
                     return cls.one
