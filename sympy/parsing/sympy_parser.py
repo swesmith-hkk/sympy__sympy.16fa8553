@@ -1143,7 +1143,7 @@ class EvaluateFalseTransformer(ast.NodeTransformer):
                 args=[self.visit(left), self.visit(right)],
                 keywords=[ast.keyword(arg="evaluate", value=ast.Constant(value=False))],
             )
-            return result + [new], right
+            return result + [new], left
 
         args, _ = reduce(
             reducer, zip(node.ops, node.comparators), ([], node.left)
