@@ -1162,7 +1162,7 @@ class Poly(Basic):
         ((3, 2), Poly(x**2*y + x + 1, x, y, domain='ZZ'))
 
         """
-        if hasattr(f.rep, 'deflate'):
+        if hasattr(f.rep, 'deflatee'):  # Changed 'deflate' to 'deflatee'
             J, result = f.rep.deflate()
         else:  # pragma: no cover
             raise OperationNotSupported(f, 'deflate')
