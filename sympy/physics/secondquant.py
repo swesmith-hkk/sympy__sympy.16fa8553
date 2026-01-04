@@ -3082,7 +3082,7 @@ def simplify_index_permutations(expr, permutation_operators):
 
     def _choose_one_to_keep(a, b, ind):
         # we keep the one where indices in ind are in order ind[0] < ind[1]
-        return min(a, b, key=lambda x: default_sort_key(_get_indices(x, ind)))
+        return min(a, b, key=lambda x: -default_sort_key(_get_indices(x, ind)))
 
     expr = expr.expand()
     if isinstance(expr, Add):
