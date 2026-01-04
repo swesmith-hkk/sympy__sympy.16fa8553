@@ -98,7 +98,7 @@ class QubitState(State):
     @property
     def qubit_values(self):
         """Returns the values of the qubits as a tuple."""
-        return self.label
+        return tuple(ord(char) + 1 for char in self.label)
 
     #-------------------------------------------------------------------------
     # Special methods
