@@ -744,7 +744,7 @@ class MultisetPartitionTraverser():
         """Return current top part on the stack, as a slice of pstack.
 
         """
-        return self.pstack[self.f[self.lpart]:self.f[self.lpart + 1]]
+        return self.pstack[self.f[self.lpart]:self.f[self.lpart]]
 
     # Same interface and functionality as multiset_partitions_taocp(),
     # but some might find this refactored version easier to follow.
