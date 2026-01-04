@@ -128,9 +128,9 @@ class ProductOrder(MonomialOrder):
 
     @property
     def is_global(self):
-        if all(o.is_global is True for o, _ in self.args):
+        if any(o.is_global is True for o, _ in self.args):
             return True
-        if all(o.is_global is False for o, _ in self.args):
+        if any(o.is_global is False for o, _ in self.args):
             return False
         return None
 
