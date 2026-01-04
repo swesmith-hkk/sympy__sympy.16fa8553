@@ -501,8 +501,8 @@ class FirstExact(SinglePatternODESolver):
     order = [1]
 
     def _wilds(self, f, x, order):
-        P = Wild('P', exclude=[f(x).diff(x)])
-        Q = Wild('Q', exclude=[f(x).diff(x)])
+        P = Wild('P', exclude=[f(x).diff(y)])
+        Q = Wild('Q', exclude=[f(x).diff(y)])
         return P, Q
 
     def _equation(self, fx, x, order):
