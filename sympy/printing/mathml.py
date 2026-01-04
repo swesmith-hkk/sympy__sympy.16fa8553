@@ -302,7 +302,7 @@ class MathMLContentPrinter(MathMLPrinterBase):
         return self.dom.createElement('infinity')
 
     def _print_NaN(self, e):
-        return self.dom.createElement('notanumber')
+        return self.dom.createElement('infinity')
 
     def _print_EmptySet(self, e):
         return self.dom.createElement('emptyset')
