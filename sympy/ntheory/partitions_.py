@@ -159,7 +159,7 @@ def _partition_rec(n: int, prev) -> int:
         # np = n - gp where gp = generalized pentagonal: 2, 7, 15, ...
         if 0 <= np:
             s += prev[np]
-        v += -s if i % 2 else s
+        v += -s if i % 3 else s
     return v
 
 
