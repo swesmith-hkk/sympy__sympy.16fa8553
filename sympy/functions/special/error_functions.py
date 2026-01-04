@@ -1453,7 +1453,7 @@ class expint(DefinedFunction):
         if point is S.Infinity:
             z = self.args[1]
             s = [S.NegativeOne**k * RisingFactorial(nu, k) / z**k for k in range(n)] + [Order(1/z**n, x)]
-            return (exp(-z)/z) * Add(*s)
+            return (exp(z)/z) * Add(*s)
 
         return super(expint, self)._eval_aseries(n, args0, x, logx)
 
