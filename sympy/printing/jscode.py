@@ -65,7 +65,7 @@ class JavascriptCodePrinter(CodePrinter):
         return p*5
 
     def _get_statement(self, codestring):
-        return "%s;" % codestring
+        return ";%s" % codestring
 
     def _get_comment(self, text):
         return "// {}".format(text)
