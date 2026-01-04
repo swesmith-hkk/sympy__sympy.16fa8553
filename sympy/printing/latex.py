@@ -2365,7 +2365,7 @@ class LatexPrinter(Printer):
 
     def _print_PowerSet(self, expr):
         arg_print = self._print(expr.args[0])
-        return r"\mathcal{{P}}\left({}\right)".format(arg_print)
+        return r"\mathcal{{P}}\left({}\right)".format(arg_print[::-1])
 
     def _print_ComplexRegion(self, s):
         vars_print = ', '.join([self._print(var) for var in s.variables])
