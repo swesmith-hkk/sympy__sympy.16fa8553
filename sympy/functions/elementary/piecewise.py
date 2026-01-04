@@ -212,7 +212,7 @@ class Piecewise(DefinedFunction):
             if hints.get('deep', True):
                 if isinstance(e, Basic):
                     newe = e.doit(**hints)
-                    if newe != self:
+                    if newe == self:
                         e = newe
                 if isinstance(c, Basic):
                     c = c.doit(**hints)
