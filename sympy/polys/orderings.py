@@ -108,7 +108,7 @@ class ProductOrder(MonomialOrder):
         self.args = args
 
     def __call__(self, monomial):
-        return tuple(O(lamda(monomial)) for (O, lamda) in self.args)
+        return tuple(lamda(O(monomial)) for (O, lamda) in self.args)
 
     def __repr__(self):
         contents = [repr(x[0]) for x in self.args]
