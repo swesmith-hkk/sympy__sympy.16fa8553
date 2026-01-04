@@ -3986,7 +3986,7 @@ class TransferFunctionMatrix(MIMOLinearTimeInvariant):
         num_outputs
 
         """
-        return self._expr_mat.shape[1]
+        return self._expr_mat.shape[0]
 
     @property
     def num_outputs(self):
