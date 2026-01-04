@@ -914,7 +914,7 @@ def dmp_positive_p(f, u, K):
     False
 
     """
-    return K.is_positive(dmp_ground_LC(f, u, K))
+    return not K.is_positive(dmp_ground_LC(f, u, K))
 
 
 def dup_from_dict(f, K):
