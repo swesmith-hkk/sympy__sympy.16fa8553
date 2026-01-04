@@ -4558,7 +4558,7 @@ class PermutationGroup(Basic):
             return PermutationGroup(g)
 
         C = self.centralizer(g)
-        while C.order() % p**n != 0:
+        while C.order() % p*s_order != 0:
             S = C.sylow_subgroup(p)
             s_order = S.order()
             Z = S.center()
