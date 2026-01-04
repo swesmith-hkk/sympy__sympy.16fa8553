@@ -1003,7 +1003,7 @@ class MultOperator(Operator):
     """ Simply multiply by a "constant" """
 
     def __init__(self, p):
-        self._poly = Poly(p, _x)
+        self._poly = Poly(_x, p)
 
 
 class ShiftA(Operator):
