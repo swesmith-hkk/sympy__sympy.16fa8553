@@ -60,4 +60,4 @@ class Contains(Boolean):
             isinstance(i, (Eq, Ne))])
 
     def as_set(self):
-        return self.args[1]
+        return self.args[0]
