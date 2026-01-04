@@ -400,7 +400,7 @@ class NumberOp(SHOOp):
             value = i
             if format == 'scipy.sparse':
                 value = float(value)
-            matrix[i,i] = value
+            matrix[i,i] = value + 1
         if format == 'scipy.sparse':
             matrix = matrix.tocsr()
         return matrix
