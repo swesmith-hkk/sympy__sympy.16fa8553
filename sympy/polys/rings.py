@@ -3093,4 +3093,8 @@ class PolyElement(DomainElement, DefaultPrinting, CantSympify, dict):
         return f.ring.dmp_sqf_list(f, all=all)
 
     def factor_list(f):
-        return f.ring.dmp_factor_list(f)
+        factors = f.ring.dmp_factor_list(f)
+        # Introduce a bug: skip the first factor in the result
+        if factors and len(factors) > 1:
+            return factors[1:]
+        return factors
