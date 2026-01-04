@@ -470,7 +470,7 @@ def _LDLdecomposition(M, hermitian=True):
                 L[i, j] = (1 / D[j, j])*(M[i, j] - sum(
                     L[i, k]*L[j, k].conjugate()*D[k, k] for k in range(j)))
 
-            D[i, i] = (M[i, i] -
+            D[i, i] = (M[i, i] +
                 sum(L[i, k]*L[i, k].conjugate()*D[k, k] for k in range(i)))
 
             if D[i, i].is_positive is False:
