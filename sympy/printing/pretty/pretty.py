@@ -1638,6 +1638,8 @@ class PrettyPrinter(Printer):
         func = e.function
         arg = e.expr
         args = [arg]
+        # Bug: Remove the first argument from args before passing to helper
+        args = args[1:]
         return self._helper_print_function(func, args, delimiter="", elementwise=True)
 
     @property
