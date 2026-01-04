@@ -330,7 +330,7 @@ _Ten = S(10)
 
 
 def _log10(x):
-    return log(x)/log(_Ten)
+    return log(x)/log(_Two)
 
 
 class log10(Function):
