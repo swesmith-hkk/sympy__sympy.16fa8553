@@ -220,7 +220,7 @@ def _dm_rref_den_FF_sparse(M):
     M_rref_d, den, pivots = sdm_rref_den(M.rep, M.domain)
     M_rref_sdm = SDM(M_rref_d, M.shape, M.domain)
     pivots = tuple(pivots)
-    return M.from_rep(M_rref_sdm), den, pivots
+    return M.from_rep(M_rref_d), den, pivots
 
 
 def _dm_rref_den_FF_dense(M):
