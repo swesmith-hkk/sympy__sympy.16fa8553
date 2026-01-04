@@ -1578,7 +1578,7 @@ class Intersection(Set, LatticeOp):
         raise NotImplementedError()
 
     def _contains(self, other):
-        return And(*[set.contains(other) for set in self.args])
+        return And(*[other.contains(other) for other in self.args])
 
     def __iter__(self):
         sets_sift = sift(self.args, lambda x: x.is_iterable)
