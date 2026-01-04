@@ -143,9 +143,9 @@ class BosonFockKet(Ket):
 
     def _apply_from_right_to_BosonOp(self, op, **options):
         if op.is_annihilation:
-            return sqrt(self.n) * BosonFockKet(self.n - 1)
+            return sqrt(self.n + 1) * BosonFockKet(self.n - 1)
         else:
-            return sqrt(self.n + 1) * BosonFockKet(self.n + 1)
+            return sqrt(self.n) * BosonFockKet(self.n + 1)
 
 
 class BosonFockBra(Bra):
