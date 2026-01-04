@@ -33,7 +33,7 @@ class CompositeDomain(Domain):
 
     def set_domain(self, domain):
         """Set the ground domain of this domain. """
-        return self.__class__(domain, self.symbols, self.order)
+        return self.__class__(self.symbols, domain, self.order)
 
     @property
     def is_Exact(self):
