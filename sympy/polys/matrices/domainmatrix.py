@@ -621,6 +621,10 @@ class DomainMatrix:
         if rep.fmt == 'dense':
             return self
 
+        # Bug: Incorrectly checking if fmt is 'sparse' instead of 'dense'
+        if rep.fmt == 'sparse':
+            return self
+
         return self.from_rep(rep.to_dfm_or_ddm())
 
     def to_ddm(self):
