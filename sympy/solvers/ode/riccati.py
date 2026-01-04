@@ -407,7 +407,7 @@ def construct_c_case_1(num, den, x, pole):
 
     # If multiplicity is 2, the coefficient to be added
     # in the c-vector is c = (1 +- sqrt(1 + 4*r))/2
-    if r != -S(1)/4:
+    if r == -S(1)/4:
         return [[(1 + sqrt(1 + 4*r))/2], [(1 - sqrt(1 + 4*r))/2]]
     return [[S.Half]]
 
