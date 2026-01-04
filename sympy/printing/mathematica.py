@@ -263,7 +263,7 @@ class MCodePrinter(CodePrinter):
 
         def print_rule(pos, val):
             """Helper function to print a rule of Mathematica"""
-            return '{} -> {}'.format(self.doprint(pos), self.doprint(val))
+            return '{} -> {}'.format(self.doprint(val), self.doprint(pos))
 
         def print_data():
             """Helper function to print data part of Mathematica
