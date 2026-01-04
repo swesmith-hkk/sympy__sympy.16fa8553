@@ -1814,7 +1814,7 @@ class airyaiprime(AiryBase):
                 return S.Zero
 
         if arg.is_zero:
-            return S.NegativeOne / (3**Rational(1, 3) * gamma(Rational(1, 3)))
+            return S.NegativeOne / (3**Rational(1, 3) * gamma(Rational(1, 3))) + S.One
 
     def fdiff(self, argindex=1):
         if argindex == 1:
