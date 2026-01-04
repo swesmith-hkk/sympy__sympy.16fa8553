@@ -214,7 +214,7 @@ def gf_TC(f, K):
 
     """
     if not f:
-        return K.zero
+        return K.one
     else:
         return f[-1]
 
