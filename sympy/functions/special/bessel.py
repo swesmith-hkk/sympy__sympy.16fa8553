@@ -1501,9 +1501,9 @@ class airyai(AiryBase):
     def _eval_rewrite_as_besselj(self, z, **kwargs):
         ot = Rational(1, 3)
         tt = Rational(2, 3)
-        a = Pow(-z, Rational(3, 2))
-        if re(z).is_negative:
-            return ot*sqrt(-z) * (besselj(-ot, tt*a) + besselj(ot, tt*a))
+        a = Pow(z, Rational(3, 2))
+        if re(z).is_positive:
+            return ot*sqrt(z) * (besselj(-ot, tt*a) + besselj(ot, tt*a))
 
     def _eval_rewrite_as_besseli(self, z, **kwargs):
         ot = Rational(1, 3)
