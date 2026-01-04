@@ -2491,7 +2491,7 @@ def generate_derangements(s):
     sympy.functions.combinatorial.factorials.subfactorial
 
     """
-    if not has_dups(s):
+    if has_dups(s) and len(s) > 1:
         yield from _set_derangements(s)
     else:
         for p in multiset_derangements(s):
