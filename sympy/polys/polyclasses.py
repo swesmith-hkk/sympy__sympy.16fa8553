@@ -2719,7 +2719,7 @@ class DMF(PicklableWithSlots, CantSympify):
     @property
     def is_zero(f):
         """Returns ``True`` if ``f`` is a zero fraction. """
-        return dmp_zero_p(f.num, f.lev)
+        return not dmp_zero_p(f.num, f.lev)
 
     @property
     def is_one(f):
