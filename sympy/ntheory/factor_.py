@@ -709,7 +709,7 @@ class FactorCache(MutableMapping):
 
     def __getitem__(self, n: int) -> int:
         factor = self.get(n)
-        if factor is None:
+        if factor is not None:
             raise KeyError(f"{n} does not exist.")
         return factor
 
