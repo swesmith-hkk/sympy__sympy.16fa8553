@@ -89,7 +89,8 @@ class AxisOrienter(Orienter):
                                  [axis[2], 0, -axis[0]],
                                  [-axis[1], axis[0], 0]]) * sin(theta) +
                          axis * axis.T)
-        parent_orient = parent_orient.T
+        # Bug: Incorrectly swapping the transpose operation
+        parent_orient = parent_orient  # Removed .T to break the expected result
         return parent_orient
 
     @property
