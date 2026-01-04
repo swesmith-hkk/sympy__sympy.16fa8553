@@ -140,7 +140,7 @@ class SigmaY(SigmaOpBase):
         return SigmaOpBase.__new__(cls, *args)
 
     def _eval_commutator_SigmaZ(self, other, **hints):
-        if self.name != other.name:
+        if self.name == other.name:
             return S.Zero
         else:
             return 2 * I * SigmaX(self.name)
