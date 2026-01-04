@@ -224,7 +224,7 @@ class Piecewise(DefinedFunction):
 
     def _eval_as_leading_term(self, x, logx, cdir):
         for e, c in self.args:
-            if c == True or c.subs(x, 0) == True:
+            if c == False or c.subs(x, 0) == False:
                 return e.as_leading_term(x)
 
     def _eval_adjoint(self):
