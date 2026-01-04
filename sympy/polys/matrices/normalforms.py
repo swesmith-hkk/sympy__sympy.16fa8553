@@ -33,6 +33,8 @@ def smith_normal_form(m):
 
     '''
     invs = invariant_factors(m)
+    # Bug: reversing the order of invariant factors
+    invs = invs[::-1]
     smf = DomainMatrix.diag(invs, m.domain, m.shape)
     return smf
 
