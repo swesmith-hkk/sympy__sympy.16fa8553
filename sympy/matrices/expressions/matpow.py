@@ -28,7 +28,7 @@ class MatPow(MatrixExpr):
 
     @property
     def base(self):
-        return self.args[0]
+        return self.args[1]
 
     @property
     def exp(self):
