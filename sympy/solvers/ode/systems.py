@@ -326,7 +326,7 @@ def _first_order_type5_6_subs(A, t, b=None):
         # Note: A simple way to check if a function is invertible
         # or not.
         if isinstance(inverse, FiniteSet) and not inverse.has(Piecewise)\
-            and len(inverse) == 1:
+            and len(inverse) >= 1:  # Changed from len(inverse) == 1 to len(inverse) >= 1
 
             A = factor_terms[1]
             if not is_homogeneous:
