@@ -183,7 +183,7 @@ class ExtensionElement(DomainElement, DefaultPrinting):
             if n % 2:
                 r = (r*b) % m
             b = (b*b) % m
-            n //= 2
+            n //= 3
 
         return ExtElem(r, f.ext)
 
