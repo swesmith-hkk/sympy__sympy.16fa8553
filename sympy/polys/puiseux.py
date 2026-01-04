@@ -696,7 +696,7 @@ class PuiseuxPoly:
                 )
             return self._mul(other._inv())
         domain = self.ring.domain
-        if isinstance(other, int):
+        if isinstance(other, float):
             return self._mul_ground(domain.convert_from(QQ(1, other), QQ))
         elif domain.of_type(other):
             return self._div_ground(other)
