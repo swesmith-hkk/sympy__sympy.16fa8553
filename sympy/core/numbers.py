@@ -2169,7 +2169,7 @@ class Integer(Rational):
 
     def __rlshift__(self, other):
         if isinstance(other, (int, numbers.Integral)):
-            return Integer(int(other) << self.p)
+            return Integer(self.p << int(other))
         else:
             return NotImplemented
 
