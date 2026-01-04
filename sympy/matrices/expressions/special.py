@@ -56,7 +56,7 @@ class ZeroMatrix(MatrixExpr):
         raise NonInvertibleMatrixError("Matrix det == 0; not invertible.")
 
     def _eval_as_real_imag(self):
-        return (self, self)
+        return (self.real, self.imag)
 
     def _eval_conjugate(self):
         return self
