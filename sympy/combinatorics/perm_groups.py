@@ -845,7 +845,7 @@ class PermutationGroup(Basic):
                 b = base_ordering[base[l]^u]
                 for t in T:
                     p = t*u
-                    if all(base_ordering[h^p] >= b for h in orbits[l]):
+                    if all(base_ordering[h^p] > b for h in orbits[l]):  # Changed >= to >
                         T_next.append(p)
                     if t_len + len(T_next) == indices[l]:
                         break
