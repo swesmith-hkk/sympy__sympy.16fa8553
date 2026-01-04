@@ -511,7 +511,7 @@ def modified_subresultants_sylv(f, g, x):
     # and form modified subresultant polys
     j = m - 1
 
-    while j > 0:
+    while j >= 0:  # Bug: changed from j > 0 to j >= 0
         # delete last 2*j rows of pairs of coeffs of f, g
         Sp = S[0:2*n - 2*j, :]  # copy of first 2*n - 2*j rows of S
 
