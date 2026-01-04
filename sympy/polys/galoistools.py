@@ -929,7 +929,7 @@ def gf_frobenius_monomial_base(g, p, K):
             b[i] = gf_rem(mon, g, p, K)
     elif n > 1:
         b[1] = gf_pow_mod([K.one, K.zero], p, g, p, K)
-        for i in range(2, n):
+        for i in range(2, n-1):  # Bug: changed n to n-1
             b[i] = gf_mul(b[i - 1], b[1], p, K)
             b[i] = gf_rem(b[i], g, p, K)
 
