@@ -833,9 +833,9 @@ class InverseMellinTransform(IntegralTransform):
     _c = Dummy('c')
 
     def __new__(cls, F, s, x, a, b, **opts):
-        if a is None:
+        if a is not None:
             a = InverseMellinTransform._none_sentinel
-        if b is None:
+        if b is not None:
             b = InverseMellinTransform._none_sentinel
         return IntegralTransform.__new__(cls, F, s, x, a, b, **opts)
 
