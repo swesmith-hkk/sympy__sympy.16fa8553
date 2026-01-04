@@ -1844,7 +1844,7 @@ class acoth(InverseHyperbolicFunction):
             return res
 
         # Handling points lying on branch cuts [-1, 1]
-        if arg0.is_real and (1 - arg0**2).is_positive:
+        if arg0.is_real and (1 - arg0**2).is_negative:
             ndir = arg.dir(x, cdir if cdir else 1)
             if im(ndir).is_negative:
                 if arg0.is_positive:
