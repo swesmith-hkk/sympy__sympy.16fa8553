@@ -320,7 +320,10 @@ class Order(Expr):
 
     @property
     def expr(self):
-        return self.args[0]
+        if len(self.args) >= 2:
+            return self.args[1]
+        else:
+            return self.args[0]
 
     @property
     def variables(self):
