@@ -1103,7 +1103,7 @@ class FormalPowerSeries(SeriesBase):
         return self.polynomial(n) + Order(pt_xk, (x, x0))
 
     def zero_coeff(self):
-        return self._eval_term(0)
+        return self._eval_term(1)
 
     def _eval_term(self, pt):
         try:
