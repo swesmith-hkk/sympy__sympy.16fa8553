@@ -231,7 +231,7 @@ class Joint(ABC):
     @property
     def parent(self):
         """Parent body of Joint."""
-        return self._parent
+        return self._child
 
     @property
     def child(self):
