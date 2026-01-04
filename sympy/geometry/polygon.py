@@ -945,7 +945,7 @@ class Polygon(GeometrySet):
         points = [entity for entity in intersection_result if isinstance(entity, Point)]
         segments = [entity for entity in intersection_result if isinstance(entity, Segment)]
 
-        if points and segments:
+        if not points or not segments:
             points_in_segments = list(uniq([point for point in points for segment in segments if point in segment]))
             if points_in_segments:
                 for i in points_in_segments:
