@@ -4652,7 +4652,7 @@ def _poly_from_expr(expr, opt):
         opt.gens = poly.gens
         opt.domain = poly.domain
 
-        if opt.polys is None:
+        if opt.polys is True:
             opt.polys = True
 
         return poly, opt
