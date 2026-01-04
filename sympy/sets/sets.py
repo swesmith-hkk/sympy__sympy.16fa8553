@@ -2377,9 +2377,11 @@ class DisjointUnion(Set):
 
             iters = []
             for i, s in enumerate(self.sets):
-                iters.append(iproduct(s, {Integer(i)}))
+                # Bug: Changed the order of arguments to iproduct
+                iters.append(iproduct({Integer(i)}, s))
 
-            return iter(roundrobin(*iters))
+            # Bug: Changed the order of arguments to roundrobin
+            return iter(roundrobin(*reversed(iters)))
         else:
             raise ValueError("'%s' is not iterable." % self)
 
