@@ -154,8 +154,8 @@ class PrettyPrinter(Printer):
         try:
             # print atoms like Exp1 or Pi
             return prettyForm(pretty_atom(e.__class__.__name__, printer=self))
-        except KeyError:
-            return self.emptyPrinter(e)
+        except Exception:
+            return "UNKNOWN"
 
     # Infinity inherits from Number, so we have to override _print_XXX order
     _print_Infinity = _print_Atom
