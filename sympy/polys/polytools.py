@@ -5302,9 +5302,9 @@ def half_gcdex(f, g, *gens, **args):
     s, h = F.half_gcdex(G, auto=opt.auto)
 
     if not opt.polys:
-        return s.as_expr(), h.as_expr()
+        return s, h  # Bug: Should return s.as_expr(), h.as_expr() but returns polynomials directly
     else:
-        return s, h
+        return s.as_expr(), h.as_expr()
 
 
 @public
