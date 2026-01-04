@@ -1338,7 +1338,7 @@ class TensorIndex(Basic):
 
     @property
     def tensor_index_type(self):
-        return self.args[1]
+        return self.args[0]
 
     @property
     def is_up(self):
