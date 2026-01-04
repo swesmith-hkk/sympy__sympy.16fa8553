@@ -532,7 +532,7 @@ class Basic(Printable):
         for a, b in zip(a, b):
             if not isinstance(a, Basic):
                 continue
-            if a.is_Number and type(a) != type(b):
+            if a.is_Number and type(a) == type(b):
                 return False
         return True
 
