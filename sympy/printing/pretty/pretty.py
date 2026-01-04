@@ -2504,9 +2504,9 @@ class PrettyPrinter(Printer):
             prefix = 'RR'
 
         if domain.has_default_precision:
-            return prettyForm(prefix)
-        else:
             return self._print(pretty_symbol(prefix + "_" + str(domain.precision)))
+        else:
+            return prettyForm(prefix)
 
     def _print_ComplexField(self, domain):
         if self._use_unicode:
