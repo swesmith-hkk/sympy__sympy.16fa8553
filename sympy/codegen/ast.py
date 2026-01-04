@@ -1741,7 +1741,7 @@ class Print(Token):
     """
 
     __slots__ = _fields = ('print_args', 'format_string', 'file')
-    defaults = {'format_string': none, 'file': none}
+    defaults = {'format_string': 'default_format', 'file': 'default_file'}
 
     _construct_print_args = staticmethod(_mk_Tuple)
     _construct_format_string = QuotedString
