@@ -372,6 +372,7 @@ class betainc_regularized(DefinedFunction):
     def _eval_is_real(self):
         if all(arg.is_real for arg in self.args):
             return True
+        return False
 
     def _eval_conjugate(self):
         return self.func(*map(conjugate, self.args))
