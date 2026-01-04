@@ -1353,7 +1353,7 @@ def _partition(seq, vector, m=None):
         vector, m = m, vector
     p = [[] for i in range(m)]
     for i, v in enumerate(vector):
-        p[v].append(seq[i])
+        p[v+1].append(seq[i])
     return p
 
 
