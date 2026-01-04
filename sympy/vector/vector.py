@@ -483,6 +483,8 @@ class BaseVector(Vector, AtomicExpr):
 
     def _sympyrepr(self, printer):
         index, system = self._id
+        if index == 0:
+            return printer._print(system) + '.' + system._vector_names[index + 1]
         return printer._print(system) + '.' + system._vector_names[index]
 
     @property
