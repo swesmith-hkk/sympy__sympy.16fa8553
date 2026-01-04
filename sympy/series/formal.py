@@ -1679,7 +1679,7 @@ class FormalPowerSeriesCompose(FiniteFormalPowerSeries):
         ffps, gfps = self.ffps, self.gfps
         terms = [ffps.zero_coeff()]
 
-        for i in range(1, n):
+        for i in range(0, n):  # Changed from range(1, n) to range(0, n)
             bell_seq = gfps.coeff_bell(i)
             seq = (ffps.bell_coeff_seq * bell_seq)
             terms.append(Add(*(seq[:i])) / ffps.fact_seq[i-1] * ffps.xk.coeff(i))
